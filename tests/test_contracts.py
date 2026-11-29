@@ -236,3 +236,47 @@ def test_guard_sample_integration_with_state_validator():
     assert g.guard_sample([2100] * 6, s_clock, now=100.12).rejected_reason == "observation_not_usable"
     assert not g.seed_from_sample(s_weak, now=100.11).accepted
     assert not g.seed_from_sample(s_sub, now=100.06).accepted   # substituted is not a fresh full measurement
+
+
+def test_guard_sample_rejects_consumer_clock_problems_without_moving_last_sent():
+    """FR2-02: consumer clock earlier than the sample or any joint measurement -> reject, last_sent untouched."""
+    from nexarm_transfer.state_validity import StateValidator
+
+    v = StateValidator(C.JOINT_NAMES, max_stale_s=10.0)
+    g = _guard()
+    s0 = v.update([2048] * 6, now=100.0)
+    assert g.seed_from_sample(s0, now=100.0).accepted and g.last_sent == (2048,) * 6
+    # mixed: joint 0 substituted (old time 100.0), others fresh at 100.1
+    s_mixed = v.update([0, 2100, 2100, 2100, 2100, 2100], now=100.1)
+    r = g.guard_sample([2100] * 6, s_mixed, now=100.05)   # after the oldest measurement but before the sample time
+    assert r.sent is None and r.rejected_reason.startswith("consumer_clock_before") and g.last_sent == (2048,) * 6
+    r = g.guard_sample([2100] * 6, s_mixed, now=99.0)
+    assert r.rejected_reason.startswith("consumer_clock_before_sample") and g.last_sent == (2048,) * 6
+    for bad in (float("nan"), float("inf"), None, "100"):
+        r = g.guard_sample([2100] * 6, s_mixed, now=bad)
+        assert r.sent is None and r.rejected_reason == "consumer_clock_non_finite" and g.last_sent == (2048,) * 6
+    ok = g.guard_sample([2100] * 6, s_mixed, now=100.1)    # legal: consumer at the sample time, age 0.1 from the oldest real measurement
+    assert ok.rejected_reason is None and g.last_sent != (2048,) * 6
+    assert g.guard_sample([2100] * 6, s_mixed, now=100.25).rejected_reason.startswith("observation_stale")   # 0.25 > 0.2
+    # seeding also validates the consumer clock
+    assert g.seed_from_sample(s0, now=99.0).reason.startswith("consumer_clock_before_sample")
+    assert not g.seeded
+
+
+def test_guard_rejects_samples_from_a_previous_generation():
+    """FR2-02 / reconnect: after validator.reset() the old seed and old samples are no longer acceptable."""
+    from nexarm_transfer.state_validity import StateValidator
+
+    v = StateValidator(C.JOINT_NAMES, max_stale_s=10.0)
+    g = _guard()
+    s_old = v.update([2048] * 6, now=100.0)
+    assert g.seed_from_sample(s_old, now=100.0).accepted and g.seed_generation == s_old.generation
+    v.reset()  # reconnect / episode boundary
+    s_new = v.update([2060] * 6, now=100.1)
+    r = g.guard_sample([2100] * 6, s_new, now=100.15)
+    assert r.sent is None and r.rejected_reason.startswith("generation_mismatch") and g.last_sent == (2048,) * 6
+    r_old = g.guard_sample([2100] * 6, s_old, now=100.15)   # the pre-reset sample is still same-generation as the seed but stale data from before reset
+    assert r_old.rejected_reason is None or r_old.rejected_reason.startswith("observation_stale")
+    assert g.seed_from_sample(s_new, now=100.2).accepted and g.seed_generation == s_new.generation
+    assert g.guard_sample([2100] * 6, s_new, now=100.2).rejected_reason is None
+    assert g.guard_sample([2100] * 6, s_old, now=100.25).rejected_reason.startswith("generation_mismatch")

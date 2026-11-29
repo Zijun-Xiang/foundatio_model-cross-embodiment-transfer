@@ -8,7 +8,7 @@
     {
       "path": "synthetic_smoke_review_end_check.json",
       "bytes": 140,
-      "sha256": "32b9a8e9dc3b57ea03f312a95892461fbf85d434f94973959f904a4254f47482"
+      "sha256": "8fe55abdb5905b66529e83649de3ff0d500d8488f3aa055278f3535254839f84"
     },
     {
       "path": "synthetic_smoke_resume_probe.py",
@@ -32,8 +32,8 @@
     },
     {
       "path": "synthetic_smoke_precision_check.json",
-      "bytes": 1199,
-      "sha256": "de959ab6e7da5651430fed198ee32b39a5f864077bcc2d744b426ba55463a7c8"
+      "bytes": 1249,
+      "sha256": "3ca588b90554fd72ddd715e6a99bcc67c96042538ee5e3ffbdf81196e35740fe"
     }
   ],
   "external_files": [

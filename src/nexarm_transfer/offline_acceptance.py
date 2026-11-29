@@ -1,8 +1,15 @@
-"""Acceptance evaluation for scripts/m0_offline_smolvla_check.py (FR1-04, Codex round 2 item 4).
+"""Acceptance evaluation for scripts/m0_offline_smolvla_check.py (FR1-04, FR2-03, FR2-04).
 
-Pure functions over the JSON reports so that every failure path can be unit-tested with
-injected faults and without downloading a model. The script sets ok / exit code ONLY from
-these results.
+Pure functions over the JSON reports so every failure path can be unit-tested with injected
+faults and without downloading a model. The script sets ok / exit code ONLY from these results.
+
+Round 4 rules:
+  * field TYPES are validated before any threshold: key lists must be lists of str (null, "",
+    wrong containers fail), shapes lists of ints, flags exactly True/False, exit codes ints
+  * every absolute error must satisfy 0 <= value <= tol (negative or non-finite fails)
+  * the replay report must carry the same run_id, input sha256 AND an artefact sha256 manifest
+    (model, config, pre/post processor configs + stats, inputs, references) identical to the
+    parent's; the parent must record the downloaded model's sha256
 """
 from __future__ import annotations
 
@@ -10,9 +17,38 @@ import math
 from dataclasses import dataclass, field
 from typing import Any
 
+REQUIRED_ARTEFACT_KEYS = (
+    "reload_test/model.safetensors",
+    "reload_test/config.json",
+    "reload_test/policy_preprocessor.json",
+    "reload_test/policy_postprocessor.json",
+    "offline_batch.pt",
+    "offline_actions.pt",
+    "target12/policy_preprocessor.json",
+    "target12/policy_postprocessor.json",
+    "target12_batch.pt",
+)
+_SHA_LEN = 64
+
 
 def _num(x: Any) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _int(x: Any) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _str_list(x: Any) -> bool:
+    return isinstance(x, list) and all(isinstance(s, str) and s != "" for s in x)
+
+
+def _int_list(x: Any) -> bool:
+    return isinstance(x, list) and len(x) > 0 and all(_int(v) and v > 0 for v in x)
+
+
+def _sha(x: Any) -> bool:
+    return isinstance(x, str) and len(x) == _SHA_LEN and all(c in "0123456789abcdef" for c in x)
 
 
 def _get(d: Any, *path: str, default: Any = None) -> Any:
@@ -22,6 +58,11 @@ def _get(d: Any, *path: str, default: Any = None) -> Any:
             return default
         cur = cur[p]
     return cur
+
+
+def _err_ok(x: Any, tol: float) -> bool:
+    """Absolute error check: must be a finite number with 0 <= x <= tol."""
+    return _num(x) and 0.0 <= x <= tol
 
 
 @dataclass(frozen=True)
@@ -35,6 +76,7 @@ class AcceptanceCriteria:
     target12_norm_tol: float = 1e-4
     target12_roundtrip_tol: float = 1e-3
     target12_reload_tol: float = 1e-5
+    required_artefacts: tuple[str, ...] = REQUIRED_ARTEFACT_KEYS
 
 
 @dataclass
@@ -47,70 +89,79 @@ class AcceptanceResult:
         return {"passed": self.passed, "failures": list(self.failures), "checks": dict(self.checks)}
 
 
-def _within(x: Any, tol: float) -> bool:
-    return _num(x) and x <= tol
+def _artefact_manifest_ok(man: Any, criteria: AcceptanceCriteria) -> bool:
+    return isinstance(man, dict) and all(_sha(man.get(k)) for k in criteria.required_artefacts)
 
 
-def evaluate_replay(replay: Any, expected_run_id: str | None, expected_input_sha256: str | None, criteria: AcceptanceCriteria) -> AcceptanceResult:
+def evaluate_replay(replay: Any, expected_run_id: str | None, expected_input_sha256: str | None, criteria: AcceptanceCriteria, expected_artefacts: Any = None) -> AcceptanceResult:
     """Checks a replay (fresh-process reload) report against the primary run it must belong to."""
     c: dict[str, bool] = {}
     c["replay_report_present"] = isinstance(replay, dict)
     if not c["replay_report_present"]:
         return AcceptanceResult(False, ["replay_report_present"], c)
     c["replay_ok_flag"] = replay.get("ok") is True
-    c["replay_run_id_matches"] = bool(expected_run_id) and replay.get("run_id") == expected_run_id
-    c["replay_input_sha256_matches"] = bool(expected_input_sha256) and replay.get("input_sha256") == expected_input_sha256
+    c["replay_run_id_matches"] = isinstance(expected_run_id, str) and len(expected_run_id) >= 8 and replay.get("run_id") == expected_run_id
+    c["replay_input_sha256_matches"] = _sha(expected_input_sha256) and replay.get("input_sha256") == expected_input_sha256
     c["replay_revision_matches"] = replay.get("revision") == criteria.expected_revision
     c["replay_fresh_process"] = _get(replay, "replay", "process") == "fresh python process"
-    c["replay_chunk_diff_within_tol"] = _within(_get(replay, "replay", "chunk_max_abs_diff_vs_primary"), criteria.replay_max_abs_diff)
-    c["replay_actions_diff_within_tol"] = _within(_get(replay, "replay", "actions_max_abs_diff_vs_primary"), criteria.replay_max_abs_diff)
-    c["replay_shape"] = list(_get(replay, "replay", "shape", default=[]) or []) == list(criteria.expected_chunk_shape)
-    c["target12_independent_reload_state_within_tol"] = _within(_get(replay, "target12_reload", "normalized_state_max_abs_diff"), criteria.target12_reload_tol)
-    c["target12_independent_reload_roundtrip_within_tol"] = _within(_get(replay, "target12_reload", "roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
+    c["replay_chunk_diff_within_tol"] = _err_ok(_get(replay, "replay", "chunk_max_abs_diff_vs_primary"), criteria.replay_max_abs_diff)
+    c["replay_actions_diff_within_tol"] = _err_ok(_get(replay, "replay", "actions_max_abs_diff_vs_primary"), criteria.replay_max_abs_diff)
+    shape = _get(replay, "replay", "shape")
+    c["replay_shape"] = _int_list(shape) and list(shape) == list(criteria.expected_chunk_shape)
+    c["target12_independent_reload_state_within_tol"] = _err_ok(_get(replay, "target12_reload", "normalized_state_max_abs_diff"), criteria.target12_reload_tol)
+    c["target12_independent_reload_roundtrip_within_tol"] = _err_ok(_get(replay, "target12_reload", "roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
     c["replay_hardware_connected_false"] = replay.get("hardware_connected") is False
+    man = replay.get("artifact_sha256")
+    c["replay_artifact_manifest_complete"] = _artefact_manifest_ok(man, criteria)
+    c["replay_artifact_manifest_matches_primary"] = _artefact_manifest_ok(expected_artefacts, criteria) and c["replay_artifact_manifest_complete"] and all(man.get(k) == expected_artefacts.get(k) for k in criteria.required_artefacts)
     failures = [k for k, v in c.items() if not v]
     return AcceptanceResult(not failures, failures, c)
 
 
 def evaluate_primary(report: Any, replay: Any, criteria: AcceptanceCriteria) -> AcceptanceResult:
-    """Full acceptance of a primary run: load keys, shapes, finiteness, tolerances, subprocess and replay binding."""
+    """Full acceptance of a primary run: types, load keys, shapes, finiteness, tolerances, subprocess, replay + artefact binding."""
     c: dict[str, bool] = {}
     if not isinstance(report, dict):
         return AcceptanceResult(False, ["report_not_a_dict"], {"report_not_a_dict": False})
     run_id = report.get("run_id")
     c["run_id_present"] = isinstance(run_id, str) and len(run_id) >= 8
     c["revision_pinned"] = report.get("revision") == criteria.expected_revision and _get(report, "download", "revision_requested") == criteria.expected_revision
+    c["model_safetensors_sha256_recorded"] = _sha(_get(report, "download", "model_safetensors_sha256"))
     c["hardware_connected_false"] = report.get("hardware_connected") is False
     c["no_exception"] = not report.get("error")
 
     w = report.get("weights")
-    c["weights_section_present"] = isinstance(w, dict) and "missing_keys" in w and "unexpected_keys" in w
-    if c["weights_section_present"]:
-        c["missing_keys_allowlisted"] = set(w.get("missing_keys") or []) <= set(criteria.allowed_missing_keys)
-        c["unexpected_keys_allowlisted"] = set(w.get("unexpected_keys") or []) <= set(criteria.allowed_unexpected_keys)
-        c["total_params_positive"] = _num(w.get("total_params")) and w.get("total_params") > 0
-    else:
-        c["missing_keys_allowlisted"] = False
-        c["unexpected_keys_allowlisted"] = False
-        c["total_params_positive"] = False
+    c["weights_section_present"] = isinstance(w, dict)
+    mk = w.get("missing_keys") if isinstance(w, dict) else None
+    uk = w.get("unexpected_keys") if isinstance(w, dict) else None
+    c["missing_keys_is_str_list"] = _str_list(mk)
+    c["unexpected_keys_is_str_list"] = _str_list(uk)
+    c["missing_keys_allowlisted"] = c["missing_keys_is_str_list"] and set(mk) <= set(criteria.allowed_missing_keys)
+    c["unexpected_keys_allowlisted"] = c["unexpected_keys_is_str_list"] and set(uk) <= set(criteria.allowed_unexpected_keys)
+    tp = w.get("total_params") if isinstance(w, dict) else None
+    c["total_params_positive_int"] = _int(tp) and tp > 0
 
-    inf = report.get("inference") or {}
-    c["chunk_shape"] = list(inf.get("chunk_shape_normalized") or []) == list(criteria.expected_chunk_shape)
-    c["actions_shape"] = list(inf.get("actions_shape_unnormalized") or []) == list(criteria.expected_chunk_shape)
-    c["actions_finite"] = inf.get("finite") is True and _num(inf.get("actions_min")) and _num(inf.get("actions_max"))
-    c["repeat_same_noise_within_tol"] = _within(inf.get("repeat_same_noise_max_abs_diff"), criteria.repeat_max_abs_diff)
-    c["input_sha256_present"] = isinstance(report.get("input_sha256"), str) and len(report.get("input_sha256")) == 64
+    inf = report.get("inference") if isinstance(report.get("inference"), dict) else {}
+    cs, as_ = inf.get("chunk_shape_normalized"), inf.get("actions_shape_unnormalized")
+    c["chunk_shape"] = _int_list(cs) and list(cs) == list(criteria.expected_chunk_shape)
+    c["actions_shape"] = _int_list(as_) and list(as_) == list(criteria.expected_chunk_shape)
+    c["actions_finite"] = inf.get("finite") is True and _num(inf.get("actions_min")) and _num(inf.get("actions_max")) and inf.get("actions_min") <= inf.get("actions_max")
+    c["repeat_same_noise_within_tol"] = _err_ok(inf.get("repeat_same_noise_max_abs_diff"), criteria.repeat_max_abs_diff)
+    c["input_sha256_present"] = _sha(report.get("input_sha256"))
 
-    sub = report.get("replay_subprocess") or {}
-    c["replay_subprocess_exit_zero"] = sub.get("exit_code") == 0
+    sub = report.get("replay_subprocess") if isinstance(report.get("replay_subprocess"), dict) else {}
+    c["replay_subprocess_exit_zero"] = _int(sub.get("exit_code")) and sub.get("exit_code") == 0
 
-    t = report.get("target12_processor") or {}
-    c["target12_norm_matches_project"] = _within(t.get("normalized_state_matches_project_meanstd_max_abs_diff"), criteria.target12_norm_tol)
+    t = report.get("target12_processor") if isinstance(report.get("target12_processor"), dict) else {}
+    c["target12_norm_matches_project"] = _err_ok(t.get("normalized_state_matches_project_meanstd_max_abs_diff"), criteria.target12_norm_tol)
     c["target12_left_right_differ"] = t.get("left_right_differ_after_normalization") is True
-    c["target12_roundtrip_within_tol"] = _within(t.get("action_roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
-    c["target12_same_process_reload_within_tol"] = _within(t.get("reload_normalized_state_max_abs_diff"), criteria.target12_reload_tol) and _within(t.get("reload_roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
+    c["target12_roundtrip_within_tol"] = _err_ok(t.get("action_roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
+    c["target12_same_process_reload_within_tol"] = _err_ok(t.get("reload_normalized_state_max_abs_diff"), criteria.target12_reload_tol) and _err_ok(t.get("reload_roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
 
-    rep = evaluate_replay(replay, run_id, report.get("input_sha256"), criteria)
+    man = report.get("artifact_sha256")
+    c["artifact_manifest_complete"] = _artefact_manifest_ok(man, criteria)
+
+    rep = evaluate_replay(replay, run_id, report.get("input_sha256"), criteria, expected_artefacts=man)
     for k, v in rep.checks.items():
         c[f"replay.{k}"] = v
 

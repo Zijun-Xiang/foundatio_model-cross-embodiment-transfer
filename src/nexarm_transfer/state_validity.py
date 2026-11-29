@@ -1,4 +1,4 @@
-"""Joint-state validity contract (SUP-01; round 2 adds clock validation and integrity propagation, FR1-01/03).
+"""Joint-state validity contract (SUP-01, FR1-01/03, FR2-01/02).
 
 The vendored NexArmFollower.get_observation replaces readings <= 5 or >= 4090 with the
 previous frame but returns only numbers: no validity flag, no last-valid time, the first
@@ -17,16 +17,19 @@ Policy:
   * A corrupt first frame is rejected (value None), never returned as 0 / 4095.
   * Substitution is allowed only while the previous valid value is younger than max_stale_s
     AND fewer than max_consecutive_substitutions have happened in a row.
-  * reset() must be called on connect, reconnect and episode start (clears the cache).
+  * reset() must be called on connect, reconnect and episode start: it clears the cache AND
+    increments `generation`, so samples from before a reset can be told apart (FR2-02).
   * A jump larger than max_delta between consecutive valid readings is flagged, not rejected.
   * Clock: `now` must be a finite number and must not run backwards. An invalid clock rejects the
-    whole frame and touches NO cache (values, times, counters, last seen time).
-  * Integrity: a reading that arrived through a weak checksum path (integrity != "full") is
-    never `valid`; it may bridge a gap through substitution of the previous FULL-integrity
-    value, but the sample's motion_ok / training_ok are False.
+    whole frame and touches NO cache.
+  * Integrity: readings with integrity != "full" (legacy_short, diagnostic, unknown) are never
+    `valid`; they may bridge a gap by substitution of the previous FULL-integrity value, but the
+    sample's motion_ok / training_ok are False. update_from_decoded() derives the integrity from
+    the parser result type so a DiagnosticPositions can never be fed in as "full".
 
-Age: StateSample.age_s(now) = now - oldest last_valid_time over all joints (None if any joint
-never had a valid reading). Substituted joints therefore age from their last real measurement.
+Age: StateSample.age_or_reason(now) validates the CONSUMER clock too: now must be finite and
+must not be earlier than the sample time or any joint's last valid measurement; otherwise no
+age is returned and the reason names the clock problem (FR2-02).
 """
 from __future__ import annotations
 
@@ -34,11 +37,12 @@ import math
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from typing import Any
 
 POSITION_MIN = 0
 POSITION_MAX = 4095
 INTEGRITY_FULL = "full"
-INTEGRITY_LEVELS = (INTEGRITY_FULL, "legacy_short", "unknown")
+INTEGRITY_LEVELS = (INTEGRITY_FULL, "legacy_short", "diagnostic", "unknown")
 
 
 def _is_number(x) -> bool:
@@ -68,6 +72,7 @@ class StateSample:
     integrity: str = INTEGRITY_FULL
     clock_ok: bool = True
     clock_reason: str | None = None
+    generation: int = 0        # validator generation at the time of the sample (increments on reset)
 
     @property
     def motion_ok(self) -> bool:
@@ -82,17 +87,31 @@ class StateSample:
     def values(self) -> list[int | None]:
         return [j.value for j in self.joints]
 
-    def age_s(self, now: float) -> float | None:
-        """Age of the oldest last-valid measurement, or None if unknown / clock invalid."""
+    def age_or_reason(self, now: Any) -> tuple[float | None, str | None]:
+        """(age, None) or (None, reason). Age = now - oldest last-valid measurement.
+
+        The consumer clock `now` must be finite and must not precede the sample time or any
+        joint's last valid measurement time (FR2-02); a sample with an invalid clock or a joint
+        without any valid measurement has no age."""
+        if not self.clock_ok:
+            return None, f"sample_clock_invalid:{self.clock_reason}"
         if not _is_number(now) or not math.isfinite(now):
-            return None
+            return None, "consumer_clock_non_finite"
+        if now < self.t:
+            return None, f"consumer_clock_before_sample:{now}<{self.t}"
         times = [j.last_valid_time for j in self.joints]
         if any(t is None for t in times):
-            return None
-        return now - min(times)  # type: ignore[type-var]
+            return None, "no_valid_measurement"
+        newest = max(times)  # type: ignore[type-var]
+        if now < newest:
+            return None, f"consumer_clock_before_measurement:{now}<{newest}"
+        return now - min(times), None  # type: ignore[type-var]
+
+    def age_s(self, now: Any) -> float | None:
+        """Age of the oldest last-valid measurement, or None if the consumer clock or the sample is invalid."""
+        return self.age_or_reason(now)[0]
 
     def as_dict(self) -> dict[str, float]:
-        """Mapping like the vendor observation (name.pos -> float). Raises if not usable."""
         if not self.usable:
             raise ValueError(f"state not usable; rejected joints: {self.rejected}")
         return {f"{j.name}.pos": float(j.value) for j in self.joints}  # type: ignore[arg-type]
@@ -111,6 +130,7 @@ class StateValidator:
     _consecutive_subst: list[int] = field(default_factory=list, init=False)
     _last_time: float | None = field(default=None, init=False)
     _frames_seen: int = field(default=0, init=False)
+    _generation: int = field(default=-1, init=False)
 
     def __post_init__(self) -> None:
         names = list(self.joint_names)
@@ -126,13 +146,20 @@ class StateValidator:
             raise ValueError("max_consecutive_substitutions must be a non-negative integer")
         self.reset()
 
-    def reset(self) -> None:
+    def reset(self) -> int:
+        """Clear every cache and start a new generation (connect / reconnect / episode start). Returns the generation."""
         n = len(self.joint_names)
         self._last_value = [None] * n
         self._last_valid_time = [None] * n
         self._consecutive_subst = [0] * n
         self._last_time = None
         self._frames_seen = 0
+        self._generation += 1
+        return self._generation
+
+    @property
+    def generation(self) -> int:
+        return self._generation
 
     @property
     def frames_seen(self) -> int:
@@ -168,6 +195,20 @@ class StateValidator:
             return None
         return int(round(r))
 
+    def update_from_decoded(self, decoded: Any, now: float | None = None) -> StateSample:
+        """Feed a parser result. Integrity is derived from the object, never from the caller:
+        DecodedPositions with payload_verified -> 'full'; DiagnosticPositions (or anything else) -> 'diagnostic'/'unknown'."""
+        if decoded is None:
+            return self.update(None, now=now, integrity=INTEGRITY_FULL)
+        tname = type(decoded).__name__
+        if tname == "DecodedPositions" and getattr(decoded, "payload_verified", False) is True and getattr(decoded, "integrity", None) == INTEGRITY_FULL:
+            integrity = INTEGRITY_FULL
+        elif tname == "DiagnosticPositions":
+            integrity = "diagnostic"
+        else:
+            integrity = "unknown"
+        return self.update(list(decoded.raw), now=now, integrity=integrity)
+
     def update(self, raw: Sequence[int | float | None] | None, now: float | None = None, integrity: str = INTEGRITY_FULL) -> StateSample:
         if integrity not in INTEGRITY_LEVELS:
             raise ValueError(f"integrity must be one of {INTEGRITY_LEVELS}")
@@ -181,7 +222,6 @@ class StateValidator:
             if len(raw_list) != n:
                 raise ValueError(f"expected {n} joint values, got {len(raw_list)}")
 
-        # ---- clock validation: reject the whole frame, touch no cache
         clock_reason = self._clock_problem(t)
         if clock_reason is not None:
             joints = tuple(
@@ -190,7 +230,7 @@ class StateValidator:
             )
             return StateSample(
                 t=t if _is_number(t) else float("nan"), joints=joints, all_valid=False, usable=False, any_substituted=False,
-                rejected=tuple(self.joint_names), integrity=integrity, clock_ok=False, clock_reason=clock_reason,
+                rejected=tuple(self.joint_names), integrity=integrity, clock_ok=False, clock_reason=clock_reason, generation=self._generation,
             )
         self._last_time = t
         weak = integrity != INTEGRITY_FULL
@@ -219,7 +259,6 @@ class StateValidator:
             )
             if can_substitute:
                 self._consecutive_subst[i] += 1
-                # NOTE: _last_valid_time is deliberately NOT refreshed.
                 joints_out.append(JointSample(name, raw_int, prev_v, False, True, prev_t, False, f"substituted:{reason}"))
             else:
                 if prev_v is None:
@@ -232,13 +271,7 @@ class StateValidator:
 
         rejected = tuple(j.name for j in joints_out if j.value is None)
         return StateSample(
-            t=t,
-            joints=tuple(joints_out),
-            all_valid=all(j.valid for j in joints_out),
-            usable=not rejected,
-            any_substituted=any(j.substituted for j in joints_out),
-            rejected=rejected,
-            integrity=integrity,
-            clock_ok=True,
-            clock_reason=None,
+            t=t, joints=tuple(joints_out), all_valid=all(j.valid for j in joints_out), usable=not rejected,
+            any_substituted=any(j.substituted for j in joints_out), rejected=rejected, integrity=integrity,
+            clock_ok=True, clock_reason=None, generation=self._generation,
         )

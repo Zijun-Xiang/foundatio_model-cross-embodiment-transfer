@@ -1,30 +1,26 @@
-"""Strict CommProtocol framing for NexArm (SUP-02; round 2 binds the legacy path to evidence, FR1-03).
+"""CommProtocol framing for NexArm with two SEPARATE channels (SUP-02, FR1-03, FR2-01).
 
 Frame: [0xFF][0xFF][ID][LEN][CMD][ARGS...][CHECKSUM]
     LEN       = len(ARGS) + 2
     CHECKSUM  = (~sum(ID, LEN, CMD, ARGS...)) & 0xFF   ("full" checksum)
 
-The vendored driver (vendor/lerobot-nexarm/src/lerobot/motors/nexarm/nexarm.py) has two
-validation gaps that the independent review reproduced (SUP-02):
-  1. parse_frame unconditionally accepts a "short" checksum computed over ID, LEN, CMD only,
-     so a corrupted payload with an unchanged header still passes.
-  2. read_positions never checks the reply command code and accepts any payload >= 12 bytes.
+STRICT channel (operational): parse_frame_strict / parse_position_reply
+  * accepts the full checksum only; no legacy parameter exists on this channel
+  * returns Frame / DecodedPositions with integrity "full"
 
-Legacy short checksum: DIAGNOSTIC path only (round 2, Codex supplementary check)
-  * OFF by default. There is no boolean/string switch.
-  * It can only be unlocked through a LegacyChecksumPolicy whose construction VERIFIES the
-    evidence: the capture file must exist and be non-empty, its sha256 must equal
-    capture_sha256, firmware id / role must be non-placeholder, enabled must be True.
-    Format checks alone never unlock it.
-  * The parser additionally requires the caller to state the bus role (device_role) and
-    rejects the short checksum when it differs from the policy's role.
-  * Even then a frame accepted through the short checksum carries checksum_kind="legacy_short"
-    and payload_verified=False; DecodedPositions.integrity propagates that, and
-    StateValidator never marks such readings valid (training_ok / motion_ok stay False).
-    A short checksum does not cover the payload, so it can never prove payload integrity.
-  * A verified capture file proves only that the configured capture exists and is unmodified.
-    Whether the delivered firmware emits the short checksum at all is UNVERIFIED until an
-    on-site capture is taken with the user present.
+DIAGNOSTIC channel (never operational): DiagnosticSession.parse_frame / parse_position_reply
+  * opened only with an evidence-verified LegacyChecksumPolicy (capture file exists, non-empty,
+    sha256 matches, non-placeholder firmware id / role) AND an explicit device_role that must
+    equal the policy role; the role check happens at session construction
+  * accepts frames whose checksum matches the full OR the master-firmware short formula, but
+    EVERY result is a DiagnosticFrame / DiagnosticPositions with integrity "diagnostic" and
+    payload_verified False -- even when the full checksum happens to match (FR2-01: a checksum
+    coincidence must never upgrade a diagnostic-context frame)
+  * StateValidator.update_from_decoded() maps DiagnosticPositions to integrity "diagnostic", which
+    is never valid / training_ok / motion_ok and never seeds the guard
+
+Whether the delivered firmware emits the short checksum at all is UNVERIFIED (needs an on-site
+capture); the policy's file/hash check only proves the configured capture file is unmodified.
 """
 from __future__ import annotations
 
@@ -50,7 +46,7 @@ POSITION_MIN = 0
 POSITION_MAX = 4095
 
 INTEGRITY_FULL = "full"
-INTEGRITY_LEGACY = "legacy_short"
+INTEGRITY_DIAGNOSTIC = "diagnostic"
 DEVICE_ROLES = ("leader", "follower")
 
 _PLACEHOLDERS = {"", "test", "tests", "testing", "unknown", "tbd", "todo", "n/a", "na", "none", "null", "?", "x", "xxx", "placeholder", "dummy", "fixme", "example"}
@@ -73,23 +69,122 @@ class FrameError(str, Enum):
     TRAILING_BYTES = "trailing_bytes"
     BAD_CHECKSUM = "bad_checksum"
     LEGACY_SHORT_CHECKSUM_REJECTED = "legacy_short_checksum_rejected"
-    LEGACY_ROLE_MISMATCH = "legacy_role_mismatch"
     UNEXPECTED_CMD = "unexpected_cmd"
     UNEXPECTED_PAYLOAD_LEN = "unexpected_payload_len"
 
 
+# ----------------------------------------------------------------------------- shared framing helpers
+def full_checksum(body: bytes) -> int:
+    return (~sum(body)) & 0xFF
+
+
+def build_frame(device_id: int, cmd: int, args: bytes = b"") -> bytes:
+    """Identical framing to the vendor driver (kept here so tests do not import pyserial)."""
+    if not 0 <= len(args) <= 253:
+        raise ValueError("payload too long for one-byte length field")
+    body = bytes([device_id & 0xFF, (len(args) + 2) & 0xFF, cmd & 0xFF]) + args
+    return HEADER + body + bytes([full_checksum(body)])
+
+
+def _split(data: bytes, allow_trailing: bool) -> tuple[tuple[int, int, bytes, int, bytes, bytes] | None, FrameError | None]:
+    """Common structural parse. Returns ((device_id, cmd, payload, checksum, body, header3), None) or (None, error)."""
+    data = bytes(data)
+    if len(data) < 6:
+        return None, FrameError.TOO_SHORT
+    if data[:2] != HEADER:
+        return None, FrameError.BAD_HEADER
+    length = data[3]
+    if length < 2:
+        return None, FrameError.LENGTH_FIELD_INVALID
+    total = 4 + length
+    if len(data) < total:
+        return None, FrameError.TRUNCATED
+    if len(data) > total and not allow_trailing:
+        return None, FrameError.TRAILING_BYTES
+    body = data[2 : total - 1]
+    return (data[2], data[4], data[5 : total - 1], data[total - 1], body, data[2:5]), None
+
+
+def _check_cmd_len(cmd: int, payload: bytes, expected_cmd, expected_payload_len) -> FrameError | None:
+    if expected_cmd is not None and cmd != expected_cmd:
+        return FrameError.UNEXPECTED_CMD
+    if expected_payload_len is not None and len(payload) != expected_payload_len:
+        return FrameError.UNEXPECTED_PAYLOAD_LEN
+    return None
+
+
+def _decode_raw(payload: bytes) -> tuple[tuple[int, ...], tuple[bool, ...]]:
+    if len(payload) != POSITION_PAYLOAD_LEN:
+        raise ValueError(f"position payload must be exactly {POSITION_PAYLOAD_LEN} bytes, got {len(payload)}")
+    raw = tuple(struct.unpack_from("<h", payload, i * 2)[0] for i in range(JOINT_COUNT))
+    return raw, tuple(POSITION_MIN <= v <= POSITION_MAX for v in raw)
+
+
+# ----------------------------------------------------------------------------- STRICT channel
+@dataclass(frozen=True)
+class Frame:
+    device_id: int
+    cmd: int
+    payload: bytes
+    checksum_kind: str = INTEGRITY_FULL
+    payload_verified: bool = True
+
+
+@dataclass(frozen=True)
+class DecodedPositions:
+    """Operational reading: full checksum verified. Out-of-range values are reported, never clamped."""
+
+    raw: tuple[int, ...]
+    in_range: tuple[bool, ...]
+    all_in_range: bool
+    integrity: str = INTEGRITY_FULL
+    payload_verified: bool = True
+
+    @property
+    def trusted(self) -> bool:
+        return self.payload_verified and self.all_in_range
+
+
+def parse_frame_strict(data: bytes, *, expected_cmd: int | None = None, expected_payload_len: int | None = None, allow_trailing: bool = False) -> tuple[Frame | None, FrameError | None]:
+    """Operational parser: full checksum only. There is no legacy switch on this channel."""
+    parts, err = _split(data, allow_trailing)
+    if err is not None:
+        return None, err
+    device_id, cmd, payload, checksum, body, header3 = parts
+    if checksum != full_checksum(body):
+        if checksum == full_checksum(header3):
+            return None, FrameError.LEGACY_SHORT_CHECKSUM_REJECTED
+        return None, FrameError.BAD_CHECKSUM
+    err = _check_cmd_len(cmd, payload, expected_cmd, expected_payload_len)
+    if err is not None:
+        return None, err
+    return Frame(device_id=device_id, cmd=cmd, payload=payload), None
+
+
+def decode_positions(payload: bytes) -> DecodedPositions:
+    raw, in_range = _decode_raw(payload)
+    return DecodedPositions(raw=raw, in_range=in_range, all_in_range=all(in_range))
+
+
+def parse_position_reply(data: bytes, *, allow_trailing: bool = False) -> tuple[DecodedPositions | None, FrameError | None]:
+    """Strict CMD 96 reply -> positions (integrity 'full'). Never clamps."""
+    frame, err = parse_frame_strict(data, expected_cmd=CMD_READ_POS, expected_payload_len=POSITION_PAYLOAD_LEN, allow_trailing=allow_trailing)
+    if err is not None:
+        return None, err
+    assert frame is not None
+    return decode_positions(frame.payload), None
+
+
+# ----------------------------------------------------------------------------- DIAGNOSTIC channel
 @dataclass(frozen=True)
 class LegacyChecksumPolicy:
-    """Evidence-verified, diagnostic-only opt-in for the master-firmware short checksum.
-
-    Construction fails unless the capture file exists, is non-empty and hashes to capture_sha256.
-    Data parsed under this policy is marked integrity="legacy_short" and is never training/motion grade.
-    """
+    """Evidence-verified opt-in for the diagnostic channel. Construction fails unless the capture file exists,
+    is non-empty and hashes to capture_sha256. The policy is an evidence RECORD, not a device identity proof."""
 
     firmware_id: str
-    device_role: str            # "leader" | "follower"  (must match the bus the parser serves)
-    capture_evidence_path: str  # on-disk capture of real replies that showed the short checksum
-    capture_sha256: str         # sha256 of that capture file, verified at construction
+    device_role: str            # "leader" | "follower"
+    capture_evidence_path: str
+    capture_sha256: str
     enabled: bool = False
 
     def __post_init__(self) -> None:
@@ -117,124 +212,70 @@ class LegacyChecksumPolicy:
     @property
     def verified_evidence(self) -> dict:
         return {"firmware_id": self.firmware_id, "device_role": self.device_role, "capture_evidence_path": self.capture_evidence_path, "capture_sha256": self.capture_sha256, "enabled": self.enabled,
-                "proves": "the configured capture file exists and is unmodified; NOT that the delivered firmware emits short checksums, NOT payload integrity"}
+                "proves": "the configured capture file exists and is unmodified; NOT that the delivered firmware emits short checksums, NOT payload integrity, NOT device identity"}
 
 
 @dataclass(frozen=True)
-class Frame:
+class DiagnosticFrame:
     device_id: int
     cmd: int
     payload: bytes
-    checksum_kind: str          # "full" or "legacy_short"
-    payload_verified: bool      # True only when the checksum covered the payload
-
-
-def full_checksum(body: bytes) -> int:
-    return (~sum(body)) & 0xFF
-
-
-def build_frame(device_id: int, cmd: int, args: bytes = b"") -> bytes:
-    """Identical framing to the vendor driver (kept here so tests do not import pyserial)."""
-    if not 0 <= len(args) <= 253:
-        raise ValueError("payload too long for one-byte length field")
-    body = bytes([device_id & 0xFF, (len(args) + 2) & 0xFF, cmd & 0xFF]) + args
-    return HEADER + body + bytes([full_checksum(body)])
-
-
-def parse_frame_strict(
-    data: bytes,
-    *,
-    expected_cmd: int | None = None,
-    expected_payload_len: int | None = None,
-    legacy: LegacyChecksumPolicy | None = None,
-    device_role: str | None = None,
-    allow_trailing: bool = False,
-) -> tuple[Frame | None, FrameError | None]:
-    """Parse exactly one frame. Returns (frame, None) or (None, error).
-
-    A short checksum is accepted only when `legacy` is an evidence-verified LegacyChecksumPolicy
-    with enabled=True AND `device_role` equals the policy's role; the resulting Frame then carries
-    checksum_kind="legacy_short" and payload_verified=False.
-    """
-    if legacy is not None and not isinstance(legacy, LegacyChecksumPolicy):
-        raise TypeError("legacy must be a LegacyChecksumPolicy or None")
-    if device_role is not None and device_role not in DEVICE_ROLES:
-        raise ValueError("device_role must be 'leader', 'follower' or None")
-    data = bytes(data)
-    if len(data) < 6:
-        return None, FrameError.TOO_SHORT
-    if data[:2] != HEADER:
-        return None, FrameError.BAD_HEADER
-    length = data[3]
-    if length < 2:
-        return None, FrameError.LENGTH_FIELD_INVALID
-    total = 4 + length
-    if len(data) < total:
-        return None, FrameError.TRUNCATED
-    if len(data) > total and not allow_trailing:
-        return None, FrameError.TRAILING_BYTES
-    body = data[2 : total - 1]
-    checksum = data[total - 1]
-    if checksum == full_checksum(body):
-        kind, verified = INTEGRITY_FULL, True
-    elif checksum == full_checksum(data[2:5]):
-        if legacy is None or not legacy.enabled:
-            return None, FrameError.LEGACY_SHORT_CHECKSUM_REJECTED
-        if device_role is None or device_role != legacy.device_role:
-            return None, FrameError.LEGACY_ROLE_MISMATCH
-        kind, verified = INTEGRITY_LEGACY, False
-    else:
-        return None, FrameError.BAD_CHECKSUM
-    cmd = data[4]
-    payload = data[5 : total - 1]
-    if expected_cmd is not None and cmd != expected_cmd:
-        return None, FrameError.UNEXPECTED_CMD
-    if expected_payload_len is not None and len(payload) != expected_payload_len:
-        return None, FrameError.UNEXPECTED_PAYLOAD_LEN
-    return Frame(device_id=data[2], cmd=cmd, payload=payload, checksum_kind=kind, payload_verified=verified), None
+    matched_formula: str            # "full" | "short" -- informational only
+    checksum_kind: str = INTEGRITY_DIAGNOSTIC
+    payload_verified: bool = False
 
 
 @dataclass(frozen=True)
-class DecodedPositions:
-    raw: tuple[int, ...]          # as transmitted (int16), NOT clamped
-    in_range: tuple[bool, ...]    # 0..4095 check per joint
+class DiagnosticPositions:
+    """Diagnostic reading: NEVER operational. integrity is always 'diagnostic', payload_verified always False."""
+
+    raw: tuple[int, ...]
+    in_range: tuple[bool, ...]
     all_in_range: bool
-    integrity: str = INTEGRITY_FULL   # "full" | "legacy_short"
-    payload_verified: bool = True
+    matched_formula: str
+    integrity: str = INTEGRITY_DIAGNOSTIC
+    payload_verified: bool = False
 
     @property
     def trusted(self) -> bool:
-        """Payload integrity proven AND all joints in range."""
-        return self.payload_verified and self.all_in_range
+        return False
 
 
-def decode_positions(payload: bytes, integrity: str = INTEGRITY_FULL) -> DecodedPositions:
-    """Decode a CMD 96 reply payload. Out-of-range values are reported, never silently clamped.
+class DiagnosticSession:
+    """Explicit diagnostic context. Role and evidence are checked here, once, at the entry point."""
 
-    The vendor driver clamps int16 values into 0..4095, which turns a corrupted -1 or 30000
-    into a plausible-looking 0 or 4095. Here the caller sees the truth and decides.
-    """
-    if len(payload) != POSITION_PAYLOAD_LEN:
-        raise ValueError(f"position payload must be exactly {POSITION_PAYLOAD_LEN} bytes, got {len(payload)}")
-    if integrity not in (INTEGRITY_FULL, INTEGRITY_LEGACY):
-        raise ValueError("integrity must be 'full' or 'legacy_short'")
-    raw = tuple(struct.unpack_from("<h", payload, i * 2)[0] for i in range(JOINT_COUNT))
-    in_range = tuple(POSITION_MIN <= v <= POSITION_MAX for v in raw)
-    return DecodedPositions(raw=raw, in_range=in_range, all_in_range=all(in_range), integrity=integrity, payload_verified=integrity == INTEGRITY_FULL)
+    def __init__(self, policy: LegacyChecksumPolicy, device_role: str):
+        if not isinstance(policy, LegacyChecksumPolicy):
+            raise TypeError("policy must be a LegacyChecksumPolicy")
+        if not policy.enabled:
+            raise ValueError("policy is not enabled")
+        if device_role not in DEVICE_ROLES:
+            raise ValueError("device_role must be 'leader' or 'follower'")
+        if device_role != policy.device_role:
+            raise ValueError(f"device_role {device_role!r} does not match policy role {policy.device_role!r}")
+        self.policy = policy
+        self.device_role = device_role
 
+    def parse_frame(self, data: bytes, *, expected_cmd: int | None = None, expected_payload_len: int | None = None, allow_trailing: bool = False) -> tuple[DiagnosticFrame | None, FrameError | None]:
+        parts, err = _split(data, allow_trailing)
+        if err is not None:
+            return None, err
+        device_id, cmd, payload, checksum, body, header3 = parts
+        if checksum == full_checksum(body):
+            formula = "full"
+        elif checksum == full_checksum(header3):
+            formula = "short"
+        else:
+            return None, FrameError.BAD_CHECKSUM
+        err = _check_cmd_len(cmd, payload, expected_cmd, expected_payload_len)
+        if err is not None:
+            return None, err
+        return DiagnosticFrame(device_id=device_id, cmd=cmd, payload=payload, matched_formula=formula), None
 
-def parse_position_reply(
-    data: bytes,
-    *,
-    legacy: LegacyChecksumPolicy | None = None,
-    device_role: str | None = None,
-    allow_trailing: bool = False,
-) -> tuple[DecodedPositions | None, FrameError | None]:
-    """Strict CMD 96 reply -> positions. Never clamps; carries the checksum kind as `integrity`."""
-    frame, err = parse_frame_strict(
-        data, expected_cmd=CMD_READ_POS, expected_payload_len=POSITION_PAYLOAD_LEN, legacy=legacy, device_role=device_role, allow_trailing=allow_trailing
-    )
-    if err is not None:
-        return None, err
-    assert frame is not None
-    return decode_positions(frame.payload, integrity=frame.checksum_kind), None
+    def parse_position_reply(self, data: bytes, *, allow_trailing: bool = False) -> tuple[DiagnosticPositions | None, FrameError | None]:
+        frame, err = self.parse_frame(data, expected_cmd=CMD_READ_POS, expected_payload_len=POSITION_PAYLOAD_LEN, allow_trailing=allow_trailing)
+        if err is not None:
+            return None, err
+        assert frame is not None
+        raw, in_range = _decode_raw(frame.payload)
+        return DiagnosticPositions(raw=raw, in_range=in_range, all_in_range=all(in_range), matched_formula=frame.matched_formula), None

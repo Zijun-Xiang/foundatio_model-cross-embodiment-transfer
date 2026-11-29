@@ -1,19 +1,21 @@
-"""Outgoing command guard (guide section 3; CODEX-01/02, FR1-01/02).
+"""Outgoing command guard (guide section 3; CODEX-01/02, FR1-01/02, FR2-02).
 
 Pure software limiter in front of any follower write. It does not replace firmware limits
 (CMD 56 semantics are unverified, R02) and it does not know real joint limits until they are
 measured on site (JointLimits.measured stays False and is echoed in every result).
 
-Round 2 contract:
+Contract:
   * configuration is validated on construction (0 <= lo <= hi <= 4095, delta > 0, finite age > 0)
   * no command is produced without a VALID measured seed: correct dimension, finite, inside the
     configured limits. An invalid seed is rejected, never clamped to a boundary.
   * observation age must be a finite number in [0, max_observation_age_s]; NaN, Inf, negative and
     missing ages are rejected regardless of what the caller passes as observation_usable
-  * the accepted output satisfies BOTH the position limits and the per-tick delta; a defensive
-    check rejects the command if that could not be guaranteed
-  * guard_sample() takes a StateSample and derives usability (motion_ok) and age (from the oldest
-    last-valid measurement time) itself instead of trusting caller flags
+  * the accepted output satisfies BOTH the position limits and the per-tick delta
+  * rejected commands never move the reference (last_sent)
+  * guard_sample() / seed_from_sample() take a StateSample and derive usability (motion_ok /
+    training_ok), the age (StateSample.age_or_reason with consumer-clock validation, FR2-02) and
+    the session generation themselves: a sample from another validator generation (before a
+    reconnect / episode reset) is rejected and the seed is dropped
 """
 from __future__ import annotations
 
@@ -51,11 +53,12 @@ class SeedResult:
     accepted: bool
     reason: str | None
     seed: tuple[int, ...] | None
+    generation: int | None = None
 
 
 @dataclass(frozen=True)
 class GuardResult:
-    sent: tuple[int, ...] | None       # what may be written (clamped, rate-limited, rounded) or None if rejected
+    sent: tuple[int, ...] | None
     requested: tuple[float, ...]
     clamped: tuple[bool, ...]
     rate_limited: tuple[bool, ...]
@@ -70,6 +73,7 @@ class CommandGuard:
     max_delta_per_tick: int = 150
     max_observation_age_s: float = 0.2
     _last_sent: list[int] | None = field(default=None, init=False)
+    _seed_generation: int | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
         if len(self.limits) == 0:
@@ -92,6 +96,10 @@ class CommandGuard:
     @property
     def seeded(self) -> bool:
         return self._last_sent is not None
+
+    @property
+    def seed_generation(self) -> int | None:
+        return self._seed_generation
 
     @property
     def last_sent(self) -> tuple[int, ...] | None:
@@ -132,30 +140,32 @@ class CommandGuard:
         return None
 
     # ------------------------------------------------------------------ seeding
-    def reset(self, measured_positions: Sequence[float] | None = None) -> SeedResult:
-        """Clear the command history (episode start / reconnect) and optionally seed from a measurement.
-
-        An invalid seed (wrong dimension, non-finite, outside the configured limits) is REJECTED:
-        the guard stays unseeded and refuses to generate commands until a valid seed arrives.
-        """
+    def reset(self, measured_positions: Sequence[float] | None = None, generation: int | None = None) -> SeedResult:
+        """Clear the command history and optionally seed from a measurement. Invalid seeds are REJECTED, never clamped."""
         self._last_sent = None
+        self._seed_generation = None
         if measured_positions is None:
             return SeedResult(False, "unseeded", None)
         why = self._validate_seed(measured_positions)
         if why is not None:
             return SeedResult(False, why, None)
         self._last_sent = [int(round(float(x))) for x in measured_positions]
-        return SeedResult(True, None, tuple(self._last_sent))
+        self._seed_generation = generation
+        return SeedResult(True, None, tuple(self._last_sent), generation)
 
     def seed_from_sample(self, sample: Any, now: float) -> SeedResult:
-        """Seed from a StateSample: requires a fresh, fully valid, full-integrity sample within max age."""
+        """Seed from a StateSample: requires a fresh, fully valid, full-integrity sample within max age (consumer clock validated)."""
         self._last_sent = None
+        self._seed_generation = None
         if not getattr(sample, "training_ok", False):
             return SeedResult(False, "sample_not_fully_valid", None)
-        why = self._validate_age(sample.age_s(now))
+        age, reason = sample.age_or_reason(now)
+        if reason is not None:
+            return SeedResult(False, reason, None)
+        why = self._validate_age(age)
         if why is not None:
             return SeedResult(False, why, None)
-        return self.reset(sample.values())
+        return self.reset(sample.values(), generation=getattr(sample, "generation", None))
 
     # ------------------------------------------------------------------ guarding
     def guard(self, target: Sequence[float], observation_age_s: Any, observation_usable: bool) -> GuardResult:
@@ -193,7 +203,6 @@ class CommandGuard:
             step = max(-d, min(d, c - prev))
             limited = prev + step
             rate.append(limited != c)
-            # defensive: the accepted value must satisfy both constraints
             if not (lim.lo <= limited <= lim.hi) or abs(limited - prev) > d:
                 return rej(f"internal_constraint_violation:{lim.name}")
             out.append(limited)
@@ -201,9 +210,21 @@ class CommandGuard:
         return GuardResult(tuple(out), req, tuple(clamped), tuple(rate), None, self.limits_measured, True)
 
     def guard_sample(self, target: Sequence[float], sample: Any, now: float) -> GuardResult:
-        """Guard using a StateSample: usability = sample.motion_ok, age = now - oldest last-valid time."""
+        """Guard using a StateSample: usability = sample.motion_ok, age from age_or_reason(now), same generation as the seed."""
+        req = tuple(float(x) for x in target) if len(target) == self.n else ()
+        none = (False,) * self.n
+
+        def rej(reason: str) -> GuardResult:
+            return GuardResult(None, req, none, none, reason, self.limits_measured, self.seeded)
+
+        if self._last_sent is None:
+            return rej("no_valid_seed")
         if not getattr(sample, "motion_ok", False):
-            req = tuple(float(x) for x in target) if len(target) == self.n else ()
-            none = (False,) * self.n
-            return GuardResult(None, req, none, none, "observation_not_usable", self.limits_measured, self.seeded)
-        return self.guard(target, sample.age_s(now), True)
+            return rej("observation_not_usable")
+        gen = getattr(sample, "generation", None)
+        if self._seed_generation is not None and gen != self._seed_generation:
+            return rej(f"generation_mismatch:sample={gen},seed={self._seed_generation}")
+        age, reason = sample.age_or_reason(now)
+        if reason is not None:
+            return rej(reason)
+        return self.guard(target, age, True)

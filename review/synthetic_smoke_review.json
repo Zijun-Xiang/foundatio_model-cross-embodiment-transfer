@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "review_id": "synthetic_smoke_review",
+  "summary": "现有报告和保存物支持“5步、12维合成数据optimizer smoke”的有限声明。审查者在独立进程中严格恢复500个权重张量、155组optimizer状态及CPU/CUDA RNG，采用显式FP32恢复顺序后完成另一步短诊断：optimizer计数全部由5到6、loss/梯度/12维预测有限、冻结参数未变。默认from_pretrained加载会使大量可训练参数回到BF16，不能据此直接声称训练checkpoint保真恢复。原始batch/noise未保存，本次新噪声诊断不等价于原运行不中断的第6步。",
+  "verdict": "bounded_synthetic_smoke_supported_with_explicit_resume_conditions",
+  "audited_scope": {
+    "source": "experiments/synthetic_train_smoke.py",
+    "original_output": "outputs/training_smoke/local_001/",
+    "read_only_inputs": [
+      "report.json",
+      "checkpoint/",
+      "optimizer.pt"
+    ],
+    "first_hash_utc": "2026-11-29T04:07:48.641329+00:00",
+    "end_hash_utc": "2026-11-29T04:14:32.445364+00:00",
+    "selected_files": 9,
+    "unchanged_after_review": true,
+    "baseline": "review/synthetic_smoke_review_evidence/synthetic_smoke_review_baseline.json",
+    "end_check": "review/synthetic_smoke_review_evidence/synthetic_smoke_review_end_check.json",
+    "checkpoint_sha256": "69789405db823a3054f90dfe5a97c6c3fa0d03733ddc8d6b691e6b39977be4af",
+    "optimizer_sha256": "aa8979fafca266412e28203397d2e86dc6f4a387e8c97eac81bb5537a52619fa",
+    "script_sha256": "38dda9eab7b4ef4667dc09054272055b661ace6b694329397448bac82696e362",
+    "boundary": "未修改原脚本、原输出、src/tests/scripts、CAD或simulation。未重新运行原5步程序；独立训练执行恰好1步。"
+  },
+  "verified_scope": [
+    {
+      "item": "五步声明与保存物一致性",
+      "result": "原报告有step1..5共5条有限loss和梯度记录；optimizer.pt全局step=5，155个有状态参数的step均为5。与本地固定revision基础权重比较，155个可训练张量发生变化，345个冻结参数无变化。action_out_proj.weight最大差值5.0214119255542755e-5，与报告一致。",
+      "boundary": "属于保存物与运行记录的一致性证据；本轮没有独立重放原来的5步轨迹，不能从loss变化推断任务学习效果。"
+    },
+    {
+      "item": "12维接口与内部padding",
+      "result": "checkpoint配置state=[12]、action=[12]；处理后的state=[1,12]、action=[1,50,12]；独立一步后的predict_action_chunk输出=[1,50,12]且全部有限。模型内部max_state_dim/max_action_dim仍为32，与12维外部接口并存。",
+      "boundary": "确认张量维度，不确认12个数对应实际左右臂关节、角度或舵机编码语义。"
+    },
+    {
+      "item": "完整权重键及数值恢复",
+      "result": "保存文件500个key与模型state_dict的500个key完全一致，disk_only/model_only为空。显式恢复FP32后严格load_model：missing=[]、unexpected=[]；500个当前张量的dtype与数值均与保存文件逐一相同。",
+      "evidence": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_results.json#weight_keys"
+    },
+    {
+      "item": "trainable dtype",
+      "result": "155个可训练参数张量共99,880,992个元素，正确恢复后全部FP32；345个冻结参数共350,165,184元素保持BF16。",
+      "boundary": "默认加载的精度问题见SMOKE-01。训练forward使用BF16 autocast，不等于optimizer主参数也应改为BF16。"
+    },
+    {
+      "item": "optimizer恢复与推进",
+      "result": "1个参数组、155个state条目、465个状态张量（step/exp_avg/exp_avg_sq）加载后与保存值完全一致，moment形状与对应参数匹配。下一步后155个state的step全部从5变为6。",
+      "actual_optimizer": {
+        "type": "AdamW",
+        "lr": 0.00001,
+        "betas": [
+          0.9,
+          0.999
+        ],
+        "eps": 1e-8,
+        "weight_decay": 0
+      },
+      "config_defaults": {
+        "optimizer_lr": 0.0001,
+        "optimizer_betas": [
+          0.9,
+          0.95
+        ],
+        "optimizer_weight_decay": 1e-10
+      },
+      "interpretation": "该脚本手工创建optimizer，实际参数以optimizer.pt为准；不能仅用config.json的默认optimizer配置替代恢复。",
+      "evidence": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_results.json#optimizer"
+    },
+    {
+      "item": "scaler与RNG",
+      "result": "原运行使用BF16，GradScaler未启用，保存及重载状态均为{}。CPU RNG及1个CUDA RNG状态在新一步之前逐字节恢复一致。",
+      "boundary": "本次没有活动的FP16动态loss scale，不能宣称已验证FP16 scaler恢复。保存的RNG也不能替代缺失的已生成batch/noise。"
+    },
+    {
+      "item": "processor统计与数值",
+      "result": "pre/post统计键精确为observation.state和action，均为12维；mean=linspace(1200,2800,12)、std=linspace(180,360,12)，与脚本声明完全一致。state归一化相对0.2最大误差3.8743019104003906e-7，action相对独立手工归一化差值0，action往返差值0。",
+      "boundary": "统计是手工合成值，不是真实NexArm数据或训练split统计。",
+      "evidence": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_results.json#processor"
+    },
+    {
+      "item": "独立下一步短诊断",
+      "reviewer_pid": 62996,
+      "loss": 0.3761216104030609,
+      "grad_norm_before_clip": 10.555414199829102,
+      "clip_norm": 10,
+      "action_head_max_abs_update": 0.00001014024019241333,
+      "optimizer_step_before": 5,
+      "optimizer_step_after": 6,
+      "frozen_parameters_checked": 345,
+      "changed_frozen_parameters": 0,
+      "peak_allocated_MiB": 2850.2431640625,
+      "result": "一次forward/backward/clip/AdamW更新成功，随后12维chunk预测有限。此loss使用新诊断噪声，不能与原第5步作连续训练优劣比较。",
+      "evidence": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_results.json#next_step"
+    }
+  ],
+  "findings": [
+    {
+      "id": "SMOKE-01",
+      "severity": "P1",
+      "applies_before": "正式训练断点恢复入口验收；不否定本轮有限smoke诊断通过",
+      "classification": "已确认默认加载不保留训练dtype；不是原5步保存失败",
+      "location": "experiments/synthetic_train_smoke.py:42-47、81-97；checkpoint/model.safetensors；独立恢复探针的默认加载阶段",
+      "issue": "原脚本把全部可训练参数转为FP32再训练并保存。新进程直接SmolVLAPolicy.from_pretrained(checkpoint)后，其中96,607,440个可训练元素重新变为BF16，另3,273,552个仍为FP32；129个张量与保存文件存在dtype或数值差异。只在这种加载之后调用.float()不能恢复已被舍入的值。",
+      "evidence": {
+        "runtime": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_results.json#trainable",
+        "numeric_confirmation": "review/synthetic_smoke_review_evidence/synthetic_smoke_precision_check.json",
+        "detail": "对运行时记录的8个不匹配示例作保存FP32->BF16->FP32数值检查，8个均不相等，示例集合的最大误差约5.02225e-5；这不是129个张量的全局误差上界。"
+      },
+      "requested_change": "在后续正式resume入口固化已验证顺序：构建同架构模型，恢复trainable FP32，再从原checkpoint严格重载权重，验证全部key/shape/dtype/value，随后创建并恢复optimizer。不能仅在第一次默认加载后.float()就继续。",
+      "verified_workaround": "本次按该顺序执行，500个张量全部保真，optimizer状态恢复后成功推进一步。",
+      "closure_condition": "后续正式恢复流程有自动检查证明500个张量保真、155组optimizer状态匹配、下一步有限；另行补连续/中断路线比较。现有smoke脚本明确承认未实现完整resume，所以本项不被描述为已实现resume功能的回归。"
+    }
+  ],
+  "input_and_equivalence_limits": {
+    "original_batch_saved": false,
+    "original_noise_saved": false,
+    "original_script_locations": "experiments/synthetic_train_smoke.py:54-63、81-83",
+    "reconstructed_cpu_batch": {
+      "generator_seed": 2026,
+      "required_conditions": "同一Torch版本和CPU RNG实现；先生成[1,50,12]动作随机数，然后按camera1、camera2、camera3顺序生成[1,3,256,256]图像；state、任务文本及mean/std沿用脚本。",
+      "current_environment": "Torch 2.11.0+cu128，与原报告一致。",
+      "boundary": "按照代码可重建该CPU输入生成过程，但无原始batch或哈希可逐字节对照，未声称历史输入身份已独立证实。"
+    },
+    "new_diagnostic_noise": {
+      "generator": "独立CUDA Generator",
+      "seed": 20261128,
+      "shape": [
+        1,
+        50,
+        32
+      ],
+      "time_value": 0.5
+    },
+    "original_rng_handling": "加载并恢复checkpoint内的CPU/CUDA RNG，再执行训练forward；本次新噪声由独立generator产生，不假装它是原脚本第63行生成并复用的噪声。",
+    "reviewer_input_artifact": "review/synthetic_smoke_review_evidence/synthetic_smoke_reviewer_inputs.pt",
+    "exact_uninterrupted_sixth_step_equivalence": false,
+    "required_for_equivalence": "保存或绑定原raw/processed batch、noise、time、完整模型/processor/optimizer及必要RNG和训练配置；对比不中断6步与5步保存后恢复1步两条路线，并记录CUDA确定性设置及合理容差。本轮没有做该比较。"
+  },
+  "additional_evidence_limits": [
+    "optimizer保存了参数ID及顺序，没有param_names。本次在当前相同架构的参数注册顺序下，全部组和moment形状匹配；跨库版本或重排后仍需名字/shape/dtype/顺序清单，不能只看state数目。",
+    "checkpoint配置中的optimizer默认值并不是本次实际AdamW参数；实际param_group已恢复，但未来训练元数据应显式保存使用的optimizer构造和超参数。",
+    "原报告只抽查一个冻结参数；本次补充了全部345个冻结参数与基础checkpoint/恢复前文件的检查。没有把保存后可加载解释为长期训练稳定或收敛。",
+    "本次使用当前本地缓存的VLM/tokenizer和基础checkpoint；没有下载、上传或连接硬件。",
+    "两个从臂的摆放、用户新照片、MuJoCo与CAD修改均在本次范围之外。"
+  ],
+  "not_verified": [
+    "真实数据训练、有效任务学习、跨体现迁移收益或任务成功率。",
+    "真实关节顺序、动作物理单位、硬件零位/限位/方向或安全性。",
+    "连续第6步与中断恢复第6步的精确或数值等价。",
+    "FP16活动GradScaler恢复、scheduler/dataloader状态或多卡恢复。",
+    "长时间训练稳定性、验证集泛化或完整训练显存需求。"
+  ],
+  "execution": {
+    "independent_probe": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_probe.py",
+    "log": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_probe.log",
+    "result": "review/synthetic_smoke_review_evidence/synthetic_smoke_resume_results.json",
+    "evidence_index": "review/synthetic_smoke_review_evidence/index.json",
+    "interpreter": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe",
+    "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/synthetic_smoke_resume_probe.py'",
+    "environment": [
+      "HF_HUB_OFFLINE=1",
+      "TRANSFORMERS_OFFLINE=1",
+      "HF_HUB_DISABLE_TELEMETRY=1",
+      "WANDB_MODE=disabled",
+      "PYTHONDONTWRITEBYTECODE=1"
+    ],
+    "outcome": "退出码0；独立进程总耗时约45.13秒。仅一次新增训练步，另作一次无梯度12维预测和CPU文件数值检查。",
+    "output_boundary": "新增诊断输入和日志位于监督work及本轮review证据目录。未另存大型训练checkpoint，原9个输入文件SHA256首尾一致。"
+  }
+}
+

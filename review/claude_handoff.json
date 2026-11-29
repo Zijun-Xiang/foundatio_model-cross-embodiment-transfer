@@ -1,179 +1,111 @@
 {
-  "stage": "Round 3 (CAD): FR1-05/06/07 fixes, photo-based front-edge layout (review/codex_to_claude_004.md), full 900x600 bench + gantry assembly with instance manifest and interference/insertion/view checks. Software untouched this round; FR2-01..04 from supervisor_formal_round_002.json acknowledged and scheduled as round 4.",
+  "stage": "Round 4 (software, offline): FR2-01 strict/diagnostic channel split, FR2-02 consumer-clock + generation binding, FR2-03 typed acceptance, FR2-04 parent/child artefact hash manifest, plus the M2 GuardedFollower control chain (parser -> validator -> guard -> bus) with FakeFrameBus reconnect tests. cad/ untouched this round.",
   "date": "2026-11-28",
-  "round": 3,
-  "previous_round_snapshots": [
-    "review/history/claude_handoff_round_001.json",
-    "review/history/claude_handoff_round_002.json"
-  ],
+  "round": 4,
+  "previous_round_snapshots": ["review/history/claude_handoff_round_001.json", "review/history/claude_handoff_round_002.json", "review/history/claude_handoff_round_003.json"],
   "acknowledged": [
-    "review/codex_to_claude_003.md (CAD round, full assembly + manifest, do not touch simulation/)",
-    "review/codex_to_claude_004.md (followers clamp the desk FRONT edge at [150,75]/[750,75]; no leader arms; official baseplate STEP 168x120x5; pitch re-based ~70 deg)",
-    "review/supervisor_formal_round_001.json FR1-05, FR1-06, FR1-07 (CAD) and its answers on pitch / front lip",
-    "review/supervisor_formal_round_002.json FR2-01..FR2-04 (software; NOT addressed in this round, see next_step)"
+    "review/supervisor_formal_round_002.json FR2-01..FR2-04 and both reviewer answers (substituted frames: guard candidate only, never seed/training; legacy: separate diagnostic entry)",
+    "review/codex_to_claude_005.md (finish round 3, then FR2-01..04 + M2; Y-direction gantry bracing and foot anchoring remain open for a later mechanical round; simulation/ and experiments/ belong to the main conversation)",
+    "review/synthetic_smoke_review.json SMOKE-01 (resume entry must restore trainable FP32 before strict reload) -- noted for M4, not acted on here",
+    "CLAUDE.md update of 2026-11-28 23:1x (division of ownership: simulation/ + experiments/ = main conversation; cad/ + implementation = Claude)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0, trimesh 5.2.2)",
-  "git_commit": "668c284e77efc39b9bcd6857a44cc97170b1782f",
-  "git_note": "round 3 CAD commit on main; the follow-up commit records this hash. Round 2 software = 78e0ea47da484569eb7b8f2245be5bdc66cf0386 / 2fb2ade",
-  "human_readable_report": "02_交流与审查记录.md (第 3 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2)",
+  "git_commit": null,
+  "git_note": "round 4 commit on main (only Claude-owned files + review/ inputs); follow-up commit records the hash. Round 3 = 668c284e77efc39b9bcd6857a44cc97170b1782f / 85651d5. DISCLOSURE: the round 3 commit 668c284 was made with `git add -A` and therefore also swept in 71 then-untracked files owned by other conversations (simulation/, experiments/, review/formal_round_002_evidence/, review/synthetic_smoke_review_evidence/) unchanged; this round stages only Claude-owned paths.",
+  "human_readable_report": "02_交流与审查记录.md (第 4 轮 Claude 提交 section)",
   "changed_files": {
-    "modified": [
-      "cad/build_cad.py (v3 rewrite)",
-      "cad/detail_parameters.json",
-      "cad/design_parameters.json",
-      ".gitignore (oversized bench SVGs ignored, regenerable)",
-      "cad/out/** (regenerated: 55 parts STL+STEP, 8 assembly STEP, drawings, manifests, reports)",
-      "02_交流与审查记录.md",
-      "review/claude_handoff.json"
-    ],
-    "added": [
-      "cad/out/assembly_manifest.json",
-      "cad/out/interference_report.json",
-      "cad/out/step/assembly_bench_full.step",
-      "cad/out/step/assembly_camera_mount_{20,30,40,50,65,70,75}deg.step",
-      "review/history/claude_handoff_round_002.json"
-    ],
-    "removed_outputs": [
-      "cad/out/step/assembly_camera_mount.step, assembly_tiles_2x2.step, base_adapter_placeholder.*, brace.* (superseded)"
-    ],
-    "untouched_by_design": [
-      "simulation/ (main conversation)",
-      "src/, tests/, scripts/ (round 4)",
-      "references/",
-      "review/codex_*",
-      "review/supervisor_*"
-    ]
+    "modified": ["src/nexarm_transfer/protocol.py", "src/nexarm_transfer/state_validity.py", "src/nexarm_transfer/command_guard.py", "src/nexarm_transfer/offline_acceptance.py", "scripts/m0_offline_smolvla_check.py", "tests/test_protocol.py", "tests/test_state_validity.py", "tests/test_contracts.py", "tests/test_offline_acceptance.py", "02_交流与审查记录.md", "review/claude_handoff.json"],
+    "added": ["src/nexarm_transfer/guarded_follower.py", "tests/test_guarded_follower.py", "review/history/claude_handoff_round_003.json"],
+    "untouched_by_design": ["cad/", "simulation/", "experiments/", "tools/", "CLAUDE.md", "01/02 docx (regenerated by the main conversation)", "references/", "review/codex_*", "review/supervisor_*"]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/protocol.py": "66fd3a8d1053828c3f29ba5de5997b9cc6790ae7a5f877ff15c2e79aad69c95c",
+    "src/nexarm_transfer/state_validity.py": "7b207d70f3791f67ebf0d98e5baa35317c3e4179c15180ec4b6c01d1ab24b3bc",
+    "src/nexarm_transfer/command_guard.py": "578bed94165fc752421b89cc8fe8058c62a4b16c3284ea1923df160ea6f09378",
+    "src/nexarm_transfer/offline_acceptance.py": "bc34e7e1315bd6bd37df673d1107cf0f3b6b1ea582e3f383bddbab863e23237a",
+    "src/nexarm_transfer/guarded_follower.py": "08dfdedb8f88d8fa1c1afcb47a8b9eeeb047cdc0c9f6fceec8931edf4d3678ee",
+    "scripts/m0_offline_smolvla_check.py": "3157ca64ee8ca71aa7bcb26c226e8b70753548131eaee9cd2b33bc29a870a1c9",
+    "tests/test_protocol.py": "0952e9a5fa0d9ce7bfb2ae7042355cede4891c002c704f56894c56bb034bfec1",
+    "tests/test_state_validity.py": "caea3d08d7315568940975853b531d73f86aaf8583e30aa23321df2df3bbdefa",
+    "tests/test_contracts.py": "8dcffdb48012c399946472b1835fc92b6ae65f27a649a50d1b3b27ad6cbebe18",
+    "tests/test_offline_acceptance.py": "1d26b68fb798cca4adb4d3495e9c6cca4372168aae02d200175f0e4d1b10e7c3",
+    "tests/test_guarded_follower.py": "a14c85b033b8f131524a258dd52bb1ea993fea8b4820c8615f65352431007e18"
   },
   "commands_run": [
-    {
-      "cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-      "cmd": ".venv-cad/Scripts/python.exe cad/build_cad.py",
-      "exit_code": 0,
-      "log": "cad/out/build_log.txt (git-ignored)",
-      "result": "55 parts, 55/55 mesh ok, pairwise interference pass in all 8 scenes, insertion sweeps + pad contact pass in all 7 pitch variants, 23.5 s"
-    },
-    {
-      "cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-      "cmd": ".venv-cad/Scripts/python.exe -c 'cadquery importStep NexArm Baseplate.stp; trimesh base_link.STL'",
-      "exit_code": 0,
-      "log": "inline",
-      "result": "baseplate bbox 168.0 x 120.0 x 5.0 mm, 1 solid, 36 cylindrical faces (hole pattern NOT interpreted); base_link.STL bbox 0.11 x 0.11 x 0.07 m"
-    }
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": ".venv/Scripts/python.exe -m pytest tests", "exit_code": 0, "log": "outputs/m0/pytest_round4.txt", "result": "187 passed (round 2: 132); 81 new/changed tests incl. 9 FakeFrameBus wrapper tests and 10 end-to-end --evaluate-only subprocess cases"},
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": ".venv/Scripts/python.exe scripts/m0_interface_audit.py --out interface_audit_round4.json", "exit_code": 0, "log": "outputs/m0/interface_audit_round4_stdout.txt", "result": "vendor reproductions unchanged; FakeBus only"},
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m0_offline_smolvla_check.py --device cuda", "exit_code": 0, "log": "outputs/m0/offline_smolvla_round4_stdout.txt", "result": "run 20261128T232502_f5f7fa3a: 36 acceptance checks pass; replay pid 60632 bound by run_id, input sha256 and a 13-file artefact manifest (all equal); diffs 0.0; cached model, no download"},
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": ".venv/Scripts/python.exe scripts/m0_offline_smolvla_check.py --evaluate-only <run>/primary_report.json <run>/replay_report.json", "exit_code": 0, "log": "inline", "result": "{ok: true, failures: [], n_checks: 36}"}
   ],
   "evidence_files": [
-    "cad/out/assembly_manifest.json (162 instances: part, translation_mm, rotation_deg_xyz, color_rgba, material, printed, status; pose convention stated)",
-    "cad/out/interference_report.json (pairwise volumes per scene, insertion sweeps, USB plug path, pad contact, pin engagement, view_check per pitch)",
-    "cad/out/mesh_report.json",
-    "cad/out/parts_manifest.json",
-    "cad/out/step/assembly_bench_full.step (13 MB, 162 instances)",
-    "cad/out/step/assembly_camera_mount_70deg.step (+ 20..75 variants)",
-    "cad/out/drawings/assembly_camera_mount_70deg_{iso,side,front}.svg",
-    "cad/out/drawings/bench_layout_top.svg",
-    "cad/out/drawings/assembly_bench_full_{iso,front,side}.svg (git-ignored, 19 MB, regenerable)"
+    "outputs/m0/pytest_round4.txt",
+    "outputs/m0/interface_audit_round4.json",
+    "outputs/m0/smolvla_runs/20261128T232502_f5f7fa3a/primary_report.json",
+    "outputs/m0/smolvla_runs/20261128T232502_f5f7fa3a/replay_report.json",
+    "outputs/m0/smolvla_runs/20261128T232502_f5f7fa3a/artifact_manifest.json",
+    "outputs/m0/offline_smolvla_latest.json",
+    "outputs/m0/offline_smolvla_round4_stdout.txt"
   ],
   "hardware_connected": false,
-  "hardware_actions": {
-    "serial_port_opened": false,
-    "robot_connect_called_on_real_bus": false,
-    "torque_enabled": false,
-    "motion_command_sent": false,
-    "camera_opened": false,
-    "print_job_submitted": false,
-    "training_run": false
-  },
-  "layout_change": {
-    "source": "review/codex_to_claude_004.md (user photo; photo gives no scale)",
-    "followers": "two FOLLOWER arms only; bases clamp the desk FRONT edge at [150,75] and [750,75] (provisional), reach toward +Y into the shared workspace",
-    "leaders": "not part of the bench",
-    "base_mount": "official clamp baseplate 168 x 120 x 5 mm imported from references/.../NexArm Baseplate.stp and placed on the desk (z 0..5) as a reference instance; a 112 x 70 cylinder stands in for base_link",
-    "platform": "6 x 4 tiles; the two tiles on each side of a base seam are replaced by cut-out tiles (open on the seam side and the front edge, keys on the cut faces removed) so the printed platform surrounds the clamp plate and does NOT carry the arm",
-    "retired": "150 x 150 printed base adapter at (150,375)/(750,375): conflicts with the 168 mm baseplate width and the front-edge clamp position; listed separately, no longer generated",
-    "camera": "pitch options 20/30/40/50/65/70/75, default 70 (optical-axis depression); the block now puts the dovetail on a front-leaning face for steep pitches (60 x 50 x 69.8 mm at 70 deg instead of a 180 mm wedge)"
-  },
+  "hardware_actions": {"serial_port_opened": false, "robot_connect_called_on_real_bus": false, "torque_enabled": false, "motion_command_sent": false, "camera_opened": false, "print_job_submitted": false, "training_run": false},
   "issues_addressed": [
     {
-      "id": "FR1-05",
-      "action": "retention bar / slot / ear share explicit datums computed once in build_cradle(): slot bottom = bar_z0, ear top = bar_z0 + clearance, bar at bar_z0 + clearance; bar moved over the camera top (1 mm in front of the camera back face)",
-      "evidence": [
-        "cad/out/interference_report.json camera_mount_variants.*.pairwise (cradle/retention_bar absent) and sweep_retention_bar_slide_in_from_+X pass",
-        "cad/out/interference_report.json bench.pairwise pass"
-      ],
-      "status": "fixed in geometry; print fit untested"
+      "id": "FR2-01",
+      "action": "Two separate channels. STRICT: parse_frame_strict / parse_position_reply accept the full checksum only and have NO legacy parameter (passing one is a TypeError). DIAGNOSTIC: DiagnosticSession(policy, device_role) checks policy.enabled and role==policy.role at construction; its parse results are DiagnosticFrame / DiagnosticPositions with integrity='diagnostic', payload_verified=False, trusted=False ALWAYS, even when the full formula matches or both formulas coincide (payload sum = 0 mod 256). StateValidator.update_from_decoded() derives integrity from the result TYPE (DecodedPositions+payload_verified -> full; DiagnosticPositions -> diagnostic; anything else -> unknown), so a diagnostic reading cannot be fed in as full. Removed the round-2 test that fixed the auto-upgrade behaviour.",
+      "evidence": ["tests/test_protocol.py::test_strict_channel_rejects_short_checksum_and_has_no_legacy_parameter", "tests/test_protocol.py::test_strict_channel_accepts_coincidence_frame_as_full (confirmed-full mode keeps normal frames)", "tests/test_protocol.py::test_diagnostic_results_are_never_trusted_even_when_full_checksum_matches", "tests/test_protocol.py::test_diagnostic_chain_parser_state_seed_guard_never_arms (full, short and coincidence frames: never valid, cache never written, seed rejected, guard rejects)", "tests/test_protocol.py::test_update_from_decoded_cannot_be_tricked_by_integrity_argument"],
+      "status": "fixed offline; whether the firmware ever emits the short checksum stays unverified"
     },
     {
-      "id": "FR1-06",
-      "action": "angle block saddle wraps the full crossbar height; its cross pin is at crossbar centre (z=15) and the crossbar hole row (every 50 mm from -L/2+10, plus end/plug holes) provides the shared channel; a real pin_long_60 + retaining_peg are placed in every assembly; plug holes moved to 10 mm into the plug so joint pins line up; foot/post/connector/crossbar/brace joints all carry real pins + pegs (17 pegs, 20 pins in the bench)",
-      "evidence": [
-        "interference_report.json camera_mount_variants.*.pin_engagement_mm",
-        "sweep_pin_block_crossbar_from_+Y and sweep_peg_block_crossbar_from_+X pass",
-        "bench pairwise 13036 pairs, 0 interferences"
-      ],
-      "status": "fixed in geometry; peg fit depends on coupon_peg_hole"
+      "id": "FR2-02",
+      "action": "StateSample.age_or_reason(now): consumer clock must be finite, >= sample.t and >= every joint's last valid time; otherwise (None, reason). CommandGuard.guard_sample / seed_from_sample use it and reject (consumer_clock_non_finite / _before_sample / _before_measurement / no_valid_measurement) without touching last_sent. StateValidator.reset() increments a generation; samples carry it; the guard stores the seed's generation and rejects samples from another generation (reconnect / episode boundary) with generation_mismatch; seed_from_sample drops the old seed first.",
+      "evidence": ["tests/test_state_validity.py::test_age_requires_consumer_clock_not_before_sample_or_measurement", "tests/test_state_validity.py::test_mixed_substituted_and_fresh_joints_cannot_hide_a_backwards_consumer_clock", "tests/test_state_validity.py::test_age_rejects_consumer_clock_before_newest_measurement_even_if_after_sample_time", "tests/test_contracts.py::test_guard_sample_rejects_consumer_clock_problems_without_moving_last_sent", "tests/test_contracts.py::test_guard_rejects_samples_from_a_previous_generation", "tests/test_guarded_follower.py::test_consumer_clock_backwards_latches_stop_without_write"],
+      "status": "fixed offline"
     },
     {
-      "id": "FR1-07",
-      "action": "camera seating computed from datums (rear pad, camera, front clearance, lip); cavity open above the lip; USB keep-out window spans the full camera height on the front part of the +X wall (offset 1 mm from the camera front, 16 wide); pad/camera contact volumes are 0 (face contact); nominal camera envelope and a USB plug + cable envelope are placed and swept",
-      "evidence": [
-        "pad_camera_contact_volumes_mm3 all 0.0",
-        "sweep_usb_plug_out_along_side pass",
-        "camera_envelope_nominal not in any interference list"
-      ],
-      "status": "fixed in geometry; front lip 5 mm remains an UNACCEPTED parameter variant pending the optical-window measurement (set 0 for the fully open front)"
+      "id": "FR2-03",
+      "action": "offline_acceptance validates types before thresholds: missing/unexpected keys must be lists of non-empty str (null, '', str, dict, [42] fail), shapes lists of positive ints, flags exactly True/False, exit code an int == 0, total_params a positive int, min <= max; every absolute error must satisfy 0 <= value <= tol (negative, NaN, None, str fail). The script gained --evaluate-only PRIMARY [REPLAY] so main() can be driven end to end on injected reports without torch.",
+      "evidence": ["tests/test_offline_acceptance.py::test_primary_fault_injection (41 cases)", "tests/test_offline_acceptance.py::test_replay_fault_injection (19 cases)", "tests/test_offline_acceptance.py::test_main_evaluate_only_fails_on_injected_faults (9 subprocess cases: null key list, wrong type, negative error, NaN, child exit 9, missing manifest, stale run_id, mismatched model hash, missing replay) -> exit 1", "tests/test_offline_acceptance.py::test_main_evaluate_only_passes_good_reports -> exit 0", "real run 20261128T232502_f5f7fa3a passes unchanged thresholds"],
+      "status": "fixed offline"
     },
     {
-      "id": "codex_003 full assembly",
-      "action": "assembly_bench_full: 20 tiles + 4 cut-out tiles + 72 tile pins, 2 feet, 4 post segments, 2 corner connectors, double plug, 3 crossbar segments (260+260+200 = 720 mm span between 60 mm connectors; posts at x=60/840 keep 120 mm feet inside the 900 platform), angle block, cradle set (cradle, bar, 3 pads, 3 pins), cable clip, 2 braces + spacers, all joint pins/pegs, 2 baseplate + 2 base-link references; manifest with per-instance pose and color",
-      "evidence": [
-        "cad/out/assembly_manifest.json",
-        "cad/out/step/assembly_bench_full.step"
-      ],
-      "status": "delivered as geometry"
+      "id": "FR2-04",
+      "action": "Parent writes artifact_manifest.json after saving: sha256 of every file under reload_test/ and target12/ (model.safetensors, config.json, pre/post processor json + step safetensors) plus offline_batch.pt, offline_actions.pt, target12_batch.pt (13 files in the real run). The child hashes the same files before loading them and reports artifact_sha256; acceptance requires the 9 REQUIRED_ARTEFACT_KEYS present with valid hashes in both reports and equal, plus download.model_safetensors_sha256 recorded. Hashes are of the EXPORTED artefacts (not assumed equal to the source checkpoint bytes).",
+      "evidence": ["outputs/m0/smolvla_runs/20261128T232502_f5f7fa3a/artifact_manifest.json", "primary_report.json#acceptance (replay.replay_artifact_manifest_matches_primary true)", "tests/test_offline_acceptance.py::test_replay_from_a_different_run_fails_even_if_internally_consistent", "fault cases: missing manifest, missing key, bad hash, mismatched key -> fail"],
+      "status": "fixed offline with a real short replay on the cached model (no download, no training)"
     },
     {
-      "id": "codex_004 layout / pitch",
-      "action": "layout and parameters updated as described in layout_change; view_check: at pitch 70 from the achieved pose [460, 467.2, 641.8] the optical axis hits the platform at [460, 244.5, 30] and all four corners of the provisional shared workspace x 250..650 / y 150..450 are inside the nominal 90x60 deg frustum; pitches 20-50 do not cover it",
-      "evidence": [
-        "interference_report.json bench.view_check and camera_mount_variants.*.view_check_at_nominal_height"
-      ],
-      "status": "geometric check only; not a calibration; occlusion by arms not evaluated"
+      "id": "M2 control chain (FR1-01 acceptance item 3, reviewer answer on substituted frames)",
+      "action": "src/nexarm_transfer/guarded_follower.py: GuardedFollower over a duck-typed FrameBus that returns raw bytes. connect() opens + enters bridge mode, resets validator and guard (new generation) and leaves torque OFF; arm(sample, now, user_present=True) is the only place torque is enabled and requires training_ok + same generation + valid consumer clock; command() writes only guard-accepted targets, data-trust rejections (stale, unusable, clock, generation, no seed) latch a stop; clear_stop(user_present=True) requires re-arming; disconnect() clears caches and seed. Substituted frames can feed command() while within max age from the last REAL measurement but never arm()/seed. Physical stop policy (hold vs torque off) is NOT decided here.",
+      "evidence": ["tests/test_guarded_follower.py (9 tests): connect keeps torque off, strict parser in the read path (cmd 98 / short checksum / timeout handled), arm needs user_present + fresh full sample, writes only guarded targets, stale -> latched stop -> clear + re-arm, consumer clock backwards -> stop, reconnect resets caches/seed/generation and rejects pre-reconnect samples, disconnect torque option, consecutive rejections -> stop"],
+      "status": "offline implementation; no real bus adapter yet (needs the serial transport + on-site enable/stop procedure)"
     },
-    {
-      "id": "FR2-01..FR2-04",
-      "action": "none this round (CAD round per codex_to_claude_003/004)",
-      "evidence": [],
-      "status": "open; scheduled as round 4 software work immediately after this handoff"
-    }
+    {"id": "SMOKE-01", "action": "none (main-conversation experiment); the M4 resume entry will follow the reviewer's verified order (build model, restore trainable FP32, strict reload, verify keys/shape/dtype/value, then optimizer)", "evidence": [], "status": "open for M4"},
+    {"id": "codex_005 mechanical items (Y bracing, foot anchoring, 25 mm recess decision)", "action": "none this round", "evidence": [], "status": "open for the next mechanical round"}
   ],
   "verified_results": [
-    "build_cad.py exit 0: 55 parts exported (STL+STEP), every STL watertight, winding-consistent, positive volume, single body, CAD-vs-mesh volume within 1%, every printed part within 280 mm.",
-    "Pairwise boolean interference: 0 pairs above 0.01 mm3 in all 7 camera-mount variants (20..75 deg) and in the full bench (13036 pairs, 162 instances); pads touch the camera envelope with 0 volume.",
-    "Insertion sweeps pass in all variants: retention bar slide-in (+X), both ear pins from above, dovetail lock pin from the empty cavity, long pin from +Y, retaining peg from +X, USB plug + cable straight out, cradle dovetail slide (+X).",
-    "Pin engagement bookkeeping: block pin 60 = 9.7 wall + 30 crossbar + 9.7 wall + 8 protrusion (peg 3 mm from tip); ear pin 18 = 4 bar + 14 ear; lock pin 14 = 2 floor + 6 rail + 6 blind, head recessed under the floor pad.",
-    "Official baseplate STEP imports as one solid 168.0 x 120.0 x 5.0 mm (matches the nominal 168 x 120 x 5).",
-    "Achieved gantry: crossbar axis z=598, camera centre [460, 467.21, 641.83] (611.8 above the platform top; nominal [450,500,680]), mount hole x=460 (nearest hole to 450), braces 198.0 mm @45 deg (L) and 220.2 mm @140.5 deg (R) using existing hole rows."
+    "187 pytest tests pass, all pure software (FakeFrameBus / in-memory frames / JSON reports).",
+    "Strict channel: short-checksum frames rejected, no legacy parameter exists; coincidence frames with a valid full checksum still pass in strict mode.",
+    "Diagnostic channel: full, short and coincidence frames all yield integrity 'diagnostic', never trusted, never valid in StateValidator, never seed or move the guard.",
+    "Consumer-clock validation rejects NaN/Inf/None/str, times before the sample and before the newest joint measurement; rejections never move last_sent; generation mismatch after reset is rejected.",
+    "Acceptance: 69 fault injections fail (incl. null/str/dict key lists, negative and non-finite errors, wrong types) and the script's main path fails end to end on 9 injected report sets (exit 1); the real cached-model run passes 36 checks with a 13-file artefact manifest matched by the fresh child process.",
+    "GuardedFollower lifecycle proved with a fake bus: torque never enabled by connect(); reconnect clears caches, seed and generation; stale data latches a stop."
   ],
   "unverified_claims": [
-    "Everything is nominal geometry: no part printed, sliced, fit-tested or load-tested; no clearance validated (coupons not printed).",
-    "Baseplate hole pattern, clamp hardware, plate orientation (long side assumed along X), base-link shape (cylinder stand-in) and arm reach are unverified; the shared workspace rectangle is provisional.",
-    "Platform top (30) is 25 mm above the baseplate top (5): the arm base is recessed below the work surface; tile height is a parameter but the decision is open.",
-    "Front lip 5 mm is NOT accepted for fit; optical-window edge unmeasured.",
-    "View check uses a nominal 90x60 deg FOV and the nominal pose; not a calibration; arm occlusion not evaluated.",
-    "Braces: only on the -Y side, pinned through existing holes with a 5 mm spacer; lateral (Y) stiffness and desk fixing of the feet are not designed; feet have optional clamp holes only.",
-    "Retaining pegs are printed 3 mm pegs (fit from coupon_peg_hole); no alternative clip designed.",
-    "Platform edge keys protrude 6 mm beyond x=900 / y=600; outermost female slots are open.",
-    "Wrist cameras and the arms are not in this CAD (simulation/ by the main conversation).",
-    "FR2-01..04 (legacy frame can be upgraded to full by checksum coincidence; age_s ignores consumer clock vs sample time; acceptance treats null key lists as empty and accepts negative errors; model/processor artefacts not hash-bound parent/child) are confirmed by the reviewer and NOT yet fixed."
+    "No hardware fact changed: firmware checksum behaviour, real reply frames, joint limits, torque/stop physics remain untested; the diagnostic policy's evidence file check is not device identity.",
+    "GuardedFollower has no real serial transport yet; FrameBus is duck-typed and only the FakeFrameBus exists. On-site enable/stop procedure and gravity handling are undecided (R03).",
+    "The offline SmolVLA run remains synthetic (random images, arbitrary state, synthetic 12-dim stats); artefact binding proves reproducibility of the exported bundle, not training fidelity or task performance.",
+    "CAD items from codex_to_claude_005 (Y-direction bracing, foot anchoring with parametric desk thickness, 25 mm recess decision) are not started; cad/ is unchanged since 668c284.",
+    "The round 3 commit 668c284 included other conversations' untracked files (see git_note); nothing in them was modified by Claude."
   ],
   "needs_user": [
-    "Measured baseplate hole pattern / clamp geometry and the real position of both baseplates along the front edge (photo gives no scale).",
-    "ZED Mini measurements (outline, optical-window bottom edge, USB-C position/orientation, cable bend radius) and the FOV/resolution mode to be used.",
-    "Decision on platform height vs the 25 mm base recess (tile height parameter).",
-    "Filament / nozzle availability (still unknown)."
+    "On-site serial capture of real CMD 96 replies from both arms (settles the checksum question and lets the diagnostic policy be configured with a real evidence file, or retired).",
+    "Decision on the physical stop policy for the follower (hold position vs torque off) before any armed test.",
+    "Still open from earlier rounds: baseplate measurements, ZED measurements, platform height vs recess, filament/nozzle."
   ],
-  "next_step": "Round 4 (software, offline): FR2-01 separate strict and diagnostic parse channels (no checksum-coincidence upgrade, role/evidence check at the diagnostic entry, parser->state->seed->guard tests); FR2-02 consumer-clock validation in StateSample.age_s / guard_sample (now >= sample.t and every last_valid_time, rejection does not advance last_sent); FR2-03 strict typing of acceptance fields (string lists, 0<=err<=tol, end-to-end main injection); FR2-04 parent/child artefact hash manifest (model, config, processors + stats, inputs, references). Then CAD follow-ups when measurements arrive.",
+  "next_step": "Mechanical round per codex_to_claude_005: parametric Y-direction braces (front/back) and foot anchoring with nominal desk thickness / clamp travel marked pending, instances + BOM + assembly path, per-item geometric checks; then camera-capture manager skeleton with timing logs (M2 part 2) and the dataset schema checker (M3). M4 resume entry will implement the SMOKE-01 order.",
   "questions_for_reviewer": [
-    "Cut-out tiles: is 'platform surrounds the clamp plate, arm not carried by prints' the intended reading of codex_to_claude_004, or should a printed adapter under the baseplate be designed once the hole pattern is measured?",
-    "Pitch: 70 deg default with the front-leaning block is accepted as the nominal variant? 65/75 are generated and checked; 20-50 kept only for shallow views."
+    "Generation semantics: both disconnect() and connect() start a new generation (two increments per reconnect). Acceptable, or should only connect() bump it?",
+    "Latching policy: data-trust rejections (stale/clock/generation/unusable/no seed) latch immediately; value rejections (non-finite target) latch after max_consecutive_rejections (default 3). Is that split acceptable as the offline default pending the on-site stop policy?"
   ]
 }
