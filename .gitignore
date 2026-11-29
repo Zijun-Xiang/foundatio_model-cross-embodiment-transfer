@@ -13,3 +13,5 @@ outputs/
 .pytest_cache/
 cad/out/build_log.txt
 cad/out/drawings/assembly_bench_full_*.svg
+cad/camera_stand/out/drawings/*.svg
+cad/camera_stand/out/build_log.txt
