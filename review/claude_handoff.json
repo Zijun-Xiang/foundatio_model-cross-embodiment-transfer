@@ -8,8 +8,8 @@
     "review/initial_issues.json R01..R08"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "git_commit": null,
-  "git_note": "repository has no commits yet; nothing committed this round (user decides)",
+  "git_commit": "c093fe68078bdea1501592636ea76cb0cd3579e0",
+  "git_note": "initial commit on main (repository was empty); a follow-up commit records this hash",
   "human_readable_report": "02_交流与审查记录.md (round 1 section)",
   "changed_files": [
     "pyproject.toml",
@@ -32,21 +32,86 @@
     "vendor/lerobot-nexarm (clone @ 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1, git-ignored)",
     ".venv, .venv-cad (git-ignored)"
   ],
-  "unchanged_user_files": ["CLAUDE.md", "01_Claude实施指导.docx", "02_交流与审查记录.docx", "references/*", "configs/*", "cad/design_parameters.json", "review/codex_to_claude_001.md", "review/supervisor_first_review.json", "review/initial_issues.json"],
+  "unchanged_user_files": [
+    "CLAUDE.md",
+    "01_Claude实施指导.docx",
+    "02_交流与审查记录.docx",
+    "references/*",
+    "configs/*",
+    "cad/design_parameters.json",
+    "review/codex_to_claude_001.md",
+    "review/supervisor_first_review.json",
+    "review/initial_issues.json"
+  ],
   "commands_run": [
-    {"cmd": "git clone https://github.com/Hiwonder/lerobot-nexarm.git vendor/lerobot-nexarm && git -C vendor/lerobot-nexarm checkout 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1", "platform": "Windows 11 / Git Bash", "exit_code": 0, "log": "HEAD verified = 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1; snapshot files in references/ identical except trailing newline"},
-    {"cmd": "uv venv .venv --python C:/Users/xiang/AppData/Local/Programs/Python/Python312/python.exe", "exit_code": 0, "log": "Python 3.12.2"},
-    {"cmd": "uv pip install --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple 'torch>=2.7,<2.12' 'torchvision>=0.22,<0.27'", "exit_code": 0, "log": "outputs/m0/install_torch.log"},
-    {"cmd": "uv pip install -e ./vendor/lerobot-nexarm[hardware,training,smolvla]", "exit_code": 0, "log": "outputs/m0/install_lerobot.log", "note": "resolver replaced CUDA torch with PyPI CPU torch 2.11.0+cpu"},
-    {"cmd": "uv pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128", "exit_code": 0, "log": "outputs/m0/install_torch_cu128.log", "note": "restores CUDA build; torch.cuda.is_available()==True afterwards"},
-    {"cmd": ".venv/Scripts/python.exe -m pip check", "exit_code": 0, "log": "outputs/m0/pip_check.txt"},
-    {"cmd": "uv venv .venv-cad && uv pip install cadquery trimesh numpy manifold3d", "exit_code": 0, "log": "outputs/m0/install_cad.log"},
-    {"cmd": "uv pip install pytest", "exit_code": 0, "log": "outputs/m0/install_pytest.log"},
-    {"cmd": ".venv/Scripts/python.exe scripts/m0_environment_audit.py", "exit_code": 0, "log": "outputs/m0/environment_audit_stdout.txt"},
-    {"cmd": ".venv/Scripts/python.exe -m pytest tests", "exit_code": 0, "log": "outputs/m0/pytest_round1.txt (31 passed)"},
-    {"cmd": ".venv/Scripts/python.exe scripts/m0_interface_audit.py", "exit_code": 0, "log": "outputs/m0/interface_audit_stdout.txt"},
-    {"cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m0_offline_smolvla_check.py --device cuda", "exit_code": 0, "log": "outputs/m0/offline_smolvla_stdout.txt"},
-    {"cmd": ".venv-cad/Scripts/python.exe cad/build_cad.py", "exit_code": 0, "log": "cad/out/build_log.txt"}
+    {
+      "cmd": "git clone https://github.com/Hiwonder/lerobot-nexarm.git vendor/lerobot-nexarm && git -C vendor/lerobot-nexarm checkout 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+      "platform": "Windows 11 / Git Bash",
+      "exit_code": 0,
+      "log": "HEAD verified = 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1; snapshot files in references/ identical except trailing newline"
+    },
+    {
+      "cmd": "uv venv .venv --python C:/Users/xiang/AppData/Local/Programs/Python/Python312/python.exe",
+      "exit_code": 0,
+      "log": "Python 3.12.2"
+    },
+    {
+      "cmd": "uv pip install --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple 'torch>=2.7,<2.12' 'torchvision>=0.22,<0.27'",
+      "exit_code": 0,
+      "log": "outputs/m0/install_torch.log"
+    },
+    {
+      "cmd": "uv pip install -e ./vendor/lerobot-nexarm[hardware,training,smolvla]",
+      "exit_code": 0,
+      "log": "outputs/m0/install_lerobot.log",
+      "note": "resolver replaced CUDA torch with PyPI CPU torch 2.11.0+cpu"
+    },
+    {
+      "cmd": "uv pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128",
+      "exit_code": 0,
+      "log": "outputs/m0/install_torch_cu128.log",
+      "note": "restores CUDA build; torch.cuda.is_available()==True afterwards"
+    },
+    {
+      "cmd": ".venv/Scripts/python.exe -m pip check",
+      "exit_code": 0,
+      "log": "outputs/m0/pip_check.txt"
+    },
+    {
+      "cmd": "uv venv .venv-cad && uv pip install cadquery trimesh numpy manifold3d",
+      "exit_code": 0,
+      "log": "outputs/m0/install_cad.log"
+    },
+    {
+      "cmd": "uv pip install pytest",
+      "exit_code": 0,
+      "log": "outputs/m0/install_pytest.log"
+    },
+    {
+      "cmd": ".venv/Scripts/python.exe scripts/m0_environment_audit.py",
+      "exit_code": 0,
+      "log": "outputs/m0/environment_audit_stdout.txt"
+    },
+    {
+      "cmd": ".venv/Scripts/python.exe -m pytest tests",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round1.txt (31 passed)"
+    },
+    {
+      "cmd": ".venv/Scripts/python.exe scripts/m0_interface_audit.py",
+      "exit_code": 0,
+      "log": "outputs/m0/interface_audit_stdout.txt"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m0_offline_smolvla_check.py --device cuda",
+      "exit_code": 0,
+      "log": "outputs/m0/offline_smolvla_stdout.txt"
+    },
+    {
+      "cmd": ".venv-cad/Scripts/python.exe cad/build_cad.py",
+      "exit_code": 0,
+      "log": "cad/out/build_log.txt"
+    }
   ],
   "evidence_files": [
     "outputs/m0/environment_report.json",
@@ -83,7 +148,12 @@
     "torch": "2.11.0+cu128, CUDA 12.8, cudnn available",
     "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB total, driver 616.64; free VRAM varies (shared with other processes)",
     "lerobot_resolved_from": "vendor/lerobot-nexarm/src (fork 0.6.1 @ 1c34c47)",
-    "pyproject_extras": {"nexarm": false, "hardware": true, "training": true, "smolvla": true},
+    "pyproject_extras": {
+      "nexarm": false,
+      "hardware": true,
+      "training": true,
+      "smolvla": true
+    },
     "cad": "cadquery 2.8.0, trimesh 5.2.2 (.venv-cad)",
     "windows_console_finding": "lerobot-train --help raises UnicodeEncodeError on the GBK console unless PYTHONUTF8=1 (exit 1 -> 0); all launch scripts must set it"
   },
@@ -113,27 +183,131 @@
     "A/B/C experiments, parameter provenance audit and evaluation protocol are design-only (R06, SUP-05)."
   ],
   "issues_addressed": [
-    {"id": "R01", "action": "installed with real extras in an isolated venv; import/config/offline sample pass", "evidence": ["outputs/m0/environment_report.json", "outputs/m0/offline_smolvla_report.json"], "status": "offline close condition met; reviewer decides"},
-    {"id": "R02", "action": "conflict confirmed statically; software rate limiter CommandGuard in place; CMD 56 treated as untrusted", "evidence": ["outputs/m0/interface_audit.json#R02", "src/nexarm_transfer/command_guard.py"], "status": "open: firmware check + on-site low-speed test"},
-    {"id": "R03", "action": "FakeBus proof that connect enables torque; audit scripts never connect a real bus; calibration writes go to a temp dir", "evidence": ["outputs/m0/interface_audit.json#R03"], "status": "open: on-site enable/stop procedure, measured limits, gravity handling"},
-    {"id": "R04", "action": "one-mapping contract (raw->mapped->limited->sent) + double-mapping detector + tests", "evidence": ["outputs/m0/interface_audit.json#R04", "src/nexarm_transfer/contracts.py", "tests/test_contracts.py"], "status": "open: on-site per-joint direction check"},
-    {"id": "R05", "action": "12-dim target processor round trip + save/reload verified with synthetic stats; static confirmation of make_policy behaviour", "evidence": ["outputs/m0/offline_smolvla_report.json#target12_processor", "outputs/m0/interface_audit.json#R05_SUP04_static"], "status": "open: real dataset stats, per-subset stats, loading-key audit"},
-    {"id": "R06", "action": "none this round", "evidence": [], "status": "open (M4/M5)"},
-    {"id": "R07", "action": "parametric generator, clearance coupons, 29 parts, mesh checks, assemblies, layout drawing", "evidence": ["cad/out/mesh_report.json", "cad/out/parts_manifest.json", "cad/out/drawings/"], "status": "open: measurements, print, fit, load tests"},
-    {"id": "R08", "action": "none this round", "evidence": [], "status": "open (needs cameras)"},
-    {"id": "SUP-01", "action": "reproduced on vendored code via FakeBus; StateValidator implements raw/valid/last_valid_time/reset contract; 9 fault-injection tests", "evidence": ["outputs/m0/interface_audit.json#SUP-01", "src/nexarm_transfer/state_validity.py", "tests/test_state_validity.py"], "status": "open: integrate into project follower wrapper (M2) + real-serial fault injection"},
-    {"id": "SUP-02", "action": "reproduced; strict parser with cmd/length/full-checksum checks; legacy short checksum opt-in with reason only; 10 tests", "evidence": ["outputs/m0/interface_audit.json#SUP-02", "src/nexarm_transfer/protocol.py", "tests/test_protocol.py"], "status": "open: capture real firmware replies on site"},
-    {"id": "SUP-03", "action": "contract documented in contracts.py; discovered source processor stats are keyed so100*.buffer.action (SO-100 units)", "evidence": ["src/nexarm_transfer/contracts.py", "outputs/m0/offline_smolvla_report.json#sup04_pretrained_branch"], "status": "open: provenance of checkpoint training embodiments; end-to-end sample needs real data"},
-    {"id": "SUP-04", "action": "static + behavioural: pretrained branch ignores dataset_stats and its own stats lack observation.state/action; target-processor path verified mechanically", "evidence": ["outputs/m0/offline_smolvla_report.json#sup04_pretrained_branch", "outputs/m0/offline_smolvla_report.json#target12_processor"], "status": "open: real training-split stats and replay with real data"},
-    {"id": "SUP-05", "action": "none this round", "evidence": [], "status": "open (M4)"},
-    {"id": "SUP-06", "action": "geometry only", "evidence": ["cad/out/"], "status": "open: every physical validation"}
+    {
+      "id": "R01",
+      "action": "installed with real extras in an isolated venv; import/config/offline sample pass",
+      "evidence": [
+        "outputs/m0/environment_report.json",
+        "outputs/m0/offline_smolvla_report.json"
+      ],
+      "status": "offline close condition met; reviewer decides"
+    },
+    {
+      "id": "R02",
+      "action": "conflict confirmed statically; software rate limiter CommandGuard in place; CMD 56 treated as untrusted",
+      "evidence": [
+        "outputs/m0/interface_audit.json#R02",
+        "src/nexarm_transfer/command_guard.py"
+      ],
+      "status": "open: firmware check + on-site low-speed test"
+    },
+    {
+      "id": "R03",
+      "action": "FakeBus proof that connect enables torque; audit scripts never connect a real bus; calibration writes go to a temp dir",
+      "evidence": [
+        "outputs/m0/interface_audit.json#R03"
+      ],
+      "status": "open: on-site enable/stop procedure, measured limits, gravity handling"
+    },
+    {
+      "id": "R04",
+      "action": "one-mapping contract (raw->mapped->limited->sent) + double-mapping detector + tests",
+      "evidence": [
+        "outputs/m0/interface_audit.json#R04",
+        "src/nexarm_transfer/contracts.py",
+        "tests/test_contracts.py"
+      ],
+      "status": "open: on-site per-joint direction check"
+    },
+    {
+      "id": "R05",
+      "action": "12-dim target processor round trip + save/reload verified with synthetic stats; static confirmation of make_policy behaviour",
+      "evidence": [
+        "outputs/m0/offline_smolvla_report.json#target12_processor",
+        "outputs/m0/interface_audit.json#R05_SUP04_static"
+      ],
+      "status": "open: real dataset stats, per-subset stats, loading-key audit"
+    },
+    {
+      "id": "R06",
+      "action": "none this round",
+      "evidence": [],
+      "status": "open (M4/M5)"
+    },
+    {
+      "id": "R07",
+      "action": "parametric generator, clearance coupons, 29 parts, mesh checks, assemblies, layout drawing",
+      "evidence": [
+        "cad/out/mesh_report.json",
+        "cad/out/parts_manifest.json",
+        "cad/out/drawings/"
+      ],
+      "status": "open: measurements, print, fit, load tests"
+    },
+    {
+      "id": "R08",
+      "action": "none this round",
+      "evidence": [],
+      "status": "open (needs cameras)"
+    },
+    {
+      "id": "SUP-01",
+      "action": "reproduced on vendored code via FakeBus; StateValidator implements raw/valid/last_valid_time/reset contract; 9 fault-injection tests",
+      "evidence": [
+        "outputs/m0/interface_audit.json#SUP-01",
+        "src/nexarm_transfer/state_validity.py",
+        "tests/test_state_validity.py"
+      ],
+      "status": "open: integrate into project follower wrapper (M2) + real-serial fault injection"
+    },
+    {
+      "id": "SUP-02",
+      "action": "reproduced; strict parser with cmd/length/full-checksum checks; legacy short checksum opt-in with reason only; 10 tests",
+      "evidence": [
+        "outputs/m0/interface_audit.json#SUP-02",
+        "src/nexarm_transfer/protocol.py",
+        "tests/test_protocol.py"
+      ],
+      "status": "open: capture real firmware replies on site"
+    },
+    {
+      "id": "SUP-03",
+      "action": "contract documented in contracts.py; discovered source processor stats are keyed so100*.buffer.action (SO-100 units)",
+      "evidence": [
+        "src/nexarm_transfer/contracts.py",
+        "outputs/m0/offline_smolvla_report.json#sup04_pretrained_branch"
+      ],
+      "status": "open: provenance of checkpoint training embodiments; end-to-end sample needs real data"
+    },
+    {
+      "id": "SUP-04",
+      "action": "static + behavioural: pretrained branch ignores dataset_stats and its own stats lack observation.state/action; target-processor path verified mechanically",
+      "evidence": [
+        "outputs/m0/offline_smolvla_report.json#sup04_pretrained_branch",
+        "outputs/m0/offline_smolvla_report.json#target12_processor"
+      ],
+      "status": "open: real training-split stats and replay with real data"
+    },
+    {
+      "id": "SUP-05",
+      "action": "none this round",
+      "evidence": [],
+      "status": "open (M4)"
+    },
+    {
+      "id": "SUP-06",
+      "action": "geometry only",
+      "evidence": [
+        "cad/out/"
+      ],
+      "status": "open: every physical validation"
+    }
   ],
   "needs_user": [
     "Robot labels, leader/follower roles and firmware version (R02, SUP-02).",
     "ZED Mini measurements: outline, optical-window bottom edge height, USB-C position/orientation, cable bend radius (cradle front lip and keep-out).",
     "Robot base bolt pattern and dimensions (base adapter currently has no holes).",
-    "Desk fixing preference (clamp vs. non-slip pad) and available filament/nozzle.",
-    "Whether to create the first Git commit now."
+    "Desk fixing preference (clamp vs. non-slip pad) and available filament/nozzle."
   ],
   "next_step": "M1: print clearance coupons (dovetail, pin, square key) and feed measured clearances back into cad/detail_parameters.json; regenerate cradle after ZED measurements; write Bambu Studio slicing notes. M2 (still offline): project follower/leader wrappers built on StateValidator + CommandGuard + protocol, single/dual-arm adapters, camera capture manager with timing logs. M3/M4 prep: dataset schema checker and Colab notebook skeleton with mandatory target-processor rebuild.",
   "questions_for_reviewer": [
