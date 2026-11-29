@@ -36,7 +36,7 @@
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot imported from vendor/lerobot-nexarm/src)",
-  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_commit": "e0f3937bdf90470c7cb2167455b8aa37093e3e0e",
   "git_note": "round 27 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, dataset_check.py, reader_load.py, tests/test_bundle_recorder.py, tests/test_reader_load.py, review/claude_handoff.json, review/history/claude_handoff_round_026.json, 02_交流与审查记录.md). outputs/ git-ignored (report hashes below). vendor/ and cad/** untouched.",
   "human_readable_report": "02_交流与审查记录.md (第 27 轮 Claude 提交 section)",
   "changed_files": {
