@@ -38,7 +38,7 @@
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1)",
-  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_commit": "3666e7b32a3cee5409dd007d56cc36e01239fa71",
   "git_note": "round 29 commit stages only Claude-owned paths (src/nexarm_transfer/mask_chain.py, tests/test_mask_chain.py, review/claude_handoff.json, review/history/claude_handoff_round_028.json, 02_交流与审查记录.md). Round-28 frozen outputs are not rewritten; the regenerated report is a new file state in git-ignored outputs/ with its hash below.",
   "human_readable_report": "02_交流与审查记录.md (第 29 轮 Claude 提交 section)",
   "changed_files": {
