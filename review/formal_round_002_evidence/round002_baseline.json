@@ -1,0 +1,304 @@
+{
+  "root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "captured_start_utc": "2026-11-29T03:52:10.776183+00:00",
+  "head": "2fb2ade63cde77f38e9d520812d2e61abfcf7f10",
+  "worktree_status_start": " M .gitignore\n?? references/robot_model_research/\n?? simulation/\n",
+  "snapshot_directory": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\round002_snapshot",
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "bytes": 2081,
+      "mtime_ns": 1795917851083506800,
+      "sha256": "e353f6d5e97988d3f4b1a800ec7456930ba79c950bf9947e80e123236ce3f492",
+      "copied": true
+    },
+    {
+      "path": "configs/hardware_inventory.json",
+      "bytes": 1554,
+      "mtime_ns": 1795917851082001000,
+      "sha256": "f1ff6bc15b8a4282d73eafc78c2203b00a556b331caea089a73dc2d3787d9716",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/interface_audit_round2.json",
+      "bytes": 9165,
+      "mtime_ns": 1795923590391943600,
+      "sha256": "8fa3b468bfa801be09a85eff213b6ba0a444eeafe4991522eff1ead6d886ac5a",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/interface_audit_round2_stdout.txt",
+      "bytes": 3770,
+      "mtime_ns": 1795923590391943600,
+      "sha256": "03b715be8fe8b4f3dcad1bab372b6d2a6c64127eeb21314004756172ac605504",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/offline_smolvla_latest.json",
+      "bytes": 274,
+      "mtime_ns": 1795923653466870700,
+      "sha256": "ee38ec58fe545568ccc1e7212ddcdc24801a1ab3de4a77c5891f09c79166d4d9",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/offline_smolvla_round2_stdout.txt",
+      "bytes": 1480,
+      "mtime_ns": 1795923654873076400,
+      "sha256": "c0f5e9e519238889d27faa267fc0fb2546e68c068a955e95aa34715812fbdea3",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/pytest_round2.txt",
+      "bytes": 197,
+      "mtime_ns": 1795923584536379200,
+      "sha256": "23fc808ed783d37f4559598de5e33b8874c2c7bcd73bbbcbe6d78c14e487213d",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/offline_actions.pt",
+      "bytes": 4261,
+      "mtime_ns": 1795923619596286300,
+      "sha256": "4ffd5a283c61d33b38cb4389bb3622ae831b456a19ab071ccd9db734e0c08443",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/offline_batch.pt",
+      "bytes": 2368603,
+      "mtime_ns": 1795923618072770300,
+      "sha256": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/primary_report.json",
+      "bytes": 10532,
+      "mtime_ns": 1795923653465367300,
+      "sha256": "89af9aabfc8f1def04ea416301a7e17f75c671e38004d988e2112deb14eba723",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/config.json",
+      "bytes": 2575,
+      "mtime_ns": 1795923619597789800,
+      "sha256": "e50fb2a24809f9e47d40f8eb4395ee4a0911e3543b5d93f5419523f05a29e5c6",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/model.safetensors",
+      "bytes": 906712520,
+      "mtime_ns": 1795923620570523400,
+      "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "copied": false
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/policy_postprocessor.json",
+      "bytes": 691,
+      "mtime_ns": 1795923620593142100,
+      "sha256": "f9dddc832597a49fef22a83d94f188776d1b8c8313f75d4f1c7344455fc7e4a3",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "bytes": 640,
+      "mtime_ns": 1795923620592142000,
+      "sha256": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/policy_preprocessor.json",
+      "bytes": 1958,
+      "mtime_ns": 1795923620591142000,
+      "sha256": "04c7b26bae55f612870904291e49ba99035cc32bb772024742a86231439128c4",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "bytes": 640,
+      "mtime_ns": 1795923620589138500,
+      "sha256": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/replay_report.json",
+      "bytes": 1807,
+      "mtime_ns": 1795923651949028300,
+      "sha256": "84a3ca574f8cc9c7c0e203a143c815a5df50e6f6a07aad83394f37e55d3e52bd",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12/policy_postprocessor.json",
+      "bytes": 692,
+      "mtime_ns": 1795923620915795300,
+      "sha256": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "bytes": 488,
+      "mtime_ns": 1795923620913797100,
+      "sha256": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12/policy_preprocessor.json",
+      "bytes": 1981,
+      "mtime_ns": 1795923620912797000,
+      "sha256": "fdcc1eb1e1d7bf2fdd93e1b02861ff5801fa5bd72f53429cda937857617bbe1a",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "bytes": 488,
+      "mtime_ns": 1795923620910797700,
+      "sha256": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12_batch.pt",
+      "bytes": 2362732,
+      "mtime_ns": 1795923621391288800,
+      "sha256": "5b997c4080d50910080a0e7194e3eb6cfd6d56711b74c4b9bcf1f1aceec25dc0",
+      "copied": true
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 352,
+      "mtime_ns": 1795920327110688900,
+      "sha256": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8",
+      "copied": true
+    },
+    {
+      "path": "references/source_manifest.json",
+      "bytes": 2301,
+      "mtime_ns": 1795918445049252600,
+      "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d",
+      "copied": true
+    },
+    {
+      "path": "review/claude_handoff.json",
+      "bytes": 16710,
+      "mtime_ns": 1795923825869159400,
+      "sha256": "6ab6ccc350d4a7a17fb290e788466325bcbcd00f40c8ef34fba36e1b69d151a3",
+      "copied": true
+    },
+    {
+      "path": "review/codex_to_claude_002.md",
+      "bytes": 3794,
+      "mtime_ns": 1795923340184154200,
+      "sha256": "019f21421c823be4ef812500997e3a53b4db5f5415d4e3220feef0e41b3eb4bc",
+      "copied": true
+    },
+    {
+      "path": "review/supervisor_formal_round_001.json",
+      "bytes": 27177,
+      "mtime_ns": 1795923521068603300,
+      "sha256": "dc8a225cd3acd0c531b0ee9964664620cf879b54551a96ed6ee2570f033291e8",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_environment_audit.py",
+      "bytes": 12310,
+      "mtime_ns": 1795920596061122800,
+      "sha256": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_interface_audit.py",
+      "bytes": 18370,
+      "mtime_ns": 1795923312538962200,
+      "sha256": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_offline_smolvla_check.py",
+      "bytes": 19834,
+      "mtime_ns": 1795923427003204600,
+      "sha256": "192f40727c41ab2a51642977fa3bb33e93793337ba5e9d096709088ad6c385d4",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/__init__.py",
+      "bytes": 850,
+      "mtime_ns": 1795920183411322100,
+      "sha256": "2fc1184d773ad52b46bec50f93e23d81427888a520c3ee5f9326694e8b03f7d1",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/command_guard.py",
+      "bytes": 9134,
+      "mtime_ns": 1795923228043681000,
+      "sha256": "170c751994a4bc2956efa746c306dae550ffb3da8609d2031f1a4c223b9d31a7",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/contracts.py",
+      "bytes": 6414,
+      "mtime_ns": 1795920183760791400,
+      "sha256": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/offline_acceptance.py",
+      "bytes": 6368,
+      "mtime_ns": 1795923228833843500,
+      "sha256": "0a32da49fd0171d151933b0932078aac0f256247306e4984c6883ec321ce519b",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/protocol.py",
+      "bytes": 10742,
+      "mtime_ns": 1795923538487538800,
+      "sha256": "0c6bbd7ca5787cda7d9fb5cb612e9120777acc6dceff92bdac893920c9ef3433",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/state_validity.py",
+      "bytes": 10985,
+      "mtime_ns": 1795923228633509100,
+      "sha256": "1e7b6d08dae32a1a30bb4cc50dfb170b4df5c177558d9d1b7d0de4a9e9900bd3",
+      "copied": true
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "bytes": 10756,
+      "mtime_ns": 1795923427128627700,
+      "sha256": "a05420cecdf716ab9222ba7d4e0389e3df5c45db457cbfb8c3b46cb9c01be1fa",
+      "copied": true
+    },
+    {
+      "path": "tests/test_offline_acceptance.py",
+      "bytes": 6590,
+      "mtime_ns": 1795923228968455100,
+      "sha256": "a5cbeb1a3698f4b2a6a364cd267e61d4bea183282daabc25b9616f816ca053b5",
+      "copied": true
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "bytes": 9739,
+      "mtime_ns": 1795923538589158700,
+      "sha256": "ddfd74fc700ea926d5be300cad480efefc948338c39b788466a5d7d63a7e6298",
+      "copied": true
+    },
+    {
+      "path": "tests/test_state_validity.py",
+      "bytes": 7604,
+      "mtime_ns": 1795923538344814900,
+      "sha256": "00bf85904a09cc629eaba9a88253549ce775cf6beed726b7ee750de8cdc8b868",
+      "copied": true
+    }
+  ],
+  "captured_end_utc": "2026-11-29T03:52:11.600133+00:00",
+  "worktree_status_end": " M .gitignore\n?? references/robot_model_research/\n?? simulation/\n",
+  "handoff_sha256_matches": {
+    "src/nexarm_transfer/command_guard.py": true,
+    "src/nexarm_transfer/state_validity.py": true,
+    "src/nexarm_transfer/protocol.py": true,
+    "src/nexarm_transfer/offline_acceptance.py": true,
+    "src/nexarm_transfer/contracts.py": true,
+    "scripts/m0_offline_smolvla_check.py": true,
+    "scripts/m0_interface_audit.py": true,
+    "tests/test_contracts.py": true,
+    "tests/test_protocol.py": true,
+    "tests/test_state_validity.py": true,
+    "tests/test_offline_acceptance.py": true
+  }
+}

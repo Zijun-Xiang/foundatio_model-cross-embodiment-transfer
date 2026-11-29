@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-11-28",
+  "timezone": "America/New_York",
+  "summary": "已找到官方“模仿学习版”资源目录直接提供的 NexArm URDF/mesh，不需要用ROS版或SO101替代。必要资源已下载、哈希固定、离线检查。可用于有来源依据的静态布局；尚未证明与用户收到的Advanced Kit硬件修订完全一致，也未通过物理仿真或实机校准。",
+  "scope": "仅模型来源、文件、版本/尺寸/可用性核查；未改simulation/、cad/、Claude实现或handoff；未下载虚拟机、运行安装器、连接设备或训练。",
+  "source_chain": [
+    {
+      "title": "官方 NexArm 模仿学习版附录",
+      "url": "https://wiki.hiwonder.com/projects/NexArm/en/imitation-learning-version/docs/Appendix.html",
+      "evidence": "Technical Parameter & Diagram -> 3D Model File & Diagram File"
+    },
+    {
+      "title": "3. Technical Parameter & Diagram",
+      "url": "https://drive.google.com/drive/folders/1c7tBheW9guPXv7pnBXWGqNDWQ84W1vp9",
+      "evidence": "包含独立的6. URDF Model File及5. 3D Model File"
+    },
+    {
+      "title": "6. URDF Model File",
+      "url": "https://drive.google.com/drive/folders/1YMslzIEqlGxKyOpr25k0IEo0NG7Rcd3B",
+      "evidence": "nexarm_description.rar"
+    },
+    {
+      "title": "5. 3D Model File",
+      "url": "https://drive.google.com/drive/folders/1Lv2RmzjCGR1Px-I_kO2UQjrZN8gvWdnL",
+      "evidence": "NexArm Follower Arm.stp、NexArm Leader Arm.stp、NexArm Baseplate.stp"
+    }
+  ],
+  "downloads": [
+    {
+      "official_file": "nexarm_description.rar",
+      "drive_file_id": "1yFpuFWeDApIxnvnfnhQAWcsJPwjVQpUp",
+      "url": "https://drive.google.com/file/d/1yFpuFWeDApIxnvnfnhQAWcsJPwjVQpUp/view?usp=drivesdk",
+      "bytes": 10375031,
+      "created_utc": "2026-11-03T03:04:32.245Z",
+      "modified_utc": "2026-08-18T12:51:15.000Z",
+      "sha256": "7210cc19c45293cf020017aee20bd64e8083e3ca70f5b502469c1777cc48fe89",
+      "local_path": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/downloads/nexarm_description.rar",
+      "selected_extraction": "只解出meshes/、urdf/与package.xml；未运行launch/setup/test文件。",
+      "contents": "11个STL，1个URDF，3个Xacro，package.xml。",
+      "version": "package.xml=0.0.0；原URDF robot name=NexArm0326new；无可据以确认实物批次的硬件版本声明，使用此SHA256固定来源。"
+    },
+    {
+      "official_file": "NexArm Baseplate.stp",
+      "drive_file_id": "10W0jv0PZC5vTZhH1yGiQFIZAJd9hBPFh",
+      "url": "https://drive.google.com/file/d/10W0jv0PZC5vTZhH1yGiQFIZAJd9hBPFh/view?usp=drivesdk",
+      "bytes": 95354,
+      "modified_utc": "2026-11-03T03:03:50.069Z",
+      "sha256": "8a6cf3ec3c831d7c093d0157d2736af11dc6d8d9142d69358bb5f141898fbc07",
+      "local_path": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/official_imitation_learning/cad_reference/NexArm Baseplate.stp",
+      "nominal_dimensions_mm": [
+        168,
+        120,
+        5
+      ],
+      "note": "STEP有效、1个实体；几何有原作者坐标偏移，不能直接当作桌面原点放置。实物底板/孔距/配合未核对。"
+    }
+  ],
+  "total_downloaded_bytes": 10470385,
+  "ready_to_use_assets": [
+    {
+      "path": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/derived/nexarm_zero_pose.glb",
+      "intended_use": "无需ROS即可读取的静态零位布局几何，米单位，11个命名几何体。",
+      "checked": "导出后重新读入，11几何体及包围盒一致。",
+      "limitation": "所有关节q=0；不是关节动画、真实工作空间、碰撞避障或动力学验收。"
+    },
+    {
+      "path": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/derived/nexarm_geometry.urdf",
+      "intended_use": "本地URDF加载入口；22处mesh资源地址改为相对于本文件的有效路径。",
+      "checked": "XML可解析，11 links/10 joints、单根base_link、全树可达，22处mesh引用存在；与官方原URDF比较，仅mesh URI变化。",
+      "limitation": "保留原限位、惯性、轴向与夹爪定义的缺陷/占位参数；未运行URDF仿真器。"
+    },
+    {
+      "path": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/official_imitation_learning/nexarm_description",
+      "intended_use": "未改动的官方mesh、URDF、Xacro与package元数据。",
+      "limitation": "原URDF mesh前缀package://NexArm0326new/与实际package名nexarm_description不一致；Xacro使用ROS $(find nexarm_description)路径。"
+    }
+  ],
+  "geometry_summary": {
+    "link_count": 11,
+    "joint_count": 10,
+    "meshes": 11,
+    "joints": "原URDF为6个revolute（5个臂关节+gripper_base_joint）、2个prismatic夹爪关节、2个fixed；Xacro另有world固定关节，并为两夹爪加入±0.05 mimic。",
+    "coordinate_units": "URDF平移与STL数值相互匹配于米，mesh未指定额外scale。此结论是模型内部尺度一致性，不是实物测量。",
+    "zero_pose_extents_mm": [
+      248.59557036165236,
+      111.34924367070198,
+      347.4285815257498
+    ],
+    "dimension_boundary": "该尺寸是折叠零位姿态包围盒，不是500 mm工作半径；底板STEP是另一个独立资产，未在GLB中装配。",
+    "details": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/model_inspection.json",
+    "additional_checks": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/additional_asset_checks.json"
+  },
+  "confirmed_usability_caveats": [
+    "官方原URDF与Xacro的关节坐标/轴向相同，但限位、速度、mimic与base_link质量不同；不能任意混用后称为同一物理模型。",
+    "原URDF可动关节velocity均为0，部分effort为0；两夹爪prismatic lower=upper=0且没有mimic。",
+    "Xacro加入gripper_base_joint驱动的±0.05夹爪mimic，但夹爪lower/upper仍均为0，需要消费者明确处理，不能直接用于已验收控制。",
+    "原URDF声明总质量约0.40366 kg，Xacro约0.47601 kg。未验证这些惯性是否包含所有实物零件，不能用作实验台承重依据。",
+    "资源位于官方模仿学习目录，已建立来源链；这不自动证明与用户实物的底座、连杆、夹爪、相机及硬件修订一致。"
+  ],
+  "required_hardware_correspondence_checks": [
+    "对照实物/订单确认版本；核对底座与底板、肩肘轴间距、腕部/夹爪结构和相机支架。",
+    "核对URDF q=0、关节正方向及弧度与实际编码值的标定映射；不假定4095编码范围与URDF限位直接线性等价。",
+    "双从臂场景使用不同实例名称/前缀；两腕相机及ZED仍按独立实测或明确名义资产布置。",
+    "动力学、碰撞简化、真实关节限位、夹爪联动和负载参数需要后续单独验证。"
+  ],
+  "alternatives_not_downloaded": [
+    {
+      "name": "ROS/Raspberry Pi simulations.zip",
+      "official_doc": "https://wiki.hiwonder.com/projects/NexArm/en/ros-version/docs/7.%20URDF%20Modeling%20and%20Simulation.html",
+      "folder": "https://drive.google.com/drive/folders/1znHyq2bTd4TXQUBrSr-ysBvO_kgFEztm",
+      "file_id": "1YjsZcFftBzjaFmQkfdp_VDKNJc26WcZO",
+      "bytes": 20646464,
+      "modified_utc": "2026-07-23T12:27:14.000Z",
+      "reason": "只读取元数据；已找到模仿学习版直接资源，所以不取ROS版替代，也没有对两包逐文件比对。"
+    },
+    {
+      "name": "finsh.zip",
+      "file_id": "10GYoymvue1TnNACIoHN_YCTrIautPPAP",
+      "bytes": 399031103,
+      "reason": "与本次模型提取无关，未下载。"
+    },
+    {
+      "name": "NexArm Follower Arm.stp",
+      "file_id": "1z5086xp9KWHNEeOATi850BdkMPDKvOXn",
+      "bytes": 41046360,
+      "url": "https://drive.google.com/file/d/1z5086xp9KWHNEeOATi850BdkMPDKvOXn/view?usp=drivesdk",
+      "reason": "已记录官方链接；URDF/mesh足够本次布局来源任务，未额外下载整臂STEP。"
+    },
+    {
+      "name": "NexArm Leader Arm.stp",
+      "file_id": "1yiG65l8C-K3qkW_S6yJOHUE1V0I_BJs0",
+      "bytes": 39992636,
+      "url": "https://drive.google.com/file/d/1yiG65l8C-K3qkW_S6yJOHUE1V0I_BJs0/view?usp=drivesdk",
+      "reason": "已记录官方链接；URDF/mesh足够本次布局来源任务，未额外下载整臂STEP。"
+    },
+    {
+      "name": "Virtual Machine Image、VMware及Mecanum/Tank底盘",
+      "reason": "未下载；不属于必要机器人模型。"
+    }
+  ],
+  "reproduction": {
+    "script": "C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/inspect_official_nexarm_model.py",
+    "environment": "既有项目.venv-cad，纯XML/NumPy/Trimesh/CadQuery检查，无安装。",
+    "archive_list": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/references/robot_model_research/archive_listing.txt",
+    "checks": "有效文件尺寸、SHA256、XML树、mesh引用、零位变换、GLB重载、底板STEP有效性；没有运动/动力学运行。"
+  }
+}
+

@@ -1,0 +1,44 @@
+{
+  "run_id": "20261128T223954_0140fd9d",
+  "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "hardware_connected": false,
+  "reviewer_pid": 51444,
+  "scope": "fresh reviewer process, frozen round-2 replay function, existing local artifacts, offline only",
+  "input_sha256": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+  "replay": {
+    "chunk_max_abs_diff_vs_primary": 0.0,
+    "actions_max_abs_diff_vs_primary": 0.0,
+    "shape": [
+      1,
+      50,
+      6
+    ],
+    "process": "fresh python process",
+    "pid": 51444
+  },
+  "target12_reload": {
+    "normalized_state_max_abs_diff": 0.0,
+    "roundtrip_max_abs_diff": 0.0,
+    "process": "fresh python process"
+  },
+  "ok": true,
+  "reviewer_acceptance": {
+    "passed": true,
+    "failures": [],
+    "checks": {
+      "replay_report_present": true,
+      "replay_ok_flag": true,
+      "replay_run_id_matches": true,
+      "replay_input_sha256_matches": true,
+      "replay_revision_matches": true,
+      "replay_fresh_process": true,
+      "replay_chunk_diff_within_tol": true,
+      "replay_actions_diff_within_tol": true,
+      "replay_shape": true,
+      "target12_independent_reload_state_within_tol": true,
+      "target12_independent_reload_roundtrip_within_tol": true,
+      "replay_hardware_connected_false": true
+    }
+  },
+  "elapsed_s": 37.482485900007305
+}

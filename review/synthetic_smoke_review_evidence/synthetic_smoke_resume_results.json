@@ -1,0 +1,174 @@
+{
+  "scope": "Fresh independent process, existing local synthetic checkpoint; exactly one additional diagnostic optimizer step, no hardware/network/download/upload.",
+  "pid": 62996,
+  "ok": true,
+  "original_artifacts_read_only": true,
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "bf16_supported": true,
+    "HF_HUB_OFFLINE": "1"
+  },
+  "config": {
+    "state_shape": [
+      12
+    ],
+    "action_shape": [
+      12
+    ],
+    "max_state_dim": 32,
+    "max_action_dim": 32,
+    "image_keys": [
+      "observation.images.camera1",
+      "observation.images.camera2",
+      "observation.images.camera3"
+    ],
+    "cfg_optimizer_lr": 0.0001,
+    "cfg_optimizer_betas": [
+      0.9,
+      0.95
+    ],
+    "cfg_optimizer_weight_decay": 1e-10
+  },
+  "trainable": {
+    "tensor_count": 155,
+    "numel": 99880992,
+    "default_reload_dtype_numel": {
+      "torch.bfloat16": 96607440,
+      "torch.float32": 3273552
+    },
+    "frozen_dtype_numel": {
+      "torch.bfloat16": 350165184
+    },
+    "default_reload_mismatch_tensor_count": 129,
+    "default_reload_mismatch_examples": [
+      "model.vlm_with_expert.lm_expert.layers.0.self_attn.q_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.self_attn.k_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.self_attn.v_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.self_attn.o_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.mlp.gate_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.mlp.up_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.mlp.down_proj.weight",
+      "model.vlm_with_expert.lm_expert.layers.0.input_layernorm.weight"
+    ],
+    "restored_dtype_numel": {
+      "torch.float32": 99880992
+    }
+  },
+  "weight_keys": {
+    "disk_count": 500,
+    "model_state_count": 500,
+    "disk_only": [],
+    "model_only": [],
+    "strict_missing": [],
+    "strict_unexpected": [],
+    "all_tensors_exact_after_explicit_restore": true
+  },
+  "source_comparison": {
+    "cached_source": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6\\model.safetensors",
+    "same_key_set_and_shapes": true,
+    "changed_trainable_tensor_count": 155,
+    "changed_frozen_tensor_count": 0,
+    "changed_frozen_names": [],
+    "tracked_head_delta_vs_source": 5.0214119255542755e-05,
+    "reported_tracked_delta": 5.0214119255542755e-05
+  },
+  "optimizer": {
+    "saved_global_step": 5,
+    "state_entries": 155,
+    "parameter_count": 155,
+    "moment_shapes_match": true,
+    "all_saved_state_tensors_restored_exact": true,
+    "state_tensor_comparisons": 465,
+    "steps_before": [
+      5.0
+    ],
+    "param_group": {
+      "lr": 1e-05,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0,
+      "amsgrad": false,
+      "maximize": false,
+      "foreach": null,
+      "capturable": false,
+      "differentiable": false,
+      "fused": null,
+      "decoupled_weight_decay": true
+    },
+    "saved_param_names_present": false,
+    "parameter_order_sha256": "78572440bcfa929411b99f7fa2800b02755e8d5ac511f071eddddf41d88f79d6"
+  },
+  "scaler": {
+    "amp_dtype": "torch.bfloat16",
+    "enabled": false,
+    "saved_state": {},
+    "restored_state": {},
+    "scope": "BF16 uses a disabled scaler; empty state is expected, not evidence of FP16 dynamic-scale recovery."
+  },
+  "processor": {
+    "keys": [
+      "action",
+      "observation.state"
+    ],
+    "statistics_match_declared_linspace_exact": true,
+    "state_shape": [
+      1,
+      12
+    ],
+    "action_shape": [
+      1,
+      50,
+      12
+    ],
+    "state_max_abs_diff_vs_point2": 3.8743019104003906e-07,
+    "action_max_abs_diff_vs_manual": 0.0,
+    "action_roundtrip_max_abs_diff": 0.0
+  },
+  "input_reconstruction": {
+    "cpu_generator_seed": 2026,
+    "cpu_generation_order": [
+      "action noise shape [1,50,12]",
+      "observation.images.camera1",
+      "observation.images.camera2",
+      "observation.images.camera3"
+    ],
+    "new_noise_generator": "dedicated CUDA generator, seed 20261128",
+    "time_value": 0.5,
+    "original_raw_batch_saved": false,
+    "original_noise_saved": false,
+    "claim": "Reconstructed CPU batch under same Torch/version and image-key order; no saved original batch hash to prove identity. New noise is deliberate; NOT exact uninterrupted step 6.",
+    "reviewer_inputs": "synthetic_smoke_reviewer_inputs.pt",
+    "raw_state_hash": "3185784e5f3647d56cea236f037780bb0decd70668561b4c43f92b2637173272",
+    "raw_action_hash": "674fd1714d368c87df32e36745fd92c493e3c61c4bda8239928a1b7396bda79c",
+    "new_noise_hash": "a9daf7fa1d7dce52f6586f067d37f76c01d7724aa0e1581e32b66b40c6439db0"
+  },
+  "rng": {
+    "cpu_state_restored_exact": true,
+    "cuda_states_restored_exact": true,
+    "cuda_state_count": 1
+  },
+  "next_step": {
+    "loss": 0.3761216104030609,
+    "grad_norm_before_clip": 10.555414199829102,
+    "head_max_abs_update": 1.014024019241333e-05,
+    "optimizer_steps_after": [
+      6.0
+    ],
+    "incremented_state_entries": 155,
+    "frozen_tensor_count_checked": 345,
+    "changed_frozen_tensors": [],
+    "seconds": 2.6680387999949744,
+    "peak_allocated_MiB": 2850.2431640625,
+    "prediction_shape": [
+      1,
+      50,
+      12
+    ],
+    "prediction_finite": true
+  },
+  "seconds_total": 45.13443829999596
+}

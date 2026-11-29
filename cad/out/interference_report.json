@@ -1,0 +1,1602 @@
+{
+  "tolerance_mm3": 0.01,
+  "camera_mount_variants": {
+    "20deg": {
+      "pitch_deg": 20,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -14.19,
+        53.9
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.9397,
+        -0.342
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 20,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          -1285.9,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": "above horizon (no ground intersection)",
+          "top_right": "above horizon (no ground intersection)",
+          "bottom_left": [
+            -284.8,
+            -45.4,
+            30
+          ],
+          "bottom_right": [
+            1184.8,
+            -45.4,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": false,
+          "ws_front_right": false,
+          "ws_back_left": false,
+          "ws_back_right": false
+        },
+        "all_workspace_corners_visible": false,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "30deg": {
+      "pitch_deg": 30,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -18.35,
+        54.02
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.866,
+        -0.5
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 30,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          -625.8,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": "above horizon (no ground intersection)",
+          "top_right": "above horizon (no ground intersection)",
+          "bottom_left": [
+            -200.0,
+            124.7,
+            30
+          ],
+          "bottom_right": [
+            1100.0,
+            124.7,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": false,
+          "ws_front_right": false,
+          "ws_back_left": false,
+          "ws_back_right": false
+        },
+        "all_workspace_corners_visible": false,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "40deg": {
+      "pitch_deg": 40,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -22.64,
+        53.03
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.766,
+        -0.6428
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 40,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          -274.6,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -2791.7,
+            -3186.3,
+            30
+          ],
+          "top_right": [
+            3691.7,
+            -3186.3,
+            30
+          ],
+          "bottom_left": [
+            -149.0,
+            263.4,
+            30
+          ],
+          "bottom_right": [
+            1049.0,
+            263.4,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": false,
+          "ws_back_right": false
+        },
+        "all_workspace_corners_visible": false,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "50deg": {
+      "pitch_deg": 50,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -26.95,
+        50.95
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.6428,
+        -0.766
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 50,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          -45.4,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -1195.9,
+            -1285.9,
+            30
+          ],
+          "top_right": [
+            2095.9,
+            -1285.9,
+            30
+          ],
+          "bottom_left": [
+            -121.6,
+            385.4,
+            30
+          ],
+          "bottom_right": [
+            1021.6,
+            385.4,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": false,
+          "ws_back_right": false
+        },
+        "all_workspace_corners_visible": false,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "65deg": {
+      "pitch_deg": 65,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -33.15,
+        45.95
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.4226,
+        -0.9063
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 65,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          196.9,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -531.4,
+            -428.3,
+            30
+          ],
+          "top_right": [
+            1431.4,
+            -428.3,
+            30
+          ],
+          "bottom_left": [
+            -115.1,
+            556.9,
+            30
+          ],
+          "bottom_right": [
+            1015.1,
+            556.9,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "70deg": {
+      "pitch_deg": 70,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -32.79,
+        43.83
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.342,
+        -0.9397
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 70,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          263.4,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -425.7,
+            -274.6,
+            30
+          ],
+          "top_right": [
+            1325.7,
+            -274.6,
+            30
+          ],
+          "bottom_left": [
+            -121.6,
+            614.6,
+            30
+          ],
+          "bottom_right": [
+            1021.6,
+            614.6,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "75deg": {
+      "pitch_deg": 75,
+      "pairwise": {
+        "pairs_checked": 88,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        0,
+        -31.54,
+        41.5
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.2588,
+        -0.9659
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "view_check_at_nominal_height": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          500,
+          680
+        ],
+        "pitch_deg": 75,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          325.8,
+          30
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -346.1,
+            -150.0,
+            30
+          ],
+          "top_right": [
+            1246.1,
+            -150.0,
+            30
+          ],
+          "bottom_left": [
+            -132.8,
+            674.2,
+            30
+          ],
+          "bottom_right": [
+            1032.8,
+            674.2,
+            30
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 30,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    }
+  },
+  "bench": {
+    "crossbar_axis_z": 598,
+    "achieved_camera_centre_mm": [
+      460.0,
+      467.21,
+      641.83
+    ],
+    "camera_height_above_platform_top_mm": 611.83,
+    "nominal_camera_position_mm": [
+      450,
+      500,
+      680
+    ],
+    "look_at_point_mm": [
+      450,
+      300,
+      30
+    ],
+    "camera_mount_hole_x": 460.0,
+    "braces": [
+      {
+        "side": "L",
+        "post_hole_z": 458.0,
+        "crossbar_hole_x": 200.0,
+        "pitch_mm": 197.99,
+        "angle_deg": 45.0
+      },
+      {
+        "side": "R",
+        "post_hole_z": 458.0,
+        "crossbar_hole_x": 670.0,
+        "pitch_mm": 220.23,
+        "angle_deg": 140.53
+      }
+    ],
+    "post_axes_x": [
+      60,
+      840
+    ],
+    "gantry_y": 500,
+    "connector_inner_faces_x": [
+      90.0,
+      810.0
+    ],
+    "crossbar_segments": [
+      260,
+      260,
+      200
+    ],
+    "post_stack_z": {
+      "foot_top": 70,
+      "post1_bottom": 48,
+      "post2_bottom": 298,
+      "connector_bottom": 548
+    },
+    "robot_bases_mm": {
+      "left": [
+        150,
+        75
+      ],
+      "right": [
+        750,
+        75
+      ]
+    },
+    "pairwise": {
+      "pairs_checked": 13036,
+      "tolerance_mm3": 0.01,
+      "interferences": [],
+      "pass": true
+    },
+    "camera_mount_checks": {
+      "pitch_deg": 70,
+      "pairwise": {
+        "pairs_checked": 75,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "pass": true
+      },
+      "pad_camera_contact_volumes_mm3": {
+        "soft_pad_floor": 0.0,
+        "soft_pad_rear": 0.0,
+        "soft_pad_top": 0.0
+      },
+      "pad_camera_contact_pass": true,
+      "sweep_retention_bar_slide_in_from_+X": {
+        "check": "retention bar slides in along +X",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_left_from_above": {
+        "check": "pin_ear_left approaches from above the bar",
+        "excluded": [
+          "pin_ear_left"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_ear_right_from_above": {
+        "check": "pin_ear_right approaches from above the bar",
+        "excluded": [
+          "pin_ear_right"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_dovetail_lock_from_cavity": {
+        "check": "dovetail lock pin inserted from the empty camera cavity (before camera + floor pad)",
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_dovetail_lock",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_pin_block_crossbar_from_+Y": {
+        "check": "long pin approaches along -Y from the +Y side",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_peg_block_crossbar_from_+X": {
+        "check": "retaining peg approaches along -X",
+        "excluded": [
+          "peg_block_crossbar",
+          "pin_block_crossbar"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_usb_plug_out_along_side": {
+        "check": "USB plug + cable withdrawn straight out of the side",
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "sweep_cradle_dovetail_slide_from_+X": {
+        "check": "cradle slides onto the block along +X",
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "pass": true
+      },
+      "pin_engagement_mm": {
+        "pin_block_crossbar": {
+          "shaft": 60,
+          "block_wall_each": 9.7,
+          "crossbar": 30,
+          "protrusion_for_peg": 8,
+          "peg_hole_from_tip": 3
+        },
+        "pin_ear": {
+          "shaft": 18,
+          "in_bar": 4,
+          "in_ear": 14
+        },
+        "pin_dovetail_lock": {
+          "shaft": 14,
+          "cradle_floor_below_counterbore": 2.0,
+          "rail": 6,
+          "block_blind_depth": 6,
+          "head_recess": 2
+        }
+      },
+      "camera_centre_mm": [
+        460.0,
+        467.21,
+        641.83
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.342,
+        -0.9397
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true
+    },
+    "view_check": {
+      "fov_deg_hv_nominal": [
+        90,
+        60
+      ],
+      "camera_centre_mm": [
+        460.0,
+        467.21,
+        641.83
+      ],
+      "pitch_deg": 70,
+      "optical_axis_hits_platform_at": [
+        460.0,
+        244.5,
+        30
+      ],
+      "footprint_corners_on_platform_top": {
+        "top_left": [
+          -364.3,
+          -261.9,
+          30
+        ],
+        "top_right": [
+          1284.3,
+          -261.9,
+          30
+        ],
+        "bottom_left": [
+          -78.0,
+          575.1,
+          30
+        ],
+        "bottom_right": [
+          998.0,
+          575.1,
+          30
+        ]
+      },
+      "shared_workspace_mm": {
+        "x": [
+          250,
+          650
+        ],
+        "y": [
+          150,
+          450
+        ],
+        "z_top": 30,
+        "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+      },
+      "workspace_corners_inside_frustum": {
+        "ws_front_left": true,
+        "ws_front_right": true,
+        "ws_back_left": true,
+        "ws_back_right": true
+      },
+      "all_workspace_corners_visible": true,
+      "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+    },
+    "unresolved_interfaces": [
+      "robot bases: official clamp baseplate (168 x 120 x 5, from STEP) sits on the desk at the front edge; hole pattern, clamp hardware and plate orientation (long side along X assumed) are unverified",
+      "platform top is 30 mm above the desk while the baseplate top is 5 mm: the arm base is recessed 25 mm below the work surface; tile height is a parameter, decision pending",
+      "the retired 150 x 150 printed base adapter conflicted with the 168 mm baseplate width and the front-edge clamp position; replaced by cut-out tiles that do not carry the arm",
+      "braces: flat bars on the -Y faces pinned through existing hole rows with a 5 mm spacer at the crossbar end; stack and peg retention modelled, not fit-tested; no +Y-side counterpart",
+      "lateral (Y) stiffness of the gantry plane frame and desk fixing of the feet are not designed; feet have optional clamp holes only",
+      "wrist cameras and the robot arms are not part of this CAD (simulation/ by the main conversation); only the official baseplate and a base-link envelope are placed as references",
+      "platform edge keys protrude 6 mm beyond x=900 / y=600 (last column/row male keys); outermost female slots are open",
+      "retaining pegs rely on a printed 3 mm peg: fit depends on coupon_peg_hole; an alternative clip is not designed"
+    ]
+  },
+  "robot_reference_import": {
+    "baseplate_bbox": [
+      168.0,
+      120.0,
+      5.0
+    ]
+  },
+  "summary": {
+    "pairwise_pass_all_scenes": true,
+    "insertion_sweeps_and_pad_contact_pass_all_variants": true
+  }
+}

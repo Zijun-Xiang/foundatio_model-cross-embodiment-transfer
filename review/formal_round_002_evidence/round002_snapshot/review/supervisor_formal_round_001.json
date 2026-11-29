@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "review_id": "supervisor_formal_round_001",
+  "summary": "需修改后复核。首轮离线环境、6维策略保存重放及12维目标处理器的机械行为有真实证据；原31项测试独立重跑通过。确认7项缺陷（5项P1、2项P2），其中4项软件、3项CAD。网格通过不能证明装配成立，M1仅形成首批几何产物，未完成完整双从臂实验台、打印配合或承重验证。后续软件修复已开始，但不属于本报告的首轮基线结论。",
+  "verdict": "changes_requested",
+  "severity_definition": {
+    "P1": "进入相应安全接口集成或装配验收前必须修复；并不表示已发生实机事故。",
+    "P2": "须修正自动验收或名义设计逻辑后才能关闭对应交付项。"
+  },
+  "reviewed_baseline": {
+    "repository": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "c093fe68078bdea1501592636ea76cb0cd3579e0",
+    "head": "834785a177f9116c3b6d887b96f5ef1b04c5254c",
+    "captured_utc": "2026-11-29T03:19:22.022090+00:00",
+    "worktree_at_initial_capture": "clean",
+    "line_number_basis": "全部位置均指首轮冻结快照，不能直接套用到 Claude 正在修改的工作树行号。",
+    "code_snapshot_complete": true,
+    "frozen_source_directory": "C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_snapshot",
+    "hash_manifest": "review/formal_round_001_evidence/formal_round001_baseline.json",
+    "files_recorded": 137,
+    "files_hashed_at_initial_capture": 135,
+    "initial_hash_exclusions": [
+      "outputs/m0/reload_test/model.safetensors（906712520字节）",
+      "参考论文PDF（8921356字节）"
+    ],
+    "late_model_hash": {
+      "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "timing": "审查结束时补算；不能冒充最初快照哈希。",
+      "initial_size_and_mtime_unchanged": true
+    },
+    "completion_comparison": {
+      "captured_utc": "2026-11-29T03:35:29.649910+00:00",
+      "head": "834785a177f9116c3b6d887b96f5ef1b04c5254c",
+      "evidence": "review/formal_round_001_evidence/formal_round001_end_check.json",
+      "cad_hashes_unchanged": true,
+      "original_m0_small_evidence_hashes_unchanged": true,
+      "observed_software_changes": "检测到 command_guard/protocol/state_validity、部分测试及 interface_audit 已修改，并出现 offline_acceptance 新文件；这些修复不作本轮通过或失败判断。软件复现明确导入冻结模块/AST。"
+    }
+  },
+  "findings": [
+    {
+      "id": "FR1-01",
+      "severity": "P1",
+      "classification": "已确认缺陷",
+      "location": "src/nexarm_transfer/command_guard.py:51-61；src/nexarm_transfer/state_validity.py:104-132",
+      "issue": "年龄校验仅比较上限，NaN、负数及负无穷可通过；StateValidator 未验证时间有限性和单调性，倒退时间可让未来的缓存测量继续可用。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_logic_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_logic_results.json",
+        "observations": [
+          "已设有效基准2000，guard([2100], NaN/-1/-Inf, True) 均返回 sent=[2100]、rejected_reason=null。",
+          "update([2048],now=100) 后 update([0],now=99) 返回 usable=true、substituted=true、last_valid_time=100。",
+          "update([2048],now=NaN/Inf) 返回 all_valid=true、usable=true，并保存非有限 last_valid_time。"
+        ]
+      },
+      "requested_change": "拒绝非有限/负 observation_age_s；验证时间及阈值配置，明确处理时钟倒退且拒绝路径不得更新有效缓存。年龄必须基于最后有效测量时间。连接、重连和 episode 边界都应清空状态与发送基准。",
+      "acceptance_criteria": [
+        "NaN、±Inf、负年龄、超时、时钟倒退均得到明确拒绝，且随后有效读数仍可正常恢复。",
+        "替代旧值不刷新 last_valid_time；用实际最后有效时间计算年龄，不能把替代帧的当前时间当测量时间。",
+        "新 wrapper 的重连生命周期以无硬件假总线证明会 reset；当前独立 reset() 测试不能代表驱动集成完成。"
+      ]
+    },
+    {
+      "id": "FR1-02",
+      "severity": "P1",
+      "classification": "已确认缺陷",
+      "location": "src/nexarm_transfer/command_guard.py:43-45、63-80；tests/test_contracts.py:118-121",
+      "issue": "没有基准时首命令跳过增量限制；reset 接受错误维度和越界种子。位置先限幅、再对非法基准作增量限制，会重新产生超出关节限位的可发送命令。现有测试还固定了无基准首命令直接放行的行为。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_logic_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_logic_results.json",
+        "configuration": "JointLimits('j',lo=1000,hi=3000,measured=True)，max_delta_per_tick=150。",
+        "observations": [
+          "reset(); guard([3000],0,True) -> sent=[3000], rate_limited=[false]。",
+          "reset([100]); guard([2000],0,True) -> sent=[250]，低于下限1000。",
+          "reset([]); guard([2000],0,True) -> IndexError。"
+        ],
+        "corroboration": "与 review/codex_guard_findings_round_001.json 的独立复现一致。"
+      },
+      "requested_change": "要求有效、新鲜、维度及范围合格的测量基准后才产生可发送首命令；验证限位、原始值域、正增量配置和 reset 输入。非法基准应拒绝或进入明确恢复流程；不能仅在末尾强行夹到边界而造成大跳变。",
+      "acceptance_criteria": [
+        "所有接受输出同时满足 lo<=sent<=hi 和相对有效基准的增量上限。",
+        "缺少基准、维度错误、NaN/Inf及越界种子均明确拒绝，不抛出未处理 IndexError，不改变已有有效发送历史。",
+        "覆盖重连后的第一条命令，并替换当前不安全首命令测试；硬件接入前另有 measured limits 门槛。"
+      ]
+    },
+    {
+      "id": "FR1-03",
+      "severity": "P1",
+      "classification": "已确认实现与交付政策不符",
+      "location": "src/nexarm_transfer/protocol.py:70-115、118-144；tests/test_protocol.py:61-68",
+      "issue": "短校验 opt-in 只检查 legacy_reason 是否为真，空白或任意字符串即可启用，尚未绑定固件证据；parse_position_reply 又丢弃 checksum_kind，后续状态无法识别完整性降级。默认拒绝已实现，但不能据此称为仅凭固件证据开放。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_logic_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_logic_results.json",
+        "method": "内存构造短校验位置帧，原载荷为[2048,2048,2048,2048,2048,2000]；将第一个载荷字节 XOR 2，不改短校验。",
+        "observations": [
+          "allow_legacy_short_checksum=True 且 legacy_reason=' ' 或 'test' 时返回[2050,2048,2048,2048,2048,2000]，all_in_range=true、error=null。",
+          "返回的 DecodedPositions 无 checksum_kind。",
+          "相同报文在默认配置下返回 LEGACY_SHORT_CHECKSUM_REJECTED；本项不声称默认分支也接受该坏帧。"
+        ]
+      },
+      "requested_change": "无经核验的固件证据时保持兼容关闭。若保留兼容入口，应以显式配置绑定固件/角色、抓包证据标识及哈希，并验证匹配关系；任意 reason 字符串不能成为凭据。向解码、状态及日志传播校验类型与完整性降级。",
+      "acceptance_criteria": [
+        "空白、虚构、缺失或不匹配证据均不能启用短校验；默认严格模式保持拒绝。",
+        "离线夹具可以证明配置与证据验证逻辑，但不得作为实际固件证据。",
+        "即使未来允许短校验，也明确其不覆盖载荷完整性，并保留降级状态供上层决策。"
+      ]
+    },
+    {
+      "id": "FR1-04",
+      "severity": "P2",
+      "classification": "已确认自动验收缺陷，已作离线故障注入",
+      "location": "scripts/m0_offline_smolvla_check.py:59-71、118-133、201-230、275-298、301-326",
+      "issue": "main 在子函数正常返回后无条件标记 ok=true。缺失/额外权重键、非有限输出、重载差值、12维误差和子进程退出码主要只是记录；还可能读入旧 replay_report。于是检查失败可显示通过。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_acceptance_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_acceptance_results.json",
+        "method": "提取冻结文件真实 main/run_replay AST，使用内存假策略与张量，故障夹具不执行真实模型或设备。",
+        "observations": [
+          "真实 run_replay 逻辑得到差值4.0，main 仍记录 ok=true、退出码0。",
+          "注入 missing_keys=['fixture.weight']、finite=false、child_exit_code=9、target12_error=100.0，main 仍记录 ok=true、退出码0。"
+        ],
+        "boundary": "这些是审核器故障注入结果，不是本轮真实模型失败。已有真实日志及审查者独立重放差值均为0。"
+      },
+      "requested_change": "把有限性、形状、加载键白名单、数值容差和子进程成功设为硬门槛；任一失败应 ok=false 且非零退出。每次使用 run_id/独立输出目录，并绑定模型与输入哈希，拒绝陈旧或不匹配报告。",
+      "acceptance_criteria": [
+        "对坏 keys、NaN/Inf、错误形状、超容差、子进程失败、旧报告或错误 run_id 作故障注入，均证明失败关闭。",
+        "正常路径仍用真实本地模型和处理器重放通过；仅改报告措辞不算修复。",
+        "目标12维处理器独立进程重载须成为明确检查项，不能以6维策略新进程重放替代。"
+      ]
+    },
+    {
+      "id": "FR1-05",
+      "severity": "P1",
+      "classification": "已确认CAD装配干涉",
+      "location": "cad/build_cad.py:123-135、354-355；cad/out/step/assembly_camera_mount.step",
+      "issue": "box 默认底面在z=0，但锁片槽的平移使用了中心式偏移。默认锁片z范围33.4..37.4 mm，槽为35.4..40.0 mm，导致锁片与托架侧壁实体重叠。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_geometry_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_geometry_results.json",
+        "method": "读已导出STEP，在内存作布尔交集；同时重建装配位姿并直接检查导出装配的实体对。",
+        "observations": [
+          "重建位姿的 cradle ∩ retention_bar 体积约120.000000 mm³。",
+          "直接导出的 assembly_camera_mount.step 实体索引2与3交集约120.000000 mm³，排除仅为审查重建位姿错误。"
+        ]
+      },
+      "requested_change": "统一锁片、槽与支承耳的坐标基准及间隙，生成实际可插入、可锁止的装配；重新导出STEP/STL及装配图。",
+      "acceptance_criteria": [
+        "默认装配及声明支持的俯仰变体无非预期实体重叠。",
+        "检查锁片完整插入路径、两侧支承及实际插销安装空间，不能只移动装配图中的零件。",
+        "保留几何检验结果；打印配合与受力验证仍单列待现场完成。"
+      ]
+    },
+    {
+      "id": "FR1-06",
+      "severity": "P1",
+      "classification": "已确认CAD锁止接口不成立",
+      "location": "cad/build_cad.py:182-185、202-210、347-351；cad/detail_parameters.json 中 angle_block/crossbar/pin",
+      "issue": "默认装配中角度块横向插销孔轴线在 x=0,z=22.5 mm；横梁孔轴线在 z=15 mm，孔位x列表也无0。两零件没有预期的共同直插销通道。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_geometry_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_geometry_results.json",
+        "observations": [
+          "横梁孔位x=[-120,-80,-30,20,70,120,140] mm；角度块轴线x=0。",
+          "沿角度块孔轴放置直径5 mm、长60 mm的虚拟检测圆柱，与角度块交集为0，与横梁实体交集约117.809725 mm³。60 mm仅用于贯穿检查，不是交付插销长度。"
+        ]
+      },
+      "requested_change": "建立共享孔轴和装配定位基准，协调横梁孔距、角度块鞍座深度及实际插销长度/头部/止退方案。在装配中加入真实插销，明确无需相机螺丝的机械锁止关系。",
+      "acceptance_criteria": [
+        "实际插销能沿完整插入路径就位，与目标通道轴线一致，无实体穿透。",
+        "装配证据包含头部、有效啮合长度和防脱机制，不以孔存在或虚拟长圆柱代替锁止证明。",
+        "与FR1-05一起复核各声明支持的角度和横梁定位；现场强度未验证前不发布承重等级。"
+      ]
+    },
+    {
+      "id": "FR1-07",
+      "severity": "P2",
+      "classification": "已确认名义包络与避让几何缺陷",
+      "location": "cad/build_cad.py:129-146、356-358；cad/detail_parameters.json 中 zed_cradle",
+      "issue": "名义相机包络与前挡边发生实体重叠；USB避让窗又从z=36.75 mm开始，位于名义相机z=4.8..31.3 mm范围之上。因此当前名义设计自身尚不能作为适配成立的证据。",
+      "reproduction": {
+        "probe": "review/formal_round_001_evidence/formal_round001_geometry_probe.py",
+        "result": "review/formal_round_001_evidence/formal_round001_geometry_results.json",
+        "observations": [
+          "重建位姿及直接导出装配均得到 cradle ∩ camera_envelope_nominal 约2165.055 mm³，来自前挡边侵入名义包络。",
+          "USB切除体的最低z=36.75 mm，高于名义相机顶面31.3 mm，未在预期相机侧面形成该避让窗。"
+        ],
+        "boundary": "确认的是名义CAD模型自相矛盾；未测量真实相机壳体轮廓，不能把名义长方体相交直接称为真实相机碰撞已实测。"
+      },
+      "requested_change": "先修正名义坐落位置、挡边及USB切除坐标，保证约定包络与托架关系一致；再以实测外形、光学窗口和插头/线缆弯曲包络决定最终开口。",
+      "acceptance_criteria": [
+        "名义包络与非接触结构无重叠，接触面/软垫关系清楚；USB避让体覆盖正确高度和插拔路径。",
+        "未确认光学下缘前，5 mm挡边只能作为未验收参数变体；不能批准当前5 mm设计进入适配验收。",
+        "将挡边设0不能替代FR1-05/06或USB坐标修复；真实视野、USB插拔和无螺丝固定待现场验证。"
+      ]
+    }
+  ],
+  "verified_scope": [
+    {
+      "item": "固定审查对象与完整软件快照",
+      "result": "在指定仓库审查，不在另一 llm 项目。初始HEAD及135项哈希已保存；末次比较CAD和原M0小型证据未变。已开始的软件修改另行记录，未混入本轮。",
+      "evidence": [
+        "review/formal_round_001_evidence/formal_round001_baseline.json",
+        "review/formal_round_001_evidence/formal_round001_end_check.json",
+        "review/supervisor_code_round_001.json"
+      ]
+    },
+    {
+      "item": "源码、测试及已有审计产物",
+      "result": "审阅 src/nexarm_transfer、tests、scripts、关键vendor接口、完整handoff、CAD生成器/参数/报告。原测试31 passed in 4.76s；另作冻结代码故障复现。审阅了FakeBus审计源码和日志，没有重跑会覆盖原产物的整套审计脚本。",
+      "evidence": [
+        "review/formal_round_001_evidence/formal_round001_pytest.log",
+        "review/formal_round_001_evidence/formal_round001_logic_results.json",
+        "review/formal_round_001_evidence/formal_round001_acceptance_results.json",
+        "outputs/m0/interface_audit.json"
+      ]
+    },
+    {
+      "item": "本地已保存6维真实策略的独立进程重放",
+      "result": "审查者新进程从本地保存物加载并用原批次/噪声重放：shape=[1,50,6]，chunk及后处理动作最大差值均0，独立有限性/1e-5阈值门槛通过。仅证明软件重放一致性。",
+      "evidence": [
+        "review/formal_round_001_evidence/formal_round001_replay_results.json"
+      ]
+    },
+    {
+      "item": "原始预训练processor实际行为",
+      "result": "在固定revision的真实本地processor中，统计键只有 so100-blue.buffer.action、so100-red.buffer.action、so100.buffer.action。以非零输入验证 observation.state、action及action后处理均原样通过。不能把这些输出直接解释为NexArm原始编码值或角度。",
+      "evidence": [
+        "review/formal_round_001_evidence/formal_round001_processor_results.json",
+        "outputs/m0/offline_smolvla_report.json"
+      ]
+    },
+    {
+      "item": "目标12维processor独立数值及保存重载",
+      "result": "现有目标12维处理器使用合成非对称统计。审查者与独立NumPy计算最大误差3.814697265625e-6，动作往返误差0；另存后在不同PID的新进程重载，状态、动作、往返结果差值均0。Claude原交付的12维检查是同进程重载，此处补充了独立进程证据。",
+      "evidence": [
+        "review/formal_round_001_evidence/formal_round001_processor_results.json"
+      ],
+      "boundary": "这不是12维目标策略训练或推理成功，也不是真实NexArm数据统计验证。"
+    },
+    {
+      "item": "网格与局部装配几何",
+      "result": "独立读取29个STL，全部 watertight、winding_consistent、positive_volume、单body，最大边280 mm；2x2台面模块两两实体交集为0。对已导出STEP作布尔检查发现FR1-05..07。",
+      "evidence": [
+        "review/formal_round_001_evidence/formal_round001_geometry_results.json",
+        "cad/out/mesh_report.json",
+        "cad/out/parts_manifest.json"
+      ],
+      "boundary": "没有据此认定无全部自交、可切片、可装配、完整实验台成立或具有承重能力。原报告的CAD/网格体积差记录已阅，本轮没有另行全量重算该指标。"
+    }
+  ],
+  "questions_for_reviewer": [
+    {
+      "question": "是否把 rebuild target processors; never use the pretrained processor branch 作为M3/M4强制要求？",
+      "answer": "目标训练/推理必须使用与目标特征、维度及训练子集统计一致的处理器，这应成为硬门槛；默认重建目标处理器是正确做法。但不应永久禁止从已验证的目标导出物加载processor。应禁止直接沿用未经验证的基础checkpoint处理器，或以为向 pretrained_path 分支传 dataset_stats 就已替换统计。",
+      "closure_condition": "检查精确feature/stat键、12维顺序和形状、训练split来源与哈希；保存后在独立进程加载并验证非零非对称输入、归一化及反归一化。so100命名不能独自证明完整源训练语料或动作单位。"
+    },
+    {
+      "question": "光学窗口下缘尚未测量时，5 mm前挡边是否可作为临时参数？",
+      "answer": "只能保留为明确未验收的参数变体，不能批准当前装配。FR1-07已证明挡边侵入名义相机包络；FR1-05/06还存在其他装配缺陷。未确认光学窗口前，可优先保留完全开放的前侧候选，再以实测决定挡边。",
+      "closure_condition": "修正包络/坐落/USB几何，补充光学及插拔keep-out，证明无干涉；之后再进行实物配合与固定验证。设挡边为0不等于其他问题已关闭。"
+    },
+    {
+      "question": "默认拒绝短校验，仅有固件证据时opt-in，是否满足SUP-02不猜测要求？",
+      "answer": "政策方向符合，但当前实现不符合“仅有固件证据”的描述：任意非空reason就能启用，且解码后丢失降级标记。按FR1-03修复后才可关闭软件政策项；实际固件是否需要该兼容模式仍未验证。",
+      "closure_condition": "无证据保持禁用；验证固件/角色/抓包凭据，保留完整性元数据，并以未知证据、错配证据及载荷损坏夹具验证拒绝行为。"
+    }
+  ],
+  "issue_disposition": [
+    {
+      "ids": [
+        "R01"
+      ],
+      "status": "离线环境与加载/重放已有支持证据；不延伸为目标任务或实机通过。"
+    },
+    {
+      "ids": [
+        "R02",
+        "SUP-01",
+        "SUP-02"
+      ],
+      "status": "保持开放：FR1-01..03及后续wrapper接入尚需复核；不能只因独立组件和原测试存在就认定安全接口完成。"
+    },
+    {
+      "ids": [
+        "R03",
+        "R04"
+      ],
+      "status": "源码/FakeBus与单次映射的离线证据已阅；实际启停、失电/重连、测量限位和逐关节方向留待现场。"
+    },
+    {
+      "ids": [
+        "R05",
+        "SUP-04"
+      ],
+      "status": "合成12维processor机械行为通过；真实数据统计、目标策略加载键/12维策略与数据流程仍开放。"
+    },
+    {
+      "ids": [
+        "SUP-03"
+      ],
+      "status": "保持开放；源processor键名和数值尺度是线索，不足以确认源动作单位、关节语义或全部训练体现。"
+    },
+    {
+      "ids": [
+        "R06",
+        "SUP-05"
+      ],
+      "status": "本轮未实施实验，保持开放；不把后续工作未开始判为本轮实验失败。"
+    },
+    {
+      "ids": [
+        "R07",
+        "SUP-06"
+      ],
+      "status": "保持开放；除现场验证外，新增FR1-05..07是已确认离线缺陷。当前仅首批零件和局部装配，不是完整承载双从臂及相机的实验台。"
+    },
+    {
+      "ids": [
+        "R08"
+      ],
+      "status": "相机采集、多路时间戳与同步均未验证。"
+    }
+  ],
+  "not_verified": [
+    {
+      "category": "现场固件与机器人",
+      "items": [
+        "实机报文命令/长度/校验类型及固件版本",
+        "CMD 56、速度0和扭矩/停止行为",
+        "双套机械臂实际角色、零位、关节限位、逐关节方向和抓手语义",
+        "实机重连、超时与失效处理"
+      ],
+      "distinction": "属于现场待验证事项；没有把这些限制当作不审查软件逻辑的理由。"
+    },
+    {
+      "category": "源目标动作与学习流程",
+      "items": [
+        "源checkpoint完整训练数据/体现来源及动作物理单位",
+        "目标12维策略构建、权重迁移/加载键、真实数据与训练split统计",
+        "A/B/C实验的数据预算、相同优化/评估设置、权重初始化来源审计及随机种子",
+        "训练、任务成功、跨体现迁移收益"
+      ],
+      "distinction": "6维策略推理和12维processor通过都不能替代这些结论。"
+    },
+    {
+      "category": "CAD、打印和承重",
+      "items": [
+        "真实ZED壳体/光学窗口/USB插头及线缆弯曲包络",
+        "腕部相机和两从臂底座实测接口",
+        "完整实验台、立柱/横梁/斜撑/桌面固定的完整装配与所有锁止件",
+        "H2D实际切片、方向、支撑、公差样件和材料配合",
+        "打印件静载/动载、侧向稳定性、疲劳/蠕变与安全余量"
+      ],
+      "distinction": "未切片、未打印、未连接硬件，未给出承重等级；29个网格合格不代表这些项目完成。"
+    }
+  ],
+  "reproduction": {
+    "working_directory": "C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work",
+    "frozen_source": "C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_snapshot",
+    "environment": "使用项目既有 .venv / .venv-cad；模型与tokenizer均为本地缓存，HF_HUB_OFFLINE=1、TRANSFORMERS_OFFLINE=1、HF_HUB_DISABLE_TELEMETRY=1。未安装或下载依赖。",
+    "commands": [
+      {
+        "purpose": "纯软件边界",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_logic_probe.py'"
+      },
+      {
+        "purpose": "审核器假绿故障注入",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_acceptance_probe.py'"
+      },
+      {
+        "purpose": "STEP布尔/29个STL检查",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv-cad/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_geometry_probe.py'"
+      },
+      {
+        "purpose": "processor数值与第一次保存",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_processor_probe.py'"
+      },
+      {
+        "purpose": "processor独立进程重载",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_processor_probe.py' --reload"
+      },
+      {
+        "purpose": "6维真实策略独立重放",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/formal_round001_replay_probe.py'"
+      }
+    ],
+    "evidence_index": "review/formal_round_001_evidence/index.json",
+    "rerun_boundary": "探针副本与输出已归档在证据目录；上述命令运行监督工作目录原脚本及冻结模块。几何/模型探针依赖原CAD导出物和本地模型，若这些发生修改，必须先按哈希清单取回对应基线或另立新轮，不能把新输出冒充首轮复现。"
+  },
+  "next_review_gate": {
+    "software_fix_may_start": true,
+    "software_note": "先行单已允许修复，末次快照已观察到进行中的改动；本报告不评价这些未重新交付的修改。",
+    "cad_note": "本次CAD几何审查已结束，可按FR1-05..07整改并提交新版本。这里只完成有限审查，没有实施或安排打印/实机操作。",
+    "requested_handoff": "新commit及新handoff逐项回应FR1-01..07，附真实测试日志、失败注入结果和更新CAD装配/插销几何证据；明确仍待现场验证的项目。",
+    "completion_boundary": "本轮审查到此结束；未启动后台轮询，不修改Claude实现或其handoff，也不把本轮结论自动套用到后续修复。"
+  }
+}
+

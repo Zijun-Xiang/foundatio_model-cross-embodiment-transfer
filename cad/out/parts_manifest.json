@@ -1,417 +1,1192 @@
 {
   "coupon_dovetail_male": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.0,
-    "note": "one male, mate with each female coupon",
-    "stl": "cad\\out\\stl\\coupon_dovetail_male.stl",
-    "step": "cad\\out\\step\\coupon_dovetail_male.step",
+    "stl": "cad/out/stl/coupon_dovetail_male.stl",
+    "step": "cad/out/step/coupon_dovetail_male.step",
     "bbox_mm": [
       40.0,
       30.0,
       10.0
+    ],
+    "bbox_min": [
+      -20.0,
+      -15.0,
+      -6.0
     ],
     "cad_volume_mm3": 8880.0,
     "exported": true
   },
   "coupon_dovetail_female_c0.2": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.2,
-    "stl": "cad\\out\\stl\\coupon_dovetail_female_c0.2.stl",
-    "step": "cad\\out\\step\\coupon_dovetail_female_c0.2.step",
+    "stl": "cad/out/stl/coupon_dovetail_female_c0.2.stl",
+    "step": "cad/out/step/coupon_dovetail_female_c0.2.step",
     "bbox_mm": [
       40.0,
       36.0,
       14.0
+    ],
+    "bbox_min": [
+      -20.0,
+      -18.0,
+      -0.0
     ],
     "cad_volume_mm3": 15828.8,
     "exported": true
   },
   "coupon_dovetail_female_c0.3": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.3,
-    "stl": "cad\\out\\stl\\coupon_dovetail_female_c0.3.stl",
-    "step": "cad\\out\\step\\coupon_dovetail_female_c0.3.step",
+    "stl": "cad/out/stl/coupon_dovetail_female_c0.3.stl",
+    "step": "cad/out/step/coupon_dovetail_female_c0.3.step",
     "bbox_mm": [
       40.0,
       36.0,
       14.0
+    ],
+    "bbox_min": [
+      -20.0,
+      -18.0,
+      -0.0
     ],
     "cad_volume_mm3": 15700.8,
     "exported": true
   },
   "coupon_dovetail_female_c0.4": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.4,
-    "stl": "cad\\out\\stl\\coupon_dovetail_female_c0.4.stl",
-    "step": "cad\\out\\step\\coupon_dovetail_female_c0.4.step",
+    "stl": "cad/out/stl/coupon_dovetail_female_c0.4.stl",
+    "step": "cad/out/step/coupon_dovetail_female_c0.4.step",
     "bbox_mm": [
       40.0,
       36.0,
       14.0
+    ],
+    "bbox_min": [
+      -20.0,
+      -18.0,
+      -0.0
     ],
     "cad_volume_mm3": 15571.2,
     "exported": true
   },
   "coupon_dovetail_female_c0.5": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.5,
-    "stl": "cad\\out\\stl\\coupon_dovetail_female_c0.5.stl",
-    "step": "cad\\out\\step\\coupon_dovetail_female_c0.5.step",
+    "stl": "cad/out/stl/coupon_dovetail_female_c0.5.stl",
+    "step": "cad/out/step/coupon_dovetail_female_c0.5.step",
     "bbox_mm": [
       40.0,
       36.0,
       14.0
+    ],
+    "bbox_min": [
+      -20.0,
+      -18.0,
+      -0.0
     ],
     "cad_volume_mm3": 15440.0,
     "exported": true
   },
   "coupon_pin": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.0,
-    "note": "print several; also used as the real retaining pin",
-    "stl": "cad\\out\\stl\\coupon_pin.stl",
-    "step": "cad\\out\\step\\coupon_pin.step",
+    "stl": "cad/out/stl/coupon_pin.stl",
+    "step": "cad/out/step/coupon_pin.step",
     "bbox_mm": [
       8.0,
       8.0,
       20.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
     ],
     "cad_volume_mm3": 454.0,
     "exported": true
   },
   "coupon_pin_hole_c0.2": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.2,
-    "stl": "cad\\out\\stl\\coupon_pin_hole_c0.2.stl",
-    "step": "cad\\out\\step\\coupon_pin_hole_c0.2.step",
+    "stl": "cad/out/stl/coupon_pin_hole_c0.2.stl",
+    "step": "cad/out/step/coupon_pin_hole_c0.2.step",
     "bbox_mm": [
       20.0,
       20.0,
       6.0
+    ],
+    "bbox_min": [
+      -10.0,
+      -10.0,
+      -0.0
     ],
     "cad_volume_mm3": 2246.6,
     "exported": true
   },
   "coupon_pin_hole_c0.3": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.3,
-    "stl": "cad\\out\\stl\\coupon_pin_hole_c0.3.stl",
-    "step": "cad\\out\\step\\coupon_pin_hole_c0.3.step",
+    "stl": "cad/out/stl/coupon_pin_hole_c0.3.stl",
+    "step": "cad/out/step/coupon_pin_hole_c0.3.step",
     "bbox_mm": [
       20.0,
       20.0,
       6.0
+    ],
+    "bbox_min": [
+      -10.0,
+      -10.0,
+      -0.0
     ],
     "cad_volume_mm3": 2228.2,
     "exported": true
   },
   "coupon_pin_hole_c0.4": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.4,
-    "stl": "cad\\out\\stl\\coupon_pin_hole_c0.4.stl",
-    "step": "cad\\out\\step\\coupon_pin_hole_c0.4.step",
+    "stl": "cad/out/stl/coupon_pin_hole_c0.4.stl",
+    "step": "cad/out/step/coupon_pin_hole_c0.4.step",
     "bbox_mm": [
       20.0,
       20.0,
       6.0
+    ],
+    "bbox_min": [
+      -10.0,
+      -10.0,
+      -0.0
     ],
     "cad_volume_mm3": 2209.5,
     "exported": true
   },
   "coupon_pin_hole_c0.5": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.5,
-    "stl": "cad\\out\\stl\\coupon_pin_hole_c0.5.stl",
-    "step": "cad\\out\\step\\coupon_pin_hole_c0.5.step",
+    "stl": "cad/out/stl/coupon_pin_hole_c0.5.stl",
+    "step": "cad/out/step/coupon_pin_hole_c0.5.step",
     "bbox_mm": [
       20.0,
       20.0,
       6.0
+    ],
+    "bbox_min": [
+      -10.0,
+      -10.0,
+      -0.0
     ],
     "cad_volume_mm3": 2198.4,
     "exported": true
   },
   "coupon_square_socket": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.0,
-    "note": "inner = crossbar cavity",
-    "stl": "cad\\out\\stl\\coupon_square_socket.stl",
-    "step": "cad\\out\\step\\coupon_square_socket.step",
+    "stl": "cad/out/stl/coupon_square_socket.stl",
+    "step": "cad/out/step/coupon_square_socket.step",
     "bbox_mm": [
       34.0,
       34.0,
       22.0
+    ],
+    "bbox_min": [
+      -17.0,
+      -17.0,
+      -0.0
     ],
     "cad_volume_mm3": 13912.0,
     "exported": true
   },
   "coupon_square_plug_c0.2": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.2,
-    "stl": "cad\\out\\stl\\coupon_square_plug_c0.2.stl",
-    "step": "cad\\out\\step\\coupon_square_plug_c0.2.step",
+    "stl": "cad/out/stl/coupon_square_plug_c0.2.stl",
+    "step": "cad/out/step/coupon_square_plug_c0.2.step",
     "bbox_mm": [
       34.0,
       34.0,
       23.0
+    ],
+    "bbox_min": [
+      -17.0,
+      -17.0,
+      -0.0
     ],
     "cad_volume_mm3": 14591.2,
     "exported": true
   },
   "coupon_square_plug_c0.3": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.3,
-    "stl": "cad\\out\\stl\\coupon_square_plug_c0.3.stl",
-    "step": "cad\\out\\step\\coupon_square_plug_c0.3.step",
+    "stl": "cad/out/stl/coupon_square_plug_c0.3.stl",
+    "step": "cad/out/step/coupon_square_plug_c0.3.step",
     "bbox_mm": [
       34.0,
       34.0,
       23.0
+    ],
+    "bbox_min": [
+      -17.0,
+      -17.0,
+      -0.0
     ],
     "cad_volume_mm3": 14395.2,
     "exported": true
   },
   "coupon_square_plug_c0.4": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.4,
-    "stl": "cad\\out\\stl\\coupon_square_plug_c0.4.stl",
-    "step": "cad\\out\\step\\coupon_square_plug_c0.4.step",
+    "stl": "cad/out/stl/coupon_square_plug_c0.4.stl",
+    "step": "cad/out/step/coupon_square_plug_c0.4.step",
     "bbox_mm": [
       34.0,
       34.0,
       23.0
+    ],
+    "bbox_min": [
+      -17.0,
+      -17.0,
+      -0.0
     ],
     "cad_volume_mm3": 14200.8,
     "exported": true
   },
   "coupon_square_plug_c0.5": {
     "group": "coupon",
+    "color": "coupon",
     "clearance": 0.5,
-    "stl": "cad\\out\\stl\\coupon_square_plug_c0.5.stl",
-    "step": "cad\\out\\step\\coupon_square_plug_c0.5.step",
+    "stl": "cad/out/stl/coupon_square_plug_c0.5.stl",
+    "step": "cad/out/step/coupon_square_plug_c0.5.step",
     "bbox_mm": [
       34.0,
       34.0,
       23.0
     ],
+    "bbox_min": [
+      -17.0,
+      -17.0,
+      -0.0
+    ],
     "cad_volume_mm3": 14008.0,
+    "exported": true
+  },
+  "coupon_peg_hole": {
+    "group": "coupon",
+    "color": "coupon",
+    "clearance": 0.3,
+    "note": "retaining peg fit coupon at default clearance",
+    "stl": "cad/out/stl/coupon_peg_hole.stl",
+    "step": "cad/out/step/coupon_peg_hole.step",
+    "bbox_mm": [
+      16.0,
+      16.0,
+      6.0
+    ],
+    "bbox_min": [
+      -8.0,
+      -8.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1450.9,
     "exported": true
   },
   "zed_cradle": {
     "group": "zed",
+    "color": "cradle",
     "note": "cavity from NOMINAL envelope + default clearance; pending_measurement",
-    "envelope": [
-      124.5,
-      30.5,
-      26.5
-    ],
-    "stl": "cad\\out\\stl\\zed_cradle.stl",
-    "step": "cad\\out\\step\\zed_cradle.step",
+    "stl": "cad/out/stl/zed_cradle.stl",
+    "step": "cad/out/step/zed_cradle.step",
     "bbox_mm": [
       155.1,
-      34.1,
-      46.4
+      39.3,
+      47.1
     ],
-    "cad_volume_mm3": 58502.1,
+    "bbox_min": [
+      -77.55,
+      -19.65,
+      -6.0
+    ],
+    "cad_volume_mm3": 60086.4,
     "exported": true
   },
   "zed_retention_bar": {
     "group": "zed",
-    "note": "slides through side-wall slots; pinned at both ears",
-    "stl": "cad\\out\\stl\\zed_retention_bar.stl",
-    "step": "cad\\out\\step\\zed_retention_bar.step",
+    "color": "bar",
+    "note": "slides along X through the wall slots; pinned at both ears",
+    "stl": "cad/out/stl/zed_retention_bar.stl",
+    "step": "cad/out/step/zed_retention_bar.step",
     "bbox_mm": [
       155.1,
       10.0,
       4.0
     ],
+    "bbox_min": [
+      -77.55,
+      -5.0,
+      -0.0
+    ],
     "cad_volume_mm3": 6007.0,
     "exported": true
   },
-  "retaining_pin": {
+  "pin_bar_18": {
     "group": "zed",
-    "stl": "cad\\out\\stl\\retaining_pin.stl",
-    "step": "cad\\out\\step\\retaining_pin.step",
+    "color": "pin",
+    "note": "ear pin: 4 mm in the bar + 14 mm in the ear",
+    "stl": "cad/out/stl/pin_bar_18.stl",
+    "step": "cad/out/step/pin_bar_18.step",
     "bbox_mm": [
       8.0,
       8.0,
       20.0
     ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
     "cad_volume_mm3": 454.0,
+    "exported": true
+  },
+  "pin_lock_14": {
+    "group": "zed",
+    "color": "pin",
+    "note": "dovetail lock pin: 2 mm floor + 6 mm rail + 6 mm blind in the block; head recessed under the floor pad",
+    "stl": "cad/out/stl/pin_lock_14.stl",
+    "step": "cad/out/step/pin_lock_14.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      16.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 375.4,
+    "exported": true
+  },
+  "soft_pad_floor": {
+    "group": "zed",
+    "color": "pad",
+    "material": "TPU candidate",
+    "stl": "cad/out/stl/soft_pad_floor.stl",
+    "step": "cad/out/step/soft_pad_floor.step",
+    "bbox_mm": [
+      124.5,
+      31.8,
+      1.5
+    ],
+    "bbox_min": [
+      -62.25,
+      -15.9,
+      -0.0
+    ],
+    "cad_volume_mm3": 5938.6,
+    "exported": true
+  },
+  "soft_pad_rear": {
+    "group": "zed",
+    "color": "pad",
+    "material": "TPU candidate",
+    "stl": "cad/out/stl/soft_pad_rear.stl",
+    "step": "cad/out/step/soft_pad_rear.step",
+    "bbox_mm": [
+      124.5,
+      1.5,
+      26.5
+    ],
+    "bbox_min": [
+      -62.25,
+      -0.75,
+      -0.0
+    ],
+    "cad_volume_mm3": 4948.9,
+    "exported": true
+  },
+  "soft_pad_top": {
+    "group": "zed",
+    "color": "pad",
+    "material": "TPU candidate",
+    "stl": "cad/out/stl/soft_pad_top.stl",
+    "step": "cad/out/step/soft_pad_top.step",
+    "bbox_mm": [
+      124.5,
+      10.0,
+      1.5
+    ],
+    "bbox_min": [
+      -62.25,
+      -5.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1867.5,
+    "exported": true
+  },
+  "camera_envelope_nominal": {
+    "group": "reference",
+    "color": "camera",
+    "printed": false,
+    "note": "Stereolabs nominal 124.5 x 30.5 x 26.5; pending_measurement",
+    "stl": "cad/out/stl/camera_envelope_nominal.stl",
+    "step": "cad/out/step/camera_envelope_nominal.step",
+    "bbox_mm": [
+      124.5,
+      30.5,
+      26.5
+    ],
+    "bbox_min": [
+      -62.25,
+      -15.25,
+      -0.0
+    ],
+    "cad_volume_mm3": 100627.1,
+    "exported": true
+  },
+  "usb_plug_envelope": {
+    "group": "reference",
+    "color": "usb",
+    "printed": false,
+    "note": "assumed USB-C plug + straight cable stub; position pending_measurement",
+    "stl": "cad/out/stl/usb_plug_envelope.stl",
+    "step": "cad/out/step/usb_plug_envelope.step",
+    "bbox_mm": [
+      70.0,
+      12.0,
+      7.0
+    ],
+    "bbox_min": [
+      -15.0,
+      -6.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 3160.0,
     "exported": true
   },
   "angle_block_20deg": {
     "group": "gantry",
+    "color": "block",
     "pitch_deg": 20,
-    "zc": 36.39925585665506,
+    "face_centre": [
+      0,
+      -7.683,
+      51.313
+    ],
     "size": [
       60,
       50,
-      46.49851171331012
+      58.89
     ],
-    "stl": "cad\\out\\stl\\angle_block_20deg.stl",
-    "step": "cad\\out\\step\\angle_block_20deg.step",
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_20deg.stl",
+    "step": "cad/out/step/angle_block_20deg.step",
     "bbox_mm": [
       60.0,
       50.0,
-      45.5
+      58.89
     ],
-    "cad_volume_mm3": 74288.2,
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 97878.8,
     "exported": true
   },
   "angle_block_30deg": {
     "group": "gantry",
+    "color": "block",
     "pitch_deg": 30,
-    "zc": 41.73375672974065,
+    "face_centre": [
+      0,
+      -8.884,
+      52.834
+    ],
     "size": [
       60,
       50,
-      57.16751345948129
+      62.98
     ],
-    "stl": "cad\\out\\stl\\angle_block_30deg.stl",
-    "step": "cad\\out\\step\\angle_block_30deg.step",
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_30deg.stl",
+    "step": "cad/out/step/angle_block_30deg.step",
     "bbox_mm": [
       60.0,
       50.0,
-      56.17
+      62.98
     ],
-    "cad_volume_mm3": 90291.7,
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 106376.6,
     "exported": true
   },
   "angle_block_40deg": {
     "group": "gantry",
+    "color": "block",
     "pitch_deg": 40,
-    "zc": 48.277490779432,
+    "face_centre": [
+      0,
+      -10.513,
+      53.732
+    ],
     "size": [
       60,
       50,
-      70.254981558864
+      66.21
     ],
-    "stl": "cad\\out\\stl\\angle_block_40deg.stl",
-    "step": "cad\\out\\step\\angle_block_40deg.step",
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_40deg.stl",
+    "step": "cad/out/step/angle_block_40deg.step",
     "bbox_mm": [
       60.0,
       50.0,
-      69.25
+      66.21
     ],
-    "cad_volume_mm3": 109922.9,
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 114024.5,
     "exported": true
   },
   "angle_block_50deg": {
     "group": "gantry",
+    "color": "block",
     "pitch_deg": 50,
-    "zc": 57.09383981485525,
+    "face_centre": [
+      0,
+      -12.523,
+      53.978
+    ],
     "size": [
       60,
       50,
-      87.8876796297105
+      68.46
     ],
-    "stl": "cad\\out\\stl\\angle_block_50deg.stl",
-    "step": "cad\\out\\step\\angle_block_50deg.step",
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_50deg.stl",
+    "step": "cad/out/step/angle_block_50deg.step",
     "bbox_mm": [
       60.0,
       50.0,
-      86.89
+      68.46
     ],
-    "cad_volume_mm3": 136372.0,
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 120791.3,
     "exported": true
   },
-  "crossbar_segment": {
+  "angle_block_65deg": {
     "group": "gantry",
+    "color": "block",
+    "pitch_deg": 65,
+    "face_centre": [
+      0,
+      -16.111,
+      53.116
+    ],
+    "size": [
+      60,
+      50,
+      69.89
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_65deg.stl",
+    "step": "cad/out/step/angle_block_65deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      69.89
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 128794.1,
+    "exported": true
+  },
+  "angle_block_70deg": {
+    "group": "gantry",
+    "color": "block",
+    "pitch_deg": 70,
+    "face_centre": [
+      0,
+      -15.137,
+      52.508
+    ],
+    "size": [
+      60,
+      50,
+      69.82
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_70deg.stl",
+    "step": "cad/out/step/angle_block_70deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      69.82
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 125025.9,
+    "exported": true
+  },
+  "angle_block_75deg": {
+    "group": "gantry",
+    "color": "block",
+    "pitch_deg": 75,
+    "face_centre": [
+      0,
+      -13.406,
+      51.746
+    ],
+    "size": [
+      60,
+      50,
+      69.49
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/out/stl/angle_block_75deg.stl",
+    "step": "cad/out/step/angle_block_75deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      69.49
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 115679.9,
+    "exported": true
+  },
+  "crossbar_segment_200": {
+    "group": "gantry",
+    "color": "crossbar",
+    "length": 200,
+    "outer": 30,
+    "wall": 3,
+    "inner": 24,
+    "plug": 20,
+    "hole_x_local": [
+      -90.0,
+      -40.0,
+      10.0,
+      60.0,
+      90.0,
+      110.0
+    ],
+    "note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y",
+    "stl": "cad/out/stl/crossbar_segment_200.stl",
+    "step": "cad/out/step/crossbar_segment_200.step",
+    "bbox_mm": [
+      220.0,
+      30.0,
+      30.0
+    ],
+    "bbox_min": [
+      -100.0,
+      -15.0,
+      -15.0
+    ],
+    "cad_volume_mm3": 77316.0,
+    "exported": true
+  },
+  "crossbar_segment_260": {
+    "group": "gantry",
+    "color": "crossbar",
     "length": 260,
     "outer": 30,
     "wall": 3,
+    "inner": 24,
     "plug": 20,
-    "stl": "cad\\out\\stl\\crossbar_segment.stl",
-    "step": "cad\\out\\step\\crossbar_segment.step",
+    "hole_x_local": [
+      -120.0,
+      -70.0,
+      -20.0,
+      30.0,
+      80.0,
+      120.0,
+      140.0
+    ],
+    "note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y",
+    "stl": "cad/out/stl/crossbar_segment_260.stl",
+    "step": "cad/out/step/crossbar_segment_260.step",
     "bbox_mm": [
       280.0,
       30.0,
       30.0
+    ],
+    "bbox_min": [
+      -130.0,
+      -15.0,
+      -15.0
     ],
     "cad_volume_mm3": 96608.2,
     "exported": true
   },
   "post_segment": {
     "group": "gantry",
+    "color": "post",
     "length": 250,
     "outer": 40,
     "wall": 3.5,
+    "inner": 33.0,
     "plug": 25,
-    "stl": "cad\\out\\stl\\post_segment.stl",
-    "step": "cad\\out\\step\\post_segment.step",
+    "hole_x_local": [
+      -115.0,
+      -65.0,
+      -15.0,
+      35.0,
+      85.0,
+      115.0,
+      135.0
+    ],
+    "note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y",
+    "stl": "cad/out/stl/post_segment.stl",
+    "step": "cad/out/step/post_segment.step",
     "bbox_mm": [
       275.0,
       40.0,
       40.0
     ],
+    "bbox_min": [
+      -125.0,
+      -20.0,
+      -20.0
+    ],
     "cad_volume_mm3": 157606.5,
+    "exported": true
+  },
+  "corner_connector": {
+    "group": "gantry",
+    "color": "connector",
+    "size": [
+      60,
+      60,
+      70
+    ],
+    "crossbar_axis_z": 50,
+    "note": "post plug pocket from below (pin 10 mm above the bottom); crossbar plug / double plug pockets on both X faces (pins 10 mm in from the faces)",
+    "stl": "cad/out/stl/corner_connector.stl",
+    "step": "cad/out/step/corner_connector.step",
+    "bbox_mm": [
+      60.0,
+      60.0,
+      70.0
+    ],
+    "bbox_min": [
+      -30.0,
+      -30.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 196848.2,
+    "exported": true
+  },
+  "double_plug": {
+    "group": "gantry",
+    "color": "plug",
+    "note": "joins the left connector pocket and the first crossbar socket end",
+    "stl": "cad/out/stl/double_plug.stl",
+    "step": "cad/out/step/double_plug.step",
+    "bbox_mm": [
+      40.0,
+      23.4,
+      23.4
+    ],
+    "bbox_min": [
+      -20.0,
+      -11.7,
+      -11.7
+    ],
+    "cad_volume_mm3": 20749.7,
     "exported": true
   },
   "foot": {
     "group": "gantry",
+    "color": "foot",
+    "pin_z": 28,
+    "socket_depth": 22,
+    "top": 40,
     "note": "desk fixing method pending user decision (clamp vs. non-slip pad); holes are optional",
-    "stl": "cad\\out\\stl\\foot.stl",
-    "step": "cad\\out\\step\\foot.step",
+    "stl": "cad/out/stl/foot.stl",
+    "step": "cad/out/step/foot.step",
     "bbox_mm": [
       120.0,
       120.0,
       40.0
     ],
+    "bbox_min": [
+      -60.0,
+      -60.0,
+      -0.0
+    ],
     "cad_volume_mm3": 216261.2,
     "exported": true
   },
-  "brace": {
+  "brace_spacer": {
     "group": "gantry",
-    "note": "diagonal; pinned to post and foot/crossbar ears (ears pending)",
-    "stl": "cad\\out\\stl\\brace.stl",
-    "step": "cad\\out\\step\\brace.step",
+    "color": "brace",
+    "note": "takes up the 5 mm face offset between the 40 post and the 30 crossbar",
+    "stl": "cad/out/stl/brace_spacer.stl",
+    "step": "cad/out/step/brace_spacer.step",
     "bbox_mm": [
-      200.0,
       20.0,
-      10.0
+      20.0,
+      5.0
     ],
-    "cad_volume_mm3": 39558.8,
+    "bbox_min": [
+      -10.0,
+      -10.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1876.8,
+    "exported": true
+  },
+  "pin_long_60": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "angle block / cable clip through the crossbar (50 wrap + 10 protrusion); peg-retained",
+    "stl": "cad/out/stl/pin_long_60.stl",
+    "step": "cad/out/step/pin_long_60.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      62.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1231.3,
+    "exported": true
+  },
+  "pin_tube_52": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "through 40 post joints (40 + 12 protrusion); peg-retained",
+    "stl": "cad/out/stl/pin_tube_52.stl",
+    "step": "cad/out/step/pin_tube_52.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      54.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1074.2,
+    "exported": true
+  },
+  "pin_foot_62": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "through the 54 foot boss + post; peg-retained",
+    "stl": "cad/out/stl/pin_foot_62.stl",
+    "step": "cad/out/step/pin_foot_62.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      64.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1270.6,
+    "exported": true
+  },
+  "pin_conn_68": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "through the 60 connector; peg-retained",
+    "stl": "cad/out/stl/pin_conn_68.stl",
+    "step": "cad/out/step/pin_conn_68.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      70.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1388.4,
+    "exported": true
+  },
+  "pin_tube_42": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "through 30 crossbar joints; peg-retained",
+    "stl": "cad/out/stl/pin_tube_42.stl",
+    "step": "cad/out/step/pin_tube_42.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      44.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 877.9,
+    "exported": true
+  },
+  "pin_brace_70": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "brace (10) [+ spacer 5] + tube; peg-retained",
+    "stl": "cad/out/stl/pin_brace_70.stl",
+    "step": "cad/out/step/pin_brace_70.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      72.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1427.6,
+    "exported": true
+  },
+  "pin_tile_28": {
+    "group": "platform",
+    "color": "pin",
+    "note": "vertical tile lock pin; head recessed flush across the seam counterbores",
+    "stl": "cad/out/stl/pin_tile_28.stl",
+    "step": "cad/out/step/pin_tile_28.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      30.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 650.3,
+    "exported": true
+  },
+  "retaining_peg": {
+    "group": "gantry",
+    "color": "pin",
+    "note": "cross peg through the pin tip (along X in the bench); fit depends on coupon_peg_hole",
+    "stl": "cad/out/stl/retaining_peg.stl",
+    "step": "cad/out/step/retaining_peg.step",
+    "bbox_mm": [
+      6.0,
+      6.0,
+      13.5
+    ],
+    "bbox_min": [
+      -3.0,
+      -3.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 127.2,
     "exported": true
   },
   "platform_tile": {
     "group": "platform",
+    "color": "tile",
     "size": 150,
-    "note": "ribbed underside; every tile rests on the desk",
-    "stl": "cad\\out\\stl\\platform_tile.stl",
-    "step": "cad\\out\\step\\platform_tile.step",
+    "note": "ribbed underside; rests on the desk",
+    "stl": "cad/out/stl/platform_tile.stl",
+    "step": "cad/out/step/platform_tile.step",
     "bbox_mm": [
       156.0,
       156.0,
       30.0
     ],
-    "cad_volume_mm3": 172787.9,
+    "bbox_min": [
+      -75.0,
+      -75.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 172520.2,
     "exported": true
   },
-  "base_adapter_placeholder": {
+  "platform_tile_cutout_R": {
     "group": "platform",
-    "note": "pending_measurement: robot base bolt pattern unknown, NO holes generated; part is a placeholder tile",
-    "stl": "cad\\out\\stl\\base_adapter_placeholder.stl",
-    "step": "cad\\out\\step\\base_adapter_placeholder.step",
+    "color": "cutout",
+    "note": "tile LEFT of a base seam: open on its +X side and front edge for the clamp baseplate; pending_measurement: footprint from the official baseplate STEP (168 x 120 x 5); long side assumed along X; clamp hardware not modelled",
+    "stl": "cad/out/stl/platform_tile_cutout_R.stl",
+    "step": "cad/out/step/platform_tile_cutout_R.step",
+    "bbox_mm": [
+      150.0,
+      156.0,
+      30.0
+    ],
+    "bbox_min": [
+      -75.0,
+      -75.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 82943.8,
+    "exported": true
+  },
+  "platform_tile_cutout_L": {
+    "group": "platform",
+    "color": "cutout",
+    "note": "tile RIGHT of a base seam: open on its -X side and front edge for the clamp baseplate; pending_measurement: footprint from the official baseplate STEP (168 x 120 x 5); long side assumed along X; clamp hardware not modelled",
+    "stl": "cad/out/stl/platform_tile_cutout_L.stl",
+    "step": "cad/out/step/platform_tile_cutout_L.step",
     "bbox_mm": [
       156.0,
       156.0,
       30.0
     ],
-    "cad_volume_mm3": 249962.5,
+    "bbox_min": [
+      -75.0,
+      -75.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 90520.8,
     "exported": true
   },
   "cable_clip": {
     "group": "gantry",
-    "note": "strain relief on crossbar; pinned to crossbar hole pattern",
-    "stl": "cad\\out\\stl\\cable_clip.stl",
-    "step": "cad\\out\\step\\cable_clip.step",
+    "color": "clip",
+    "outer_y": 36.6,
+    "note": "full-wrap saddle on the crossbar, pinned at crossbar centre height",
+    "stl": "cad/out/stl/cable_clip.stl",
+    "step": "cad/out/step/cable_clip.step",
     "bbox_mm": [
       20.0,
       36.6,
-      29.99
+      45.29
     ],
-    "cad_volume_mm3": 5726.2,
+    "bbox_min": [
+      -10.0,
+      -18.3,
+      -0.0
+    ],
+    "cad_volume_mm3": 7562.2,
+    "exported": true
+  },
+  "nexarm_baseplate_official": {
+    "group": "reference",
+    "color": "baseplate",
+    "printed": false,
+    "note": "imported from the official STEP; centred; hole pattern not verified against the delivered arms",
+    "stl": "cad/out/stl/nexarm_baseplate_official.stl",
+    "step": "cad/out/step/nexarm_baseplate_official.step",
+    "bbox_mm": [
+      168.0,
+      120.0,
+      5.0
+    ],
+    "bbox_min": [
+      -84.0,
+      -60.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 99961.6,
+    "exported": true
+  },
+  "nexarm_base_link_envelope": {
+    "group": "reference",
+    "color": "robot",
+    "printed": false,
+    "note": "nexarm_description/meshes/base_link.STL bbox 0.11 x 0.11 x 0.07 m; cylinder envelope only, not the arm",
+    "stl": "cad/out/stl/nexarm_base_link_envelope.stl",
+    "step": "cad/out/step/nexarm_base_link_envelope.step",
+    "bbox_mm": [
+      112.03,
+      112.0,
+      70.03
+    ],
+    "bbox_min": [
+      -56.02,
+      -56.0,
+      -0.02
+    ],
+    "cad_volume_mm3": 689642.4,
+    "exported": true
+  },
+  "brace_L": {
+    "group": "gantry",
+    "color": "brace",
+    "hole_pitch": 197.9898987322333,
+    "length": 221.9898987322333,
+    "note": "flat bar; local: along X, thickness along Z (z in [0,t]); in the bench it lies in the XZ plane on the -Y faces",
+    "stl": "cad/out/stl/brace_L.stl",
+    "step": "cad/out/step/brace_L.step",
+    "bbox_mm": [
+      221.99,
+      20.0,
+      10.0
+    ],
+    "bbox_min": [
+      -110.99,
+      -10.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 43905.4,
+    "exported": true
+  },
+  "brace_R": {
+    "group": "gantry",
+    "color": "brace",
+    "hole_pitch": 220.22715545545242,
+    "length": 244.22715545545242,
+    "note": "flat bar; local: along X, thickness along Z (z in [0,t]); in the bench it lies in the XZ plane on the -Y faces",
+    "stl": "cad/out/stl/brace_R.stl",
+    "step": "cad/out/step/brace_R.step",
+    "bbox_mm": [
+      244.23,
+      20.0,
+      10.0
+    ],
+    "bbox_min": [
+      -122.11,
+      -10.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 48352.8,
     "exported": true
   }
 }

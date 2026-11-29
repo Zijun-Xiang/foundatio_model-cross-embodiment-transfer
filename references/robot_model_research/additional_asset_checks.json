@@ -1,0 +1,46 @@
+{
+  "baseplate": {
+    "path": "official_imitation_learning/cad_reference/NexArm Baseplate.stp",
+    "bytes": 95354,
+    "sha256": "8a6cf3ec3c831d7c093d0157d2736af11dc6d8d9142d69358bb5f141898fbc07",
+    "bbox_mm": {
+      "x": [
+        270.89651435501895,
+        438.89651455501905
+      ],
+      "y": [
+        4.00602515610278,
+        124.00602535610305
+      ],
+      "z": [
+        -9.003304977381893,
+        -4.00330477738188
+      ]
+    },
+    "extents_mm": [
+      168.0000002000001,
+      120.00000020000027,
+      5.000000200000013
+    ],
+    "solid_count": 1,
+    "volume_mm3": 99961.63721215774,
+    "valid": true
+  },
+  "glb_reload": {
+    "geometry_count": 11,
+    "bounds_m": [
+      [
+        -0.05566004663705826,
+        -0.055674612522125244,
+        -7.43338099407076e-11
+      ],
+      [
+        0.1929355237245941,
+        0.055674631148576736,
+        0.347428581451416
+      ]
+    ],
+    "bytes": 37739184
+  },
+  "limitations": "Baseplate dimensions are from this official STEP, not measured delivered hardware; hole pattern and mechanical fit not validated. GLB is static q=0."
+}

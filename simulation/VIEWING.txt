@@ -1,0 +1,32 @@
+双从臂实验台 — MuJoCo 离线布局
+
+打开：在项目 PowerShell 中运行 .\simulation\open_scene.ps1
+键盘：1 整体自由视角；2 ZED 左目；3 左腕相机；4 右腕相机；0 恢复初始姿态。
+自由视角下可拖动旋转、滚轮缩放。Joint 面板可检查五个手臂关节的几何姿态。
+当前交互视图只更新运动学；preview.py 的离线检验另执行500步物理推进。
+
+已按用户照片改为两台从臂放在操作者侧前缘，朝桌内的共同工作区伸展。没有主臂。
+600 mm底座间距、900×600 mm打印平台、相机位置和镜头FOV均为暂定设计值。
+夹桌结构是布局示意。实物尺寸不由透视照片反推。
+
+机械臂使用Hiwonder官方模仿学习版URDF/STL。
+官方原模型夹爪行程、速度参数为0，且URDF与Xacro的mimic描述不一致。
+所以本版保留五个手臂转动轴；夹爪及驱动齿轮固定，不能用来验证抓取或训练夹爪策略。
+相机光学外参/FOV未标定。ZED两目仅渲染RGB，没有模拟真实深度误差。
+机器人网格目前仅用于显示，没有精确碰撞分解；台面和物块可进行基础接触计算。
+惯性沿用官方来源、伺服参数为软件假设；运行稳定不证明真实动力学或承重安全。
+
+已导入完整 CAD 装配的160个网格实例，包括台面开口、门架、斜撑、插销、ZED托架和软垫；另两个底座圆柱占位由官方机械臂网格替换。
+底座沿桌子前缘，放在原厂底板上；打印台面围绕底座开口，不承担机械臂主要载荷。
+ZED位置由本次CAD装配读取；光轴约向下70度。镜头坐标及视场仍为未标定假设。
+CAD 快照在 simulation/cad_snapshot/，导入时逐文件核对SHA256，后续Claude的修改不会静默改变已展示场景。
+几何自检通过不等于完整机械设计通过：门架前后方向斜撑、支脚与桌子的固定仍待补全，底座与台面的25mm高差仍待确认。
+目前不能把该场景称为完整训练环境、已验证数字孪生或可直接打印装配的最终版。
+
+仅在新CAD交接完成后冻结：.venv-sim\Scripts\python.exe simulation\cad_assembly.py
+生成：.venv-sim\Scripts\python.exe simulation\build_scene.py
+检查/截图：.venv-sim\Scripts\python.exe simulation\preview.py
+环绕视频：.venv-sim\Scripts\python.exe simulation\preview.py --video
+来源：references/robot_model_research/source_manifest.json
+布局/限制：simulation/scene_manifest.json
+运行证据：simulation/renders/validation.json

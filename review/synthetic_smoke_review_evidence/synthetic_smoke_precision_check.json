@@ -1,0 +1,31 @@
+{
+  "scope": "CPU-only quantization check of saved FP32 expert tensors; no model run or optimizer step.",
+  "selected_prefix": "model.vlm_with_expert.lm_expert.",
+  "tensor_count": 145,
+  "numel": 98245840,
+  "numeric_mismatch_tensor_count": 145,
+  "max_abs_bf16_roundtrip_error": 0.0004810839891433716,
+  "examples": [
+    {
+      "name": "model.vlm_with_expert.lm_expert.layers.0.input_layernorm.weight",
+      "max_abs_error": 5.0127506256103516e-05
+    },
+    {
+      "name": "model.vlm_with_expert.lm_expert.layers.0.mlp.down_proj.weight",
+      "max_abs_error": 5.0220638513565063e-05
+    },
+    {
+      "name": "model.vlm_with_expert.lm_expert.layers.0.mlp.gate_proj.weight",
+      "max_abs_error": 5.0220638513565063e-05
+    },
+    {
+      "name": "model.vlm_with_expert.lm_expert.layers.0.mlp.up_proj.weight",
+      "max_abs_error": 5.0222501158714294e-05
+    },
+    {
+      "name": "model.vlm_with_expert.lm_expert.layers.0.post_attention_layernorm.weight",
+      "max_abs_error": 5.0187110900878906e-05
+    }
+  ],
+  "coverage_note": "Saved FP32 lm_expert prefix only; this is a subset check, not a reconstruction of every default-loaded parameter dtype."
+}

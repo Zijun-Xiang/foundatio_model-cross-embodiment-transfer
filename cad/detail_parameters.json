@@ -1,5 +1,5 @@
 {
-  "status": "Parametric STARTING values for cad/build_cad.py. Every entry marked pending_measurement is a placeholder that must be replaced by a measured value before any part is called real-hardware-fit. Nothing here is a load rating.",
+  "status": "Parametric STARTING values for cad/build_cad.py (v2, round 3). Every entry marked pending_measurement is a placeholder. Nothing here is a load rating.",
   "units": "mm",
   "default_clearance": 0.3,
   "print": {
@@ -46,7 +46,9 @@
     "diameter": 5,
     "length": 18,
     "head_diameter": 8,
-    "head_height": 2
+    "head_height": 2,
+    "peg_diameter": 3.0,
+    "peg_length": 12.0
   },
   "zed_cradle": {
     "camera_envelope_LxDxH": [
@@ -57,10 +59,10 @@
     "envelope_source": "Stereolabs nominal dimensions; pending_measurement against STEP and the real unit",
     "axis_mapping": "X = camera length 124.5 (baseline direction, parallel to crossbar); Y = depth 30.5 (optical axis, lenses face -Y); Z = height 26.5",
     "wall": 3.0,
-    "floor": 3.0,
+    "floor": 4.0,
     "rear_wall": 3.0,
     "front_lip_height": 5.0,
-    "front_lip_note": "pending_measurement: must stay below the lower edge of the optical windows; set to 0 if the windows reach the bottom edge",
+    "front_lip_note": "pending_measurement: must stay below the lower edge of the optical windows; NOT approved for fit acceptance; set to 0 for the fully-open-front variant",
     "contact_pad_thickness": 1.5,
     "contact_pad_note": "TPU pad on floor/rear/bar if available; pads never touch optical windows or the USB connector",
     "retention_bar": {
@@ -76,9 +78,24 @@
       "side": "+X",
       "width_y": 16,
       "height_z": 12,
-      "note": "pending_measurement: connector position, orientation and plug + bend radius"
+      "y_offset_from_camera_front": 1.0,
+      "z_offset_from_camera_bottom": 0.0,
+      "plug_envelope": {
+        "length_x": 30,
+        "width_y": 12,
+        "height_z": 7,
+        "cable_stub_x": 40,
+        "cable_d": 4
+      },
+      "note": "pending_measurement: connector position, orientation, plug and bend radius; window spans the full camera height on the front part of the +X wall; bar ears sit on the rear part so the window stays free"
     },
-    "cable_strain_relief": "cable is clamped by cable_clip on the crossbar, not by the cradle"
+    "cable_strain_relief": "cable is clamped by cable_clip on the crossbar, not by the cradle",
+    "front_lip_thickness": 4.0,
+    "fov_deg_hv_nominal": [
+      90,
+      60
+    ],
+    "fov_note": "Stereolabs nominal max FOV (H x V) used only for a geometric footprint check; not a calibration; pending verification of the actual lens/resolution mode"
   },
   "angle_block": {
     "size_x": 60,
@@ -87,18 +104,26 @@
       20,
       30,
       40,
-      50
+      50,
+      65,
+      70,
+      75
     ],
-    "default_pitch_deg": 30,
-    "min_material_under_slot": 4,
-    "saddle_depth": 15
+    "default_pitch_deg": 70,
+    "min_material_under_slot": 8,
+    "saddle_depth": 15,
+    "saddle": "full wrap: depth = crossbar outer + clearance, open at the bottom; cross pin at crossbar centre height shares the crossbar hole row (FR1-06)",
+    "pitch_definition": "pitch = depression angle of the optical axis below horizontal (deg). The cradle floor normal is rotated about X by +pitch; the dovetail face normal is (0, -sin p, cos p), i.e. for steep pitches the face is on the FRONT of the block",
+    "face_margin": 6,
+    "lock_pin_blind_depth": 6
   },
   "crossbar": {
     "outer": 30,
     "wall": 3,
     "segment_length": 260,
     "plug_length": 20,
-    "hole_pitch": 50
+    "hole_pitch": 50,
+    "segment_lengths_note": "segment lengths are set per gantry in design_parameters.json camera_gantry.crossbar_segments_mm; hole row every hole_pitch from -L/2+10, plus end and plug holes"
   },
   "post": {
     "outer": 40,
@@ -120,10 +145,11 @@
     "note": "desk fixing method pending user decision (clamp vs. non-slip pad); holes are optional"
   },
   "brace": {
-    "length": 200,
     "width": 20,
     "thickness": 10,
-    "hole_diameter": 5.3
+    "end_margin": 12,
+    "spacer_thickness": 5,
+    "note": "hole pitch computed per instance from the chosen post/crossbar holes"
   },
   "tile": {
     "size": 150,
@@ -136,16 +162,52 @@
       "protrusion": 6,
       "height": 12,
       "offset": 37.5
+    },
+    "cutout": {
+      "baseplate_footprint_xy": [
+        168,
+        120
+      ],
+      "clearance": 3.0,
+      "open_to_front_edge": true,
+      "note": "pending_measurement: footprint from the official baseplate STEP (168 x 120 x 5); long side assumed along X; clamp hardware not modelled"
     }
   },
   "base_adapter": {
     "top_plate": 8,
     "hole_pattern": null,
-    "note": "pending_measurement: robot base bolt pattern unknown, NO holes generated; part is a placeholder tile"
+    "note": "pending_measurement: robot base bolt pattern unknown, NO holes generated; two half modules (R: zone on +X, L: zone on -X) form a pinned 300x150 base module centred on the seam",
+    "solid_zone_width": 50,
+    "solid_zone_depth": 100
   },
   "cable_clip": {
     "cable_diameter": 6,
     "length_x": 20,
     "wall": 3
+  },
+  "corner_connector": {
+    "size": [
+      60,
+      60,
+      70
+    ],
+    "pocket_depth": 20,
+    "crossbar_axis_from_top": 20,
+    "double_plug_length": 40,
+    "note": "post plug pocket from below (depth = post plug + clearance), crossbar pockets on both X faces"
+  },
+  "robot_reference": {
+    "baseplate_step": "references/robot_model_research/official_imitation_learning/cad_reference/NexArm Baseplate.stp",
+    "baseplate_nominal_mm": [
+      168,
+      120,
+      5
+    ],
+    "base_link_envelope": {
+      "diameter": 112,
+      "height": 70,
+      "source": "nexarm_description/meshes/base_link.STL bbox 0.11 x 0.11 x 0.07 m"
+    },
+    "note": "reference geometry only; hole pattern and clamp not verified"
   }
 }

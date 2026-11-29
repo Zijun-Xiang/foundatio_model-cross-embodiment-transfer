@@ -1,0 +1,21 @@
+{
+  "updated_date": "2026-11-28",
+  "evidence": "User reported; hardware has not been physically inspected",
+  "robot": {
+    "brand": "Hiwonder",
+    "purchased_title": "HIWONDER AI Robotic Arm Kit Compatible for LeRobot SO-ARM101 Embodied AI Imitation Learning VLA Model Development Open Source 6-Axis Full Metal Robot Arm with AI Vision & Remote Control, Advanced Kit",
+    "kit_count": 2,
+    "planned_leaders": 2,
+    "planned_followers": 2,
+    "integration_family": "NexArm pending label and firmware confirmation",
+    "firmware_version": null,
+    "teleoperation_verified": false,
+    "base_mounting_dimensions_mm": null
+  },
+  "cameras": {"external": "ZED Mini", "wrist_count": 2, "wrist_model": null},
+  "local_computer": {"os": "Windows 11 version 26H2", "gpu": "NVIDIA GeForce RTX 4060", "vram_gb": 8, "ram_gb": null, "nvidia_driver_version": null},
+  "training": {"service": "Google Colab", "tier": null, "allocated_gpu": null},
+  "fabrication": {"printer": "Bambu Lab H2D", "available_printers": 12, "technology": "FDM", "filaments_available": null},
+  "workbench": {"scope": "Shared complete workbench for ZED Mini and two follower arms", "existing_desk": "User reports sufficient area", "implementation_assumption": "Low modular platform supported by existing rigid desk, not a freestanding furniture table", "nominal_footprint_mm": [900, 600]},
+  "open_items": ["Robot labels and firmware", "Base attachment geometry", "Wrist camera model and attachment", "Available filament and nozzle", "Initial task", "Claude Code or web Claude"]
+}

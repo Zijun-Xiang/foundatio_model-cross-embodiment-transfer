@@ -1,0 +1,69 @@
+{
+  "captured_utc": "2026-11-29T04:07:48.641329+00:00",
+  "root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "files": [
+    {
+      "path": "experiments/synthetic_train_smoke.py",
+      "bytes": 6620,
+      "mtime_ns": 1795924695439702500,
+      "sha256": "38dda9eab7b4ef4667dc09054272055b661ace6b694329397448bac82696e362",
+      "copied": true
+    },
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/config.json",
+      "bytes": 2578,
+      "mtime_ns": 1795924739218168700,
+      "sha256": "2806dd1435223dec321077e7d1e148d54c22cc15f098c9bdeb7193fc82087589",
+      "copied": true
+    },
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/model.safetensors",
+      "bytes": 1099927592,
+      "mtime_ns": 1795924740604456000,
+      "sha256": "69789405db823a3054f90dfe5a97c6c3fa0d03733ddc8d6b691e6b39977be4af",
+      "copied": false
+    },
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/policy_postprocessor.json",
+      "bytes": 692,
+      "mtime_ns": 1795924740642274100,
+      "sha256": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+      "copied": true
+    },
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "bytes": 488,
+      "mtime_ns": 1795924740641274300,
+      "sha256": "fba67b6260aebd9fc3ff1999f894a231e59ee13b4a7fffd28f29e53a3429f338",
+      "copied": true
+    },
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/policy_preprocessor.json",
+      "bytes": 1985,
+      "mtime_ns": 1795924740639276500,
+      "sha256": "41911d6ccb8615849d24cbedd75645e327eb2997f9af601853bc70bfe9e09971",
+      "copied": true
+    },
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "bytes": 488,
+      "mtime_ns": 1795924740637271300,
+      "sha256": "fba67b6260aebd9fc3ff1999f894a231e59ee13b4a7fffd28f29e53a3429f338",
+      "copied": true
+    },
+    {
+      "path": "outputs/training_smoke/local_001/optimizer.pt",
+      "bytes": 799184587,
+      "mtime_ns": 1795924741560349000,
+      "sha256": "aa8979fafca266412e28203397d2e86dc6f4a387e8c97eac81bb5537a52619fa",
+      "copied": false
+    },
+    {
+      "path": "outputs/training_smoke/local_001/report.json",
+      "bytes": 1682,
+      "mtime_ns": 1795924742284347300,
+      "sha256": "aa02a079e97383fd6e4d8cfff4062b2e10011d4bd034bc6ccbc0c71d0521deca",
+      "copied": true
+    }
+  ]
+}

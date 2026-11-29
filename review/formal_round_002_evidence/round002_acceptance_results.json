@@ -1,0 +1,58 @@
+{
+  "scope": "Real frozen main() and acceptance functions; run_primary replaced with injected report fixtures, torch import stubbed; no model/hardware/download; these are not real inference failures.",
+  "cases": {
+    "positive_control": {
+      "exit_code": 0,
+      "ok": true,
+      "failures": []
+    },
+    "null_weight_key_lists": {
+      "exit_code": 0,
+      "ok": true,
+      "failures": []
+    },
+    "negative_absolute_differences": {
+      "exit_code": 0,
+      "ok": true,
+      "failures": []
+    },
+    "missing_model_hash": {
+      "exit_code": 0,
+      "ok": true,
+      "failures": []
+    },
+    "mismatching_model_hash": {
+      "exit_code": 0,
+      "ok": true,
+      "failures": []
+    },
+    "real_missing_key": {
+      "exit_code": 1,
+      "ok": false,
+      "failures": [
+        "missing_keys_allowlisted"
+      ]
+    },
+    "child_failed": {
+      "exit_code": 1,
+      "ok": false,
+      "failures": [
+        "replay_subprocess_exit_zero"
+      ]
+    },
+    "stale_run_id": {
+      "exit_code": 1,
+      "ok": false,
+      "failures": [
+        "replay.replay_run_id_matches"
+      ]
+    },
+    "nonfinite_replay_difference": {
+      "exit_code": 1,
+      "ok": false,
+      "failures": [
+        "replay.replay_actions_diff_within_tol"
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "path": "synthetic_smoke_review_baseline.json",
+      "bytes": 2596,
+      "sha256": "aa501148e535ddfa37bd8f9f911ce3c2ce25752ccf8e36a3ee1e3919c6e056cc"
+    },
+    {
+      "path": "synthetic_smoke_review_end_check.json",
+      "bytes": 140,
+      "sha256": "32b9a8e9dc3b57ea03f312a95892461fbf85d434f94973959f904a4254f47482"
+    },
+    {
+      "path": "synthetic_smoke_resume_probe.py",
+      "bytes": 14358,
+      "sha256": "abd0026e85018763b5584103a73187f87b50ceb7e87f011a348402ef6a3d58fa"
+    },
+    {
+      "path": "synthetic_smoke_resume_probe.log",
+      "bytes": 6911,
+      "sha256": "4450ba36caf3ea3bf9db9448934922556ddc0b41ced44775c5750deaf6e70232"
+    },
+    {
+      "path": "synthetic_smoke_resume_results.json",
+      "bytes": 5595,
+      "sha256": "c2de70718069bd4170296eefd5374fc2fa76d0f49e96659fc754e7dd06698827"
+    },
+    {
+      "path": "synthetic_smoke_reviewer_inputs.pt",
+      "bytes": 2372317,
+      "sha256": "572cf84de917e7f7575401ddee027a99b1865c22027e36fce2b1619072ece827"
+    },
+    {
+      "path": "synthetic_smoke_precision_check.json",
+      "bytes": 1199,
+      "sha256": "de959ab6e7da5651430fed198ee32b39a5f864077bcc2d744b426ba55463a7c8"
+    }
+  ],
+  "external_files": [
+    {
+      "path": "outputs/training_smoke/local_001/checkpoint/model.safetensors",
+      "bytes": 1099927592,
+      "mtime_ns": 1795924740604456000,
+      "sha256": "69789405db823a3054f90dfe5a97c6c3fa0d03733ddc8d6b691e6b39977be4af",
+      "copied": false
+    },
+    {
+      "path": "outputs/training_smoke/local_001/optimizer.pt",
+      "bytes": 799184587,
+      "mtime_ns": 1795924741560349000,
+      "sha256": "aa8979fafca266412e28203397d2e86dc6f4a387e8c97eac81bb5537a52619fa",
+      "copied": false
+    }
+  ],
+  "rerun_note": "Probe is bounded to exactly one diagnostic step; it reads original artifact paths. Check baseline hashes first and run in scratch so review evidence is not overwritten. No interrupted-vs-uninterrupted equivalence is claimed."
+}

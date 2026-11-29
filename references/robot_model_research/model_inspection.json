@@ -1,0 +1,721 @@
+{
+  "scope": "Offline XML and mesh loading, neutral-pose forward transforms; no simulator execution, hardware, training or installations.",
+  "original_robot_name": "NexArm0326new",
+  "package_name": "nexarm_description",
+  "package_version": "0.0.0",
+  "package_license": "TODO: License declaration",
+  "link_count": 11,
+  "joint_count": 10,
+  "joint_types": {
+    "revolute": 6,
+    "fixed": 2,
+    "prismatic": 2
+  },
+  "root_links": [
+    "base_link"
+  ],
+  "all_links_reachable": true,
+  "mesh_count": 11,
+  "mesh_stats": {
+    "base_link.STL": {
+      "bytes": 8885584,
+      "vertices": 533130,
+      "triangles": 177710,
+      "bounds_in_urdf_units": [
+        [
+          -0.05566004663705826,
+          -0.055674612522125244,
+          -7.43338099407076e-11
+        ],
+        [
+          0.055689193308353424,
+          0.055674631148576736,
+          0.06900661438703537
+        ]
+      ],
+      "extents_if_meters_mm": [
+        111.34923994541168,
+        111.34924367070198,
+        69.00661446136918
+      ],
+      "finite_vertices": true
+    },
+    "link1.STL": {
+      "bytes": 7117484,
+      "vertices": 427044,
+      "triangles": 142348,
+      "bounds_in_urdf_units": [
+        [
+          -0.04790257662534714,
+          -0.047496065497398376,
+          -0.023499999195337296
+        ],
+        [
+          0.04708407074213028,
+          0.047496069222688675,
+          0.04955677315592766
+        ]
+      ],
+      "extents_if_meters_mm": [
+        94.98664736747742,
+        94.99213472008705,
+        73.05677235126495
+      ],
+      "finite_vertices": true
+    },
+    "link2.STL": {
+      "bytes": 682784,
+      "vertices": 40962,
+      "triangles": 13654,
+      "bounds_in_urdf_units": [
+        [
+          -0.019692974165081978,
+          -0.07655999809503555,
+          -0.009999529458582401
+        ],
+        [
+          0.04480055719614029,
+          0.0019999993965029716,
+          0.23534700274467468
+        ]
+      ],
+      "extents_if_meters_mm": [
+        64.49353136122227,
+        78.55999749153852,
+        245.34653220325708
+      ],
+      "finite_vertices": true
+    },
+    "link3.STL": {
+      "bytes": 2888284,
+      "vertices": 173292,
+      "triangles": 57764,
+      "bounds_in_urdf_units": [
+        [
+          -0.013415367342531681,
+          -0.03660000115633011,
+          -0.15402436256408691
+        ],
+        [
+          0.04073486104607582,
+          1.2871133492353692e-07,
+          0.011629581451416016
+        ]
+      ],
+      "extents_if_meters_mm": [
+        54.1502283886075,
+        36.60012986766503,
+        165.65394401550293
+      ],
+      "finite_vertices": true
+    },
+    "link4.STL": {
+      "bytes": 5076884,
+      "vertices": 304608,
+      "triangles": 101536,
+      "bounds_in_urdf_units": [
+        [
+          -0.009998791851103306,
+          -0.04060032218694687,
+          -0.026245975866913795
+        ],
+        [
+          0.04725191742181778,
+          0.003899679984897375,
+          0.019112074747681618
+        ]
+      ],
+      "extents_if_meters_mm": [
+        57.250709272921085,
+        44.500002171844244,
+        45.35805061459541
+      ],
+      "finite_vertices": true
+    },
+    "camera_link.STL": {
+      "bytes": 1220584,
+      "vertices": 73230,
+      "triangles": 24410,
+      "bounds_in_urdf_units": [
+        [
+          -0.022752320393919945,
+          -0.0374973863363266,
+          -0.02538507990539074
+        ],
+        [
+          0.00016161194071173668,
+          0.039061155170202255,
+          0.011037119664251804
+        ]
+      ],
+      "extents_if_meters_mm": [
+        22.91393233463168,
+        76.55854150652885,
+        36.422199569642544
+      ],
+      "finite_vertices": true
+    },
+    "link5.STL": {
+      "bytes": 94084,
+      "vertices": 5640,
+      "triangles": 1880,
+      "bounds_in_urdf_units": [
+        [
+          -0.0055258991196751595,
+          -0.00950000062584877,
+          -0.009498009458184242
+        ],
+        [
+          5.561498619499616e-05,
+          0.00950000062584877,
+          0.009519200772047043
+        ]
+      ],
+      "extents_if_meters_mm": [
+        5.581514105870156,
+        19.00000125169754,
+        19.017210230231285
+      ],
+      "finite_vertices": true
+    },
+    "gripper_link.STL": {
+      "bytes": 4493584,
+      "vertices": 269610,
+      "triangles": 89870,
+      "bounds_in_urdf_units": [
+        [
+          -0.035095490515232086,
+          -0.05190005898475647,
+          -0.025950657203793526
+        ],
+        [
+          0.01144761499017477,
+          0.05190001800656319,
+          0.015463601797819138
+        ]
+      ],
+      "extents_if_meters_mm": [
+        46.54310550540686,
+        103.80007699131966,
+        41.41425900161266
+      ],
+      "finite_vertices": true
+    },
+    "gripper_base_link.STL": {
+      "bytes": 170484,
+      "vertices": 10224,
+      "triangles": 3408,
+      "bounds_in_urdf_units": [
+        [
+          -0.005828350782394409,
+          -0.010170163586735725,
+          -0.010169937275350094
+        ],
+        [
+          6.763892451999709e-05,
+          0.01017016265541315,
+          0.010193215683102608
+        ]
+      ],
+      "extents_if_meters_mm": [
+        5.895989706914406,
+        20.340326242148876,
+        20.3631529584527
+      ],
+      "finite_vertices": true
+    },
+    "right_jaw_link.STL": {
+      "bytes": 405784,
+      "vertices": 24342,
+      "triangles": 8114,
+      "bounds_in_urdf_units": [
+        [
+          -0.008896056562662125,
+          -0.011270097456872463,
+          -0.0002481169649399817
+        ],
+        [
+          0.037834733724594116,
+          0.04477718845009804,
+          0.026825303211808205
+        ]
+      ],
+      "extents_if_meters_mm": [
+        46.73079028725624,
+        56.0472859069705,
+        27.073420176748186
+      ],
+      "finite_vertices": true
+    },
+    "left_jaw_link.STL": {
+      "bytes": 401584,
+      "vertices": 24090,
+      "triangles": 8030,
+      "bounds_in_urdf_units": [
+        [
+          -0.00974829401820898,
+          -0.04477718472480774,
+          -0.00024145664065144956
+        ],
+        [
+          0.036833506077528,
+          0.011270096525549889,
+          0.02686523273587227
+        ]
+      ],
+      "extents_if_meters_mm": [
+        46.58180009573698,
+        56.04728125035763,
+        27.10668937652372
+      ],
+      "finite_vertices": true
+    }
+  },
+  "joints": [
+    {
+      "name": "joint1",
+      "type": "revolute",
+      "parent": "base_link",
+      "child": "link1",
+      "xyz": "0.00042383 0 0.071003",
+      "rpy": "0 0 0",
+      "axis": "0 0 -1",
+      "limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint2",
+      "type": "revolute",
+      "parent": "link1",
+      "child": "link2",
+      "xyz": "-0.00041844 0.03728 0.039446",
+      "rpy": "0 0 0",
+      "axis": "0 1 0",
+      "limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint3",
+      "type": "revolute",
+      "parent": "link2",
+      "child": "link3",
+      "xyz": "0.0348 -0.01893 0.22535",
+      "rpy": "0 0 0",
+      "axis": "0 1 0",
+      "limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "joint4",
+      "type": "revolute",
+      "parent": "link3",
+      "child": "link4",
+      "xyz": "0.027316 0 -0.14239",
+      "rpy": "0 0 0",
+      "axis": "0 1 0",
+      "limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "camera_joint",
+      "type": "fixed",
+      "parent": "link4",
+      "child": "camera_link",
+      "xyz": "0.064555 -0.019407 0.036497",
+      "rpy": "0 0 0",
+      "axis": "0 0 0",
+      "limit": null,
+      "mimic": null
+    },
+    {
+      "name": "joint5",
+      "type": "revolute",
+      "parent": "link4",
+      "child": "link5",
+      "xyz": "0.049832 -0.018351 -0.00031098",
+      "rpy": "0 0 0",
+      "axis": "0.99998 0 -0.0060546",
+      "limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "gripper_joint",
+      "type": "fixed",
+      "parent": "link5",
+      "child": "gripper_link",
+      "xyz": "0.035032 0 -0.00022027",
+      "rpy": "0 0 0",
+      "axis": "0 0 0",
+      "limit": {
+        "lower": "0",
+        "upper": "0",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "gripper_base_joint",
+      "type": "revolute",
+      "parent": "gripper_link",
+      "child": "gripper_base_link",
+      "xyz": "0.0023084 0 -1.4336E-05",
+      "rpy": "0 0 0",
+      "axis": "0.99998 0 -0.0066507",
+      "limit": {
+        "lower": "-1.57",
+        "upper": "1.57",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "right_jaw_joint",
+      "type": "prismatic",
+      "parent": "gripper_link",
+      "child": "right_jaw_link",
+      "xyz": "0.0081154 -0.038561 -0.013453",
+      "rpy": "0 0 0",
+      "axis": "0 1 0",
+      "limit": {
+        "lower": "0",
+        "upper": "0",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "mimic": null
+    },
+    {
+      "name": "left_jaw_joint",
+      "type": "prismatic",
+      "parent": "gripper_link",
+      "child": "left_jaw_link",
+      "xyz": "0.0091166 0.038561 -0.01346",
+      "rpy": "0 0 0",
+      "axis": "0 1 0",
+      "limit": {
+        "lower": "0",
+        "upper": "0",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "mimic": null
+    }
+  ],
+  "original_package_uri_prefix": "package://NexArm0326new/meshes/",
+  "actual_package_name": "nexarm_description",
+  "source_urdf_xacro_geometry_differences": [],
+  "source_urdf_xacro_limit_mimic_differences": [
+    {
+      "joint": "joint1",
+      "plain_limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "1000",
+        "lower": "-2.09",
+        "upper": "2.09",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "joint2",
+      "plain_limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "1000",
+        "lower": "-1.57",
+        "upper": "1.0",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "joint3",
+      "plain_limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "1000",
+        "lower": "-3.14",
+        "upper": "0.3",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "joint4",
+      "plain_limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "1000",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "1000",
+        "lower": "-0.66",
+        "upper": "1.57",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "joint5",
+      "plain_limit": {
+        "lower": "-2.09",
+        "upper": "2.09",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "10.0",
+        "lower": "-2.09",
+        "upper": "2.09",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "gripper_joint",
+      "plain_limit": {
+        "lower": "0",
+        "upper": "0",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "0",
+        "lower": "0",
+        "upper": "0",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "gripper_base_joint",
+      "plain_limit": {
+        "lower": "-1.57",
+        "upper": "1.57",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "0",
+        "lower": "0",
+        "upper": "0.5",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": null
+    },
+    {
+      "joint": "right_jaw_joint",
+      "plain_limit": {
+        "lower": "0",
+        "upper": "0",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "0",
+        "lower": "0",
+        "upper": "0",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": {
+        "joint": "gripper_base_joint",
+        "multiplier": "0.05",
+        "offset": "0"
+      }
+    },
+    {
+      "joint": "left_jaw_joint",
+      "plain_limit": {
+        "lower": "0",
+        "upper": "0",
+        "effort": "0",
+        "velocity": "0"
+      },
+      "xacro_limit": {
+        "effort": "0",
+        "lower": "0",
+        "upper": "0",
+        "velocity": "3.14"
+      },
+      "plain_mimic": null,
+      "xacro_mimic": {
+        "joint": "gripper_base_joint",
+        "multiplier": "-0.05",
+        "offset": "0"
+      }
+    }
+  ],
+  "source_urdf_total_declared_mass_kg": 0.4036608338472862,
+  "source_xacro_total_declared_mass_kg": 0.4760113107762882,
+  "zero_pose_bounds_if_meters_mm": [
+    [
+      -55.66004663705826,
+      -55.674612522125244,
+      -7.43338099407076e-08
+    ],
+    [
+      192.9355237245941,
+      55.67463114857674,
+      347.428581451416
+    ]
+  ],
+  "zero_pose_extents_if_meters_mm": [
+    248.59557036165236,
+    111.34924367070198,
+    347.4285815257498
+  ],
+  "units_note": "URDF positions and STL coordinate magnitudes are consistent with meters and scale=1; this is model-unit consistency, not real-hardware dimensional verification. Neutral bounds are not reach.",
+  "derived": {
+    "urdf": "derived/nexarm_geometry.urdf",
+    "urdf_change": "22 mesh URI replacements only; all joints, axes, limits and inertial values preserved.",
+    "mesh_references_checked": 22,
+    "glb": "derived/nexarm_zero_pose.glb",
+    "glb_purpose": "Static visual layout, q=0 for every joint; geometry in meters. Not a calibrated articulated or physical model."
+  },
+  "assets": [
+    {
+      "path": "derived/nexarm_geometry.urdf",
+      "bytes": 12338,
+      "sha256": "3a9effb8191985af5a9f8395759314b3e845d356bde2f94186c6936fae12247a"
+    },
+    {
+      "path": "derived/nexarm_zero_pose.glb",
+      "bytes": 37739184,
+      "sha256": "f510515ecb61f09cdcbbb8c19bb92b9352d21e18df3ab3ca1a477060e680bec8"
+    },
+    {
+      "path": "downloads/nexarm_description.rar",
+      "bytes": 10375031,
+      "sha256": "7210cc19c45293cf020017aee20bd64e8083e3ca70f5b502469c1777cc48fe89"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/base_link.STL",
+      "bytes": 8885584,
+      "sha256": "f75636a58d4dd3d4799751d6a62c1631785d96c819f517037e42add5ffa90223"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/camera_link.STL",
+      "bytes": 1220584,
+      "sha256": "a527af8f67d2ce88c51aad624726e68e104096fc07e0347bea31eadd22928923"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/gripper_base_link.STL",
+      "bytes": 170484,
+      "sha256": "d5c94f648ccf0c4cf8da2c4da367a2f06cb1d694cc3e134656a8ab709eb4938b"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/gripper_link.STL",
+      "bytes": 4493584,
+      "sha256": "4b8604aac88625feb5206f63352761b90d1e2cab32ff4bde9d48d45d2fb5b48a"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/left_jaw_link.STL",
+      "bytes": 401584,
+      "sha256": "ba5295db31753541f89d12ffba0b9ed69b39d30dc5e8ff52fc76040596363258"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/link1.STL",
+      "bytes": 7117484,
+      "sha256": "829661ce9c750949ca122338db108574d8d01a9f21b1641459e8c038a0f2e95a"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/link2.STL",
+      "bytes": 682784,
+      "sha256": "6504fe1dea92ed810e1e356053b74119bf3643882471fc5752e79607ccd8a9f3"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/link3.STL",
+      "bytes": 2888284,
+      "sha256": "f6cac9a1f5caf9c2346ca7443ef1d8578d503ffc93669c930a3f80d8770475b3"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/link4.STL",
+      "bytes": 5076884,
+      "sha256": "a66da164c020883c6fa66b1a9f73e88cd92cf42de5424558c924b1a5e66be12e"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/link5.STL",
+      "bytes": 94084,
+      "sha256": "d561902bf0d4027a884981bfc4af77d0deee689db55b2a79bd6f2b28f498bcbf"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/meshes/right_jaw_link.STL",
+      "bytes": 405784,
+      "sha256": "8bdb1606f233c2ed9a4b6c16c8ee61a4b792f0499cf7e1cc47f56c23fd651434"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/package.xml",
+      "bytes": 643,
+      "sha256": "fcf3b27ed68e1bf96e54b9b7d24d011e200609c198343aa2595f3278d49e5624"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/urdf/nexarm.gazebo.xacro",
+      "bytes": 2069,
+      "sha256": "f8ca73788d8427a6c7132f3ab5325006617343d03a44e702bd27ca5a5384b481"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/urdf/nexarm.transmission.xacro",
+      "bytes": 1188,
+      "sha256": "433372bd8d84b46acab66671d97059c63b9de020fe641f7c2eab5b5762a7ace9"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/urdf/nexarm.urdf",
+      "bytes": 14558,
+      "sha256": "69789c2d962ff406cf8a555f6617fe31e90866574b2077e1398b06a8b69825b7"
+    },
+    {
+      "path": "official_imitation_learning/nexarm_description/urdf/nexarm.urdf.xacro",
+      "bytes": 12460,
+      "sha256": "7b42a486f014da05db86708ff650839e8ba1315206d023a6f133404c25d5027a"
+    }
+  ]
+}

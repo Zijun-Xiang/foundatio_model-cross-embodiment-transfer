@@ -1,0 +1,59 @@
+{
+  "baseline_head": "2fb2ade63cde77f38e9d520812d2e61abfcf7f10",
+  "code_snapshot": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\review\\formal_round_002_evidence\\round002_snapshot",
+  "large_external_model": {
+    "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/model.safetensors",
+    "bytes": 906712520,
+    "mtime_ns": 1795923620570523400,
+    "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "copied": false
+  },
+  "probe_outputs_and_scripts": [
+    {
+      "path": "round002_baseline.json",
+      "bytes": 11374,
+      "sha256": "3ed545b91800db7ed68606875c60d4b6d98aa011ddc2a1230ee439c2daf841e0"
+    },
+    {
+      "path": "round002_end_check.json",
+      "bytes": 4928,
+      "sha256": "c71da84e21a0426062e737876f65e7619afaae5e00572303fe79e29ea392589c"
+    },
+    {
+      "path": "round002_pytest.log",
+      "bytes": 183,
+      "sha256": "19a7a1515bb45c4ecafdd67013aadd8cf2284c89330f694f885d6866940e00b3"
+    },
+    {
+      "path": "round002_logic_probe.py",
+      "bytes": 4974,
+      "sha256": "099ecf2bfb5fea5bd1b9d3e6b51957d24363af084f24be528ccbcf77679f8a1f"
+    },
+    {
+      "path": "round002_logic_results.json",
+      "bytes": 3809,
+      "sha256": "11da8b112965f5c9882b5666eafab0aa7230f5ecb51107e3508d3832e10684a3"
+    },
+    {
+      "path": "round002_acceptance_probe.py",
+      "bytes": 3130,
+      "sha256": "1560149d6351992afcac1a9f61359d3794918f4b8600d60cf13ce76f4e40736c"
+    },
+    {
+      "path": "round002_acceptance_results.json",
+      "bytes": 1345,
+      "sha256": "699b416ba17d2397f4486a05ba0e4111d608880a6d9212cb2579da8bc090ea29"
+    },
+    {
+      "path": "round002_replay_probe.py",
+      "bytes": 1790,
+      "sha256": "334a81ced09998f58f47fadb178886bce5d60362bc3ba4dcd1749f882fc6a1b3"
+    },
+    {
+      "path": "round002_replay_results.json",
+      "bytes": 1402,
+      "sha256": "8848cfbae11b2116a3c853f7941bd0f6e8fe5744eea4c11243fb66bd42ed4479"
+    }
+  ],
+  "rerun_note": "Copy this evidence directory to scratch before rerun so original review evidence remains immutable. Scripts use sibling round002_snapshot; real replay additionally reads the original run directory, which must match baseline hashes. No real firmware evidence is present."
+}

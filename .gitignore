@@ -9,5 +9,7 @@ outputs/
 *.log
 
 .venv-cad/
+.venv-sim/
 .pytest_cache/
 cad/out/build_log.txt
+cad/out/drawings/assembly_bench_full_*.svg

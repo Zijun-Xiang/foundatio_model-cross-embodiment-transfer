@@ -1,0 +1,174 @@
+{
+  "scope": "Frozen round-2 modules, synthetic in-memory packets and timestamps. Fixture is NOT real firmware evidence.",
+  "policy_checks": {
+    "nonexistent": {
+      "rejected": true,
+      "type": "ValueError"
+    },
+    "mismatched_hash": {
+      "rejected": true,
+      "type": "ValueError"
+    },
+    "placeholder_firmware": {
+      "rejected": true,
+      "type": "ValueError"
+    },
+    "default_reject": "FrameError.LEGACY_SHORT_CHECKSUM_REJECTED",
+    "role_mismatch_reject": "FrameError.LEGACY_ROLE_MISMATCH"
+  },
+  "protocol_chain": {
+    "ordinary_legacy": {
+      "integrity": "legacy_short",
+      "trusted": false,
+      "state_motion_ok": false,
+      "state_training_ok": false,
+      "values": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_valid_times": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "guard_sent": null,
+      "guard_rejection": "observation_not_usable"
+    },
+    "short_full_checksum_collision_leader": {
+      "mutated_payload": [
+        2049,
+        2048,
+        2048,
+        2048,
+        2048,
+        2000
+      ],
+      "error": null,
+      "integrity": "full",
+      "trusted": true,
+      "all_valid": true,
+      "motion_ok": true,
+      "training_ok": true,
+      "seed_accepted": true,
+      "guard_sent": [
+        2199,
+        2198,
+        2198,
+        2198,
+        2198,
+        2150
+      ],
+      "guard_rejection": null
+    },
+    "short_full_checksum_collision_follower": {
+      "mutated_payload": [
+        2049,
+        2048,
+        2048,
+        2048,
+        2048,
+        2000
+      ],
+      "error": null,
+      "integrity": "full",
+      "trusted": true,
+      "all_valid": true,
+      "motion_ok": true,
+      "training_ok": true,
+      "seed_accepted": true,
+      "guard_sent": [
+        2199,
+        2198,
+        2198,
+        2198,
+        2198,
+        2150
+      ],
+      "guard_rejection": null
+    }
+  },
+  "time_chain": {
+    "query_before_latest_measurement": {
+      "sample_t": 100.1,
+      "now": 100.05,
+      "last_valid_times": [
+        100.0,
+        100.1
+      ],
+      "age_s": 0.04999999999999716,
+      "sample_motion_ok": true,
+      "guard_sent": [
+        2150,
+        2150
+      ],
+      "guard_rejection": null
+    },
+    "update_clock_rollback_rejected": {
+      "clock_ok": false,
+      "motion_ok": false,
+      "later_value": [
+        2000
+      ],
+      "last_valid_times": [
+        100.0
+      ]
+    },
+    "state_reset_clears_cache": {
+      "usable": false,
+      "values": [
+        null
+      ],
+      "last_valid_times": [
+        null
+      ]
+    }
+  },
+  "first_round_regressions": {
+    "nan": {
+      "sent": null,
+      "rejection": "observation_age_non_finite"
+    },
+    "negative": {
+      "sent": null,
+      "rejection": "observation_age_negative"
+    },
+    "negative_inf": {
+      "sent": null,
+      "rejection": "observation_age_non_finite"
+    },
+    "no_seed": {
+      "seed_result": {
+        "accepted": false,
+        "reason": "unseeded",
+        "seed": null
+      },
+      "sent": null,
+      "rejection": "no_valid_seed"
+    },
+    "outside_limits": {
+      "seed_result": {
+        "accepted": false,
+        "reason": "seed_out_of_limits:j=100 not in [1000,3000]",
+        "seed": null
+      },
+      "sent": null,
+      "rejection": "no_valid_seed"
+    },
+    "wrong_dimension": {
+      "seed_result": {
+        "accepted": false,
+        "reason": "seed_dimension:0!=1",
+        "seed": null
+      },
+      "sent": null,
+      "rejection": "no_valid_seed"
+    }
+  }
+}
