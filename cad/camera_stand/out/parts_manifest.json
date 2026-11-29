@@ -1,4 +1,35 @@
 {
+  "angle_block_45deg": {
+    "group": "gantry",
+    "color": "block",
+    "pitch_deg": 45,
+    "face_centre": [
+      0,
+      -11.474,
+      53.937
+    ],
+    "size": [
+      60,
+      50,
+      67.46
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/camera_stand/out/stl/angle_block_45deg.stl",
+    "step": "cad/camera_stand/out/step/angle_block_45deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      67.46
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 117526.9,
+    "exported": true
+  },
   "angle_block_60deg": {
     "group": "gantry",
     "color": "block",

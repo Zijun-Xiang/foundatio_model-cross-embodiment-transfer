@@ -431,6 +431,25 @@ def wedge_checks(sc, cl) -> dict:
     return out
 
 
+def install_channel_check(sc, cl) -> dict:
+    """codex_015: with wedge and stop pins ABSENT, the clamp must leave a vertical channel of desk thickness + 2 mm (total) between the
+    desk top and the bottom-arm face at the web, measured on the exported clamp solid with probe boxes."""
+    dk, c = S["desk"], S["clamp"]
+    need = dk["thickness_nominal"] + c["install_clearance_total_mm"]
+    by_name = {i["instance"]: i for i in sc.instances}
+    inst = by_name["clamp_base"]
+    rot, t = tuple(inst["rotation_deg_xyz"]), tuple(inst["translation_mm"])
+    clamp = sc.solids["clamp_base"]
+
+    def probe(h):
+        return place(box(cl["W"] - 0.2, cl["Lb"] - 0.2, h).translate((0, cl["Lb"] / 2, -h)), rot, t)   # channel from the desk top down by h over the whole bottom arm
+
+    v_need = B.intersect_volume(probe(need), clamp, "install_channel_need")
+    v_more = B.intersect_volume(probe(need + 0.5), clamp, "install_channel_more")
+    return {"required_channel_mm": need, "arm_face_at_web_mm_below_desk_top": -cl["z_arm"](0), "probe_hits_clamp_mm3_at_required": round(v_need, 4), "probe_hits_clamp_mm3_at_required_plus_0_5": round(v_more, 3),
+            "pass": v_need <= TOL and v_more > 1.0, "note": "geometric channel only; print shrinkage / desk edge radius unmeasured; the wedge then closes the gap on the real thickness"}
+
+
 def negative_controls(sc, cl, seq) -> dict:
     out = {}
     a, b = box(10, 10, 10), box(10, 10, 10).translate((5, 0, 0))
@@ -705,6 +724,7 @@ def main() -> int:
                 srep["retention"] = [B.retention_engagement(sc, by_name[nm], [n for n in sc.solids if n != nm]) for nm in pin_names]
                 srep["retention_pass"] = all(r.get("pass") for r in srep["retention"])
                 srep["wedge_checks"] = wedge_checks(sc, cl)
+                srep["install_channel"] = install_channel_check(sc, cl)
                 srep["symmetry"] = symmetry_check(sc, srep)
                 srep["negative_controls"] = negative_controls(sc, cl, seq)
                 sc.name = "assembly_camera_stand"
@@ -757,7 +777,7 @@ def main() -> int:
 
     variants = list(report["pitch_variants"].values())
     variants_pass = len(variants) == len(S["camera"]["pitch_options_deg"]) and all(v["pairwise_pass"] and v["camera_mount_scene_pass"] and v["symmetry_pass"] for v in variants)
-    stand_pass = bool(srep) and "wedge_checks" in srep and srep["pairwise"]["pass"] and srep["staged_sweeps_pass"] and srep["retention_pass"] and srep["wedge_checks"]["pass"] and srep["symmetry"]["pass"] \
+    stand_pass = bool(srep) and "wedge_checks" in srep and srep["pairwise"]["pass"] and srep["staged_sweeps_pass"] and srep["retention_pass"] and srep["wedge_checks"]["pass"] and srep["symmetry"]["pass"] and srep["install_channel"]["pass"] \
         and srep["negative_controls"]["all_pass"] and srep["camera_mount_checks"]["scene_pass"] and not srep["assembly_sequence_unassigned"] and srep["view_check_default_pass"]
     summary = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "cadquery": cq.__version__, "seconds": round(time.perf_counter() - t0, 1),

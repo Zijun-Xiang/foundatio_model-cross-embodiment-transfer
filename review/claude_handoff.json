@@ -1,7 +1,7 @@
 {
-  "stage": "Round 13 (CAD layout update per review/codex_to_claude_014.md): user-measured desk depth 800 mm and thickness 25 mm (references/user_measurements/desk_20261129.json) applied to the symmetric stand: the rear-edge clamp and the whole stand move +200 mm in Y, no part is rescaled (part STLs byte-identical to round 9/11 except the newly added 60 deg angle block variant). Pitch options now 60/65/70/75 with 60 default because at the new depth it puts the optical axis nearest the look-at target; all four variants pass pairwise/symmetry/view. Software FR10-01 was already closed in round 12 (9d0b360).",
+  "stage": "Round 14 (CAD per review/codex_to_claude_015.md): user-confirmed 45 deg pitch is now the default printed angle block (angle_block_45deg added; 60/65/70/75 remain checked options); the 2 mm TOTAL installation clearance is verified on the exported clamp (channel at the web = 27.0 mm = 25 + 2, wedge/pins absent); desk 800 x 25 and the symmetric body unchanged from round 13 (part STLs identical except the new block). Camera at 45 deg: cradle/lock pin/ear pins/USB/pad contacts/pin sweeps/retention all re-checked in the real assembled pose.",
   "date": "2026-11-29",
-  "round": 13,
+  "round": 14,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -14,26 +14,27 @@
     "review/history/claude_handoff_round_009.json",
     "review/history/claude_handoff_round_010.json",
     "review/history/claude_handoff_round_011.json",
-    "review/history/claude_handoff_round_012.json"
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json"
   ],
   "acknowledged": [
-    "review/codex_to_claude_014.md (desk 800 x 25 user-measured; keep the symmetric centred stand; move, do not rescale; re-check the view at the new depth; state whether part hashes/relative transforms are unchanged)",
-    "review/supervisor_to_claude_round_011.md (FR9-01 closed)",
-    "references/user_measurements/desk_20261129.json"
+    "review/codex_to_claude_015.md (45 deg user-confirmed; 2 mm total install clearance; verify the channel on the exported geometry; do not enlarge the clamp; re-check the cradle set at the real 45 deg pose)",
+    "review/supervisor_to_claude_round_012.md (software round 12 review: read, see the next software round)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
-  "git_commit": "be4dac5a2371b2a30e0a1616d92667e8f70f86c1",
-  "git_note": "round 13 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_012.json, 02_交流与审查记录.md).",
-  "human_readable_report": "02_交流与审查记录.md (第 13 轮 Claude 提交 section)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 14 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_013.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 14 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
-      "cad/camera_stand/stand_parameters.json"
+      "cad/camera_stand/stand_parameters.json",
+      "cad/camera_stand/build_camera_stand.py"
     ],
     "added": [
-      "review/history/claude_handoff_round_012.json",
-      "cad/camera_stand/out/stl/angle_block_60deg.stl",
-      "cad/camera_stand/out/step/angle_block_60deg.step"
+      "review/history/claude_handoff_round_013.json",
+      "cad/camera_stand/out/stl/angle_block_45deg.stl",
+      "cad/camera_stand/out/step/angle_block_45deg.step"
     ],
     "regenerated_outputs": [
       "cad/camera_stand/out/assembly_manifest.json",
@@ -47,28 +48,31 @@
       "cad/camera_stand/out/preview_front.png",
       "cad/camera_stand/out/preview_side.png"
     ],
-    "stl_diff_vs_previous_commit": [],
+    "stl_status_vs_previous_commit": [
+      "?? cad/camera_stand/out/stl/angle_block_45deg.stl"
+    ],
     "untouched_by_design": [
-      "cad/camera_stand/build_camera_stand.py",
-      "all other part geometry",
+      "all other part geometry (clamp, wedge, pins, posts, T-head, cradle set)",
       "src/",
       "tests/",
       "scripts/"
     ]
   },
   "file_sha256": {
-    "cad/camera_stand/stand_parameters.json": "a4ef12d4b15e38ddfe0c32147be69f286d3bfb98d712e44465a89095733f18e7",
-    "cad/camera_stand/out/assembly_manifest.json": "b727865b4fe9d2b09fc20fe1de7baa640d8e9eec7f1fe10055fe367c29aaacf3",
-    "cad/camera_stand/out/assembly_sequence.json": "e1457b24d7a56be8640ba2ed35597db33b4920d5d99a8a59ccc80ddcd0745f6e",
-    "cad/camera_stand/out/bom.json": "11411715dd06c46b2e9605a54cbb722126291b931ac5e8ad2f2f3daa477a9221",
-    "cad/camera_stand/out/interference_report.json": "c2e0006c8a175d19a646fe69e0d86e7c5680bcefcfb899f5a2f8598ef36d6f94",
-    "cad/camera_stand/out/mesh_report.json": "05324efd775f3a6ab93c0f2f590030731de9c9eeae42e01f14feca82080b7bca",
-    "cad/camera_stand/out/parts_manifest.json": "a31741479d8650a5efa42f749fc80c968d3e09c99bdae174af2e65958e81f604",
-    "cad/camera_stand/out/step/assembly_camera_stand.step": "53f7dd064dd9cff988ed04b46766ff8c72ce87ec5b3e487fc48d3ccf650b3b35",
-    "cad/camera_stand/out/preview_iso.png": "743171de25acd1d72b0200871d3fdbeb87b8a32111dc629a47720cd3b59711f2",
-    "cad/camera_stand/out/preview_front.png": "3e8e6572d1edd7516540b0ae9ced8b41830da89a5c89fa42bb77c9e62e7da6ea",
-    "cad/camera_stand/out/preview_side.png": "7cb5c3c84fbf2f742d48001740bf7551da22eb44227a000671d396b46d615f4a",
+    "cad/camera_stand/stand_parameters.json": "e909fc53e3bd8ba7bc6db5580d065be53fe15014281927b210b43fecf02c327d",
+    "cad/camera_stand/build_camera_stand.py": "afc4342e84b209ed6724790d570257a8720694bdd6f033c09bd86febe46d85af",
+    "cad/camera_stand/out/assembly_manifest.json": "ea2c1cddaaefb23300046499b106c5ff130f51d1926400a8963e5f466d4623a4",
+    "cad/camera_stand/out/assembly_sequence.json": "49e133aca9db77796cba3fb56fcb6592058cd556088bd791e0b1483e43e816ab",
+    "cad/camera_stand/out/bom.json": "90e32cf0616d21402c4c5e312345267173ab5e050ba8080b3f4b3af6df1ad8a9",
+    "cad/camera_stand/out/interference_report.json": "e38f6dc869ff6cce6510d8a1f4a3e29f95e3d3a6b38c96c260647293398d093c",
+    "cad/camera_stand/out/mesh_report.json": "e00315dd4eba0c7d1f6508038b4413a0b85f588f5f00059ae4b8ebf16bd532b0",
+    "cad/camera_stand/out/parts_manifest.json": "3a6822b057cb3a27f22706513117fa55354d05b9a3da7b98d57f8c279646d8ac",
+    "cad/camera_stand/out/step/assembly_camera_stand.step": "d91068a86641d6c372f1b5653759fb640cd74e46fb227b8491201c234e920b20",
+    "cad/camera_stand/out/preview_iso.png": "c59a148dd048c7f4cefd507fa1af6fe80bd5f9fe4b4055b1ac251787f526ca6e",
+    "cad/camera_stand/out/preview_front.png": "af2e346476dced807f57dd763a8fea269f820753176d2053f156b6dbffcc503e",
+    "cad/camera_stand/out/preview_side.png": "d9ce03643f4dd02ee3e123f8445ad1972422853652b53e480b176ccb9aa28a60",
     "stl": {
+      "cad/camera_stand/out/stl/angle_block_45deg.stl": "a0c16971a7ff5698fbd0981257b608154d3aaa394acbbd587264aa9e50cd3a66",
       "cad/camera_stand/out/stl/angle_block_60deg.stl": "5e527f58613f9cf2907c09d5939872326e2e33014876e6b753ea02166664af8e",
       "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
       "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
@@ -104,115 +108,98 @@
       "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
       "exit_code": 0,
       "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
-      "result": "28 parts; stand 27 instances 345 pairs 0 interference at 60/65/70/75; wedge 33 thicknesses, symmetry, negative controls, rebuild, pad BOM pass; 22.3 s"
+      "result": "29 parts; stand 27 instances 345 pairs 0 interference at 45/60/65/70/75; camera mount at 45: scene_pass=True sweeps=True retention=True pad contacts=True/True; install channel 27.0 mm pass; wedge 33 thicknesses; symmetry; negative controls; rebuild; pad BOM; 26.9 s"
     },
     {
       "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/render_preview.py",
       "exit_code": 0,
-      "result": "previews re-rendered at the 800 mm depth"
+      "result": "previews re-rendered at 45 deg"
     }
   ],
   "hardware_connected": false,
   "hardware_actions": "none",
-  "layout_update": {
-    "desk": {
-      "depth_y_mm": 800,
-      "thickness_mm": 25,
-      "width_x_mm": "900 provisional (not measured)",
-      "source": "references/user_measurements/desk_20261129.json"
-    },
-    "what_moved": "clamp_base / clamp_wedge / stop pins / posts / t_head / camera set: translation +200 mm in Y (desk_edge_y 600 -> 800); robot bases and the provisional workspace (y 150..450) unchanged",
-    "what_did_not_change": "every part's geometry and the relative transforms between parts; the desk reference slab is now 900 x 800 x 25; nominal thickness 25 lies inside the clamp's 19-27 mm range (nominal case: pair pins at hole 97, play 4.2, stop 10.4)",
-    "achieved": {
-      "symmetry_plane_x": 450,
-      "column_x": 450,
-      "column_y": 730,
-      "camera_x": 450,
-      "bar_y": 670,
-      "bar_axis_z": 519.0,
-      "forward_offset_mm": 60,
-      "achieved_camera_centre_mm": [
-        450,
-        638.862,
-        566.855
+  "pitch_45": {
+    "achieved_camera_centre_mm": [
+      450,
+      645.197,
+      571.125
+    ],
+    "camera_height_above_desk_mm": 571.12,
+    "optical_axis_hits_desk_at_y": 74.1,
+    "nominal_frustum_corners_visible": true,
+    "angle_block_45deg": {
+      "bbox_mm": [
+        60.0,
+        50.0,
+        67.46
       ],
-      "camera_height_above_desk_mm": 566.86,
-      "desk_edge_y": 800,
-      "pitch_deg": 60,
-      "stop_pins_nominal": {
-        "found": true,
-        "kind": "pair",
-        "hole_y": 97,
-        "xs": [
-          -15,
-          15
-        ],
-        "heel_y": 90.0,
-        "backout_play_mm": 4.2,
-        "stop_height_mm": 10.4,
-        "crest_above_face_at_hole_mm": 11.8
-      }
+      "mass_g_each_solid_estimate": 149.3,
+      "print_orientation": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
+      "supports": "yes"
     },
-    "pitch_variants_at_800": {
-      "60deg": {
-        "axis_hit": [
-          450.0,
-          311.6,
-          0.0
-        ],
-        "corners_visible": true,
-        "pairwise": true,
-        "symmetry": true
-      },
-      "65deg": {
-        "axis_hit": [
-          450.0,
-          373.4,
-          0.0
-        ],
-        "corners_visible": true,
-        "pairwise": true,
-        "symmetry": true
-      },
-      "70deg": {
-        "axis_hit": [
-          450.0,
-          432.4,
-          0.0
-        ],
-        "corners_visible": true,
-        "pairwise": true,
-        "symmetry": true
-      },
-      "75deg": {
-        "axis_hit": [
-          450.0,
-          488.3,
-          0.0
-        ],
-        "corners_visible": true,
-        "pairwise": true,
-        "symmetry": true
-      }
+    "cradle_set_at_45": {
+      "lock_pin_and_ear_pins_retention": true,
+      "pin_sweeps": true,
+      "pad_contact_chain": true,
+      "camera_to_cradle_clearance": true
     },
-    "pitch_choice": "printed-block choice, not a continuous axis: 60 deg default (axis hit y~315 vs look-at 300); 65/70/75 remain built and checked (axis hits ~377/434/488, the last behind the workspace); nominal 90x60 frustum sees all four provisional corners for every option - NOT a calibration, occlusion by the arms not modelled"
+    "note": "45 deg is the user's framing choice (root's simulated left-eye view shows both arms and bases); the nominal frustum here is not a calibration and the optical axis lands at y~74 (in front of the workspace) by design of that framing"
+  },
+  "install_clearance": {
+    "required_channel_mm": 27.0,
+    "arm_face_at_web_mm_below_desk_top": 27.0,
+    "probe_hits_clamp_mm3_at_required": 0.0,
+    "probe_hits_clamp_mm3_at_required_plus_0_5": 34.445,
+    "pass": true,
+    "note": "geometric channel only; print shrinkage / desk edge radius unmeasured; the wedge then closes the gap on the real thickness"
+  },
+  "pitch_variants": {
+    "45deg": {
+      "axis_hit_y": 74.1,
+      "corners_visible": true,
+      "pairwise": true,
+      "symmetry": true
+    },
+    "60deg": {
+      "axis_hit_y": 311.6,
+      "corners_visible": true,
+      "pairwise": true,
+      "symmetry": true
+    },
+    "65deg": {
+      "axis_hit_y": 373.4,
+      "corners_visible": true,
+      "pairwise": true,
+      "symmetry": true
+    },
+    "70deg": {
+      "axis_hit_y": 432.4,
+      "corners_visible": true,
+      "pairwise": true,
+      "symmetry": true
+    },
+    "75deg": {
+      "axis_hit_y": 488.3,
+      "corners_visible": true,
+      "pairwise": true,
+      "symmetry": true
+    }
   },
   "verified_results": [
-    "generator exit 0; 27 instances, 345 pairs 0 interference in all four pitch scenes; symmetry pass; wedge 33 thickness cases pass",
-    "part STLs unchanged except the added angle_block_60deg (see stl_diff_vs_previous_commit)",
-    "camera centre [450, 638.862, 566.855] mm, 566.86 mm above the desk at pitch 60"
+    "generator exit 0; 27 instances, 345 pairs 0 interference in five pitch scenes; install channel 27.0 mm (probe at 27.5 mm hits the arm: the check is sensitive)",
+    "only angle_block_45deg added; every other part STL unchanged"
   ],
   "unverified_claims": [
-    "desk width, edge profile, underside apron clearance and material are unmeasured; 800/25 are user-reported",
-    "no slicing/printing/load/vibration test; arm sweep against the head not modelled; FOV nominal only",
-    "software: M2 remains an offline candidate (FR10-01 fixed in round 12, awaiting review)"
+    "print shrinkage, desk edge radius/bevel, underside apron clearance and desk width unmeasured; the 2 mm channel is geometric",
+    "no slicing/printing/load/vibration test; arm sweep against the head not modelled; real FOV/distortion uncalibrated",
+    "software M2 remains an offline candidate"
   ],
   "needs_user": [
-    "desk width (left-right) and whether the rear edge has clearance underneath for the clamp's bottom arm (118 mm deep, 8-31 mm below the board)",
-    "preferred pitch block once the real camera view is seen"
+    "desk width and underside clearance at the rear edge",
+    "nothing else for this change"
   ],
-  "next_step": "Await reviews of rounds 12/13; no further CAD change planned unless the review or the user asks.",
+  "next_step": "Software: address supervisor_formal_round_012.json; CAD: no further change planned unless review or user asks.",
   "questions_for_reviewer": [
-    "Pitch default moved from 75 to 60 at the new depth (axis hit nearest the target). Acceptable, or keep 75 as the delivered default and treat 60 as an option?"
+    "At 45 deg the cradle leans further forward; the pad contact chain and ear/lock pin retention re-pass in the assembled pose. Is any additional check wanted for the USB plug envelope direction at this pitch (currently +X, clear of the T-head rails)?"
   ]
 }

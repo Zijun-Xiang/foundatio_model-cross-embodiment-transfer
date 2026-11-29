@@ -1,6 +1,6 @@
 {
   "status": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
-  "revision": "round 13: user-measured desk depth 800 mm / thickness 25 mm (references/user_measurements/desk_20261129.json); layout moved +200 mm in Y, parts unchanged; pitch options 60/65/70/75 with 60 default (axis hit nearest the look-at target at the new depth)",
+  "revision": "round 14: user-confirmed 45 deg pitch (codex_015) as the default printed block; 2 mm TOTAL installation clearance at the web verified against the exported clamp; desk 800 x 25 from round 13",
   "units": "mm",
   "frame": "same bench frame as cad/out: origin = desk front-left corner at the desk TOP surface (z=0), X right, Y into the desk (away from the operator), Z up; camera looks toward -Y / down; symmetry plane x = camera.x",
   "desk": {
@@ -18,8 +18,9 @@
   },
   "camera": {
     "x": 450,
-    "pitch_default_deg": 60,
+    "pitch_default_deg": 45,
     "pitch_options_deg": [
+      45,
       60,
       65,
       70,
@@ -30,7 +31,7 @@
       300,
       0
     ],
-    "note": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column (reported, not assumed). Pitch is a printed-block choice (60/65/70/75), not a continuous adjustment: at the 800 mm desk depth the 60 deg block puts the optical axis nearest the look-at target (y~315 vs 300); 65/70/75 land at ~377/434/488. All four options see the provisional workspace corners in the NOMINAL frustum, which is not a calibration."
+    "note": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column. Pitch is a printed-block choice, not a continuous axis: 45 deg is the USER-CONFIRMED default (review/codex_to_claude_015.md: both arms and bases in frame in root's simulated left-eye view); 60/65/70/75 remain built and checked as options. The nominal frustum check is not a calibration; occlusion by the arms is not modelled here (root's framing check covers the static pose)."
   },
   "column": {
     "segment_length": 150,
@@ -97,7 +98,9 @@
     "boss_height": 28,
     "socket_depth": 22,
     "socket_centre_y": 70,
-    "note": "C-clamp over the desk edge on the centreline: the top arm on the desk top carries the post boss; the bottom arm's top face is inclined (slope = wedge_slope) and lies at -thickness_range_design[1] at the web so it clears the thickest desk; the wedge (min thickness = range span) is inserted thin-end-first from the arm tip toward the web and jams for any desk thickness in the range (fully in for the thinnest, span/slope mm out for the thickest). Lateral capture (FR7-01): two side flanges on the wedge hang over the arm's side faces (channel), so it cannot leave sideways. Back-out stop (FR7-02/03): VERTICAL snap pins from below through fully enclosed bores in the bottom arm: a centre row (x=0) and a mirror pair row (x=+-15) offset by half a pitch (effective 5 mm pitch, mirror-symmetric pattern); the pin tip stands above the arm face behind the wedge heel with the snap shoulder engaged behind the arm top face, the head sits under the arm; the stop height equals tip_z + thickness_range_design[1] + wedge_slope x heel position (= 0.2 x heel - 7.6 with the current numbers; independent of the chosen hole). Play <= max_backout_play, stop >= min_stop_height for every thickness in the range (checked at thickness_check_step and on both sides of every hole-switch threshold). Release = squeeze the tines above the arm face (reachable from the open +-X sides of the gap behind the heel), push the pin down and out, slide the wedge out toward the arm tip."
+    "note": "C-clamp over the desk edge on the centreline: the top arm on the desk top carries the post boss; the bottom arm's top face is inclined (slope = wedge_slope) and lies at -thickness_range_design[1] at the web so it clears the thickest desk; the wedge (min thickness = range span) is inserted thin-end-first from the arm tip toward the web and jams for any desk thickness in the range (fully in for the thinnest, span/slope mm out for the thickest). Lateral capture (FR7-01): two side flanges on the wedge hang over the arm's side faces (channel), so it cannot leave sideways. Back-out stop (FR7-02/03): VERTICAL snap pins from below through fully enclosed bores in the bottom arm: a centre row (x=0) and a mirror pair row (x=+-15) offset by half a pitch (effective 5 mm pitch, mirror-symmetric pattern); the pin tip stands above the arm face behind the wedge heel with the snap shoulder engaged behind the arm top face, the head sits under the arm; the stop height equals tip_z + thickness_range_design[1] + wedge_slope x heel position (= 0.2 x heel - 7.6 with the current numbers; independent of the chosen hole). Play <= max_backout_play, stop >= min_stop_height for every thickness in the range (checked at thickness_check_step and on both sides of every hole-switch threshold). Release = squeeze the tines above the arm face (reachable from the open +-X sides of the gap behind the heel), push the pin down and out, slide the wedge out toward the arm tip.",
+    "install_clearance_total_mm": 2.0,
+    "install_note": "installation clearance is 2 mm TOTAL (not per side): with wedge and stop pins absent the vertical channel between the top arm underside (desk top) and the bottom arm face at the web is >= desk thickness + 2 mm = 27 mm (the arm face lies at -thickness_range_design[1] = -27 at the web and descends toward the tip); after installation the wedge tightens on the real 25 mm desk, no running play. Print shrinkage, measurement tolerance and the desk edge radius are NOT measured."
   },
   "pads": {
     "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",

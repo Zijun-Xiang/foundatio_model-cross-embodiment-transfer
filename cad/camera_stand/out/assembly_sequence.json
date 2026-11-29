@@ -67,7 +67,7 @@
       "step": 7,
       "title": "camera angle block",
       "instances": [
-        "cam_angle_block_60deg",
+        "cam_angle_block_45deg",
         "cam_pin_block_crossbar"
       ],
       "note": "full-wrap saddle at the bar centre hole; snap pin from +Y"
