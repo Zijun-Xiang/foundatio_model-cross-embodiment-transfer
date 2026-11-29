@@ -624,3 +624,52 @@ def test_metadata_file_unlisted_or_missing_fails(tmp_path):
     _save_record(ds, rec)
     r = check_dataset(ds, ExpectedSchema(fps=20))
     assert "stats_record_metadata_files_bound" in r.failures and "unlisted:meta/nexarm_splits.json" in r.metrics["stats_record_metadata_problems"]
+
+
+# ----------------------------------------------------------------------------- FR21-01: duplicate record paths never shadow an entry
+BAD_INV = {"rows": 9999, "episodes_present": [999], "rows_contributing": 0, "contributes": False}
+
+
+@pytest.mark.parametrize("order", ["bad_then_good", "good_then_bad", "good_then_good"])
+def test_duplicate_data_file_paths_are_rejected_regardless_of_order(tmp_path, order):
+    ds = build(tmp_path / "ds")
+    rec = _load_record(ds)
+    good = dict(rec["data_files"][0])
+    bad = dict(good, **BAD_INV)
+    rec["data_files"] = {"bad_then_good": [bad, good], "good_then_bad": [good, bad], "good_then_good": [good, dict(good)]}[order]
+    _save_record(ds, rec)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "stats_record_data_files_bound" in r.failures and f"duplicate_path:{good['path']}" in r.metrics["stats_record_file_problems"]
+    assert r.metrics["stats_record_duplicate_paths"] == [good["path"]] and not r.checks["stats_record_inventory_bound"]
+    assert not r.passed and r.metrics["stats_provenance"].startswith("record_binding_failed:")
+    code, out = _run_main_root(ds)
+    assert code == 1 and "stats_record_data_files_bound" in out["failures"]
+
+
+def test_duplicate_metadata_paths_are_rejected(tmp_path):
+    ds = build(tmp_path / "ds")
+    rec = _load_record(ds)
+    rec["metadata_files"].append(dict(rec["metadata_files"][0]))
+    _save_record(ds, rec)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "stats_record_metadata_files_bound" in r.failures and any(x.startswith("duplicate_path:") for x in r.metrics["stats_record_metadata_problems"])
+
+
+def test_distinct_file_entries_still_pass_as_positive_control(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    ds = build(tmp_path / "ds")
+    f0 = ds / "data" / "chunk-000" / "file-000.parquet"
+    tbl = pq.read_table(f0)
+    pq.write_table(tbl.slice(0, 20), f0)
+    pq.write_table(tbl.slice(20, 20), ds / "data" / "chunk-000" / "file-001.parquet")
+    ep_path = ds / "meta" / "episodes" / "chunk-000" / "file-000.parquet"
+    eps = pq.read_table(ep_path).to_pydict()
+    eps["data/file_index"] = [0, 0, 1, 1]
+    pq.write_table(pa.table(eps), ep_path)
+    write_stats_record(ds, [0, 1, 2], "train", "test", None, {})
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert r.passed and r.metrics["stats_record_duplicate_paths"] == [] and len(_load_record(ds)["data_files"]) == 2
+    inv = {d["path"]: d for d in _load_record(ds)["data_files"]}
+    assert inv["data/chunk-000/file-000.parquet"]["rows_contributing"] == 20 and inv["data/chunk-000/file-001.parquet"]["rows_contributing"] == 10

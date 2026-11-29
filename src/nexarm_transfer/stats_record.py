@@ -202,10 +202,16 @@ def verify_stats_record(root: Path, info: dict, stats: dict, train_episodes: set
     file_problems: list[str] = []
     listed_paths: set[str] = set()
     entries: dict[str, dict] = {}
+    seen_paths: list[str] = [ent["path"] for ent in listed if isinstance(ent, dict) and isinstance(ent.get("path"), str)]
+    duplicates = sorted({pth for pth in seen_paths if seen_paths.count(pth) > 1})
+    for pth in duplicates:
+        file_problems.append(f"duplicate_path:{pth}")           # FR21-01: a record path must be unique; a later entry never shadows an earlier one
     for ent in listed:
         if not isinstance(ent, dict) or not isinstance(ent.get("path"), str):
             file_problems.append("malformed_entry")
             continue
+        if ent["path"] in duplicates:
+            continue                                            # none of the duplicate entries is accepted as the inventory of that file
         listed_paths.add(ent["path"])
         entries[ent["path"]] = ent
         f = actual.get(ent["path"])
@@ -218,6 +224,7 @@ def verify_stats_record(root: Path, info: dict, stats: dict, train_episodes: set
             file_problems.append(f"unlisted:{path}")
     checks["stats_record_data_files_bound"] = not file_problems and bool(listed)
     metrics["stats_record_file_problems"] = file_problems
+    metrics["stats_record_duplicate_paths"] = duplicates
 
     # ---- inventory fields of every data file vs the actual inventory for the DECLARED subset (FR20-01)
     inv_problems: list[str] = []
@@ -262,6 +269,9 @@ def verify_stats_record(root: Path, info: dict, stats: dict, train_episodes: set
     meta_listed = rec.get("metadata_files") if isinstance(rec.get("metadata_files"), list) else []
     meta_problems: list[str] = []
     meta_paths: set[str] = set()
+    meta_seen = [ent["path"] for ent in meta_listed if isinstance(ent, dict) and isinstance(ent.get("path"), str)]
+    for pth in sorted({pth for pth in meta_seen if meta_seen.count(pth) > 1}):
+        meta_problems.append(f"duplicate_path:{pth}")
     for ent in meta_listed:
         if not isinstance(ent, dict) or not isinstance(ent.get("path"), str):
             meta_problems.append("malformed_entry")
