@@ -329,10 +329,10 @@ class CaptureManager:
             st.invalid_driver_stamp_rejected += 1
             self._log("invalid_driver_stamp_rejected", role=role, seq=repr(fr.seq), value=repr(fr.host_time_s), now=now, last_host_time=st.last_host_time)
             return None                                   # FR12-01: an explicitly invalid stamp is never re-stamped as fresh
-        elif self._session_open_t is not None and fr.host_time_s < self._session_open_t:
+        elif self._session_open_t is not None and (fr.host_time_s < self._session_open_t or (fr.host_time_s == self._session_open_t and role not in self._flushed)):
             st.pre_session_stamp_rejected += 1
-            self._log("pre_session_stamp_rejected", role=role, seq=repr(fr.seq), stamp=fr.host_time_s, session_open_t=self._session_open_t)
-            return None                                   # FR15-02: stamped before this session opened -> an old-session frame
+            self._log("pre_session_stamp_rejected", role=role, seq=repr(fr.seq), stamp=fr.host_time_s, session_open_t=self._session_open_t, flushed=role in self._flushed)
+            return None                                   # FR15-02/FR18-01: stamped before this session opened, or AT the open instant without a queue-isolation proof (equal stamps cannot separate old from new)
         else:
             t_host, provenance = float(fr.host_time_s), "driver"
         if not isinstance(fr.seq, int) or isinstance(fr.seq, bool):
@@ -495,7 +495,9 @@ class FakeFrameSource:
         """Discard every frame the driver has queued up to now (queue isolation at open)."""
         self.calls.append("flush")
         now = self._clock()
-        while self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s < now:   # queued strictly BEFORE this instant
+        # FR18-01: everything already queued (readable) at the instant of the call is discarded, INCLUDING frames whose
+        # available_at equals now; a frame appended after the flush (extend) is causally new even with the same clock value
+        while self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s <= now:
             self._cursor += 1
 
     def extend(self, schedule: Sequence[ScheduledFrame]) -> None:
