@@ -1,0 +1,151 @@
+{
+  "status": "Parametric STARTING values for cad/build_cad.py. Every entry marked pending_measurement is a placeholder that must be replaced by a measured value before any part is called real-hardware-fit. Nothing here is a load rating.",
+  "units": "mm",
+  "default_clearance": 0.3,
+  "print": {
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "part_limit_mm": [
+      280,
+      280,
+      280
+    ],
+    "material_candidate": "PETG",
+    "orientation_rule": "Dovetail rails, keys and pins are modelled so that the main load path lies in the XY (layer) plane when printed as oriented in the STL; verify in Bambu Studio preview."
+  },
+  "coupons": {
+    "dovetail_clearances": [
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "pin_hole_clearances": [
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "square_key_clearances": [
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "coupon_length": 40,
+    "notch_mm": 2.0,
+    "notch_rule": "number of edge notches = clearance x 10 (0.2 mm -> 2 notches)"
+  },
+  "dovetail": {
+    "root_width": 14,
+    "tip_width": 20,
+    "height": 6,
+    "rail_length": 60
+  },
+  "pin": {
+    "diameter": 5,
+    "length": 18,
+    "head_diameter": 8,
+    "head_height": 2
+  },
+  "zed_cradle": {
+    "camera_envelope_LxDxH": [
+      124.5,
+      30.5,
+      26.5
+    ],
+    "envelope_source": "Stereolabs nominal dimensions; pending_measurement against STEP and the real unit",
+    "axis_mapping": "X = camera length 124.5 (baseline direction, parallel to crossbar); Y = depth 30.5 (optical axis, lenses face -Y); Z = height 26.5",
+    "wall": 3.0,
+    "floor": 3.0,
+    "rear_wall": 3.0,
+    "front_lip_height": 5.0,
+    "front_lip_note": "pending_measurement: must stay below the lower edge of the optical windows; set to 0 if the windows reach the bottom edge",
+    "contact_pad_thickness": 1.5,
+    "contact_pad_note": "TPU pad on floor/rear/bar if available; pads never touch optical windows or the USB connector",
+    "retention_bar": {
+      "width": 10,
+      "thickness": 4,
+      "overhang": 8
+    },
+    "bar_ear": {
+      "width_x": 12,
+      "depth_y": 14
+    },
+    "usb_keepout": {
+      "side": "+X",
+      "width_y": 16,
+      "height_z": 12,
+      "note": "pending_measurement: connector position, orientation and plug + bend radius"
+    },
+    "cable_strain_relief": "cable is clamped by cable_clip on the crossbar, not by the cradle"
+  },
+  "angle_block": {
+    "size_x": 60,
+    "size_y": 50,
+    "pitch_deg_options": [
+      20,
+      30,
+      40,
+      50
+    ],
+    "default_pitch_deg": 30,
+    "min_material_under_slot": 4,
+    "saddle_depth": 15
+  },
+  "crossbar": {
+    "outer": 30,
+    "wall": 3,
+    "segment_length": 260,
+    "plug_length": 20,
+    "hole_pitch": 50
+  },
+  "post": {
+    "outer": 40,
+    "wall": 3.5,
+    "segment_length": 250,
+    "plug_length": 25,
+    "hole_pitch": 50
+  },
+  "foot": {
+    "plate": [
+      120,
+      120,
+      12
+    ],
+    "boss": 54,
+    "boss_height": 28,
+    "socket_depth": 22,
+    "clamp_hole_diameter": 6.5,
+    "note": "desk fixing method pending user decision (clamp vs. non-slip pad); holes are optional"
+  },
+  "brace": {
+    "length": 200,
+    "width": 20,
+    "thickness": 10,
+    "hole_diameter": 5.3
+  },
+  "tile": {
+    "size": 150,
+    "height": 30,
+    "top_plate": 4,
+    "wall": 4,
+    "rib": 3,
+    "key": {
+      "length": 30,
+      "protrusion": 6,
+      "height": 12,
+      "offset": 37.5
+    }
+  },
+  "base_adapter": {
+    "top_plate": 8,
+    "hole_pattern": null,
+    "note": "pending_measurement: robot base bolt pattern unknown, NO holes generated; part is a placeholder tile"
+  },
+  "cable_clip": {
+    "cable_diameter": 6,
+    "length_x": 20,
+    "wall": 3
+  }
+}

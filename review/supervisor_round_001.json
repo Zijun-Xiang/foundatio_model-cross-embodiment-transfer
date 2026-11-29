@@ -1,0 +1,247 @@
+{
+  "round": "001",
+  "review_type": "有限文件快照及验收准备，不是完整 handoff 的正式复核",
+  "snapshot": {
+    "repository_root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "started_utc": "2026-11-29T02:36:53.989588+00:00",
+    "finished_utc": "2026-11-29T02:36:54.003020+00:00",
+    "finished_local": "2026-11-28T21:36:54.003020-05:00",
+    "timezone": "America/New_York",
+    "note": "项目正在更新。本报告固定于上述读取窗口，安装日志和 handoff 的后续变化不在本次结论内；不是持续监控。逐文件读取，未锁定项目。"
+  },
+  "summary": "已确认所观察的 Python 隔离环境、源码 checkout、editable 安装指向及安装日志位于指定仓库。Claude 已确认交接，阶段为 M0 进行中；尚未提交完整成果 handoff。本轮仅记录成熟度与验收条件，不将准备中的产物判断为通过或失败，不关闭 SUP-01 至 SUP-06。",
+  "stage_assessment": {
+    "handoff_stage": "M0 in progress (acknowledged Codex round 1 handoff)",
+    "acknowledgement_received": true,
+    "complete_handoff_received": false,
+    "formal_verdict": "暂不判定，等待完整交付",
+    "reason": "changed_files、commands_run、evidence_files、verified_results、issues_addressed 仍为空；已有确认与下一步说明，尚无完整可归因的交付证据清单。",
+    "hardware_connected_as_reported": false,
+    "hardware_state_independently_verified": false,
+    "closed_issue_ids": []
+  },
+  "repository_check": {
+    "expected_root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "observed_git_root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "observed_artifacts_in_expected_repository": true,
+    "vendor_root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\vendor\\lerobot-nexarm",
+    "vendor_head": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+    "vendor_status_short_at_read": "无输出",
+    "editable_source_url": "file:///C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/vendor/lerobot-nexarm",
+    "outer_repository_commit": null,
+    "outer_repository_note": "外层 main 尚无提交；不能提供外层交付 commit，不据此判失败。正式交付可用文件清单和内容哈希补足定位。",
+    "claude_process_cwd_verified": false,
+    "other_llm_workspace_inspected": false,
+    "boundary": "已确认可见产物落在指定仓库及 editable 安装指向该仓库 vendor；未据此推断 Claude 所有命令的当前目录均已切换。完整 handoff 仍应给出实际 cwd、解释器绝对路径及产物路径。"
+  },
+  "artifacts": [
+    {
+      "paths": [
+        "CLAUDE.md",
+        "01_Claude实施指导.docx",
+        "02_交流与审查记录.docx",
+        "references/",
+        "configs/hardware_inventory.json",
+        "review/supervisor_first_review.json"
+      ],
+      "maturity": "既有文档、来源快照及规划基线",
+      "observed": "存在；硬件接口、固件、腕部相机等实测字段仍保留未知。",
+      "boundary": "不计作本轮已完成的实现或硬件验证。"
+    },
+    {
+      "paths": [
+        ".venv/pyvenv.cfg",
+        ".venv-cad/pyvenv.cfg"
+      ],
+      "maturity": "隔离环境目录及配置已创建，运行验收未做",
+      "observed": "两份配置均为 CPython 3.12.2、uv 0.13.1、include-system-site-packages=false；基础解释器路径指向 Python312。",
+      "boundary": "本监督未启动这两个解释器；配置存在不等于依赖、导入或 CUDA 已验证，也不证明全局环境未变化。"
+    },
+    {
+      "paths": [
+        "vendor/lerobot-nexarm/",
+        ".venv/Lib/site-packages/lerobot-0.6.1.dist-info/direct_url.json"
+      ],
+      "maturity": "固定源码 checkout 与 editable 元数据已落盘",
+      "observed": "git HEAD 与指定 commit 一致；读取时 vendor 工作树无改动；editable 元数据指向本仓库 vendor。",
+      "boundary": "尚无实际导入模块路径、pip check 或 CLI 检查证据，不能仅靠 metadata 判定安装可用。"
+    },
+    {
+      "paths": [
+        "outputs/m0/install_torch.log",
+        "outputs/m0/install_lerobot.log",
+        "outputs/m0/install_cad.log",
+        "outputs/m0/install_torch_cuda_reinstall.log"
+      ],
+      "maturity": "安装日志已有退出记录，尚未形成环境验收包",
+      "observed": "四份日志分别记录 torch exit=0、lerobot exit=0、cad exit=0 和 exit=0。已观察到 torch/lerobot/transformers 及 cadquery/trimesh 的 dist-info 目录。",
+      "boundary": "这些是已有日志内容，本监督未重跑命令；日志不含完整的正式 handoff 命令清单，退出码不证明 CUDA、视频后端或机器人接口可运行。"
+    },
+    {
+      "paths": [
+        "outputs/m0/install_torch_cu128.log",
+        ".venv/Lib/site-packages/torch/version.py"
+      ],
+      "maturity": "CUDA 安装调整中，待最终环境状态",
+      "observed": "快照内 cu128 日志停留在下载 torch 2.6 GiB，未出现完成退出记录；同时 torch/version.py 仍写 __version__=2.11.0+cpu、cuda=None。",
+      "boundary": "这是安装过程中的时点观察，不能据此判定 M0 失败或 CUDA 最终不可用；此前重装日志的 exit=0 也不能单独证明 GPU 版本已生效。"
+    },
+    {
+      "paths": [
+        "review/codex_to_claude_001.md",
+        "review/claude_handoff.json"
+      ],
+      "maturity": "任务已确认，成果交付尚未齐全",
+      "observed": "handoff 已确认第 1 轮交接、SUP-01..06 和 R01..08；阶段 M0 in progress；主要成果与执行证据数组仍为空。",
+      "boundary": "不再将旧模板 Not started by Claude 当作当前状态，也不把确认消息当作完成交付。"
+    },
+    {
+      "paths": [
+        "cad/design_parameters.json",
+        "tools/build_guides.py",
+        "tools/render_with_word.ps1"
+      ],
+      "maturity": "CAD 设计规格和既有文档工具；未观察到本轮接口/CAD 实现交付",
+      "observed": "排除依赖树后，当前项目清单中尚无 environment_report、依赖锁、接口修复模块、故障注入测试、目标 processor 配置、CAD 源文件、试件 STL/STEP/3MF 或网格检查报告。现有 tools 是文档生成/渲染工具。",
+      "boundary": "仅记录本次快照未见；不等于未在编写，也不判失败。依赖树内的 CAD 库及示例不计作项目 CAD 产物。"
+    }
+  ],
+  "acceptance_checklist": [
+    {
+      "id": "R001-PATH",
+      "scope": "M0 必需",
+      "requirement": "证明在正确项目及独立环境中执行。",
+      "evidence_required": "实际 cwd、sys.executable、Python 版本、环境路径、git 根目录及 vendor HEAD；导入 lerobot 后的 __file__；changed_files 和 evidence_files 都可解析到指定项目。仓库外有意使用的缓存/解释器单独说明。",
+      "acceptance_boundary": "不能用 Claude 会话标题、默认 llm 工作目录或另一个项目的成功日志代替本项目证据。"
+    },
+    {
+      "id": "R001-ENV",
+      "scope": "M0 必需，GPU 项按实际验证范围记录",
+      "requirement": "交付机器可读环境报告与可复现的依赖状态。",
+      "evidence_required": "安装原命令、退出码、日志；最终依赖锁/冻结清单、pip check、必要导入、配置解析、CLI 帮助及视频后端检查。GPU 项包含驱动、torch.__version__、torch.version.cuda、torch.cuda.is_available 和设备信息；区分 CPU 检查与 CUDA 检查。",
+      "acceptance_boundary": "以最终同一环境的检查为准。安装成功、dist-info 存在或 CUDA 轮子下载完成均不能替代运行证据；未做 GPU 检查时明确保留待验证，不把纯 CPU 结果扩展为本地 GPU 可用。"
+    },
+    {
+      "id": "R001-SOURCE",
+      "scope": "M0 必需",
+      "requirement": "保持来源可追溯并明确离线执行边界。",
+      "evidence_required": "源码 commit、模型 revision（若本轮涉及模型）、版本变更理由；接口修复位于实现目录；references 原始快照保持可辨识。探测/测试代码不得打开串口、相机、调用实际机器人 connect 或隐含启动力矩。",
+      "acceptance_boundary": "硬件标签、实际固件及限位未测时保留未知；不要求为完成本轮离线审计而接入设备。"
+    },
+    {
+      "id": "R001-STATE-PROTOCOL",
+      "scope": "本轮承诺的 SUP-01/02 离线交付",
+      "requirement": "修复状态有效性与协议完整性，并提供有区分力的故障注入证据。",
+      "evidence_required": "原始值、有效性、最后有效时间；首帧异常、连续异常、陈旧状态与重连缓存清除；错误命令码、精确载荷长度、坏校验、截断/多余字节。测试覆盖真实实现路径并用内存桩隔离硬件；没有固件依据不得默认开启旧短校验兼容。",
+      "acceptance_boundary": "报告旧行为如何被复现、修复后如何拒绝/标记；测试数量或全部通过的摘要不能单独关闭问题。固件/实机部分继续保留待验证。"
+    },
+    {
+      "id": "R001-ACTION-PROCESSOR",
+      "scope": "本轮承诺的 SUP-03/04 离线交付",
+      "requirement": "固定动作契约并证明目标特征和统计实际生效。",
+      "evidence_required": "单臂六项及左六右六顺序、原始单位、绝对目标、一次主从映射、限制/取整后的发送标签；非对称样例、错误维度/NaN/Inf 拒绝、归一化往返、左右拆分和保存重载。实际 processor 路径须验证旧 pretrained_path 不会静默保留旧统计；仅用训练部分统计。",
+      "acceptance_boundary": "纯数值桩、真实 processor、模型加载和样本推理分开标记；没有执行真实模型时不得写模型验证通过。模型测试若执行，应是离线且记录 revision/输入/日志，不能等同于任务成功。"
+    },
+    {
+      "id": "R001-CAD",
+      "scope": "本轮若提交 CAD，则单独验收其离线成熟度；不是 M0 必须完成的实物门槛",
+      "requirement": "区分参数规格、可生成几何、可导出网格、可切片与实物可用。",
+      "evidence_required": "参数化源文件、生成命令/工具版本、标称与待测尺寸、试件清单、逐件尺寸/单位/网格检查；覆盖 ZED 无螺丝锁止与插头避让、平台共同承载两从臂和相机的设计范围。没有切片时明确未切片。",
+      "acceptance_boundary": "材料、孔位、夹持间隙、试装、静态/动态承重与蠕变均需后续证据；不得因安装 CAD 库、导出 STL 或网格封闭而宣称适配和承重通过。"
+    },
+    {
+      "id": "R001-HANDOFF",
+      "scope": "触发正式复核的前提",
+      "requirement": "提交完整、可定位且范围诚实的 handoff。",
+      "evidence_required": "阶段、changed_files、原样 commands_run（含 cwd、解释器、退出码）、evidence_files、hardware_connected、verified_results、unverified_claims、issues_addressed、needs_user、next_step；每项 SUP/R 问题关联具体改动及证据。无外层 commit 时提供文件哈希。",
+      "acceptance_boundary": "将准备中、未运行、失败、已验证分别陈述；不得把 loss、安装、维度或网格检查结果写为迁移成功。SUP-05 实验结论及 SUP-06 实物承重不在本次 M0 快照中关闭。"
+    }
+  ],
+  "evidence_fingerprints": [
+    {
+      "path": "review/claude_handoff.json",
+      "sha256": "6adfcd88588d854954c06bb8b0c5b1bc315e4eaa7316c19f479185c03d0f5d89",
+      "size_bytes": 646,
+      "observed_at_utc": "2026-11-29T02:36:53.993097+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": "review/codex_to_claude_001.md",
+      "sha256": "a6cb3aa7130f2db98ccf4d6d62c953b192d855561b72f238e33d7614ae75895a",
+      "size_bytes": 3517,
+      "observed_at_utc": "2026-11-29T02:36:53.998515+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": ".venv/pyvenv.cfg",
+      "sha256": "2cb86e7167f38a5fdf83b8e662e38eef1b60795f2055700342287bef9ba09193",
+      "size_bytes": 158,
+      "observed_at_utc": "2026-11-29T02:36:53.999515+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": ".venv-cad/pyvenv.cfg",
+      "sha256": "2cb86e7167f38a5fdf83b8e662e38eef1b60795f2055700342287bef9ba09193",
+      "size_bytes": 158,
+      "observed_at_utc": "2026-11-29T02:36:53.999515+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": ".venv/Lib/site-packages/lerobot-0.6.1.dist-info/direct_url.json",
+      "sha256": "9ac733962c8dfc63a693f1aae3fffc941fad9f38ee86eddf5001ad258351cfb4",
+      "size_bytes": 142,
+      "observed_at_utc": "2026-11-29T02:36:54.000513+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": ".venv/Lib/site-packages/torch/version.py",
+      "sha256": "4b5b7b131adbefef6928f7f505c0a38a3682b57152ace45e8ea0474abf39b896",
+      "size_bytes": 323,
+      "observed_at_utc": "2026-11-29T02:36:54.000513+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": "outputs/m0/install_torch.log",
+      "sha256": "975f132ed352e08034df69fd46e917f518f1fff5909519eefc62d682101472ed",
+      "size_bytes": 655,
+      "observed_at_utc": "2026-11-29T02:36:54.001514+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": "outputs/m0/install_lerobot.log",
+      "sha256": "1088588bd05437344438c0e67e81c3c534aa1eb129517fcf2aa429270d1f7685",
+      "size_bytes": 3125,
+      "observed_at_utc": "2026-11-29T02:36:54.001514+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": "outputs/m0/install_cad.log",
+      "sha256": "ffbf395eee39fae017a04e3c1a43a769c589c946f5bbaec62cb3f9934700bfa8",
+      "size_bytes": 1777,
+      "observed_at_utc": "2026-11-29T02:36:54.001514+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": "outputs/m0/install_torch_cu128.log",
+      "sha256": "96edb0787b1bfd4b57ff1dc5c204da7e7a965d52927487fcc6bac7e8a13c9581",
+      "size_bytes": 114,
+      "observed_at_utc": "2026-11-29T02:36:54.001514+00:00",
+      "stable_during_read": true
+    },
+    {
+      "path": "outputs/m0/install_torch_cuda_reinstall.log",
+      "sha256": "1d25fcb85f233c029284e8a1ee862657933b87378e54a9841acc22c6dbaba800",
+      "size_bytes": 166,
+      "observed_at_utc": "2026-11-29T02:36:54.003020+00:00",
+      "stable_during_read": true
+    }
+  ],
+  "not_evaluated": [
+    "未对进行中的 M0 或 SUP-01..06 作通过/失败判定，未关闭任何初始问题。",
+    "未安装/卸载依赖，未启动项目解释器、导入模型或运行实现测试；只读文件、元数据和 git 状态，并使用标准库生成/校验审查 JSON。",
+    "未运行模型、训练、接入机器人或相机、发运动命令、提交打印作业，也未验证 CAD 适配和承重。",
+    "未读取另一个 llm 项目、核实 Claude 活动进程 cwd，或独立核实全局 Python 是否被修改。",
+    "未修改实现、来源快照、主指导书或 Claude handoff；本轮只新增监督审查文件及监督工作区内的快照/报告副本。"
+  ],
+  "next_review_trigger": "本轮到此结束。由主对话收到 Claude 完整 handoff 后显式触发正式复核；不启动后台轮询、不等待下载或任务完成。"
+}

@@ -1,0 +1,10 @@
+{
+  "status": "Design specification only; no load rating or print-fit validation",
+  "units": "mm",
+  "bench": {"width": 900, "depth": 600, "nominal_tile": 150, "tiles_x": 6, "tiles_y": 4, "nominal_height": 30, "support": "Every tile and each robot pedestal supported on existing desk", "surface_connection": "Keyed joints with independent retention; no friction-only structural joints"},
+  "robot_layout": {"left_base_center_from_front_left": [150, 375], "right_base_center_from_front_left": [750, 375], "center_spacing": 600, "base_adapter_outer_size": [150, 150], "actual_hole_pattern": null, "mount": "Use verified manufacturer mounting hardware; ZED screw-free requirement does not imply robot mounting is screw-free"},
+  "camera_gantry": {"nominal_height_above_platform": 650, "nominal_width": 800, "height_adjustment": [500, 600, 650, 700, 750], "nominal_camera_position_from_front_left": [450, 500, 650], "structure": "Twin posts with side bracing and segmented keyed crossbar", "largest_segment_limit": [280, 280, 280]},
+  "zed_cradle": {"nominal_manufacturer_envelope": [124.5, 30.5, 26.5], "axis_mapping": "Verify against manufacturer STEP and real camera before generating final cavity", "fasteners": "No screws; sliding retention bar plus printed retaining pin", "contact": "Housing only, never optical windows or USB connector", "soft_insert_material": "TPU if available", "clearance_coupon_per_side": [0.2, 0.3, 0.4, 0.5], "trial_pitch_degrees": [20, 30, 40, 50]},
+  "printing": {"printer": "Bambu Lab H2D", "single_nozzle_build_volume": [325, 320, 325], "dual_nozzle_common_build_volume": [300, 320, 325], "preferred_part_limit": [280, 280, 280], "structural_material_candidate": "PETG subject to facility availability and validation", "layer_height_start": 0.2, "wall_count_start": 6, "infill_start_percent": 35, "these_are_starting_settings_not_strength_certification": true},
+  "release_requires": ["Real base measurements", "Camera envelope and connector keepout", "Coupon fit", "Assembly interference check", "Mesh checks", "Bambu Studio slice review", "Dummy-load stability check", "Low-speed supervised vibration check"]
+}

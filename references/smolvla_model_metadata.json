@@ -1,0 +1,100 @@
+{
+  "_id": "683c069f3f2842f6afffe5ff",
+  "id": "lerobot/smolvla_base",
+  "private": false,
+  "pipeline_tag": "robotics",
+  "library_name": "lerobot",
+  "tags": [
+    "lerobot",
+    "safetensors",
+    "vision-language-action",
+    "imitation-learning",
+    "robotics",
+    "en",
+    "arxiv:2506.01844",
+    "base_model:HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "base_model:finetune:HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "license:apache-2.0",
+    "region:us"
+  ],
+  "downloads": 95158,
+  "likes": 505,
+  "modelId": "lerobot/smolvla_base",
+  "author": "lerobot",
+  "sha": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "lastModified": "2026-10-06T13:57:08Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": null,
+  "config": {},
+  "cardData": {
+    "language": [
+      "en"
+    ],
+    "library_name": "lerobot",
+    "license": "apache-2.0",
+    "pipeline_tag": "robotics",
+    "tags": [
+      "vision-language-action",
+      "imitation-learning",
+      "lerobot"
+    ],
+    "inference": false,
+    "base_model": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "Finetune_SmolVLA_notebook.ipynb"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "collage_small.gif"
+    },
+    {
+      "rfilename": "config.json"
+    },
+    {
+      "rfilename": "model.safetensors"
+    },
+    {
+      "rfilename": "policy_postprocessor.json"
+    },
+    {
+      "rfilename": "policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+    },
+    {
+      "rfilename": "policy_preprocessor.json"
+    },
+    {
+      "rfilename": "policy_preprocessor_step_5_normalizer_processor.safetensors"
+    }
+  ],
+  "spaces": [
+    "lerobot/robot-learning-tutorial",
+    "Pq234/robot-learning-tutorial",
+    "grossgrade/robot-learning-tutorial",
+    "dumkar/robot-learning-tutorial",
+    "introvoyz041/robot-learning-tutorial",
+    "arpitg1304/lerobot_scripts_simplified",
+    "subirmansukhani/smolvla-inspect",
+    "Suyang99/xlerobot-build-reports",
+    "jlamperez/mortis",
+    "venayc/elrobot-training",
+    "Suyang99/xlerobot-ops",
+    "bytebrains/smolvla-action-demo"
+  ],
+  "createdAt": "2025-06-01T07:51:59Z",
+  "safetensors": {
+    "parameters": {
+      "F32": 3273552,
+      "BF16": 446772624
+    },
+    "total": 450046176
+  },
+  "usedStorage": 1821442554
+}

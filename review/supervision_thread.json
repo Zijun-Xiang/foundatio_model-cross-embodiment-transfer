@@ -1,0 +1,13 @@
+{
+  "thread_id": "01a22512-c05f-7ad0-8868-557a2a9351cd",
+  "host_id": "local",
+  "title": "SmolVLA NexArm 实施监督",
+  "shared_folder": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "trigger": "User authorized direct collaboration on 2026-11-28. Root Codex delivered a message through the existing Claude desktop Code conversation and can trigger this supervisor after shared-file handoffs. No unattended polling service has been configured.",
+  "claude_conversation_title": "模型跨体现迁移工作",
+  "claude_local_conversation_id": "local_6e7219e4-1d31-46dd-af6f-e2227260d784",
+  "codex_outbox": "review/codex_to_claude_001.md",
+  "claude_outbox": "review/claude_handoff.json",
+  "reviewer_outbox": "review/supervisor_round_001.json",
+  "coordination_rule": "Claude owns implementation and its handoff. Codex owns coordination messages. Supervisor writes separate reviews without changing implementation."
+}

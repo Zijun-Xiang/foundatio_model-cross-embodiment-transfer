@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-28",
+  "issues": [
+    {
+      "id": "R01",
+      "priority": "P1",
+      "type": "已确认文档代码不一致",
+      "title": "安装依赖组缺失",
+      "evidence": "README 推荐 nexarm extra；本次 pyproject.toml 未定义该组，存在 hardware、training、smolvla。",
+      "action": "用实际存在的依赖组安装并记录 pip check 与导入结果；修正文档或最小补丁。",
+      "close": "固定环境下 import、配置解析和离线样本运行通过。"
+    },
+    {
+      "id": "R02",
+      "priority": "P1",
+      "type": "需要固件核查",
+      "title": "速度限制语义存在冲突",
+      "evidence": "nexarm_motors.py 常量处称 CMD 56 不用于 CMD 97，write_motion_params 文档称其应用于每次 CMD 97。",
+      "action": "比对实机固件并用独立软件变化率限制；确认 speed 0 的无限速语义。",
+      "close": "固件依据和小幅低速实测日志一致。"
+    },
+    {
+      "id": "R03",
+      "priority": "P1",
+      "type": "已确认接口行为",
+      "title": "连接和校准不能当成纯读取",
+      "evidence": "follower.connect 调用 configure 启用力矩；calibrate 写默认范围；disconnect 默认可关闭力矩。",
+      "action": "离线探测不连接臂；建立现场使能和停止流程；测量个体限位。",
+      "close": "无隐含运动的探测脚本、限位表、现场停止与重力处置验证。"
+    },
+    {
+      "id": "R04",
+      "priority": "P1",
+      "type": "待防范实现错误",
+      "title": "主从映射可能重复",
+      "evidence": "leader.get_action 已调用 map_leader_to_follower；肩关节镜像、夹爪重映射在驱动中完成。",
+      "action": "明确定义原始主臂、映射目标、实测从臂三种量；转换只执行一次。",
+      "close": "已知样本单元检查和用户现场方向核对。"
+    },
+    {
+      "id": "R05",
+      "priority": "P1",
+      "type": "待验证适配",
+      "title": "双臂特征与归一化继承错误",
+      "evidence": "基础模型输入输出为 6 维；双臂计划为 12 维；make_policy 仅在 input_features 为空时自动生成。",
+      "action": "同步更新目标 features、名字、训练统计和 processor；检查 padding 与加载键。",
+      "close": "12 维 batch、逆变换、保存重载和左右拆分通过。"
+    },
+    {
+      "id": "R06",
+      "priority": "P2",
+      "type": "研究证据边界",
+      "title": "任务成功和迁移证据不足",
+      "evidence": "论文没有 NexArm 实机结果；Table 2 仿真 SmolVLA 无机器人预训练。",
+      "action": "设置 A/B 对照；按完整 episode 拆分；报告实机成功次数和失败。",
+      "close": "固定评估协议与独立测试结果齐全。"
+    },
+    {
+      "id": "R07",
+      "priority": "P1",
+      "type": "实物验证待完成",
+      "title": "实验台和托架尚未验证",
+      "evidence": "共用实验台范围已确认；底座接口、材料和相机实际包络未测；当前只有设计参数。",
+      "action": "完成参数化 CAD、STL、间隙小样、切片和替代载荷试验。",
+      "close": "几何检查、试装、静态稳定及低速动态记录齐全。"
+    },
+    {
+      "id": "R08",
+      "priority": "P2",
+      "type": "采集能力待验证",
+      "title": "多相机同步不能靠同 FPS 推定",
+      "evidence": "ZED Mini 与腕部相机没有由 ZED 提供的外部触发同步；接收时间也不等于曝光时间。",
+      "action": "记录钟域、时间偏差、图像年龄与丢帧，验证 USB 吞吐。",
+      "close": "连续采集报告和多视角可见运动对齐检查通过。"
+    }
+  ]
+}

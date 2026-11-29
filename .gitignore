@@ -1,0 +1,13 @@
+.artifacts/
+.venv/
+__pycache__/
+vendor/
+data/
+outputs/
+.env
+*.tmp
+*.log
+
+.venv-cad/
+.pytest_cache/
+cad/out/build_log.txt

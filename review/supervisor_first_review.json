@@ -1,0 +1,67 @@
+{
+  "summary": "2026-11-28（America/New_York）首次有限审查：可继续离线准备。确认 2 项上游源码的数据有效性缺陷，另列 4 项待验证事项；不把尚未实施的适配、CAD、打印或实机工作判为已完成。最新指导书对力矩、主从映射、32 维填充容量和承重证据边界的主要描述正确。读取期间文件曾更新，已重新读取更新版本；本审查未修改主文档或实现文件，未连接硬件、训练、联系外部 Claude 或启动后台轮询。",
+  "findings": [
+    {
+      "id": "SUP-01",
+      "severity": "P1",
+      "location": "references/nexarm_follower.py:126-175；.artifacts/guide_text.txt:124-133、231",
+      "issue": "【已确认缺陷：上游状态有效性接口】get_observation 在存在历史值时，将 <=5 或 >=4090 的读数替换为上一帧，却只返回关节数值，不返回有效性或最后有效测量时间；首帧异常值仍可直接返回。隔离输入 2048→0→4095 连续得到 2048，首帧全 0 也正常返回。不能把每次接口返回都当作新的有效实测。最新指导书已补入该风险，但实现仍待完成；未观察到真实硬件故障。",
+      "requested_change": "在 M2/M3 前落实指导书的原始值、有效性和最后有效测量时间契约，覆盖首帧异常、连续异常、断连重连后的缓存清理。替代值不得刷新测量时间；失效样本须剔除或显式标记，部署须进入已验证的停止流程。提交故障注入记录后再关闭。"
+    },
+    {
+      "id": "SUP-02",
+      "severity": "P1",
+      "location": "references/nexarm_motors.py:80-102、196-235；关联 R02/R03",
+      "issue": "【已确认缺陷：上游串口回复校验】read_positions 读取 cmd 却不校验，只要求载荷至少 12 字节；parse_frame 同时无条件接受不覆盖载荷的短校验和。隔离检查确认 CMD 98 配 12 字节载荷、额外字节载荷均被当作位置，短校验和下修改位置字节也能通过。这证明校验缺口，不证明实机已出现这些报文。",
+      "requested_change": "按已确认固件的协议校验回复命令码、有效载荷长度和完整性，拒绝非预期回复；旧固件短校验兼容须显式限定并记录，优先修复固件校验。补充错误命令、损坏/截断/多余字节报文的离线检查及现场通信证据，不能仅靠 0–4095 裁剪把数据认作有效测量。"
+    },
+    {
+      "id": "SUP-03",
+      "severity": "P1",
+      "location": ".artifacts/guide_text.txt:40、62、111-126、231-233；references/smolvla_base_config.json；关联 R04/R05",
+      "issue": "【待验证：源目标动作语义】已确认 NexArm 为五个运动关节加夹爪的六项原始绝对位置目标，leader.get_action 已完成肩关节镜像和夹爪重映射。基础模型的六维形状、MEAN_STD 和 32 维容量，不能单独证明源数据的关节顺序、单位、正方向、夹爪定义、动作时序或当前 checkpoint 的训练本体来源。未发现已实施的重复映射，也未证明语义适配通过。",
+      "requested_change": "提交带来源的源/目标动作契约及端到端样例：原始主臂值→一次映射→限制并取整后的发送目标→训练归一化→预测反归一化→发送。核对绝对/增量定义、时间对应、单臂六项及双臂左右十二项。源语义或训练来源无法确认时明确未知，限称目标数据微调适配；不得仅凭同维度宣称直接兼容。"
+    },
+    {
+      "id": "SUP-04",
+      "severity": "P1",
+      "location": "references/nexarm_policy_factory.py:304-352、580-582；references/nexarm_smolvla_processor.py:69-90；.artifacts/guide_text.txt:126、279；关联 R05",
+      "issue": "【待验证：目标特征与统计实际生效】已确认 make_policy 会更新 output_features，但仅在 input_features 为空时填充输入；另一个容易遗漏的分支是 make_pre_post_processors 带 pretrained_path 时直接加载旧处理器，单独传入 dataset_stats 不会传给该分支。隔离桩检查确认此行为。指导书要求目标处理器是正确的，目前没有实现能证明该要求已生效；单臂同为六维也有此风险。",
+      "requested_change": "明确选择新建目标处理器或覆盖加载处理器的完整配置与统计，并导出实际生效的 feature names、形状和训练子集统计。用非对称已知数值检查归一化往返、左右拆分、维度填充及 episode padding；独立进程保存重载后重放同一 batch。每个 10/25/50 条子集只使用本子集的训练统计。"
+    },
+    {
+      "id": "SUP-05",
+      "severity": "P2",
+      "location": ".artifacts/guide_text.txt:47-62、248-250、304-322；固定源码 src/lerobot/policies/smolvla/modeling_smolvla.py:571-594；关联 R06",
+      "issue": "【待验证：对照实验的可归因性】A/B/C、完整 episode 划分、嵌套数据量、二元完整成功率与置信区间设计合理，尚无实验结果。B 组文字中的动作专家和机器人专用投影必须落实到实际参数清单，不能遗漏 action_time_mlp_in/out；A/B 的 VLM 起点是否相同也尚未验证。16/20 只是工程门槛，不能证明预训练收益或严格未见本体迁移。",
+      "requested_change": "在正式训练前提交 A/B 参数来源与可训练参数对照，包含 expert、state_proj、action_in/out_proj、action_time_mlp_in/out，固定原始 VLM revision 并核对保留权重一致性。固定有效 batch、更新次数、调参预算、数据/验证划分、测试场景与训练种子；按数据量和种子分别报告完整成功次数、失败与不确定性。当前 checkpoint 本体来源未核清时保留文档中的结论限制。"
+    },
+    {
+      "id": "SUP-06",
+      "severity": "P1",
+      "location": "cad/design_parameters.json；configs/hardware_inventory.json；.artifacts/guide_text.txt:173-219；关联 R07",
+      "issue": "【待验证：打印适配与承重】目前只有参数规格，未发现 CAD 源文件、STL/STEP/3MF、切片、试装或载荷试验。900×600 平台、650 高龙门架、280 单件上限和 PETG/6 墙/35% 填充均为起点。H2D 打印范围和 ZED 标称尺寸未见矛盾，但这些不能证明零件可切片、锁止可靠或平台能承载两从臂。文档没有把这些工作误写为已完成。",
+      "requested_change": "保持未验证状态。M1 分别提交实测接口/插头避让、参数化源文件、逐件网格与装配检查、实际朝向/支撑/brim 的切片报告、间隙小样和无螺丝锁止试装；再以记录的臂重、载荷、受力方向及持续时间验证滑移、倾覆、蠕变和视角漂移，最后补用户在场的低速动态证据。不得仅凭切片或静态载荷测试关闭全部承重问题。"
+    }
+  ],
+  "verified_scope": [
+    "读取共享项目 C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer 的 CLAUDE.md、两份文本指导/审查记录、硬件清单、CAD 参数、来源清单、全部关键 Python/模型配置快照以及初始问题和 Claude 交接模板。交接模板仍为 Not started by Claude。",
+    "核对两份 DOCX 的正文 XML：段落文字与对应文本快照一致，文本快照各省略一个封面标题。此检查不代表完成文档视觉排版审查。",
+    "对照固定 commit 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1 的 GitHub 文件，电机、follower 和 policy factory 快照在规范化换行/末尾空白后与远端正文一致；另读取同 commit 的 README、follower 配置和 SmolVLA 模型实现。来源：https://github.com/Hiwonder/lerobot-nexarm/tree/1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1 。",
+    "R01 的上游 README nexarm extra 与 pyproject 不一致得到复核；现指导书已选用实际存在的 hardware/training/smolvla。connect→configure→启用力矩、默认校准仅写常量、默认 disconnect 可能关闭力矩、leader 内置一次映射、CMD 56 注释相互冲突也与记录一致。静态核实不等于对应问题已关闭。",
+    "只执行从源码 AST 抽取函数的内存桩检查，无驱动导入或真实 I/O：复现 SUP-01/02；验证一次映射 [1000,1000,2000,3000,2048,1848]→[1000,3096,2000,3000,2048,2033]；确认预训练 processor 分支不自动使用单独传入的 dataset_stats。脚本退出码 0。检查所用 Python 3.9.23 不是已搭建的项目 Python >=3.12 环境。",
+    "模型元数据记录 revision 5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6；本地配置为三路图像、6 维 state/action、32 维容量，STATE/ACTION 使用 MEAN_STD。未下载或执行模型权重。模型卡：https://huggingface.co/lerobot/smolvla_base/blob/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6/README.md 。",
+    "论文 Table 2 的 SmolVLA VLA Pt 为 No，支持指导书关于仿真结果不能证明发布 checkpoint 已迁移到 NexArm 的限制。论文实机指标包含子任务分数，项目二元完整成功率应单独报告。来源：https://arxiv.org/html/2506.01844v1 。",
+    "ZED 官方规格支持 124.5×30.5×26.5 mm 标称尺寸以及无外部硬件触发；H2D 官方 PDF 检索摘要支持单喷嘴 325×320×325 mm、双喷嘴公共范围 300×320×325 mm。280 mm 只是设计尺寸上限。来源：https://docs.stereolabs.com/docs/products/cameras/zed/specifications 和 https://cdn1.bambulab.com/documentation/h2d/en/H2D_Laser_Full_Combo_20250305.pdf 。",
+    "末次复核采用的指导文本 SHA-256：5146139bd4c02ce53222d2ce832c35537d3b38a6a2e9964e75a7c90e1c89aad4；审查文本：f264ff746b6c8592f51a3303c759b7bf3b52a14975d410410e25d7cce015995b；来源清单：e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d。"
+  ],
+  "not_verified": [
+    "机器人型号标签、主从角色、实际固件、CMD 56 对 CMD 97 的作用、速度 0 语义、停止机制、重力处置、每关节物理限位及遥操作方向。",
+    "源训练数据与当前 checkpoint 的完整沿革、目标本体是否被预训练见过，以及 SUP-03/04 的动作与统计适配是否实际通过。",
+    "Windows/Colab 的依赖安装与锁定、完整项目导入、离线模型推理、8GB 显存占用、实时延迟及训练恢复；本次未安装环境或下载权重。",
+    "单/双臂适配器、三相机实际设备身份、颜色/裁剪、USB 吞吐、曝光时间和跨设备时序、真实数据集及划分。",
+    "A/B/C 训练、参数初始化审计、三种数据预算及多种子实机评估；不存在已核实的任务成功率或跨本体迁移结论。",
+    "CAD 几何、打印网格、Bambu Studio 切片、材料/喷嘴一致性、无螺丝托架适配、实验台静态/动态承重与长期蠕变。",
+    "H2D 官方 PDF 完整页面的直接读取与视觉核对：原链接抓取返回 402，另一官方 CDN PDF 超出工具读取大小；本次打印范围核对仅使用官方 PDF 的检索索引。未作主指导书视觉排版验收。"
+  ]
+}
