@@ -39,7 +39,7 @@
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1; accelerate 1.16.0)",
-  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_commit": "d97974df9a570a8a53d1044fd31a816edefa2f9e",
   "git_note": "round 30 commit stages only Claude-owned paths (src/nexarm_transfer/train_step.py, rehearsal.py, scripts/m3_train_step_check.py, tests/test_train_step_helpers.py, review/claude_handoff.json, review/history/claude_handoff_round_029.json, 02_交流与审查记录.md). The run directories under outputs/m3 are git-ignored and listed by hash below; original HF caches, outputs/public_demo_smoke and every earlier output are untouched.",
   "human_readable_report": "02_交流与审查记录.md (第 30 轮 Claude 提交 section)",
   "changed_files": {
