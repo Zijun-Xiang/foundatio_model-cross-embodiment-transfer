@@ -27,6 +27,7 @@ def test_clean_synthetic_dataset_passes(tmp_path):
     assert r.metrics["episodes"]["n"] == 4 and r.metrics["timestamp_step_violations"] == 0
     assert len(r.metrics["state"]["saturation_ratio_at_raw_limits"]) == 12 and r.metrics["session_split_leaks"] == {}
     assert r.metrics["stats_vs_recomputed"]["observation.state"]["train_only_max_abs_diff"] < 1e-6
+    assert r.metrics["stats_provenance"] == "train_only_confirmed" and r.checks["episode_rows_bound_to_metadata_ranges"]
 
 
 def _ts_jump(ctx):
@@ -137,8 +138,135 @@ def test_injected_faults_are_detected(tmp_path, mutate, expected_failure):
 def test_stats_computed_from_all_episodes_are_rejected(tmp_path):
     build(tmp_path / "ds", stats_from="all")
     r = check_dataset(tmp_path / "ds", ExpectedSchema(fps=20))
-    assert "stats_match_train_only" in r.failures and "stats_not_from_all_episodes" in r.failures
-    assert r.metrics["stats_vs_recomputed"]["observation.state"]["all_episodes_max_abs_diff"] < 1e-6
+    assert "stats_numeric_match_train_only" in r.failures and "stats_not_from_all_episodes" in r.failures
+    assert r.metrics["stats_vs_recomputed"]["observation.state"]["all_episodes_max_abs_diff"] < 1e-6 and r.metrics["stats_provenance"] == "all_episodes_detected"
+
+
+# ----------------------------------------------------------------------------- FR12-03: non-finite values
+def _ts_nan_first(ctx):
+    ctx["rows"]["timestamp"][0] = float("nan")
+
+
+def _ts_null_mid(ctx):
+    ctx["rows"]["timestamp"][5] = None
+
+
+def _ts_inf_last(ctx):
+    ctx["rows"]["timestamp"][-1] = float("inf")
+
+
+def _std_null(ctx):
+    ctx["stats"] = "PLACEHOLDER"
+
+
+@pytest.mark.parametrize("mutate", [_ts_nan_first, _ts_null_mid, _ts_inf_last])
+def test_non_finite_timestamps_fail_and_cli_is_nonzero(tmp_path, mutate):
+    ds = build(tmp_path / "ds", mutate=mutate)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "timestamps_finite" in r.failures and not r.passed
+    code, out = _run_main_root(ds)
+    assert code == 1 and "timestamps_finite" in out["failures"]
+
+
+@pytest.mark.parametrize("field, value", [("std", None), ("mean", float("inf")), ("min", float("nan")), ("max", "x")])
+def test_non_finite_or_malformed_stats_fail_and_cli_is_nonzero(tmp_path, field, value):
+    ds = build(tmp_path / "ds")
+    sp = ds / "meta" / "stats.json"
+    st = json.loads(sp.read_text(encoding="utf-8"))
+    st["observation.state"][field] = [value] * 12
+    sp.write_text(json.dumps(st), encoding="utf-8")
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "stats_values_finite_and_shaped" in r.failures and not r.passed
+    code, out = _run_main_root(ds)
+    assert code == 1 and "stats_values_finite_and_shaped" in out["failures"]
+
+
+def test_negative_std_and_min_above_max_fail(tmp_path):
+    ds = build(tmp_path / "ds")
+    sp = ds / "meta" / "stats.json"
+    st = json.loads(sp.read_text(encoding="utf-8"))
+    st["action"]["std"][3] = -1.0
+    sp.write_text(json.dumps(st), encoding="utf-8")
+    assert "stats_values_finite_and_shaped" in check_dataset(ds).failures
+
+
+# ----------------------------------------------------------------------------- FR12-04: metadata ranges bound to rows
+def _swap_episode_blocks(ctx):
+    rows = ctx["rows"]
+    n = 10
+    for k in rows:
+        rows[k] = rows[k][n:2 * n] + rows[k][:n] + rows[k][2 * n:]
+    rows["index"] = list(range(len(rows["index"])))           # global index renumbered, metadata untouched
+
+
+def _interleave_rows(ctx):
+    rows = ctx["rows"]
+    order = [0, 10, 1, 11, 2, 12] + list(range(3, 10)) + list(range(13, 20)) + list(range(20, 40))
+    for k in rows:
+        rows[k] = [rows[k][i] for i in order]
+    rows["index"] = list(range(len(rows["index"])))
+
+
+def _shift_endpoints(ctx):
+    ctx["eps"]["dataset_from_index"][1] = 9
+    ctx["eps"]["dataset_to_index"][0] = 9
+    ctx["eps"]["length"][0] = 9
+    ctx["eps"]["length"][1] = 11
+
+
+def _wrong_file_declared(ctx):
+    ctx["eps"]["data/file_index"][2] = 7
+
+
+@pytest.mark.parametrize("mutate, expected_failure", [
+    (_swap_episode_blocks, "episode_rows_bound_to_metadata_ranges"),
+    (_interleave_rows, "episode_rows_bound_to_metadata_ranges"),
+    (_shift_endpoints, "episode_rows_bound_to_metadata_ranges"),
+    (_wrong_file_declared, "episode_rows_in_declared_file"),
+])
+def test_metadata_ranges_are_bound_to_the_actual_rows(tmp_path, mutate, expected_failure):
+    ds = build(tmp_path / "ds", mutate=mutate)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert expected_failure in r.failures and r.metrics["metadata_range_conflicts"], r.failures
+    code, out = _run_main_root(ds)
+    assert code == 1 and expected_failure in out["failures"]
+
+
+def test_two_data_files_with_correct_declarations_pass(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    ds = build(tmp_path / "ds")
+    f0 = ds / "data" / "chunk-000" / "file-000.parquet"
+    tbl = pq.read_table(f0)
+    first, second = tbl.slice(0, 20), tbl.slice(20, 20)
+    pq.write_table(first, f0)
+    pq.write_table(second, ds / "data" / "chunk-000" / "file-001.parquet")
+    ep_path = ds / "meta" / "episodes" / "chunk-000" / "file-000.parquet"
+    eps = pq.read_table(ep_path).to_pydict()
+    eps["data/file_index"] = [0, 0, 1, 1]
+    pq.write_table(pa.table(eps), ep_path)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert r.passed, r.failures
+
+
+# ----------------------------------------------------------------------------- FR12-05: identical statistics -> provenance unknown, numeric pass
+def test_identical_train_and_all_statistics_report_unknown_provenance(tmp_path):
+    def same_values(ctx):
+        base = ctx["rows"]["observation.state"][:10]
+        base_a = ctx["rows"]["action"][:10]
+        ctx["rows"]["observation.state"] = [list(v) for _ in range(4) for v in base]
+        ctx["rows"]["action"] = [list(v) for _ in range(4) for v in base_a]
+    ds = build(tmp_path / "ds", mutate=same_values)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert r.checks["stats_numeric_match_train_only"] and r.metrics["stats_provenance"] == "undetermined_identical_statistics"
+    assert r.passed and any("UNKNOWN" in n for n in r.notes)
+
+
+def _run_main_root(ds):
+    r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(ds), "--fps", "20"], capture_output=True, text=True, encoding="utf-8", timeout=120)
+    out = json.loads(r.stdout.strip().splitlines()[-1]) if r.stdout.strip() else {}
+    return r.returncode, out
 
 
 def test_missing_session_file_is_a_failure_with_a_note(tmp_path):

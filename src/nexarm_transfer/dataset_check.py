@@ -58,14 +58,28 @@ class CheckReport:
         return {"passed": self.passed, "failures": list(self.failures), "checks": dict(self.checks), "metrics": self.metrics, "notes": list(self.notes)}
 
 
-def _read_parquets(root: Path, sub: str):
+def _read_parquets(root: Path, sub: str, tag_files: bool = False):
     files = sorted((root / sub).rglob("*.parquet"))
     if not files or pq is None:
         return None, files
-    tables = [pq.read_table(f) for f in files]
     import pyarrow as pa
 
+    tables = []
+    for f in files:
+        t = pq.read_table(f)
+        if tag_files:
+            rel = f.relative_to(root / sub).as_posix()
+            t = t.append_column("__file__", pa.array([rel] * t.num_rows))
+        tables.append(t)
     return pa.concat_tables(tables, promote_options="default"), files
+
+
+def _finite_list(x: Any, n: int) -> bool:
+    return isinstance(x, list) and len(x) == n and all(_isnum(v) for v in x)
+
+
+def _isnum(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
 
 
 def _parse_split_range(v: Any) -> tuple[int, int] | None:
@@ -146,22 +160,31 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
     m["episodes"] = {"n": n_ep, "lengths": ep_len}
 
     # ------------------------------------------------------------------ data
-    data_tbl, data_files = _read_parquets(root, "data")
+    data_tbl, data_files = _read_parquets(root, "data", tag_files=True)
     required_cols = ["timestamp", "frame_index", "episode_index", "index", "task_index", expected.state_key, expected.action_key]
-    have = set(data_tbl.column_names) if data_tbl is not None else set()
+    have = set(data_tbl.column_names) - {"__file__"} if data_tbl is not None else set()
     c["data_table_present"] = data_tbl is not None and data_tbl.num_rows > 0
     c["data_required_columns"] = all(k in have for k in required_cols)
     n_rows = data_tbl.num_rows if data_tbl is not None else 0
     c["info_total_frames_matches"] = info.get("total_frames") == n_rows and n_rows == sum(ep_len) if ep_len else False
     step_viol, frame_idx_ok, ts_start_ok, ts_monotonic_ok, ep_match_ok, idx_ok, task_ok = 0, True, True, True, True, True, True
+    ts_finite_ok, ranges_bound_ok, files_bound_ok = True, True, True
     state = action = None
     per_ep_rows: dict[int, int] = {}
+    range_conflicts: list[dict] = []
     if c["data_table_present"] and c["data_required_columns"]:
-        ts = np.asarray(data_tbl.column("timestamp").to_pylist(), dtype=float)
+        ts_raw = data_tbl.column("timestamp").to_pylist()
+        ts_finite_ok = all(_isnum(v) for v in ts_raw)
+        ts = np.asarray([v if _isnum(v) else np.nan for v in ts_raw], dtype=float)
         fi = np.asarray(data_tbl.column("frame_index").to_pylist())
         ei = np.asarray(data_tbl.column("episode_index").to_pylist())
         gi = np.asarray(data_tbl.column("index").to_pylist())
         ti = np.asarray(data_tbl.column("task_index").to_pylist())
+        files_col = data_tbl.column("__file__").to_pylist()
+        ep_file = {}
+        if "data/chunk_index" in (ep_tbl.column_names if ep_tbl is not None else []) and "data/file_index" in ep_tbl.column_names:
+            for i in range(n_ep):
+                ep_file[ep_idx[i]] = f"chunk-{int(_col(ep_tbl, 'data/chunk_index')[i]):03d}/file-{int(_col(ep_tbl, 'data/file_index')[i]):03d}.parquet"
         try:
             state = np.asarray(data_tbl.column(expected.state_key).to_pylist(), dtype=float)
             action = np.asarray(data_tbl.column(expected.action_key).to_pylist(), dtype=float)
@@ -178,19 +201,35 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
             f_e, t_e = fi[sel], ts[sel]
             if not np.array_equal(f_e, np.arange(len(sel))):
                 frame_idx_ok = False
-            if len(t_e) and abs(t_e[0]) > expected.timestamp_tol_s:
+            if len(t_e) and not (np.isfinite(t_e[0]) and abs(t_e[0]) <= expected.timestamp_tol_s):
                 ts_start_ok = False
             d = np.diff(t_e)
-            if np.any(d <= 0):
+            if np.any(~np.isfinite(d)) or np.any(d <= 0):
                 ts_monotonic_ok = False
-            step_viol += int(np.sum(np.abs(d - dt) > expected.timestamp_tol_s))
+            step_viol += int(np.sum(~(np.abs(d - dt) <= expected.timestamp_tol_s)))
+            # FR12-04: the metadata range [from, to) must be exactly the global indices of THESE rows, contiguous and in table order
+            if int(e) in ep_idx:
+                k = ep_idx.index(int(e))
+                want = np.arange(ep_from[k], ep_to[k]) if k < len(ep_from) and k < len(ep_to) else None
+                got = gi[sel]
+                contiguous_rows = bool(np.array_equal(sel, np.arange(sel[0], sel[0] + len(sel))))
+                if want is None or not np.array_equal(got, want) or not contiguous_rows or not np.array_equal(sel, want):
+                    ranges_bound_ok = False
+                    range_conflicts.append({"episode": int(e), "metadata_range": [ep_from[k], ep_to[k]] if want is not None else None, "row_positions": [int(sel[0]), int(sel[-1]) + 1], "index_values": [int(got[0]), int(got[-1]) + 1] if len(got) else None, "rows_contiguous": contiguous_rows})
+                if ep_file and int(e) in ep_file and any(f != ep_file[int(e)] for f in (files_col[i] for i in sel)):
+                    files_bound_ok = False
+                    range_conflicts.append({"episode": int(e), "declared_file": ep_file[int(e)], "actual_files": sorted({files_col[i] for i in sel})})
         if set(per_ep_rows) != set(ep_idx):
             ep_match_ok = False
     c["global_index_contiguous"] = idx_ok and c["data_table_present"]
+    c["timestamps_finite"] = ts_finite_ok and c["data_table_present"]
+    c["episode_rows_bound_to_metadata_ranges"] = ranges_bound_ok and c["data_table_present"] and c["episodes_table_present"]
+    c["episode_rows_in_declared_file"] = files_bound_ok and c["data_table_present"]
+    m["metadata_range_conflicts"] = range_conflicts
     c["frame_index_per_episode"] = frame_idx_ok and c["data_table_present"]
-    c["timestamps_start_at_zero"] = ts_start_ok and c["data_table_present"]
-    c["timestamps_strictly_increasing"] = ts_monotonic_ok and c["data_table_present"]
-    c["timestamp_step_matches_fps"] = step_viol == 0 and c["data_table_present"]
+    c["timestamps_start_at_zero"] = ts_start_ok and ts_finite_ok and c["data_table_present"]
+    c["timestamps_strictly_increasing"] = ts_monotonic_ok and ts_finite_ok and c["data_table_present"]
+    c["timestamp_step_matches_fps"] = step_viol == 0 and ts_finite_ok and c["data_table_present"]
     c["episode_rows_match_lengths"] = ep_match_ok and c["data_table_present"]
     c["task_index_values_known"] = task_ok
     m["timestamp_step_violations"] = step_viol
@@ -253,8 +292,12 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
         stats = json.loads(stats_path.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         pass
-    c["stats_present_for_state_and_action"] = all(isinstance(stats.get(k), dict) and all(len(stats[k].get(s, [])) == n_joints for s in ("mean", "std", "min", "max")) for k in (expected.state_key, expected.action_key))
-    if c["stats_present_for_state_and_action"] and state is not None and action is not None and c["data_required_columns"] and train_eps:
+    c["stats_present_for_state_and_action"] = all(isinstance(stats.get(k), dict) and all(isinstance(stats[k].get(s_), list) and len(stats[k][s_]) == n_joints for s_ in ("mean", "std", "min", "max")) for k in (expected.state_key, expected.action_key))
+    c["stats_values_finite_and_shaped"] = c["stats_present_for_state_and_action"] and all(
+        _finite_list(stats[k][s_], n_joints) for k in (expected.state_key, expected.action_key) for s_ in ("mean", "std", "min", "max")
+    ) and all(all(v >= 0 for v in stats[k]["std"]) and all(a <= b for a, b in zip(stats[k]["min"], stats[k]["max"])) for k in (expected.state_key, expected.action_key))
+    m["stats_provenance"] = "not_evaluated"
+    if c["stats_values_finite_and_shaped"] and state is not None and action is not None and c["data_required_columns"] and train_eps and c["state_finite"] and c["action_finite"]:
         ei = np.asarray(data_tbl.column("episode_index").to_pylist())
         tr = np.isin(ei, np.asarray(sorted(train_eps)))
         diffs = {}
@@ -266,12 +309,25 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
             diffs[key] = {"train_only_max_abs_diff": float(max(np.abs(stored_mu - mu_tr).max(), np.abs(stored_sd - sd_tr).max())), "all_episodes_max_abs_diff": float(max(np.abs(stored_mu - mu_all).max(), np.abs(stored_sd - sd_all).max()))}
             ambiguous[key] = bool(val_eps) and diffs[key]["all_episodes_max_abs_diff"] <= expected.stats_tol and diffs[key]["train_only_max_abs_diff"] <= expected.stats_tol
         m["stats_vs_recomputed"] = diffs
-        c["stats_match_train_only"] = all(d["train_only_max_abs_diff"] <= expected.stats_tol for d in diffs.values())
-        c["stats_not_from_all_episodes"] = (not val_eps) or all(d["all_episodes_max_abs_diff"] > expected.stats_tol for d in diffs.values()) or any(ambiguous.values())
-        if any(ambiguous.values()):
-            r.notes.append("train-only and all-episode statistics coincide within tolerance: provenance of stats.json cannot be distinguished on this data")
+        numeric = all(d["train_only_max_abs_diff"] <= expected.stats_tol for d in diffs.values())
+        all_match = all(d["all_episodes_max_abs_diff"] <= expected.stats_tol for d in diffs.values())
+        c["stats_numeric_match_train_only"] = numeric
+        # FR12-05 contract: the numeric match against the TRAIN episodes is the pass criterion; provenance is reported, not inferred:
+        #   train_only_confirmed  = matches train-only and differs from all-episode statistics
+        #   undetermined          = train-only and all-episode statistics coincide (identical values cannot prove the generation process)
+        #   all_episodes_detected = matches all-episode statistics but NOT train-only (contamination) -> fails
+        if numeric and not all_match:
+            m["stats_provenance"] = "train_only_confirmed"
+        elif numeric and all_match:
+            m["stats_provenance"] = "undetermined_identical_statistics" if val_eps else "undetermined_no_validation_split"
+            r.notes.append("train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats generation record bound to the split would be needed")
+        elif all_match:
+            m["stats_provenance"] = "all_episodes_detected"
+        else:
+            m["stats_provenance"] = "matches_neither"
+        c["stats_not_from_all_episodes"] = m["stats_provenance"] != "all_episodes_detected"
     else:
-        c["stats_match_train_only"] = False
+        c["stats_numeric_match_train_only"] = False
         c["stats_not_from_all_episodes"] = False
     r.notes.append("videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test")
     r.failures = [k for k, v in c.items() if not v]

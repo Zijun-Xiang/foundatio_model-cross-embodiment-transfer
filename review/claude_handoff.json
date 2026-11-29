@@ -1,7 +1,7 @@
 {
-  "stage": "Round 14 (CAD per review/codex_to_claude_015.md): user-confirmed 45 deg pitch is now the default printed angle block (angle_block_45deg added; 60/65/70/75 remain checked options); the 2 mm TOTAL installation clearance is verified on the exported clamp (channel at the web = 27.0 mm = 25 + 2, wedge/pins absent); desk 800 x 25 and the symmetric body unchanged from round 13 (part STLs identical except the new block). Camera at 45 deg: cradle/lock pin/ear pins/USB/pad contacts/pin sweeps/retention all re-checked in the real assembled pose.",
+  "stage": "Round 15 (software, offline): FR12-01..05 from supervisor_formal_round_012.json closed in the offline scope. Capture: explicit receive-time provenance (driver | poll), explicitly invalid driver stamps reject the frame, selection inputs validated (owned clock, state time, max_skew, max_age), session lifecycle (transactional open_all with rollback, close_all revokes selection and resets baselines, unclosed devices tracked and retried, reopened devices accept seq 0, old-session frames never selected). Dataset checker: timestamps and every stats value checked for finiteness/shape/std>=0 before any comparison, metadata episode ranges bound to the actual rows (positions, global indices, contiguity, declared data file), stats provenance reported as train_only_confirmed / undetermined / all_episodes_detected with the numeric match as the pass criterion. CAD unchanged (round 14 at 45 deg stands; codex_016/017: the 290 mm spacing stays a measurement record, the preview reverted, no layout change requested for the stand).",
   "date": "2026-11-29",
-  "round": 14,
+  "round": 15,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -15,189 +15,101 @@
     "review/history/claude_handoff_round_010.json",
     "review/history/claude_handoff_round_011.json",
     "review/history/claude_handoff_round_012.json",
-    "review/history/claude_handoff_round_013.json"
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json"
   ],
   "acknowledged": [
-    "review/codex_to_claude_015.md (45 deg user-confirmed; 2 mm total install clearance; verify the channel on the exported geometry; do not enlarge the clamp; re-check the cradle set at the real 45 deg pose)",
-    "review/supervisor_to_claude_round_012.md (software round 12 review: read, see the next software round)"
+    "review/supervisor_formal_round_012.json + supervisor_to_claude_round_012.md (FR10-01 and FR8-03 closed on strict buses; FR12-01..05 on M3; reviewer answers: valid driver stamps usable, invalid never fresh; info.splits and nexarm_splits.json keep separate roles)",
+    "review/supervisor_round_013_scope_note.json (round 13 superseded by 45 deg; full 45 deg handoff delivered in round 14)",
+    "review/codex_to_claude_016.md + 017.md (290 mm measured base spacing recorded by root; user reverted the preview to the confirmed 45 deg / 600 mm display; no CAD change for the stand, centre x=450 unchanged)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
-  "git_commit": "02de852031fa4d5e8f059f401cbdd997dd410fa3",
-  "git_note": "round 14 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_013.json, 02_交流与审查记录.md).",
-  "human_readable_report": "02_交流与审查记录.md (第 14 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2, pyarrow 26.0.1)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 15 commit stages only Claude-owned paths (src/, tests/, review/claude_handoff.json, review/history/claude_handoff_round_014.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 15 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
-      "cad/camera_stand/stand_parameters.json",
-      "cad/camera_stand/build_camera_stand.py"
+      "src/nexarm_transfer/capture.py",
+      "src/nexarm_transfer/dataset_check.py",
+      "tests/test_capture.py",
+      "tests/test_dataset_check.py"
     ],
     "added": [
-      "review/history/claude_handoff_round_013.json",
-      "cad/camera_stand/out/stl/angle_block_45deg.stl",
-      "cad/camera_stand/out/step/angle_block_45deg.step"
+      "review/history/claude_handoff_round_014.json"
     ],
-    "regenerated_outputs": [
-      "cad/camera_stand/out/assembly_manifest.json",
-      "cad/camera_stand/out/assembly_sequence.json",
-      "cad/camera_stand/out/bom.json",
-      "cad/camera_stand/out/interference_report.json",
-      "cad/camera_stand/out/mesh_report.json",
-      "cad/camera_stand/out/parts_manifest.json",
-      "cad/camera_stand/out/step/assembly_camera_stand.step",
-      "cad/camera_stand/out/preview_iso.png",
-      "cad/camera_stand/out/preview_front.png",
-      "cad/camera_stand/out/preview_side.png"
-    ],
-    "stl_status_vs_previous_commit": [],
     "untouched_by_design": [
-      "all other part geometry (clamp, wedge, pins, posts, T-head, cradle set)",
-      "src/",
-      "tests/",
-      "scripts/"
+      "cad/",
+      "scripts/",
+      "src/nexarm_transfer/guarded_follower.py",
+      "simulation/",
+      "experiments/"
     ]
   },
   "file_sha256": {
-    "cad/camera_stand/stand_parameters.json": "e909fc53e3bd8ba7bc6db5580d065be53fe15014281927b210b43fecf02c327d",
-    "cad/camera_stand/build_camera_stand.py": "afc4342e84b209ed6724790d570257a8720694bdd6f033c09bd86febe46d85af",
-    "cad/camera_stand/out/assembly_manifest.json": "ea2c1cddaaefb23300046499b106c5ff130f51d1926400a8963e5f466d4623a4",
-    "cad/camera_stand/out/assembly_sequence.json": "49e133aca9db77796cba3fb56fcb6592058cd556088bd791e0b1483e43e816ab",
-    "cad/camera_stand/out/bom.json": "90e32cf0616d21402c4c5e312345267173ab5e050ba8080b3f4b3af6df1ad8a9",
-    "cad/camera_stand/out/interference_report.json": "e38f6dc869ff6cce6510d8a1f4a3e29f95e3d3a6b38c96c260647293398d093c",
-    "cad/camera_stand/out/mesh_report.json": "e00315dd4eba0c7d1f6508038b4413a0b85f588f5f00059ae4b8ebf16bd532b0",
-    "cad/camera_stand/out/parts_manifest.json": "3a6822b057cb3a27f22706513117fa55354d05b9a3da7b98d57f8c279646d8ac",
-    "cad/camera_stand/out/step/assembly_camera_stand.step": "d91068a86641d6c372f1b5653759fb640cd74e46fb227b8491201c234e920b20",
-    "cad/camera_stand/out/preview_iso.png": "c59a148dd048c7f4cefd507fa1af6fe80bd5f9fe4b4055b1ac251787f526ca6e",
-    "cad/camera_stand/out/preview_front.png": "af2e346476dced807f57dd763a8fea269f820753176d2053f156b6dbffcc503e",
-    "cad/camera_stand/out/preview_side.png": "d9ce03643f4dd02ee3e123f8445ad1972422853652b53e480b176ccb9aa28a60",
-    "stl": {
-      "cad/camera_stand/out/stl/angle_block_45deg.stl": "a0c16971a7ff5698fbd0981257b608154d3aaa394acbbd587264aa9e50cd3a66",
-      "cad/camera_stand/out/stl/angle_block_60deg.stl": "5e527f58613f9cf2907c09d5939872326e2e33014876e6b753ea02166664af8e",
-      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
-      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
-      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
-      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
-      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
-      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
-      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
-      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
-      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "c532377bf387db5b8634caecb8b2489f03eb890b8c11726f91d002df7b3ef813",
-      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
-      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
-      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
-      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
-      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
-      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
-      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
-      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
-      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
-      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
-      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
-      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
-      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
-      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
-      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
-      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
-      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
-      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
-    }
+    "src/nexarm_transfer/capture.py": "3b4da64750a0d6d378d94b2d409dfe1a4518c27b256d78fa39d1038746ab25d3",
+    "src/nexarm_transfer/dataset_check.py": "b318161b5e6af441e8209dcf815486e603c9eba29afd30fd360b68763f53ad8b",
+    "tests/test_capture.py": "ad96fdcd34c1c91fde533eff9859639c1c6b7243c32da080a447e2d5ab93bb92",
+    "tests/test_dataset_check.py": "4d59998d25263305ceafa17b9830788c8ecc11ae6e298787cec4aa7823cf189c",
+    "review/history/claude_handoff_round_014.json": "3c066557bc80b90a7a5b0ee484ce5a2bc5cb7150fe9cf6ffb6842f44a48719fa"
   },
   "commands_run": [
     {
-      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
       "exit_code": 0,
-      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
-      "result": "29 parts; stand 27 instances 345 pairs 0 interference at 45/60/65/70/75; camera mount at 45: scene_pass=True sweeps=True retention=True pad contacts=True/True; install channel 27.0 mm pass; wedge 33 thicknesses; symmetry; negative controls; rebuild; pad BOM; 26.9 s"
+      "result": "395 passed, 0 failed (round 12: 371)",
+      "log": "outputs/m0/pytest_round15.txt"
+    }
+  ],
+  "evidence_files": {
+    "outputs/m0/pytest_round15.txt": "26da65d8fbf65e4f90ca195db0146aad9b49d12facd66901598eb9cb8762bc18"
+  },
+  "hardware_connected": false,
+  "hardware_actions": "none (fake sources, synthetic parquet)",
+  "issues_addressed": [
+    {
+      "id": "FR12-01",
+      "status": "closed_offline",
+      "change": "ReceivedFrame.time_provenance = 'driver' (finite stamp, <= now, not before the previous accepted frame) or 'poll' (driver gave none; selection labels the age as poll-based, queue latency unknown). A driver stamp that is given but non-finite / future / backwards REJECTS the frame (counter invalid_driver_stamp_rejected, event, latest untouched). select_for_tick() raises on a non-finite owned clock, an explicitly supplied non-finite state time, a non-finite/non-positive max_skew or max_age; a missing state time only disables the skew measurement.",
+      "evidence": "tests test_invalid_driver_stamp_rejects_the_frame_instead_of_restamping_it (99 / 1000 / NaN / Inf), test_missing_driver_stamp_is_poll_attributed_and_labelled, test_invalid_selection_inputs_raise_instead_of_completing"
     },
     {
-      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/render_preview.py",
-      "exit_code": 0,
-      "result": "previews re-rendered at 45 deg"
+      "id": "FR12-02",
+      "status": "closed_offline",
+      "change": "Session lifecycle: open_all() enumerates/validates/selects for every device before opening any; an open failure rolls back the opened devices (close), records any device that could not be closed in `unclosed`, leaves opened=False and raises. close_all() revokes selection immediately (latest cleared, per-source seq/time baselines reset, session_id advanced), closes every held device and returns the unclosed ones (retry by calling again; open_all refuses while something is unclosed). poll()/select_for_tick() require an open session; a reopened device may start at seq 0; frames carry session_id and only current-session frames are selectable. FakeFrameSource is strict (read on a closed device raises) and can inject open/close failures.",
+      "evidence": "tests test_close_revokes_selection_and_reopen_accepts_seq_zero_never_old_frames, test_partial_open_failure_rolls_back_and_reports_unclosed, test_close_failure_stays_unclosed_and_is_retryable, test_enumeration_or_selection_failure_opens_nothing"
+    },
+    {
+      "id": "FR12-03",
+      "status": "closed_offline",
+      "change": "timestamps_finite check (None/NaN/Inf anywhere fails; the monotonic/step/start checks are forced False on non-finite input); stats_values_finite_and_shaped check (mean/std/min/max lists of 12 finite numbers, std >= 0, min <= max) gates every comparison; the CLI exits 1 on these.",
+      "evidence": "tests test_non_finite_timestamps_fail_and_cli_is_nonzero (NaN first / null middle / Inf last), test_non_finite_or_malformed_stats_fail_and_cli_is_nonzero (std null, mean inf, min NaN, max string), test_negative_std_and_min_above_max_fail"
+    },
+    {
+      "id": "FR12-04",
+      "status": "closed_offline",
+      "change": "episode_rows_bound_to_metadata_ranges: for every episode the rows with that episode_index must occupy exactly the row positions AND carry exactly the global indices [dataset_from_index, dataset_to_index), contiguous and in table order; episode_rows_in_declared_file: rows must come from the data file named by data/chunk_index + data/file_index (files tagged while concatenating). Conflicts are listed in metrics.metadata_range_conflicts.",
+      "evidence": "tests test_metadata_ranges_are_bound_to_the_actual_rows (swapped blocks, interleaved rows, shifted endpoints, wrong declared file; CLI exit 1), test_two_data_files_with_correct_declarations_pass (positive control)"
+    },
+    {
+      "id": "FR12-05",
+      "status": "closed_offline",
+      "change": "Contract: stats_numeric_match_train_only (recomputed train-only mean/std within tolerance) is the pass criterion; metrics.stats_provenance reports train_only_confirmed (differs from all-episode statistics), undetermined_identical_statistics (identical: UNKNOWN provenance, note added, numeric check still passes), all_episodes_detected (matches all-episode but not train-only: stats_not_from_all_episodes fails). Identical values are never reported as proof of train-only generation.",
+      "evidence": "tests test_identical_train_and_all_statistics_report_unknown_provenance, test_stats_computed_from_all_episodes_are_rejected"
     }
   ],
-  "hardware_connected": false,
-  "hardware_actions": "none",
-  "pitch_45": {
-    "achieved_camera_centre_mm": [
-      450,
-      645.197,
-      571.125
-    ],
-    "camera_height_above_desk_mm": 571.12,
-    "optical_axis_hits_desk_at_y": 74.1,
-    "nominal_frustum_corners_visible": true,
-    "angle_block_45deg": {
-      "bbox_mm": [
-        60.0,
-        50.0,
-        67.46
-      ],
-      "mass_g_each_solid_estimate": 149.3,
-      "print_orientation": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
-      "supports": "yes"
-    },
-    "cradle_set_at_45": {
-      "lock_pin_and_ear_pins_retention": true,
-      "pin_sweeps": true,
-      "pad_contact_chain": true,
-      "camera_to_cradle_clearance": true
-    },
-    "note": "45 deg is the user's framing choice (root's simulated left-eye view shows both arms and bases); the nominal frustum here is not a calibration and the optical axis lands at y~74 (in front of the workspace) by design of that framing"
-  },
-  "install_clearance": {
-    "required_channel_mm": 27.0,
-    "arm_face_at_web_mm_below_desk_top": 27.0,
-    "probe_hits_clamp_mm3_at_required": 0.0,
-    "probe_hits_clamp_mm3_at_required_plus_0_5": 34.445,
-    "pass": true,
-    "note": "geometric channel only; print shrinkage / desk edge radius unmeasured; the wedge then closes the gap on the real thickness"
-  },
-  "pitch_variants": {
-    "45deg": {
-      "axis_hit_y": 74.1,
-      "corners_visible": true,
-      "pairwise": true,
-      "symmetry": true
-    },
-    "60deg": {
-      "axis_hit_y": 311.6,
-      "corners_visible": true,
-      "pairwise": true,
-      "symmetry": true
-    },
-    "65deg": {
-      "axis_hit_y": 373.4,
-      "corners_visible": true,
-      "pairwise": true,
-      "symmetry": true
-    },
-    "70deg": {
-      "axis_hit_y": 432.4,
-      "corners_visible": true,
-      "pairwise": true,
-      "symmetry": true
-    },
-    "75deg": {
-      "axis_hit_y": 488.3,
-      "corners_visible": true,
-      "pairwise": true,
-      "symmetry": true
-    }
-  },
   "verified_results": [
-    "generator exit 0; 27 instances, 345 pairs 0 interference in five pitch scenes; install channel 27.0 mm (probe at 27.5 mm hits the arm: the check is sensitive)",
-    "only angle_block_45deg added; every other part STL unchanged"
+    "395 tests pass"
   ],
   "unverified_claims": [
-    "print shrinkage, desk edge radius/bevel, underside apron clearance and desk width unmeasured; the 2 mm channel is geometric",
-    "no slicing/printing/load/vibration test; arm sweep against the head not modelled; real FOV/distortion uncalibrated",
-    "software M2 remains an offline candidate"
+    "still no real camera, dataset or adapter; the strict fake source and synthetic parquet exercise the contracts only",
+    "proof of train-only statistics provenance would need a generation record bound to the split (not implemented); the checker reports unknown when values coincide"
   ],
   "needs_user": [
-    "desk width and underside clearance at the rear edge",
-    "nothing else for this change"
+    "unchanged"
   ],
-  "next_step": "Software: address supervisor_formal_round_012.json; CAD: no further change planned unless review or user asks.",
+  "next_step": "Await reviews of rounds 14 (45 deg CAD) and 15; no further change planned without review or user input.",
   "questions_for_reviewer": [
-    "At 45 deg the cradle leans further forward; the pad contact chain and ear/lock pin retention re-pass in the assembled pose. Is any additional check wanted for the USB plug envelope direction at this pitch (currently +X, clear of the T-head rails)?"
+    "FR12-05: should the dataset export tooling (future) write a `meta/nexarm_stats_record.json` {split episodes, data sha256, generated_by} so the checker can verify provenance instead of reporting unknown?"
   ]
 }

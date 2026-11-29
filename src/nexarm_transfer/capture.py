@@ -1,21 +1,29 @@
-"""Camera capture manager (M3, guide section "采集程序的实施要求"), offline-testable with fake devices.
+"""Camera capture manager (M3, guide section "采集程序的实施要求"), offline-testable with fake devices. Round 12 + round 15 (FR12-01/02).
 
 Contract (pure software; nothing here opens a real camera):
   * Stable identity first: every FrameSource carries a non-empty, unique `identity` (e.g. serial / USB path) and a unique
     `role` (zed_left, zed_right, wrist_left, wrist_right). Role <-> identity mapping is recorded, never guessed.
   * Modes are ENUMERATED from the device object and recorded; the selected mode must be one of the enumerated modes.
     Nothing is hard-coded from a nominal pixel count (the 0.5 MP wrist cameras' real width/height/fps/format are unknown).
+  * Session lifecycle (FR12-02): open_all() is transactional (every device is enumerated and its mode validated BEFORE any
+    device is opened; a failure while opening rolls back the already-opened devices and reports what could not be closed).
+    close_all() revokes selection eligibility at once: the latest frames and the per-source sequence/time baselines are
+    cleared and the session id advances, so a reopened device may start at seq 0 and an old-session frame can never be
+    selected again. A device whose close() raised stays in `unclosed` and close_all() retries it.
   * Three clocks per frame: the device/driver sample time (if the source provides one), the host monotonic receive time
-    (owned clock) and the host wall time. Device->host offset is ESTIMATED (median of receive - device time) and labelled
-    as such: it never proves exposure synchronisation.
-  * No hardware trigger exists between the ZED Mini (one stereo device: left/right share a device clock) and the two
-    wrist cameras; equal fps does not prove synchronisation. The manager declares sync groups from configuration and
-    reports cross-group skew as a measurement, not as an alignment guarantee.
+    and the host wall time. Receive-time provenance is explicit (FR12-01): "driver" when the driver stamps the arrival in
+    the host monotonic domain and the stamp is finite, not in the future and not before the previous accepted frame;
+    "poll" when the driver gives no stamp (queue latency unknown: the age then measures the poll, not the exposure).
+    A driver stamp that IS given but invalid (non-finite / future / backwards) REJECTS the frame: it never becomes
+    `latest`, never gets re-stamped with the poll time.
+  * Device->host offset is ESTIMATED (median of receive - device time) and labelled as such: it never proves exposure
+    synchronisation. No hardware trigger exists between the ZED Mini (one stereo device) and the two wrist cameras; sync
+    groups are declared from configuration and cross-group skew is reported as a measurement.
   * Frame accounting by driver sequence number: gaps = drops, repeated or backwards sequence = duplicate/out-of-order
-    (counted and REJECTED: a repeated stale frame is never re-stamped as new), non-monotonic device time flagged.
-  * Selection for a control tick: newest frame per source whose age (now - receive time) <= max_age_s; missing or stale
-    sources are reported as None with a reason; image-state skew = receive time - state sample time. Ages and skews feed
-    P50/P95 statistics for the acceptance report (effective fps, drops, age P50/P95, skew P50/P95 per source).
+    (counted and REJECTED), non-monotonic device time flagged.
+  * select_for_tick() validates its inputs first (owned clock finite and non-decreasing, max_age finite positive, an
+    explicitly supplied state time finite, an explicitly supplied max_skew finite positive) and raises on an invalid one
+    instead of returning a complete bundle; it requires an open session. Stale/missing sources are None with a reason.
 """
 from __future__ import annotations
 
@@ -34,17 +42,19 @@ class Frame:
     seq: int                       # driver / device sequence number (monotonic per source when nothing is lost)
     payload: Any                   # image buffer (opaque here)
     device_time_s: float | None    # device/driver timestamp in the device's clock domain, None if the driver has none
-    host_time_s: float | None = None   # driver-provided arrival time in the HOST monotonic domain (if the driver stamps frames); else the poll time is used
+    host_time_s: float | None = None   # driver-provided arrival time in the HOST monotonic domain, None if the driver has none
 
 
 @dataclass(frozen=True)
 class ReceivedFrame:
     role: str
     identity: str
+    session_id: int
     seq: int
     device_time_s: float | None
     host_monotonic_s: float
     host_wall_s: float
+    time_provenance: str           # "driver" | "poll"
     payload: Any = field(repr=False, default=None)
 
 
@@ -98,16 +108,25 @@ class SourceStats:
     frames: int = 0
     drops: int = 0
     duplicates_or_out_of_order: int = 0
+    invalid_driver_stamp_rejected: int = 0
+    poll_attributed_frames: int = 0
     device_time_non_monotonic: int = 0
     first_host_time: float | None = None
     last_host_time: float | None = None
     last_seq: int | None = None
     last_device_time: float | None = None
-    offsets: list[float] = field(default_factory=list)    # host_monotonic - device_time (same units assumed; estimate only)
+    offsets: list[float] = field(default_factory=list)
     ages: list[float] = field(default_factory=list)
     skews: list[float] = field(default_factory=list)
     stale_selections: int = 0
     missing_selections: int = 0
+
+    def reset_session_baselines(self) -> None:
+        """Called on close: ordering/time baselines belong to the session; cumulative counters stay for the report."""
+        self.last_seq = None
+        self.last_host_time = None
+        self.last_device_time = None
+        self.offsets = []
 
     def effective_fps(self) -> float | None:
         if self.frames < 2 or self.first_host_time is None or self.last_host_time is None or self.last_host_time <= self.first_host_time:
@@ -117,7 +136,8 @@ class SourceStats:
     def as_dict(self) -> dict:
         return {
             "identity": self.identity, "role": self.role, "sync_group": self.sync_group, "frames": self.frames, "drops": self.drops,
-            "duplicates_or_out_of_order_rejected": self.duplicates_or_out_of_order, "device_time_non_monotonic": self.device_time_non_monotonic,
+            "duplicates_or_out_of_order_rejected": self.duplicates_or_out_of_order, "invalid_driver_stamp_rejected": self.invalid_driver_stamp_rejected,
+            "poll_attributed_frames": self.poll_attributed_frames, "device_time_non_monotonic": self.device_time_non_monotonic,
             "effective_fps": self.effective_fps(), "age_p50_s": _pct(self.ages, 50), "age_p95_s": _pct(self.ages, 95), "age_max_s": max(self.ages) if self.ages else None,
             "image_state_skew_p50_s": _pct([abs(v) for v in self.skews], 50), "image_state_skew_p95_s": _pct([abs(v) for v in self.skews], 95),
             "device_to_host_offset_estimate_s": statistics.median(self.offsets) if self.offsets else None,
@@ -155,14 +175,40 @@ class CaptureManager:
         self.modes: dict[str, dict] = {}
         self.latest: dict[str, ReceivedFrame | None] = {s.role: None for s in sources}
         self.events: list[dict] = []
-        self.opened = False
+        self.session_id = 0
+        self._open_roles: set[str] = set()       # devices we believe hold a resource
+        self.unclosed: dict[str, str] = {}        # role -> last close error (retry with close_all)
         self._last_tick_t: float | None = None
+        self._active = False
 
-    # ------------------------------------------------------------------ open / close
+    @property
+    def opened(self) -> bool:
+        return self._active
+
+    # ------------------------------------------------------------------ helpers
+    def _now(self) -> float:
+        t = self.clock()
+        if not _num(t):
+            raise RuntimeError(f"owned clock returned a non-finite value: {t!r}")
+        if self._last_tick_t is not None and t < self._last_tick_t:
+            raise RuntimeError(f"owned clock went backwards: {t} < {self._last_tick_t}")
+        return float(t)
+
+    def _log(self, kind: str, **kw) -> None:
+        try:
+            t = float(self.clock())
+        except Exception:  # noqa: BLE001
+            t = float("nan")
+        self.events.append({"t": t, "kind": kind, **kw})
+
+    # ------------------------------------------------------------------ open / close (FR12-02)
     def open_all(self, select_mode: Callable[[str, Sequence[Mapping[str, Any]]], Mapping[str, Any]]) -> dict:
-        """Enumerate each device's modes, let `select_mode(role, modes)` choose one OF THEM, open. Records everything."""
-        if self.opened:
+        """Enumerate + validate + select for EVERY device first, then open them; a failure rolls the opened ones back."""
+        if self._active:
             raise RuntimeError("already open")
+        if self.unclosed:
+            raise RuntimeError(f"devices from the previous session are still unclosed: {self.unclosed}; call close_all() again")
+        plan: dict[str, dict] = {}
         for role, src in self.sources.items():
             modes = list(src.enumerate_modes())
             if not modes:
@@ -174,26 +220,58 @@ class CaptureManager:
             why = validate_mode(chosen)
             if why is not None or not any(_same_mode(chosen, m) for m in modes):
                 raise ValueError(f"{role} ({src.identity}): selected mode {chosen} is not one of the enumerated modes (never hard-code a mode)")
-            src.open(chosen)
-            self.modes[role] = {"identity": src.identity, "enumerated": [dict(m) for m in modes], "selected": {k: chosen[k] for k in REQUIRED_MODE_KEYS}}
-            self.events.append({"t": self.clock(), "kind": "opened", "role": role, "identity": src.identity, "mode": self.modes[role]["selected"]})
-        self.opened = True
-        return dict(self.modes)
-
-    def close_all(self) -> None:
+            plan[role] = {"identity": src.identity, "enumerated": [dict(m) for m in modes], "selected": {k: chosen[k] for k in REQUIRED_MODE_KEYS}}
+        self.session_id += 1
+        for st in self.stats.values():
+            st.reset_session_baselines()
+        self.latest = {r: None for r in self.sources}
+        opened_now: list[str] = []
         for role, src in self.sources.items():
             try:
-                src.close()
+                self._open_roles.add(role)                 # assume the resource may be held from the moment we call open()
+                src.open(plan[role]["selected"])
+                opened_now.append(role)
+                self._log("opened", role=role, identity=src.identity, mode=plan[role]["selected"], session_id=self.session_id)
             except Exception as e:  # noqa: BLE001
-                self.events.append({"t": self.clock(), "kind": "close_error", "role": role, "error": type(e).__name__})
-        self.opened = False
+                self._log("open_failed", role=role, identity=src.identity, error=type(e).__name__)
+                failed = self._close_roles(list(self._open_roles))
+                self._active = False
+                raise RuntimeError(f"open_all failed at {role} ({type(e).__name__}); rolled back {opened_now}; still unclosed: {failed}") from e
+        self.modes = plan
+        self._active = True
+        return dict(self.modes)
+
+    def _close_roles(self, roles: list[str]) -> dict[str, str]:
+        failed: dict[str, str] = {}
+        for role in roles:
+            try:
+                self.sources[role].close()
+                self._open_roles.discard(role)
+                self.unclosed.pop(role, None)
+                self._log("closed", role=role)
+            except Exception as e:  # noqa: BLE001
+                failed[role] = type(e).__name__
+                self.unclosed[role] = type(e).__name__
+                self._log("close_error", role=role, error=type(e).__name__)
+        return failed
+
+    def close_all(self) -> dict[str, str]:
+        """Revoke selection eligibility immediately, clear frames and baselines, close every held device.
+        Returns {role: error} for devices still unclosed (call again to retry)."""
+        self._active = False
+        self.latest = {r: None for r in self.sources}
+        for st in self.stats.values():
+            st.reset_session_baselines()
+        failed = self._close_roles(list(self._open_roles))
+        self._log("session_closed", session_id=self.session_id, unclosed=dict(failed))
+        return failed
 
     # ------------------------------------------------------------------ polling
     def poll(self, max_frames_per_source: int = 64) -> dict[str, ReceivedFrame | None]:
-        """Drain every source's driver queue (non-blocking, oldest first). Accounts drops / duplicates per frame; rejected
-        frames never replace `latest`. Returns the last ACCEPTED frame per source in this poll (None if none)."""
-        if not self.opened:
-            raise RuntimeError("poll before open_all")
+        """Drain every source's driver queue (non-blocking, oldest first). Accounts drops / duplicates / invalid stamps per
+        frame; rejected frames never replace `latest`. Returns the last ACCEPTED frame per source in this poll."""
+        if not self._active:
+            raise RuntimeError("poll before open_all / after close_all")
         out: dict[str, ReceivedFrame | None] = {role: None for role in self.sources}
         for role, src in self.sources.items():
             for _ in range(max_frames_per_source):
@@ -207,65 +285,72 @@ class CaptureManager:
 
     def _ingest(self, role: str, src: Any, fr: Frame) -> ReceivedFrame | None:
         st = self.stats[role]
-        if True:
-            now = float(self.clock())
-            t_wall = float(self.wall_clock())
-            t_host = now
-            if fr.host_time_s is not None:
-                if not _num(fr.host_time_s) or fr.host_time_s > now + 1e-9 or (st.last_host_time is not None and fr.host_time_s < st.last_host_time):
-                    self.events.append({"t": now, "kind": "driver_host_time_rejected", "role": role, "value": repr(fr.host_time_s), "now": now})
-                else:
-                    t_host = float(fr.host_time_s)      # driver stamped the arrival in the host monotonic domain
-            if not isinstance(fr.seq, int) or isinstance(fr.seq, bool):
-                self.events.append({"t": t_host, "kind": "bad_seq", "role": role, "seq": repr(fr.seq)})
+        now = self._now()
+        t_wall = float(self.wall_clock())
+        if fr.host_time_s is None:
+            t_host, provenance = now, "poll"
+        elif not _num(fr.host_time_s) or fr.host_time_s > now + 1e-9 or (st.last_host_time is not None and fr.host_time_s < st.last_host_time):
+            st.invalid_driver_stamp_rejected += 1
+            self._log("invalid_driver_stamp_rejected", role=role, seq=repr(fr.seq), value=repr(fr.host_time_s), now=now, last_host_time=st.last_host_time)
+            return None                                   # FR12-01: an explicitly invalid stamp is never re-stamped as fresh
+        else:
+            t_host, provenance = float(fr.host_time_s), "driver"
+        if not isinstance(fr.seq, int) or isinstance(fr.seq, bool):
+            self._log("bad_seq", role=role, seq=repr(fr.seq))
+            st.duplicates_or_out_of_order += 1
+            return None
+        if st.last_seq is not None:
+            if fr.seq <= st.last_seq:
+                st.duplicates_or_out_of_order += 1
+                self._log("duplicate_or_out_of_order_rejected", role=role, seq=fr.seq, last_seq=st.last_seq)
+                return None
+            gap = fr.seq - st.last_seq - 1
+            if gap > 0:
+                st.drops += gap
+                self._log("drop", role=role, missing=gap, after_seq=st.last_seq)
+        if fr.device_time_s is not None:
+            if not _num(fr.device_time_s):
+                self._log("device_time_invalid", role=role, value=repr(fr.device_time_s))
                 st.duplicates_or_out_of_order += 1
                 return None
-            if st.last_seq is not None:
-                if fr.seq <= st.last_seq:
-                    st.duplicates_or_out_of_order += 1
-                    self.events.append({"t": t_host, "kind": "duplicate_or_out_of_order_rejected", "role": role, "seq": fr.seq, "last_seq": st.last_seq})
-                    return None
-                gap = fr.seq - st.last_seq - 1
-                if gap > 0:
-                    st.drops += gap
-                    self.events.append({"t": t_host, "kind": "drop", "role": role, "missing": gap, "after_seq": st.last_seq})
-            if fr.device_time_s is not None:
-                if not _num(fr.device_time_s):
-                    self.events.append({"t": t_host, "kind": "device_time_invalid", "role": role, "value": repr(fr.device_time_s)})
-                    st.duplicates_or_out_of_order += 1
-                    return None
-                if st.last_device_time is not None and fr.device_time_s <= st.last_device_time:
-                    st.device_time_non_monotonic += 1
-                    self.events.append({"t": t_host, "kind": "device_time_non_monotonic", "role": role, "device_time": fr.device_time_s, "last": st.last_device_time})
-                st.last_device_time = fr.device_time_s
-                st.offsets.append(t_host - fr.device_time_s)
-                if len(st.offsets) > self.offset_window:
-                    del st.offsets[0]
-            rec = ReceivedFrame(role, src.identity, fr.seq, fr.device_time_s, t_host, t_wall, fr.payload)
-            st.frames += 1
-            st.last_seq = fr.seq
-            st.first_host_time = t_host if st.first_host_time is None else st.first_host_time
-            st.last_host_time = t_host
-            self.latest[role] = rec
-            return rec
+            if st.last_device_time is not None and fr.device_time_s <= st.last_device_time:
+                st.device_time_non_monotonic += 1
+                self._log("device_time_non_monotonic", role=role, device_time=fr.device_time_s, last=st.last_device_time)
+            st.last_device_time = fr.device_time_s
+            st.offsets.append(t_host - fr.device_time_s)
+            if len(st.offsets) > self.offset_window:
+                del st.offsets[0]
+        rec = ReceivedFrame(role, src.identity, self.session_id, fr.seq, fr.device_time_s, t_host, t_wall, provenance, fr.payload)
+        st.frames += 1
+        if provenance == "poll":
+            st.poll_attributed_frames += 1
+        st.last_seq = fr.seq
+        st.first_host_time = t_host if st.first_host_time is None else st.first_host_time
+        st.last_host_time = t_host
+        self.latest[role] = rec
+        return rec
 
     # ------------------------------------------------------------------ selection for a control tick
     def select_for_tick(self, state_sample_time_s: float | None, max_age_s: float, max_skew_s: float | None = None) -> dict:
-        """Newest frame per source with age <= max_age_s (age measured against the owned clock NOW). Never fabricates:
-        stale/missing sources come back as None with a reason. Records ages and image-state skews for the report."""
+        """Newest frame per source with age <= max_age_s against the owned clock NOW. Inputs are validated first (an explicitly
+        supplied NaN/Inf raises; a missing state time only disables the skew measurement). Requires an open session."""
+        if not self._active:
+            raise RuntimeError("select_for_tick without an open session")
         if not _num(max_age_s) or max_age_s <= 0:
             raise ValueError("max_age_s must be a finite positive number")
-        now = float(self.clock())
-        if self._last_tick_t is not None and now < self._last_tick_t:
-            raise RuntimeError(f"owned clock went backwards: {now} < {self._last_tick_t}")
+        if state_sample_time_s is not None and not _num(state_sample_time_s):
+            raise ValueError(f"state_sample_time_s must be finite when given: {state_sample_time_s!r}")
+        if max_skew_s is not None and (not _num(max_skew_s) or max_skew_s <= 0):
+            raise ValueError(f"max_skew_s must be a finite positive number when given: {max_skew_s!r}")
+        now = self._now()
         self._last_tick_t = now
         chosen: dict[str, dict] = {}
         complete = True
         for role, rec in self.latest.items():
             st = self.stats[role]
-            if rec is None:
+            if rec is None or rec.session_id != self.session_id:
                 st.missing_selections += 1
-                chosen[role] = {"frame": None, "reason": "no_frame_received"}
+                chosen[role] = {"frame": None, "reason": "no_frame_received_in_this_session"}
                 complete = False
                 continue
             age = now - rec.host_monotonic_s
@@ -279,8 +364,9 @@ class CaptureManager:
                 complete = False
                 continue
             st.ages.append(age)
-            entry = {"frame": rec, "age_s": age, "seq": rec.seq, "sync_group": st.sync_group}
-            if state_sample_time_s is not None and _num(state_sample_time_s):
+            entry = {"frame": rec, "age_s": age, "seq": rec.seq, "sync_group": st.sync_group, "time_provenance": rec.time_provenance,
+                     "age_basis": "driver arrival stamp (host monotonic)" if rec.time_provenance == "driver" else "poll time: queue latency unknown, NOT exposure freshness"}
+            if state_sample_time_s is not None:
                 skew = rec.host_monotonic_s - state_sample_time_s
                 st.skews.append(skew)
                 entry["image_state_skew_s"] = skew
@@ -293,7 +379,7 @@ class CaptureManager:
             ts = [chosen[m]["frame"].host_monotonic_s for m in members if m in chosen and chosen[m].get("frame") is not None]
             groups[g] = {"members": members, "receive_spread_s": (max(ts) - min(ts)) if len(ts) > 1 else 0.0}
         cross = [v["frame"].host_monotonic_s for v in chosen.values() if v.get("frame") is not None]
-        return {"now_s": now, "complete": complete, "sources": chosen, "sync_groups": groups,
+        return {"now_s": now, "session_id": self.session_id, "complete": complete, "sources": chosen, "sync_groups": groups,
                 "cross_group_receive_spread_s": (max(cross) - min(cross)) if len(cross) > 1 else 0.0,
                 "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"}
 
@@ -301,7 +387,7 @@ class CaptureManager:
     def report(self) -> dict:
         return {
             "sources": {role: st.as_dict() for role, st in self.stats.items()},
-            "modes": self.modes,
+            "modes": self.modes, "session_id": self.session_id, "open": self._active, "unclosed": dict(self.unclosed),
             "sync_groups": self.sync_groups,
             "sync_statement": "ZED Mini left/right share one device; no external hardware trigger links the ZED and the wrist cameras; equal fps does not prove synchronisation; all alignment figures are receive-time measurements",
             "events": list(self.events),
@@ -316,45 +402,64 @@ class ScheduledFrame:
     seq: int
     device_time_s: float | None
     payload: Any = None
+    host_stamp: Any = "auto"       # "auto" -> available_at_s; None -> driver gives no stamp; any other value -> that stamp (for invalid-stamp tests)
 
 
 class FakeFrameSource:
     """Deterministic fake camera: frames become readable at scheduled host times; seq gaps model drops, repeated seq model
-    driver duplicates, a stalled schedule models a frozen camera. Never touches hardware."""
+    driver duplicates, a stalled schedule models a frozen camera. Strict: read() on a closed device raises; open/close
+    failures can be injected. Never touches hardware."""
 
     is_fake = True
 
-    def __init__(self, identity: str, role: str, modes: Sequence[Mapping[str, Any]], schedule: Sequence[ScheduledFrame], clock: Callable[[], float]):
+    def __init__(self, identity: str, role: str, modes: Sequence[Mapping[str, Any]], schedule: Sequence[ScheduledFrame], clock: Callable[[], float],
+                 fail_open: Exception | None = None, fail_close: Exception | None = None):
         self.identity, self.role = identity, role
         self._modes = [dict(m) for m in modes]
         self._schedule = sorted(schedule, key=lambda f: f.available_at_s)
         self._clock = clock
         self._cursor = 0
         self.opened_mode: dict | None = None
-        self.closed = False
+        self.is_open = False
+        self.calls: list[str] = []
+        self.fail_open, self.fail_close = fail_open, fail_close
 
     def enumerate_modes(self) -> Sequence[Mapping[str, Any]]:
+        self.calls.append("enumerate")
         return list(self._modes)
 
     def open(self, mode: Mapping[str, Any]) -> None:
+        self.calls.append("open")
+        if self.fail_open is not None:
+            e, self.fail_open = self.fail_open, None
+            raise e
         self.opened_mode = dict(mode)
+        self.is_open = True
 
     def close(self) -> None:
-        self.closed = True
+        self.calls.append("close")
+        if self.fail_close is not None:
+            e, self.fail_close = self.fail_close, None
+            raise e
+        self.is_open = False
+
+    def extend(self, schedule: Sequence[ScheduledFrame]) -> None:
+        """Append frames (e.g. a new session starting again at seq 0)."""
+        self._schedule = self._schedule[: self._cursor] + sorted(list(self._schedule[self._cursor:]) + list(schedule), key=lambda f: f.available_at_s)
 
     def read(self) -> Frame | None:
-        """Driver queue semantics: the OLDEST frame that has become available, stamped with its arrival time (host domain)."""
-        if self.opened_mode is None:
-            raise RuntimeError("read before open")
+        if not self.is_open:
+            raise RuntimeError("read on a closed device")
         now = self._clock()
         if self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s <= now:
             f = self._schedule[self._cursor]
             self._cursor += 1
-            return Frame(f.seq, f.payload, f.device_time_s, host_time_s=f.available_at_s)
+            stamp = f.available_at_s if f.host_stamp == "auto" else f.host_stamp
+            return Frame(f.seq, f.payload, f.device_time_s, host_time_s=stamp)
         return None
 
 
-def regular_schedule(start_s: float, fps: float, n: int, device_offset_s: float = 0.0, drop_seqs: Sequence[int] = (), duplicate_seqs: Sequence[int] = (), jitter: Callable[[int], float] | None = None) -> list[ScheduledFrame]:
+def regular_schedule(start_s: float, fps: float, n: int, device_offset_s: float = 0.0, drop_seqs: Sequence[int] = (), duplicate_seqs: Sequence[int] = (), jitter: Callable[[int], float] | None = None, seq0: int = 0) -> list[ScheduledFrame]:
     """n frames at `fps` from start_s; seqs in drop_seqs are omitted (driver loss), seqs in duplicate_seqs are delivered twice."""
     out = []
     for i in range(n):
@@ -362,7 +467,7 @@ def regular_schedule(start_s: float, fps: float, n: int, device_offset_s: float 
             continue
         t = start_s + i / fps + (jitter(i) if jitter else 0.0)
         dev_t = t - device_offset_s
-        out.append(ScheduledFrame(t, i, dev_t, payload=("img", i)))
+        out.append(ScheduledFrame(t, seq0 + i, dev_t, payload=("img", seq0 + i)))
         if i in duplicate_seqs:
-            out.append(ScheduledFrame(t + 0.3 / fps, i, dev_t, payload=("img", i)))
+            out.append(ScheduledFrame(t + 0.3 / fps, seq0 + i, dev_t, payload=("img", seq0 + i)))
     return out

@@ -124,7 +124,7 @@ def test_before_any_frame_selection_reports_missing_and_poll_requires_open():
     cm.open_all(prefer(1280))
     cm.poll()
     t = cm.select_for_tick(None, 0.05)
-    assert all(v["frame"] is None and v["reason"] == "no_frame_received" for v in t["sources"].values()) and not t["complete"]
+    assert all(v["frame"] is None and v["reason"] == "no_frame_received_in_this_session" for v in t["sources"].values()) and not t["complete"]
 
 
 def test_non_monotonic_device_time_and_bad_seq_are_flagged():
@@ -155,10 +155,117 @@ def test_owned_clock_backwards_is_refused_and_report_declares_fake_devices():
         cm.select_for_tick(None, 0.0)
     r = cm.report()
     assert r["hardware_connected"] is False and "no external hardware trigger" in r["sync_statement"]
-    cm.close_all()
-    assert all(s.closed for s in cm.sources.values())
+    assert cm.close_all() == {}
+    assert all(not s.is_open for s in cm.sources.values())
 
 
 def test_frame_dataclass_is_plain():
     f = Frame(1, b"x", None)
     assert f.seq == 1 and f.device_time_s is None
+
+
+# ----------------------------------------------------------------------------- FR12-01: invalid stamps and invalid selection inputs
+@pytest.mark.parametrize("bad", [99.0, 1000.0, float("nan"), float("inf")])
+def test_invalid_driver_stamp_rejects_the_frame_instead_of_restamping_it(bad):
+    clk = FakeClock(100.0)
+    sched = [ScheduledFrame(100.0, 0, None, payload="good"), ScheduledFrame(100.005, 1, None, payload="bad", host_stamp=bad)]
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, sched, clk)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    cm.poll()
+    clk.t = 100.01
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    assert t["sources"]["wrist_left"]["frame"].payload == "good" and t["sources"]["wrist_left"]["seq"] == 0   # latest NOT replaced
+    assert cm.report()["sources"]["wrist_left"]["invalid_driver_stamp_rejected"] == 1
+    assert any(e["kind"] == "invalid_driver_stamp_rejected" for e in cm.report()["events"])
+
+
+def test_missing_driver_stamp_is_poll_attributed_and_labelled():
+    clk = FakeClock(100.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(99.95, 0, None, host_stamp=None)], clk)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    e = t["sources"]["wrist_left"]
+    assert e["time_provenance"] == "poll" and "queue latency unknown" in e["age_basis"] and e["age_s"] == 0.0
+    assert cm.report()["sources"]["wrist_left"]["poll_attributed_frames"] == 1
+
+
+def test_invalid_selection_inputs_raise_instead_of_completing():
+    clk = FakeClock(100.0)
+    cm = rig(clk)
+    cm.open_all(prefer(1280))
+    cm.poll()
+    with pytest.raises(ValueError):
+        cm.select_for_tick(float("nan"), 0.05)
+    with pytest.raises(ValueError):
+        cm.select_for_tick(100.0, 0.05, max_skew_s=float("nan"))
+    with pytest.raises(ValueError):
+        cm.select_for_tick(100.0, float("inf"))
+    clk.t = float("nan")
+    with pytest.raises(RuntimeError):
+        cm.select_for_tick(None, 0.05)
+    clk.t = 100.03
+    cm.poll()
+    assert cm.select_for_tick(None, 0.05)["complete"]           # a valid call afterwards still works; baselines untouched
+
+
+# ----------------------------------------------------------------------------- FR12-02: session lifecycle
+def test_close_revokes_selection_and_reopen_accepts_seq_zero_never_old_frames():
+    clk = FakeClock(100.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 10, None, payload="old-session")], clk)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    cm.poll()
+    assert cm.select_for_tick(None, 0.05)["sources"]["wrist_left"]["frame"].payload == "old-session"
+    assert cm.close_all() == {} and not cm.opened and not src.is_open
+    with pytest.raises(RuntimeError):
+        cm.select_for_tick(None, 0.05)
+    with pytest.raises(RuntimeError):
+        cm.poll()
+    src.extend([ScheduledFrame(100.02, 0, None, payload="new-session")])
+    cm.open_all(prefer(640))
+    clk.t = 100.03
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    assert t["sources"]["wrist_left"]["frame"].payload == "new-session" and t["sources"]["wrist_left"]["seq"] == 0 and t["session_id"] == 2
+    rep = cm.report()["sources"]["wrist_left"]
+    assert rep["duplicates_or_out_of_order_rejected"] == 0 and rep["frames"] == 2
+
+
+def test_partial_open_failure_rolls_back_and_reports_unclosed():
+    clk = FakeClock(100.0)
+    left = FakeFrameSource("L", "wrist_left", WRIST_MODES, [], clk)
+    right = FakeFrameSource("R", "wrist_right", WRIST_MODES, [], clk, fail_open=OSError("busy"))
+    cm = CaptureManager([left, right], {"wrist_left": ["wrist_left"], "wrist_right": ["wrist_right"]}, clock=clk)
+    with pytest.raises(RuntimeError):
+        cm.open_all(prefer(640))
+    assert not cm.opened and not left.is_open and left.calls == ["enumerate", "open", "close"] and right.calls == ["enumerate", "open", "close"]
+    assert cm.unclosed == {}
+    cm.open_all(prefer(640))                                   # the one-shot failure is gone: a clean retry works
+    assert cm.opened and left.is_open and right.is_open
+
+
+def test_close_failure_stays_unclosed_and_is_retryable():
+    clk = FakeClock(100.0)
+    left = FakeFrameSource("L", "wrist_left", WRIST_MODES, [], clk, fail_close=OSError("stuck"))
+    cm = CaptureManager([left], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    assert cm.close_all() == {"wrist_left": "OSError"} and cm.unclosed == {"wrist_left": "OSError"} and left.is_open
+    with pytest.raises(RuntimeError):
+        cm.open_all(prefer(640))                               # no new session over an unclosed device
+    assert cm.close_all() == {} and not left.is_open and cm.unclosed == {}
+    cm.open_all(prefer(640))
+    assert cm.opened
+
+
+def test_enumeration_or_selection_failure_opens_nothing():
+    clk = FakeClock(100.0)
+    left = FakeFrameSource("L", "wrist_left", WRIST_MODES, [], clk)
+    right = FakeFrameSource("R", "wrist_right", [], [], clk)      # enumerates no modes
+    cm = CaptureManager([left, right], {"wrist_left": ["wrist_left"], "wrist_right": ["wrist_right"]}, clock=clk)
+    with pytest.raises(ValueError):
+        cm.open_all(prefer(640))
+    assert left.calls == ["enumerate"] and not left.is_open and not cm.opened
