@@ -274,9 +274,9 @@ def test_guard_rejects_samples_from_a_previous_generation():
     v.reset()  # reconnect / episode boundary
     s_new = v.update([2060] * 6, now=100.1)
     r = g.guard_sample([2100] * 6, s_new, now=100.15)
-    assert r.sent is None and r.rejected_reason.startswith("generation_mismatch") and g.last_sent == (2048,) * 6
+    assert r.sent is None and r.rejected_reason.startswith("session_mismatch") and g.last_sent == (2048,) * 6
     r_old = g.guard_sample([2100] * 6, s_old, now=100.15)   # the pre-reset sample is still same-generation as the seed but stale data from before reset
     assert r_old.rejected_reason is None or r_old.rejected_reason.startswith("observation_stale")
     assert g.seed_from_sample(s_new, now=100.2).accepted and g.seed_generation == s_new.generation
     assert g.guard_sample([2100] * 6, s_new, now=100.2).rejected_reason is None
-    assert g.guard_sample([2100] * 6, s_old, now=100.25).rejected_reason.startswith("generation_mismatch")
+    assert g.guard_sample([2100] * 6, s_old, now=100.25).rejected_reason.startswith("session_mismatch")

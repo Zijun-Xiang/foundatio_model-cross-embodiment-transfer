@@ -1,4 +1,4 @@
-"""Fault-injection tests for the offline SmolVLA acceptance logic (FR1-04, FR2-03, FR2-04). No model download."""
+"""Fault-injection tests for the offline SmolVLA acceptance logic (FR1-04, FR2-03, FR2-04, FR4-04). No model download."""
 import copy
 import json
 import subprocess
@@ -17,9 +17,28 @@ CRIT = AcceptanceCriteria(expected_revision=REV)
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "m0_offline_smolvla_check.py"
 
+# the 4 processor configs -> the statistics safetensors they reference (FR4-04); the manifest is the 9 required + these 4
+STATS = {
+    "reload_test/policy_preprocessor.json": ["reload_test/policy_preprocessor_step_5_normalizer_processor.safetensors"],
+    "reload_test/policy_postprocessor.json": ["reload_test/policy_postprocessor_step_0_unnormalizer_processor.safetensors"],
+    "target12/policy_preprocessor.json": ["target12/policy_preprocessor_step_5_normalizer_processor.safetensors"],
+    "target12/policy_postprocessor.json": ["target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors"],
+}
+STAT_KEYS = tuple(v[0] for v in STATS.values())
+ALL_KEYS = REQUIRED_ARTEFACT_KEYS + STAT_KEYS
+T12_PRE, T12_POST = STATS["target12/policy_preprocessor.json"][0], STATS["target12/policy_postprocessor.json"][0]
+
 
 def manifest():
-    return {k: ("%02x" % i) * 32 for i, k in enumerate(REQUIRED_ARTEFACT_KEYS, start=16)}
+    return {k: ("%02x" % i) * 32 for i, k in enumerate(ALL_KEYS, start=16)}
+
+
+def state_files():
+    return copy.deepcopy(STATS)
+
+
+def binding():
+    return {"ok": True, "n_files": len(ALL_KEYS), "n_expected": len(ALL_KEYS), "missing": [], "extra": [], "changed": [], "state_files_unresolved": [], "missing_required": []}
 
 
 def good_replay():
@@ -27,7 +46,7 @@ def good_replay():
         "ok": True, "run_id": RUN, "input_sha256": SHA, "revision": REV, "hardware_connected": False,
         "replay": {"chunk_max_abs_diff_vs_primary": 0.0, "actions_max_abs_diff_vs_primary": 0.0, "shape": [1, 50, 6], "process": "fresh python process"},
         "target12_reload": {"normalized_state_max_abs_diff": 0.0, "roundtrip_max_abs_diff": 0.0},
-        "artifact_sha256": manifest(),
+        "artifact_sha256": manifest(), "processor_state_files": state_files(), "artifact_binding": binding(),
     }
 
 
@@ -42,7 +61,7 @@ def good_primary():
             "normalized_state_matches_project_meanstd_max_abs_diff": 3.8e-06, "left_right_differ_after_normalization": True,
             "action_roundtrip_max_abs_diff": 0.0, "reload_normalized_state_max_abs_diff": 0.0, "reload_roundtrip_max_abs_diff": 0.0,
         },
-        "artifact_sha256": manifest(),
+        "artifact_sha256": manifest(), "artifact_manifest_missing_required": [], "processor_state_files": state_files(), "processor_state_files_unresolved": [],
     }
 
 
@@ -50,6 +69,7 @@ def test_good_reports_pass():
     r = evaluate_primary(good_primary(), good_replay(), CRIT)
     assert r.passed, r.failures
     assert all(r.checks.values())
+    assert len(manifest()) == 13
 
 
 @pytest.mark.parametrize("mutate, expected_failure", [
@@ -98,6 +118,17 @@ def test_good_reports_pass():
     (lambda p: p.pop("artifact_sha256"), "artifact_manifest_complete"),
     (lambda p: p["artifact_sha256"].pop("reload_test/model.safetensors"), "artifact_manifest_complete"),
     (lambda p: p["artifact_sha256"].update({"reload_test/model.safetensors": "notahash"}), "artifact_manifest_complete"),
+    # FR4-04: statistics files must be in the set, and the set must be closed under the configs' state_file references
+    (lambda p: p["artifact_sha256"].pop(T12_PRE), "artifact_manifest_complete"),
+    (lambda p: p["artifact_sha256"].pop(STATS["reload_test/policy_postprocessor.json"][0]), "artifact_manifest_complete"),
+    (lambda p: p.pop("processor_state_files"), "artifact_manifest_complete"),
+    (lambda p: p["processor_state_files"].pop("target12/policy_preprocessor.json"), "artifact_manifest_complete"),
+    (lambda p: p["processor_state_files"].update({"target12/policy_preprocessor.json": []}), "artifact_manifest_complete"),
+    (lambda p: p["processor_state_files"].update({"target12/policy_preprocessor.json": ["target12/does_not_exist.safetensors"]}), "artifact_manifest_complete"),
+    (lambda p: p["processor_state_files"].update({"target12/policy_preprocessor.json": "target12/x.safetensors"}), "artifact_manifest_complete"),
+    (lambda p: p.update(artifact_manifest_missing_required=["reload_test/model.safetensors"]), "artifact_manifest_no_missing_required"),
+    (lambda p: p.pop("artifact_manifest_missing_required"), "artifact_manifest_no_missing_required"),
+    (lambda p: p.update(processor_state_files_unresolved=["target12/x.safetensors"]), "artifact_state_files_resolved"),
 ])
 def test_primary_fault_injection(mutate, expected_failure):
     p = good_primary()
@@ -128,6 +159,23 @@ def test_primary_fault_injection(mutate, expected_failure):
     (lambda rp: rp["artifact_sha256"].pop("offline_batch.pt"), "replay_artifact_manifest_complete"),
     (lambda rp: rp["artifact_sha256"].update({"reload_test/model.safetensors": "c" * 64}), "replay_artifact_manifest_matches_primary"),
     (lambda rp: rp["artifact_sha256"].update({"target12/policy_preprocessor.json": "c" * 64}), "replay_artifact_manifest_matches_primary"),
+    # FR4-04: every statistics file, alone and paired; extra / missing files; state_file map; the child's own binding verdict
+    (lambda rp: rp["artifact_sha256"].update({STAT_KEYS[0]: "c" * 64}), "replay_artifact_manifest_matches_primary"),
+    (lambda rp: rp["artifact_sha256"].update({STAT_KEYS[1]: "c" * 64}), "replay_artifact_manifest_matches_primary"),
+    (lambda rp: rp["artifact_sha256"].update({STAT_KEYS[2]: "c" * 64}), "replay_artifact_manifest_matches_primary"),
+    (lambda rp: rp["artifact_sha256"].update({STAT_KEYS[3]: "c" * 64}), "replay_artifact_manifest_matches_primary"),
+    (lambda rp: rp["artifact_sha256"].update({T12_PRE: "c" * 64, T12_POST: "d" * 64}), "replay_artifact_manifest_matches_primary"),
+    (lambda rp: rp["artifact_sha256"].update({"target12/extra_stats.safetensors": "c" * 64}), "replay_artifact_manifest_matches_primary"),
+    (lambda rp: rp["artifact_sha256"].pop(T12_POST), "replay_artifact_manifest_complete"),
+    (lambda rp: rp.pop("processor_state_files"), "replay_state_files_match_primary"),
+    (lambda rp: rp["processor_state_files"].update({"target12/policy_postprocessor.json": [T12_PRE]}), "replay_state_files_match_primary"),
+    (lambda rp: rp.pop("artifact_binding"), "replay_artifact_binding_verified"),
+    (lambda rp: rp["artifact_binding"].update(ok=False), "replay_artifact_binding_verified"),
+    (lambda rp: rp["artifact_binding"].update(ok="true"), "replay_artifact_binding_verified"),
+    (lambda rp: rp["artifact_binding"].update(changed=[T12_PRE]), "replay_artifact_binding_verified"),
+    (lambda rp: rp["artifact_binding"].update(extra=["x"]), "replay_artifact_binding_verified"),
+    (lambda rp: rp["artifact_binding"].update(n_files=9), "replay_artifact_binding_verified"),
+    (lambda rp: rp["artifact_binding"].pop("missing"), "replay_artifact_binding_verified"),
 ])
 def test_replay_fault_injection(mutate, expected_failure):
     rp = good_replay()
@@ -135,14 +183,37 @@ def test_replay_fault_injection(mutate, expected_failure):
     r = evaluate_primary(good_primary(), rp, CRIT)
     assert not r.passed
     assert f"replay.{expected_failure}" in r.failures, r.failures
-    r2 = evaluate_replay(rp, RUN, SHA, CRIT, expected_artefacts=manifest())
+    r2 = evaluate_replay(rp, RUN, SHA, CRIT, expected_artefacts=manifest(), expected_state_files=state_files())
     assert expected_failure in r2.failures
+
+
+def test_reviewer_scenario_paired_target12_statistics_shift_fails_even_with_zero_numeric_diffs():
+    """FR4-04 repro: pre/post action.mean both +100 cancel in the round trip (all diffs 0) but both statistics hashes change."""
+    rp = good_replay()
+    rp["artifact_sha256"][T12_PRE] = "b3fa2964" + "0" * 56
+    rp["artifact_sha256"][T12_POST] = "b3fa2964" + "1" * 56
+    assert rp["target12_reload"] == {"normalized_state_max_abs_diff": 0.0, "roundtrip_max_abs_diff": 0.0}
+    r = evaluate_primary(good_primary(), rp, CRIT)
+    assert not r.passed and "replay.replay_artifact_manifest_matches_primary" in r.failures
+    # and the child's own pre-load check would have reported it too
+    rp["artifact_binding"].update(ok=False, changed=[T12_PRE, T12_POST])
+    assert "replay.replay_artifact_binding_verified" in evaluate_primary(good_primary(), rp, CRIT).failures
+
+
+def test_primary_with_old_nine_key_manifest_no_longer_passes():
+    """A round-4 style report (9 required keys only, no state_file map) is not accepted any more."""
+    p, rp = good_primary(), good_replay()
+    for rep in (p, rp):
+        rep["artifact_sha256"] = {k: v for k, v in rep["artifact_sha256"].items() if k in REQUIRED_ARTEFACT_KEYS}
+        rep.pop("processor_state_files")
+    r = evaluate_primary(p, rp, CRIT)
+    assert not r.passed and "artifact_manifest_complete" in r.failures and "replay.replay_artifact_manifest_complete" in r.failures
 
 
 def test_replay_from_a_different_run_fails_even_if_internally_consistent():
     other = good_replay()
     other["run_id"] = "20261128T220000_other001"
-    other["artifact_sha256"] = {k: "d" * 64 for k in REQUIRED_ARTEFACT_KEYS}
+    other["artifact_sha256"] = {k: "d" * 64 for k in ALL_KEYS}
     r = evaluate_primary(good_primary(), other, CRIT)
     assert "replay.replay_run_id_matches" in r.failures and "replay.replay_artifact_manifest_matches_primary" in r.failures
 
@@ -202,8 +273,11 @@ def test_main_evaluate_only_passes_good_reports(tmp_path):
     (lambda p: p["inference"].update(actions_min=float("nan")), None),
     (lambda p: p["replay_subprocess"].update(exit_code=9), None),
     (lambda p: p.pop("artifact_sha256"), None),
+    (lambda p: p["artifact_sha256"].pop(T12_PRE), None),
     (None, lambda rp: rp.update(run_id="stale_run_00000001")),
     (None, lambda rp: rp["artifact_sha256"].update({"reload_test/model.safetensors": "e" * 64})),
+    (None, lambda rp: rp["artifact_sha256"].update({T12_PRE: "e" * 64, T12_POST: "f" * 64})),
+    (None, lambda rp: rp["artifact_binding"].update(ok=False)),
     (None, "missing"),
 ])
 def test_main_evaluate_only_fails_on_injected_faults(tmp_path, mutate_primary, mutate_replay):

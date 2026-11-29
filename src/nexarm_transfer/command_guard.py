@@ -1,21 +1,20 @@
-"""Outgoing command guard (guide section 3; CODEX-01/02, FR1-01/02, FR2-02).
+"""Outgoing command guard (guide section 3; CODEX-01/02, FR1-01/02, FR2-02, FR4-01/03/06).
 
 Pure software limiter in front of any follower write. It does not replace firmware limits
 (CMD 56 semantics are unverified, R02) and it does not know real joint limits until they are
 measured on site (JointLimits.measured stays False and is echoed in every result).
 
-Contract:
-  * configuration is validated on construction (0 <= lo <= hi <= 4095, delta > 0, finite age > 0)
-  * no command is produced without a VALID measured seed: correct dimension, finite, inside the
-    configured limits. An invalid seed is rejected, never clamped to a boundary.
-  * observation age must be a finite number in [0, max_observation_age_s]; NaN, Inf, negative and
-    missing ages are rejected regardless of what the caller passes as observation_usable
-  * the accepted output satisfies BOTH the position limits and the per-tick delta
-  * rejected commands never move the reference (last_sent)
-  * guard_sample() / seed_from_sample() take a StateSample and derive usability (motion_ok /
-    training_ok), the age (StateSample.age_or_reason with consumer-clock validation, FR2-02) and
-    the session generation themselves: a sample from another validator generation (before a
-    reconnect / episode reset) is rejected and the seed is dropped
+Round 6 contract:
+  * propose() computes a candidate (clamp + per-tick delta from the committed reference) WITHOUT
+    touching the reference; commit(candidate) moves the reference ONLY after the transport has
+    accepted the write (FR4-01). guard() = propose + commit is kept for pure-numeric tests and is
+    documented as such; the wrapper never uses it.
+  * all target parsing is side-effect free: non-sequence, non-numeric, bool, NaN/Inf and wrong
+    dimension come back as structured rejections, never as exceptions (FR4-06).
+  * the seed is bound to the StateValidator's session token (issuer + generation) and to the sample
+    sequence number; guard_sample() rejects samples from another issuer/session (FR4-03) and ages
+    the sample with StateSample.age_or_reason (consumer clock validated, FR2-02).
+  * invalidate() drops the reference and session (write failure, transport fault, stop).
 """
 from __future__ import annotations
 
@@ -32,12 +31,30 @@ def _is_number(x: Any) -> bool:
     return isinstance(x, (int, float)) and not isinstance(x, bool)
 
 
+def parse_target(target: Any, n: int) -> tuple[tuple[float, ...] | None, str | None]:
+    """Side-effect-free parse: (values, None) or (None, reason). Never raises (FR4-06)."""
+    if isinstance(target, (str, bytes, dict)) or target is None:
+        return None, "target_not_a_sequence"
+    try:
+        items = list(target)
+    except TypeError:
+        return None, "target_not_a_sequence"
+    if len(items) != n:
+        return None, f"dimension:{len(items)}!={n}"
+    if not all(_is_number(v) for v in items):
+        return None, "target_not_numeric"
+    vals = tuple(float(v) for v in items)
+    if any(not math.isfinite(v) for v in vals):
+        return None, "non_finite_target"
+    return vals, None
+
+
 @dataclass(frozen=True)
 class JointLimits:
     name: str
     lo: int = POSITION_MIN
     hi: int = POSITION_MAX
-    measured: bool = False  # True only after an on-site limit measurement is recorded
+    measured: bool = False
 
     def __post_init__(self) -> None:
         if not self.name or not isinstance(self.name, str):
@@ -53,18 +70,19 @@ class SeedResult:
     accepted: bool
     reason: str | None
     seed: tuple[int, ...] | None
-    generation: int | None = None
+    session: str | None = None
 
 
 @dataclass(frozen=True)
 class GuardResult:
-    sent: tuple[int, ...] | None
+    sent: tuple[int, ...] | None       # the CANDIDATE (propose) or the committed target (guard)
     requested: tuple[float, ...]
     clamped: tuple[bool, ...]
     rate_limited: tuple[bool, ...]
     rejected_reason: str | None
     limits_measured: bool
     seeded: bool
+    committed: bool = False
 
 
 @dataclass
@@ -72,8 +90,9 @@ class CommandGuard:
     limits: Sequence[JointLimits]
     max_delta_per_tick: int = 150
     max_observation_age_s: float = 0.2
-    _last_sent: list[int] | None = field(default=None, init=False)
-    _seed_generation: int | None = field(default=None, init=False)
+    _reference: list[int] | None = field(default=None, init=False)
+    _session: str | None = field(default=None, init=False)
+    _seed_seq: int | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
         if len(self.limits) == 0:
@@ -95,15 +114,24 @@ class CommandGuard:
 
     @property
     def seeded(self) -> bool:
-        return self._last_sent is not None
+        return self._reference is not None
 
     @property
-    def seed_generation(self) -> int | None:
-        return self._seed_generation
+    def session(self) -> str | None:
+        return self._session
+
+    @property
+    def seed_generation(self) -> int | None:  # kept for compatibility with round-4 callers
+        if self._session is None:
+            return None
+        try:
+            return int(self._session.rsplit(":", 1)[1])
+        except (ValueError, IndexError):
+            return None
 
     @property
     def last_sent(self) -> tuple[int, ...] | None:
-        return tuple(self._last_sent) if self._last_sent is not None else None
+        return tuple(self._reference) if self._reference is not None else None
 
     @property
     def limits_measured(self) -> bool:
@@ -111,18 +139,11 @@ class CommandGuard:
 
     # ------------------------------------------------------------------ validation helpers
     def _validate_seed(self, seed: Any) -> str | None:
-        try:
-            vals = [x for x in seed]
-        except TypeError:
-            return "seed_not_a_sequence"
-        if len(vals) != self.n:
-            return f"seed_dimension:{len(vals)}!={self.n}"
-        if not all(_is_number(v) for v in vals):
-            return "seed_not_numeric"
-        if any(not math.isfinite(float(v)) for v in vals):
-            return "seed_non_finite"
+        vals, why = parse_target(seed, self.n)
+        if why is not None:
+            return "seed_" + {"target_not_a_sequence": "not_a_sequence", "target_not_numeric": "not_numeric", "non_finite_target": "non_finite"}.get(why, why)
         for v, lim in zip(vals, self.limits):
-            if not (lim.lo <= float(v) <= lim.hi):
+            if not (lim.lo <= v <= lim.hi):
                 return f"seed_out_of_limits:{lim.name}={v} not in [{lim.lo},{lim.hi}]"
         return None
 
@@ -139,24 +160,29 @@ class CommandGuard:
             return f"observation_stale:{age}"
         return None
 
-    # ------------------------------------------------------------------ seeding
-    def reset(self, measured_positions: Sequence[float] | None = None, generation: int | None = None) -> SeedResult:
-        """Clear the command history and optionally seed from a measurement. Invalid seeds are REJECTED, never clamped."""
-        self._last_sent = None
-        self._seed_generation = None
+    # ------------------------------------------------------------------ seeding / invalidation
+    def invalidate(self) -> None:
+        """Drop the reference, session and seed sequence (write failure, fault, stop, disconnect)."""
+        self._reference = None
+        self._session = None
+        self._seed_seq = None
+
+    def reset(self, measured_positions: Sequence[float] | None = None, session: str | None = None, seq: int | None = None) -> SeedResult:
+        """Clear the history and optionally seed from a validated measurement. Invalid seeds are rejected, never clamped."""
+        self.invalidate()
         if measured_positions is None:
             return SeedResult(False, "unseeded", None)
         why = self._validate_seed(measured_positions)
         if why is not None:
             return SeedResult(False, why, None)
-        self._last_sent = [int(round(float(x))) for x in measured_positions]
-        self._seed_generation = generation
-        return SeedResult(True, None, tuple(self._last_sent), generation)
+        self._reference = [int(round(float(x))) for x in measured_positions]
+        self._session = session
+        self._seed_seq = seq
+        return SeedResult(True, None, tuple(self._reference), session)
 
     def seed_from_sample(self, sample: Any, now: float) -> SeedResult:
-        """Seed from a StateSample: requires a fresh, fully valid, full-integrity sample within max age (consumer clock validated)."""
-        self._last_sent = None
-        self._seed_generation = None
+        """Seed from a StateSample: fresh, fully valid, full-integrity, consumer clock valid. Binds the sample's session token."""
+        self.invalidate()
         if not getattr(sample, "training_ok", False):
             return SeedResult(False, "sample_not_fully_valid", None)
         age, reason = sample.age_or_reason(now)
@@ -165,32 +191,28 @@ class CommandGuard:
         why = self._validate_age(age)
         if why is not None:
             return SeedResult(False, why, None)
-        return self.reset(sample.values(), generation=getattr(sample, "generation", None))
+        return self.reset(sample.values(), session=getattr(sample, "session", None), seq=getattr(sample, "seq", None))
 
-    # ------------------------------------------------------------------ guarding
-    def guard(self, target: Sequence[float], observation_age_s: Any, observation_usable: bool) -> GuardResult:
-        try:
-            req = tuple(float(x) for x in target)
-        except (TypeError, ValueError):
-            req = ()
+    # ------------------------------------------------------------------ propose / commit
+    def propose(self, target: Any, observation_age_s: Any, observation_usable: bool) -> GuardResult:
+        """Compute a candidate without moving the reference. Pure, side-effect free."""
         n = self.n
         none = (False,) * n
+        vals, why = parse_target(target, n)
+        req = vals if vals is not None else ()
 
         def rej(reason: str) -> GuardResult:
             return GuardResult(None, req, none, none, reason, self.limits_measured, self.seeded)
 
-        if len(req) != n:
-            return rej(f"dimension:{len(req)}!={n}")
-        if self._last_sent is None:
+        if why is not None:
+            return rej(why)
+        if self._reference is None:
             return rej("no_valid_seed")
         if observation_usable is not True:
             return rej("observation_not_usable")
-        why = self._validate_age(observation_age_s)
-        if why is not None:
-            return rej(why)
-        if any(not math.isfinite(x) for x in req):
-            return rej("non_finite_target")
-
+        age_why = self._validate_age(observation_age_s)
+        if age_why is not None:
+            return rej(age_why)
         d = self.max_delta_per_tick
         out: list[int] = []
         clamped: list[bool] = []
@@ -199,32 +221,66 @@ class CommandGuard:
             v = int(round(req[i]))
             c = max(lim.lo, min(lim.hi, v))
             clamped.append(c != v)
-            prev = self._last_sent[i]
+            prev = self._reference[i]
             step = max(-d, min(d, c - prev))
             limited = prev + step
             rate.append(limited != c)
             if not (lim.lo <= limited <= lim.hi) or abs(limited - prev) > d:
                 return rej(f"internal_constraint_violation:{lim.name}")
             out.append(limited)
-        self._last_sent = out
-        return GuardResult(tuple(out), req, tuple(clamped), tuple(rate), None, self.limits_measured, True)
+        return GuardResult(tuple(out), req, tuple(clamped), tuple(rate), None, self.limits_measured, True, committed=False)
 
-    def guard_sample(self, target: Sequence[float], sample: Any, now: float) -> GuardResult:
-        """Guard using a StateSample: usability = sample.motion_ok, age from age_or_reason(now), same generation as the seed."""
-        req = tuple(float(x) for x in target) if len(target) == self.n else ()
-        none = (False,) * self.n
+    def commit(self, candidate: GuardResult) -> GuardResult:
+        """Move the reference to a candidate that the transport has ACCEPTED. Refuses rejected or stale candidates."""
+        if candidate.rejected_reason is not None or candidate.sent is None:
+            raise ValueError("cannot commit a rejected candidate")
+        if self._reference is None:
+            raise ValueError("cannot commit without a seed (guard was invalidated)")
+        if len(candidate.sent) != self.n:
+            raise ValueError("candidate dimension mismatch")
+        d = self.max_delta_per_tick
+        for i, lim in enumerate(self.limits):
+            if not (lim.lo <= candidate.sent[i] <= lim.hi) or abs(candidate.sent[i] - self._reference[i]) > d:
+                raise ValueError(f"candidate no longer consistent with the reference ({lim.name})")
+        self._reference = list(candidate.sent)
+        return GuardResult(candidate.sent, candidate.requested, candidate.clamped, candidate.rate_limited, None, self.limits_measured, True, committed=True)
+
+    def guard(self, target: Any, observation_age_s: Any, observation_usable: bool) -> GuardResult:
+        """propose + commit in one call. For pure-numeric tests only: a real wrapper must commit after the bus write."""
+        cand = self.propose(target, observation_age_s, observation_usable)
+        if cand.rejected_reason is not None:
+            return cand
+        return self.commit(cand)
+
+    def propose_sample(self, target: Any, sample: Any, now: float) -> GuardResult:
+        """Candidate from a StateSample: motion_ok, same issuer/session as the seed, consumer clock validated."""
+        n = self.n
+        none = (False,) * n
+        vals, why = parse_target(target, n)
+        req = vals if vals is not None else ()
 
         def rej(reason: str) -> GuardResult:
             return GuardResult(None, req, none, none, reason, self.limits_measured, self.seeded)
 
-        if self._last_sent is None:
+        if why is not None:
+            return rej(why)
+        if self._reference is None:
             return rej("no_valid_seed")
         if not getattr(sample, "motion_ok", False):
             return rej("observation_not_usable")
-        gen = getattr(sample, "generation", None)
-        if self._seed_generation is not None and gen != self._seed_generation:
-            return rej(f"generation_mismatch:sample={gen},seed={self._seed_generation}")
+        sess = getattr(sample, "session", None)
+        if self._session is not None and sess != self._session:
+            return rej(f"session_mismatch:sample={sess},seed={self._session}")
+        if self._seed_seq is not None and getattr(sample, "seq", None) is not None and sample.seq < self._seed_seq:
+            return rej(f"sample_older_than_seed:{sample.seq}<{self._seed_seq}")
         age, reason = sample.age_or_reason(now)
         if reason is not None:
             return rej(reason)
-        return self.guard(target, age, True)
+        return self.propose(target, age, True)
+
+    def guard_sample(self, target: Any, sample: Any, now: float) -> GuardResult:
+        """propose_sample + commit (pure-numeric tests only)."""
+        cand = self.propose_sample(target, sample, now)
+        if cand.rejected_reason is not None:
+            return cand
+        return self.commit(cand)

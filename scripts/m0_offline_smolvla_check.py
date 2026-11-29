@@ -1,4 +1,4 @@
-"""M0 offline SmolVLA sample check (real model, synthetic batch, no robot, no cameras). Round 4.
+"""M0 offline SmolVLA sample check (real model, synthetic batch, no robot, no cameras). Round 6.
 
 What it does
   1. snapshot_download lerobot/smolvla_base at the pinned revision (json + safetensors only)
@@ -9,8 +9,9 @@ What it does
      with a fixed noise tensor -> postprocessor ; records shape / time / VRAM
   5. save policy + processors + target12 processors into a per-run directory, write an ARTEFACT MANIFEST
      (sha256 of model, config, processor configs + stats, inputs, references), then re-run this script with
-     --replay in a FRESH PROCESS bound to the same run_id; the replay reloads everything, hashes what it
-     actually read, and compares the action chunk and the 12-dim processor outputs
+     --replay in a FRESH PROCESS bound to the same run_id; the replay re-hashes the COMPLETE file set it is
+     about to read, verifies it against the parent's manifest (keys, hashes, processor state_file closure)
+     BEFORE loading, then reloads everything and compares the action chunk and the 12-dim processor outputs
   6. acceptance: nexarm_transfer.offline_acceptance decides ok / exit code from explicit, typed criteria.
      Any failure -> ok=false and exit code 1.
   --evaluate-only PRIMARY.json [REPLAY.json] re-runs the acceptance path on existing reports (no torch):
@@ -34,6 +35,7 @@ import time
 import traceback
 import uuid
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs" / "m0"
@@ -42,7 +44,7 @@ MODEL_ID = "lerobot/smolvla_base"
 REVISION = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
 sys.path.insert(0, str(ROOT / "src"))
 
-from nexarm_transfer.offline_acceptance import REQUIRED_ARTEFACT_KEYS, AcceptanceCriteria, evaluate_primary, evaluate_replay  # noqa: E402
+from nexarm_transfer.offline_acceptance import PROCESSOR_CONFIG_NAMES, REQUIRED_ARTEFACT_KEYS, AcceptanceCriteria, evaluate_primary, evaluate_replay  # noqa: E402
 
 CRITERIA = AcceptanceCriteria(expected_revision=REVISION)
 
@@ -69,6 +71,43 @@ def artefact_manifest(run_dir: Path) -> dict[str, str]:
         if f.is_file():
             man[name] = sha256_file(f)
     return man
+
+
+def processor_state_files(run_dir: Path, manifest: dict[str, str]) -> dict[str, list[str]]:
+    """{processor config key: [state_file keys]} derived from the configs' own `state_file` references (FR4-04).
+    A referenced file that is not in the manifest is still listed (the acceptance rejects it as unresolved)."""
+    out: dict[str, list[str]] = {}
+    for key in sorted(manifest):
+        if key.rsplit("/", 1)[-1] not in PROCESSOR_CONFIG_NAMES:
+            continue
+        sub = key.rsplit("/", 1)[0] if "/" in key else ""
+        refs: list[str] = []
+        try:
+            cfg = json.loads((run_dir / key).read_text(encoding="utf-8"))
+            for step in cfg.get("steps", []) if isinstance(cfg, dict) else []:
+                sf = step.get("state_file") if isinstance(step, dict) else None
+                if isinstance(sf, str) and sf:
+                    refs.append(f"{sub}/{sf}" if sub else sf)
+        except Exception as e:  # noqa: BLE001
+            refs.append(f"<unreadable:{type(e).__name__}>")
+        out[key] = refs
+    return out
+
+
+def verify_binding(run_dir: Path, expected_files: Any) -> dict:
+    """Re-hash the run directory and compare the COMPLETE set against the parent's manifest, before anything is loaded.
+    Returns the discrepancy lists plus `actual` (the fresh manifest) and `state_files` (config -> state_file map)."""
+    actual = artefact_manifest(run_dir)
+    exp = expected_files if isinstance(expected_files, dict) else {}
+    missing = sorted(set(exp) - set(actual))
+    extra = sorted(set(actual) - set(exp))
+    changed = sorted(k for k in set(exp) & set(actual) if exp[k] != actual[k])
+    refs = processor_state_files(run_dir, actual)
+    unresolved = sorted({f for files in refs.values() for f in files if f not in actual})
+    missing_required = [k for k in REQUIRED_ARTEFACT_KEYS if k not in actual]
+    ok = bool(exp) and not (missing or extra or changed or unresolved or missing_required)
+    return {"ok": ok, "n_files": len(actual), "n_expected": len(exp), "missing": missing, "extra": extra, "changed": changed,
+            "state_files_unresolved": unresolved, "missing_required": missing_required, "actual": actual, "state_files": refs}
 
 
 def finish(report: dict, result, run_dir: Path, out_name: str, is_primary: bool) -> int:
@@ -155,14 +194,15 @@ def main() -> int:
         report["error"] = traceback.format_exc()
 
     if args.replay:
-        expected = None
+        expected, expected_sf = None, None
         mp = run_dir / "artifact_manifest.json"
         if mp.exists():
             try:
-                expected = json.loads(mp.read_text(encoding="utf-8")).get("files")
+                _m = json.loads(mp.read_text(encoding="utf-8"))
+                expected, expected_sf = _m.get("files"), _m.get("processor_state_files")
             except Exception:  # noqa: BLE001
-                expected = None
-        result = evaluate_replay(dict(report, ok=not report.get("error")), run_id, report.get("input_sha256"), CRITERIA, expected_artefacts=expected)
+                expected, expected_sf = None, None
+        result = evaluate_replay(dict(report, ok=not report.get("error")), run_id, report.get("input_sha256"), CRITERIA, expected_artefacts=expected, expected_state_files=expected_sf)
         result.checks.pop("replay_ok_flag", None)
         result.failures = [k for k in result.failures if k != "replay_ok_flag"]
         result.passed = not result.failures and not report.get("error")
@@ -288,9 +328,15 @@ def run_primary(report: dict, device: str, run_dir: Path) -> None:
     # artefact manifest AFTER everything is written; the replay must hash the very same files
     man = artefact_manifest(run_dir)
     missing_req = [k for k in REQUIRED_ARTEFACT_KEYS if k not in man]
+    refs = processor_state_files(run_dir, man)
     report["artifact_sha256"] = man
     report["artifact_manifest_missing_required"] = missing_req
-    (run_dir / "artifact_manifest.json").write_text(json.dumps({"run_id": report["run_id"], "files": man}, indent=2), encoding="utf-8")
+    report["processor_state_files"] = refs
+    report["processor_state_files_unresolved"] = sorted({f for files in refs.values() for f in files if f not in man})
+    report["artifact_manifest_n_files"] = len(man)
+    (run_dir / "artifact_manifest.json").write_text(
+        json.dumps({"run_id": report["run_id"], "n_files": len(man), "files": man, "processor_state_files": refs}, indent=2), encoding="utf-8"
+    )
     del policy
     if device == "cuda":
         torch.cuda.empty_cache()
@@ -371,8 +417,17 @@ def run_replay(report: dict, device: str, run_dir: Path) -> None:
     reload_dir = run_dir / "reload_test"
     batch_file = run_dir / "offline_batch.pt"
     report["input_sha256"] = sha256_file(batch_file)
-    # hash what this process is about to read, before reading (the parent's manifest is compared by acceptance)
-    report["artifact_sha256"] = artefact_manifest(run_dir)
+    # FR4-04: hash what this process is about to read and verify the COMPLETE set (keys + hashes + state_file closure)
+    # against the parent's manifest BEFORE any config/model/statistics file is loaded. A discrepancy aborts the replay.
+    mp = run_dir / "artifact_manifest.json"
+    parent = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
+    binding = verify_binding(run_dir, parent.get("files"))
+    report["artifact_sha256"] = binding.pop("actual")
+    report["processor_state_files"] = binding.pop("state_files")
+    report["artifact_binding"] = binding
+    if not binding["ok"]:
+        keys = ("missing", "extra", "changed", "state_files_unresolved", "missing_required", "n_files", "n_expected")
+        raise RuntimeError("artefact binding failed before load: " + json.dumps({k: binding[k] for k in keys}))
     cfg = PreTrainedConfig.from_pretrained(reload_dir)
     cfg.device = device
     policy = SmolVLAPolicy.from_pretrained(reload_dir, config=cfg)

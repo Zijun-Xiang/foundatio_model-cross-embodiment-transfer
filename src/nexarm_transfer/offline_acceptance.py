@@ -1,15 +1,20 @@
-"""Acceptance evaluation for scripts/m0_offline_smolvla_check.py (FR1-04, FR2-03, FR2-04).
+"""Acceptance evaluation for scripts/m0_offline_smolvla_check.py (FR1-04, FR2-03, FR2-04, FR4-04).
 
 Pure functions over the JSON reports so every failure path can be unit-tested with injected
 faults and without downloading a model. The script sets ok / exit code ONLY from these results.
 
-Round 4 rules:
+Rules:
   * field TYPES are validated before any threshold: key lists must be lists of str (null, "",
     wrong containers fail), shapes lists of ints, flags exactly True/False, exit codes ints
   * every absolute error must satisfy 0 <= value <= tol (negative or non-finite fails)
   * the replay report must carry the same run_id, input sha256 AND an artefact sha256 manifest
-    (model, config, pre/post processor configs + stats, inputs, references) identical to the
-    parent's; the parent must record the downloaded model's sha256
+    identical to the parent's; the parent must record the downloaded model's sha256
+  * round 6 (FR4-04): the artefact manifest is compared as a COMPLETE SET: same keys (no missing,
+    no extra) and every hash equal, not just the REQUIRED_ARTEFACT_KEYS. The set must be closed
+    under the processor configs' `state_file` references (every statistics safetensors a processor
+    config points at must be in the manifest), the parent and child must record the same
+    config -> state_file map, and the child must report that it verified the files it was about
+    to read against the parent's manifest BEFORE loading anything (artifact_binding.ok).
 """
 from __future__ import annotations
 
@@ -28,6 +33,8 @@ REQUIRED_ARTEFACT_KEYS = (
     "target12/policy_postprocessor.json",
     "target12_batch.pt",
 )
+PROCESSOR_CONFIG_NAMES = ("policy_preprocessor.json", "policy_postprocessor.json")
+BINDING_LIST_FIELDS = ("missing", "extra", "changed", "state_files_unresolved", "missing_required")
 _SHA_LEN = 64
 
 
@@ -89,11 +96,51 @@ class AcceptanceResult:
         return {"passed": self.passed, "failures": list(self.failures), "checks": dict(self.checks)}
 
 
-def _artefact_manifest_ok(man: Any, criteria: AcceptanceCriteria) -> bool:
-    return isinstance(man, dict) and all(_sha(man.get(k)) for k in criteria.required_artefacts)
+# ----------------------------------------------------------------------------- artefact manifest (FR2-04 / FR4-04)
+def processor_config_keys(man: Any) -> set[str]:
+    if not isinstance(man, dict):
+        return set()
+    return {k for k in man if isinstance(k, str) and k.rsplit("/", 1)[-1] in PROCESSOR_CONFIG_NAMES}
 
 
-def evaluate_replay(replay: Any, expected_run_id: str | None, expected_input_sha256: str | None, criteria: AcceptanceCriteria, expected_artefacts: Any = None) -> AcceptanceResult:
+def manifest_well_formed(man: Any) -> bool:
+    return isinstance(man, dict) and len(man) > 0 and all(isinstance(k, str) and k != "" and _sha(v) for k, v in man.items())
+
+
+def state_files_closed(man: Any, state_files: Any) -> bool:
+    """state_files = {processor config key: [state_file keys]} must name EVERY processor config in the manifest,
+    list at least one statistics file per config, and every listed file must be a manifest key."""
+    if not manifest_well_formed(man) or not isinstance(state_files, dict):
+        return False
+    configs = processor_config_keys(man)
+    if not configs or set(state_files) != configs:
+        return False
+    for refs in state_files.values():
+        if not isinstance(refs, list) or not refs or not all(isinstance(r, str) and r in man for r in refs):
+            return False
+    return True
+
+
+def manifest_complete(man: Any, state_files: Any, criteria: AcceptanceCriteria) -> bool:
+    return manifest_well_formed(man) and all(k in man for k in criteria.required_artefacts) and state_files_closed(man, state_files)
+
+
+def manifest_equal(a: Any, b: Any) -> bool:
+    """Full-set equality: identical key sets and identical hashes (an extra, missing or changed file fails)."""
+    return isinstance(a, dict) and isinstance(b, dict) and set(a) == set(b) and all(a[k] == b[k] for k in a)
+
+
+def binding_verified(binding: Any, man: Any) -> bool:
+    """The child's own pre-load verification: ok flag True, every discrepancy list empty, file count equals its manifest."""
+    if not isinstance(binding, dict) or binding.get("ok") is not True or not isinstance(man, dict):
+        return False
+    if not all(isinstance(binding.get(f), list) and binding.get(f) == [] for f in BINDING_LIST_FIELDS):
+        return False
+    return _int(binding.get("n_files")) and binding.get("n_files") == len(man)
+
+
+def evaluate_replay(replay: Any, expected_run_id: str | None, expected_input_sha256: str | None, criteria: AcceptanceCriteria,
+                    expected_artefacts: Any = None, expected_state_files: Any = None) -> AcceptanceResult:
     """Checks a replay (fresh-process reload) report against the primary run it must belong to."""
     c: dict[str, bool] = {}
     c["replay_report_present"] = isinstance(replay, dict)
@@ -112,8 +159,13 @@ def evaluate_replay(replay: Any, expected_run_id: str | None, expected_input_sha
     c["target12_independent_reload_roundtrip_within_tol"] = _err_ok(_get(replay, "target12_reload", "roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
     c["replay_hardware_connected_false"] = replay.get("hardware_connected") is False
     man = replay.get("artifact_sha256")
-    c["replay_artifact_manifest_complete"] = _artefact_manifest_ok(man, criteria)
-    c["replay_artifact_manifest_matches_primary"] = _artefact_manifest_ok(expected_artefacts, criteria) and c["replay_artifact_manifest_complete"] and all(man.get(k) == expected_artefacts.get(k) for k in criteria.required_artefacts)
+    sf = replay.get("processor_state_files")
+    c["replay_artifact_manifest_complete"] = manifest_complete(man, sf, criteria)
+    c["replay_artifact_manifest_matches_primary"] = (
+        manifest_complete(expected_artefacts, expected_state_files, criteria) and c["replay_artifact_manifest_complete"] and manifest_equal(man, expected_artefacts)
+    )
+    c["replay_state_files_match_primary"] = state_files_closed(man, sf) and sf == expected_state_files
+    c["replay_artifact_binding_verified"] = binding_verified(replay.get("artifact_binding"), man)
     failures = [k for k, v in c.items() if not v]
     return AcceptanceResult(not failures, failures, c)
 
@@ -159,9 +211,12 @@ def evaluate_primary(report: Any, replay: Any, criteria: AcceptanceCriteria) -> 
     c["target12_same_process_reload_within_tol"] = _err_ok(t.get("reload_normalized_state_max_abs_diff"), criteria.target12_reload_tol) and _err_ok(t.get("reload_roundtrip_max_abs_diff"), criteria.target12_roundtrip_tol)
 
     man = report.get("artifact_sha256")
-    c["artifact_manifest_complete"] = _artefact_manifest_ok(man, criteria)
+    sf = report.get("processor_state_files")
+    c["artifact_manifest_complete"] = manifest_complete(man, sf, criteria)
+    c["artifact_manifest_no_missing_required"] = report.get("artifact_manifest_missing_required") == []
+    c["artifact_state_files_resolved"] = report.get("processor_state_files_unresolved") == []
 
-    rep = evaluate_replay(replay, run_id, report.get("input_sha256"), criteria, expected_artefacts=man)
+    rep = evaluate_replay(replay, run_id, report.get("input_sha256"), criteria, expected_artefacts=man, expected_state_files=sf)
     for k, v in rep.checks.items():
         c[f"replay.{k}"] = v
 
