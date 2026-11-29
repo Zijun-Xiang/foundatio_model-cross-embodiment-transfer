@@ -1,7 +1,7 @@
 {
-  "stage": "Round 22 (software, FR21-01 P2 from supervisor_formal_round_021.json): record paths must be unique. verify_stats_record() now detects duplicate `path` values in data_files (and metadata_files) BEFORE building its per-path map: every duplicate path is reported as 'duplicate_path:<path>', none of the duplicate entries is accepted as that file's inventory, the file-binding check fails and therefore the inventory check cannot pass. The result no longer depends on list order ([bad,good], [good,bad] and [good,good] all fail, CLI exit 1). Single-entry and multi-file records still pass. Nothing else changed.",
+  "stage": "Round 23 (software, next_offline_scope of supervisor_formal_round_022.json): SYNTHETIC rehearsal of the capture -> dataset chain. New module src/nexarm_transfer/bundle_recorder.py: EpisodeRecorder accepts CaptureManager.select_for_tick() bundles plus the tick's state/action ONLY when bundle.complete is True, every traced camera role carries an unflagged verified frame within max_age, the session is the episode's single session, the owned-clock tick time advances and the vectors are finite n-dim; everything else is rejected with reasons into meta/nexarm_capture_rejections.json and never becomes a row. Each written row has a trace row (meta/nexarm_capture_trace.parquet): episode/frame/global index, session_id, tick_now_s, state_sample_time_s, complete, sha256 of the exact state/action lists written, and per camera role identity/seq/host stamp/device time/provenance/queue_isolation/age. finalize() writes the LeRobot-v3 layout (train-only stats via compute_statistics, nexarm_splits = capture_session_<id> per episode, stats record last). verify_capture_trace() (wired into dataset_check / CLI) checks the chain fail-closed. FAKE SOURCES, NO IMAGES STORED (info.nexarm_rehearsal.images_stored = False; camera features declared for schema only; no video files; checker decodes none). This is not a real exporter.",
   "date": "2026-11-29",
-  "round": 22,
+  "round": 23,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -23,40 +23,41 @@
     "review/history/claude_handoff_round_018.json",
     "review/history/claude_handoff_round_019.json",
     "review/history/claude_handoff_round_020.json",
-    "review/history/claude_handoff_round_021.json"
+    "review/history/claude_handoff_round_021.json",
+    "review/history/claude_handoff_round_022.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_021.json + supervisor_to_claude_round_021.md (FR20-01 original cases and FR20-02 closed; FR21-01 P2: duplicate path shadows an invalid inventory entry; answer: an absent session file keeps the layered behaviour - metadata binding may pass while the session checks fail the dataset, callers must use the full passed flag)",
-    "review/public_demo_smoke_review_001.json + supervisor_public_demo_handoff_001.md (root's SO100 20-step smoke test accepted within a bounded scope; independent of and not mixed into Claude's M3 work)"
+    "review/supervisor_formal_round_022.json + supervisor_to_claude_round_022.md (FR21-01 closed; stats record accepted within limited offline scope; proceed with the synthetic CaptureManager bundle -> dataset rehearsal: accepted bundles' session/seq/time/state/action must be traceable to the rows actually written, complete=False must not be stored, a random writer does not count; be explicit about fake sources, image/video storage and checker scope; do not claim a real exporter)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
-  "git_commit": "eaf3d5b963bb7e75ea0171037b030ba1bb33e7d3",
-  "git_note": "round 22 commit stages only Claude-owned paths (src/nexarm_transfer/stats_record.py, tests/test_dataset_check.py, review/claude_handoff.json, review/history/claude_handoff_round_021.json, 02_交流与审查记录.md). dataset_check.py, synthetic_dataset.py, capture.py, M2/M0 core, scripts and cad/** untouched (geometry unchanged).",
-  "human_readable_report": "02_交流与审查记录.md (第 22 轮 Claude 提交 section)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 23 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, dataset_check.py, tests/test_bundle_recorder.py, review/claude_handoff.json, review/history/claude_handoff_round_022.json, 02_交流与审查记录.md). capture.py, stats_record.py, synthetic_dataset.py, M2/M0 core, CLI, cad/** untouched (geometry unchanged).",
+  "human_readable_report": "02_交流与审查记录.md (第 23 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
-      "src/nexarm_transfer/stats_record.py",
-      "tests/test_dataset_check.py"
+      "src/nexarm_transfer/dataset_check.py"
     ],
     "added": [
-      "review/history/claude_handoff_round_021.json"
+      "src/nexarm_transfer/bundle_recorder.py",
+      "tests/test_bundle_recorder.py",
+      "review/history/claude_handoff_round_022.json"
     ],
     "untouched_by_design": [
-      "dataset_check.py (labels and layering unchanged)",
+      "capture.py (round 19 state)",
+      "stats_record.py (round 22 state)",
       "synthetic_dataset.py",
-      "capture.py",
-      "M2/M0 core",
-      "CLI",
+      "scripts/m3_dataset_check.py (CLI unchanged; capture_trace_* checks ride on check_dataset)",
       "cad/**",
       "root paths"
     ]
   },
   "file_sha256": {
-    "src/nexarm_transfer/stats_record.py": "40cbe1cb12601adf4ff3a411ebb9d96d89b9f5aa8ba7c008c4dccb345e143cce",
-    "tests/test_dataset_check.py": "daed99bd0ac1f8ba6ef0131a649a0ba36d15f1aa17e171f2fda9c2a7265f8111",
+    "src/nexarm_transfer/dataset_check.py": "fe91b81a63da1d16f6236dc1112c492b51677fad5b3039cf955c9e2b8e6b0816",
+    "src/nexarm_transfer/bundle_recorder.py": "7d9f0070bac064f9b5230484d8702b8ab49b1221257400356ad3d85ee90c277b",
+    "tests/test_bundle_recorder.py": "170bc301a34c48d6b7abc0cb77bee47ff564c4171158fb0ae8c5602059355496",
     "unchanged": {
-      "src/nexarm_transfer/dataset_check.py": "12a0a910dc51185b6b3eecbc7137fbb89ad103f5c78b4d29d6837846cc68a4de",
+      "src/nexarm_transfer/stats_record.py": "40cbe1cb12601adf4ff3a411ebb9d96d89b9f5aa8ba7c008c4dccb345e143cce",
       "src/nexarm_transfer/synthetic_dataset.py": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
       "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
       "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
@@ -66,6 +67,7 @@
       "src/nexarm_transfer/offline_acceptance.py": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060",
       "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
       "tests/test_capture.py": "4f4ab6d7fe43130a1c01e6723d799d53d9c3c89bc59f2b8d3459c08ae82207d0",
+      "tests/test_dataset_check.py": "daed99bd0ac1f8ba6ef0131a649a0ba36d15f1aa17e171f2fda9c2a7265f8111",
       "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
       "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
     }
@@ -74,31 +76,71 @@
     {
       "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
       "exit_code": 0,
-      "log": "outputs/m0/pytest_round22.txt",
-      "result": "451 passed, 0 failed (new: duplicate data path in three orders with CLI exit 1, duplicate metadata path, two-distinct-files positive control)"
+      "log": "outputs/m0/pytest_round23.txt",
+      "result": "463 passed, 0 failed (12 new rehearsal tests; every earlier capture / dataset / record / M2 / M0 test unchanged)"
     }
   ],
   "hardware_connected": false,
-  "hardware_actions": "none",
-  "fr21_01": {
-    "change": "stats_record.verify_stats_record(): before the per-path map is built, the list of declared paths is scanned; any path that occurs more than once is appended to stats_record_file_problems as 'duplicate_path:<path>' and reported in metrics.stats_record_duplicate_paths; all entries with that path are skipped (no entry wins), so stats_record_data_files_bound is False and stats_record_inventory_bound reports 'not_evaluated:split_or_files_unbound'. The same rule applies to metadata_files (stats_record_metadata_files_bound).",
-    "closure_evidence": {
-      "orders": "tests/test_dataset_check.py::test_duplicate_data_file_paths_are_rejected_regardless_of_order[bad_then_good|good_then_bad|good_then_good] (reviewer's mutation: two entries with the same path and the same correct sha256, one carrying rows 9999 / episodes_present [999] / rows_contributing 0 / contributes False; every order fails the file binding with duplicate_path, the inventory check cannot pass, provenance names the failure, CLI exit 1; [good,good] is rejected too because the inventory is not unique)",
-      "metadata": "tests/test_dataset_check.py::test_duplicate_metadata_paths_are_rejected",
-      "positive_controls": "tests/test_dataset_check.py::test_distinct_file_entries_still_pass_as_positive_control (two different data files, rows_contributing 20 + 10, no duplicates, passes) plus the clean single-entry dataset and every earlier record test (four-field inventory, count, hashes, metadata, history self-declared) unchanged and passing"
-    }
+  "hardware_actions": "none (fake cameras only; no serial, no camera, no model, no training)",
+  "rehearsal": {
+    "what_is_fake": "all four cameras are FakeFrameSource schedules (20 fps, driver-stamped, flush contract); state/action vectors are random-walk numbers with no robot semantics; the owned clock is a FakeClock",
+    "images": "NOT stored. Fake frames carry no pixels. info.json declares the three camera features (zed_left, wrist_left, wrist_right) for the schema and info['nexarm_rehearsal'] says images_stored=False / video_files none; no videos/ directory exists; the checker refuses a rehearsal that claims images_stored=True (capture_trace_declared_in_info)",
+    "acceptance_gate": [
+      "bundle.complete is True",
+      "every traced role (zed_left, zed_right, wrist_left, wrist_right) has frame != None, no reason flag (stale / unverified / skew), finite 0 <= age_s <= max_age",
+      "bundle.session_id is an int and equals the episode's session (first accepted tick fixes it); a change mid-episode is rejected",
+      "bundle.now_s finite and strictly greater than the last accepted tick",
+      "state/action finite, exactly 12 values (float32-rounded before hashing and writing)",
+      "state_sample_time_s finite when given"
+    ],
+    "traceability": {
+      "row <-> trace": "one trace row per data row keyed by (episode_index, frame_index, index)",
+      "values": "row_sha256 = sha256 of the exact state/action lists written",
+      "time": "tick_now_s (owned clock of the selection) and state_sample_time_s per row; data timestamp stays frame_index/fps (LeRobot contract), so a stall appears as an owned-clock gap in the trace, never as stretched row timestamps",
+      "session": "trace.session_id per row; one session per episode; nexarm_splits.json = capture_session_<id>",
+      "cameras": "identity, seq, host_monotonic_s, device_time_s, time_provenance, queue_isolation, age_s, sync_group for every traced role per row",
+      "rejections": "meta/nexarm_capture_rejections.json per episode: offered, accepted, rejected [{tick_now_s, session_id, reasons}]"
+    },
+    "checker": {
+      "capture_trace_readable": "parquet with the nine trace columns",
+      "capture_trace_declared_in_info": "nexarm_rehearsal block with traced roles, max_age_s and images_stored=False",
+      "capture_trace_rows_one_to_one": "trace keys == data keys, no duplicates, > 0 rows",
+      "capture_trace_row_hash_matches": "sha256 recomputed from each data row == trace",
+      "capture_trace_all_complete": "every trace row complete == True",
+      "capture_trace_session_per_episode_matches_splits": "exactly one session per episode and nexarm_splits agrees",
+      "capture_trace_tick_times_increasing": "owned-clock time strictly increasing within an episode",
+      "capture_trace_cameras_recorded": "every traced role present per row with identity/int seq/finite stamp, queue_isolation verified, 0 <= age <= max_age",
+      "capture_trace_rejections_accounted": "ledger present, per episode offered == accepted + len(rejected), accepted == rows, every rejection has reasons",
+      "layering": "no trace file -> no capture_trace checks (the synthetic writer datasets are unchanged); the stats record checks (round 22) run on the rehearsal dataset too"
+    },
+    "tests": [
+      "clean rehearsal: 2 episodes (30 + 25 ticks) from ONE manager with close/reopen -> sessions 1 and 2, 55 rows, every dataset / record / trace check passes, trace camera fields verified, row hash spot-checked",
+      "stalled wrist camera (0.4 s): 6-9 incomplete ticks rejected with bundle_incomplete + the role, ledger offered 40 == accepted + rejected, dataset still passes, stall visible as a > 0.3 s owned-clock gap in the trace",
+      "direct gate tests: incomplete bundle, non-dict bundle, NaN / wrong-dim state, inf state time, same bundle twice (clock not advancing), forged session change -> all rejected with exact reasons; an episode with zero accepted rows is not written",
+      "negative controls on the written artefacts: tampered data row (hash + stats record both fail, CLI 1), trace row removed / phantom trace row / phantom data row (one-to-one fails), trace marked incomplete, stale camera age, unverified queue, missing role, splits session mismatch, two sessions in one episode, tick-time rollback, ledger hiding rejections / inflating offered / missing, images_stored=True claim",
+      "layering control: a synthetic-writer dataset without trace is unchanged"
+    ],
+    "known_limits": [
+      "session ids are unique only within one CaptureManager; the rehearsal must drive all episodes from the same manager (documented); the recorder cannot detect two managers both at session 1",
+      "the rejection ledger is the recorder's own account; a ledger rewritten to claim no rejections is arithmetically consistent and cannot be refuted from the dataset alone",
+      "no images, no video, no real SDK, no real robot state; the state/action vectors are not read from any GuardedFollower"
+    ]
   },
   "verified_results": [
-    "pytest 451 passed, exit 0 (outputs/m0/pytest_round22.txt)",
-    "duplicate paths fail in every order with CLI exit 1; distinct-file and single-entry records pass",
-    "only stats_record.py and its tests changed (hashes listed)"
+    "pytest 463 passed, exit 0 (outputs/m0/pytest_round23.txt)",
+    "accepted bundles are traceable row by row (session, seq, stamps, age, state/action hash) and incomplete bundles never become rows, with the ledger accounting for every offered tick",
+    "the rehearsal dataset passes the full m3 checker including the round 22 stats record checks; every negative control fails closed with CLI exit 1 where exercised"
   ],
   "unverified_claims": [
-    "unchanged from round 21: the record binds present files and recomputes consistency with a self-declared subset; it does not establish generation history or real-data origin; no real exporter, no real data, no hardware"
+    "this is a synthetic rehearsal of the acceptance gate and the provenance chain, NOT a real exporter: no images/videos, no real camera SDK, no real robot state, no LeRobot loader",
+    "the data timestamp contract (frame_index / fps) is kept; whether dropped ticks should instead stretch timestamps for a real policy is a design question left open",
+    "no training, no hardware"
   ],
   "needs_user": [
     "unchanged"
   ],
-  "next_step": "Await the FR21-01 re-review. Next offline item when accepted: the synthetic end-to-end rehearsal that feeds CaptureManager bundles into the dataset writer (incomplete bundles never become rows), writing the stats record last and checked by m3_dataset_check.",
-  "questions_for_reviewer": []
+  "next_step": "Await the round 23 review. Possible next offline item: feed GuardedFollower.read_state() results (fake bus) into the same recorder so the state/action side also carries issuer/session/seq provenance (M2 x M3 join), still without hardware.",
+  "questions_for_reviewer": [
+    "For a real capture, should a rejected tick leave a gap in the LeRobot timestamps (frame_index advancing, timestamp = tick time) instead of the current contiguous frame_index / fps rows with the gap only in the trace? The checker's timestamp-step rule would then need a declared tolerance for dropped ticks."
+  ]
 }

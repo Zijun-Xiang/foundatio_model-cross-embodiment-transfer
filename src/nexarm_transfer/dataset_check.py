@@ -19,6 +19,10 @@ Typed checks (each id is True/False; metrics are reported separately):
                     mean/std/min/max recomputed over the DECLARED episodes == stats.json and count present == contributing
                     rows. This establishes consistency with the declared subset, NOT the historical generation process
                     (another input set with identical statistics cannot be excluded); absent record -> provenance unknown
+  capture_trace     meta/nexarm_capture_trace.parquet (optional, synthetic rehearsal): every data row maps one-to-one to a traced
+                    COMPLETE CaptureManager bundle (row hash recomputed, one session per episode equal to nexarm_splits, tick
+                    times increasing, every traced camera role with a verified frame within max_age, rejection ledger
+                    accounting); absent trace -> no capture_trace checks (layered)
   splits            info.splits are episode ranges (never frame ranges), non-overlapping; nexarm_splits.json (optional)
                     assigns every episode to exactly one split and no capture session spans two splits
 Metrics: per-joint min/max/mean/std, saturation ratio at the declared raw limits, timestamp step violations, frame counts.
@@ -39,6 +43,7 @@ except Exception:  # noqa: BLE001  pragma: no cover
     pq = None
 
 from .contracts import dual_arm_feature_names
+from .bundle_recorder import verify_capture_trace
 from .stats_record import verify_stats_record
 
 
@@ -358,6 +363,13 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
             r.notes.append(f"stats generation record present but its bindings FAIL ({', '.join(failed)}): the record does not describe this dataset")
     else:
         r.notes.append("no meta/nexarm_stats_record.json: stats provenance stays numeric-only (unknown generation process)")
+
+    # ------------------------------------------------------------------ capture trace (synthetic rehearsal: row <-> bundle provenance)
+    tr_checks, tr_metrics = verify_capture_trace(root)
+    c.update(tr_checks)
+    m.update(tr_metrics)
+    if tr_metrics.get("capture_trace") == "present":
+        r.notes.append("capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; no images stored, no real camera)")
     r.notes.append("videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test")
     r.failures = [k for k, v in c.items() if not v]
     r.passed = not r.failures
