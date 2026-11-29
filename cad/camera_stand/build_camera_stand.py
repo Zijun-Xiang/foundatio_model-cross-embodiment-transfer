@@ -492,33 +492,64 @@ def negative_controls(sc, cl, seq) -> dict:
     present = {n for n, s_ in stage_of.items() if s_ <= stage_of["pin_post_joint_1"] and n != "pin_post_joint_1"} | {"INJECTED_BLOCKER"}
     res = tmp.sweep_check("injected blocker", B.approach_corridor(inst), {"pin_post_joint_1"}, only=present)
     out["blocker_blocks_sweep"] = {"pass": any(h["blocked_by"] == "INJECTED_BLOCKER" for h in res["blocked"])}
-    # (7) symmetry checker detects an asymmetric body
-    asym = box(20, 20, 20).translate((5, 0, 0))
-    out["symmetry_check_detects_offset_body"] = {"fraction": round(B.intersect_volume(asym, asym.mirror("YZ"), "neg_sym") / B.volume(asym), 3), "pass": B.intersect_volume(asym, asym.mirror("YZ"), "neg_sym2") / B.volume(asym) < 0.9}
+    # (7) symmetry checker: the REAL check function must flag the REAL angle block with 15 mm shaved off one side (FR9-01)
+    blk = _resolve_instance(sc, "cam_angle_block")
+    x_p = S["camera"]["x"]
+    mutated = dict(sc.solids)
+    mutated[blk] = sc.solids[blk].cut(box(15, 200, 200, cz=True).translate((x_p + 30 - 7.5, by_name[blk]["translation_mm"][1], by_name[blk]["translation_mm"][2])))
+    rep_stub = {"column_x": x_p, "camera_x": x_p, "symmetry_plane_x": x_p, "pitch_deg": S["camera"]["pitch_default_deg"]}
+    r_mut = symmetry_check(sc, rep_stub, solids_override=mutated)
+    out["symmetry_check_detects_mutated_angle_block"] = {"instance": blk, "mutated_fraction": r_mut["instances"]["cam_angle_block"]["symmetric_fraction"], "checker_pass": r_mut["pass"], "pass": r_mut["pass"] is False and r_mut["instances"]["cam_angle_block"]["symmetric_fraction"] < 0.9}
+    # (8) a configured-but-missing instance must FAIL the check, not be skipped
+    without = {k: v for k, v in sc.solids.items() if k != blk}
+    r_missing = symmetry_check(sc, rep_stub, solids_override=without)
+    out["symmetry_check_fails_on_missing_instance"] = {"missing_required": r_missing["missing_required"], "pass": r_missing["pass"] is False and "cam_angle_block" in r_missing["missing_required"]}
     out["all_pass"] = all(v["pass"] for v in out.values() if isinstance(v, dict) and "pass" in v)
     return out
 
 
-def symmetry_check(sc, rep) -> dict:
+def _resolve_instance(sc, name: str) -> str | None:
+    """Exact instance name, else the unique instance that starts with `name` + '_' (e.g. cam_angle_block -> cam_angle_block_75deg)."""
+    if name in sc.solids:
+        return name
+    cands = [n for n in sc.solids if n.startswith(name + "_")]
+    return cands[0] if len(cands) == 1 else None
+
+
+def mirror_fraction(solid, plane_x: float, label: str) -> float:
+    v = B.volume(solid)
+    if not (v == v) or v <= 0:
+        return 0.0
+    vi = B.intersect_volume(solid, solid.mirror("YZ", basePointVector=(plane_x, 0, 0)), label)
+    return (vi / v) if vi == vi else 0.0
+
+
+def symmetry_check(sc, rep, solids_override: dict | None = None) -> dict:
+    """Main-structure instances must coincide with their mirror image about x = camera.x (FR9-01: configured names are resolved
+    to the actual variant instance; a configured instance that does not exist FAILS instead of being skipped)."""
     x_p = S["camera"]["x"]
-    out = {"plane_x": x_p, "instances": {}, "centres_on_plane": {}}
+    solids = solids_override if solids_override is not None else sc.solids
+    out = {"plane_x": x_p, "instances": {}, "centres_on_plane": {}, "missing_required": []}
     for name in S["symmetry"]["main_structure_instances"]:
-        if name not in sc.solids:
+        actual = _resolve_instance(sc, name)
+        if actual is None or actual not in solids:
+            out["missing_required"].append(name)
+            out["instances"][name] = {"resolved": None, "pass": False, "reason": "configured instance not found in the scene"}
             continue
-        solid = sc.solids[name]
-        v = B.volume(solid)
-        vi = B.intersect_volume(solid, solid.mirror("YZ", basePointVector=(x_p, 0, 0)), f"sym:{name}")
-        frac = (vi / v) if v and v == v else 0.0
+        frac = mirror_fraction(solids[actual], x_p, f"sym:{actual}")
         required = name != "cam_cradle"
-        out["instances"][name] = {"volume_mm3": round(v, 1), "symmetric_fraction": round(frac, 5), "required": required, "pass": (frac >= 0.995) if required else True}
+        out["instances"][name] = {"resolved": actual, "volume_mm3": round(B.volume(solids[actual]), 1), "symmetric_fraction": round(frac, 5), "required": required, "pass": (frac >= 0.995) if required else True}
     for key in ("column_x", "camera_x", "symmetry_plane_x"):
         out["centres_on_plane"][key] = {"x": rep[key], "pass": abs(rep[key] - x_p) < 1e-6}
     by_name = {i["instance"]: i for i in sc.instances}
-    for nm in ("clamp_base", "t_head", "cam_angle_block_%ddeg" % rep["pitch_deg"], "cam_cradle"):
-        if nm in by_name:
-            out["centres_on_plane"][nm] = {"x": by_name[nm]["translation_mm"][0], "pass": abs(by_name[nm]["translation_mm"][0] - x_p) < 1e-6}
+    for nm in ("clamp_base", "t_head", "cam_angle_block", "cam_cradle"):
+        actual = _resolve_instance(sc, nm)
+        if actual is None or actual not in by_name:
+            out["centres_on_plane"][nm] = {"x": None, "pass": False}
+        else:
+            out["centres_on_plane"][nm] = {"instance": actual, "x": by_name[actual]["translation_mm"][0], "pass": abs(by_name[actual]["translation_mm"][0] - x_p) < 1e-6}
     out["declared_local_asymmetry"] = S["symmetry"]["declared_local_asymmetry"]
-    out["pass"] = all(v["pass"] for v in out["instances"].values()) and all(v["pass"] for v in out["centres_on_plane"].values())
+    out["pass"] = not out["missing_required"] and all(v["pass"] for v in out["instances"].values()) and all(v["pass"] for v in out["centres_on_plane"].values())
     return out
 
 
@@ -652,7 +683,9 @@ def main() -> int:
         for p in S["camera"]["pitch_options_deg"]:
             try:
                 sc_p, rep_p, skip_p = stand_scene(cr, blocks, p, cl, head)
+                sym_p = symmetry_check(sc_p, rep_p)
                 report["pitch_variants"][f"{int(p)}deg"] = {"pairwise_pass": rep_p["pairwise"]["pass"], "pairs_checked": rep_p["pairwise"]["pairs_checked"], "interferences": rep_p["pairwise"]["interferences"],
+                                                            "symmetry_pass": sym_p["pass"], "symmetry_instances": {k: v.get("resolved") for k, v in sym_p["instances"].items()},
                                                             "camera_mount_scene_pass": rep_p["camera_mount_checks"]["scene_pass"], "camera_centre_mm": rep_p["achieved_camera_centre_mm"],
                                                             "optical_axis_hits_desk_at": rep_p["view_check"][f"{int(p)}deg"]["optical_axis_hits_platform_at"], "all_workspace_corners_visible": rep_p["view_check_default_pass"]}
                 print(f"stand @ {p} deg: pairwise={rep_p['pairwise']['pass']} mount={rep_p['camera_mount_checks']['scene_pass']} axis_hit={rep_p['view_check'][f'{int(p)}deg']['optical_axis_hits_platform_at']}")
@@ -723,7 +756,7 @@ def main() -> int:
             print(errors["manifest"])
 
     variants = list(report["pitch_variants"].values())
-    variants_pass = len(variants) == len(S["camera"]["pitch_options_deg"]) and all(v["pairwise_pass"] and v["camera_mount_scene_pass"] for v in variants)
+    variants_pass = len(variants) == len(S["camera"]["pitch_options_deg"]) and all(v["pairwise_pass"] and v["camera_mount_scene_pass"] and v["symmetry_pass"] for v in variants)
     stand_pass = bool(srep) and "wedge_checks" in srep and srep["pairwise"]["pass"] and srep["staged_sweeps_pass"] and srep["retention_pass"] and srep["wedge_checks"]["pass"] and srep["symmetry"]["pass"] \
         and srep["negative_controls"]["all_pass"] and srep["camera_mount_checks"]["scene_pass"] and not srep["assembly_sequence_unassigned"] and srep["view_check_default_pass"]
     summary = {

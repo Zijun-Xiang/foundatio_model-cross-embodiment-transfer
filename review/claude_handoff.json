@@ -1,7 +1,7 @@
 {
-  "stage": "Round 10 (software, offline): FR8-01..04 from supervisor_formal_round_008.json closed in the offline scope: isolation states (cleanup_pending / manual_recovery) that no later I/O error or flush can override, deferred disconnect while a transport call is outstanding (enable/write/read/connect), cancellable 'connecting' state, dependency-ordered cleanup (torque-off -> exit-bridge -> close) with controlled bridge re-entry, force_close + manual_recovery for unrecoverable steps, strict fake bus that refuses I/O on a closed port / without the bridge. CAD untouched (round 9 symmetric stand stands as delivered).",
+  "stage": "Round 11 (CAD checker fix, non-blocking FR9-01): symmetry_check resolves configured names to the actual variant instances (cam_angle_block -> cam_angle_block_75deg etc.), fails on a configured-but-missing instance, runs for all three pitch variants, and has two real-function negative controls (angle block shaved 15 mm on one side -> fraction 0.664 -> checker fails; instance removed -> checker fails). Geometry unchanged (27 STL byte-identical to round 9 except nothing: no part touched). Stop-height note corrected (0.2 x heel - 7.6). Software round 10 (FR8-01..04) was delivered in commit 81e283e.",
   "date": "2026-11-29",
-  "round": 10,
+  "round": 11,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -11,106 +11,105 @@
     "review/history/claude_handoff_round_006.json",
     "review/history/claude_handoff_round_007.json",
     "review/history/claude_handoff_round_008.json",
-    "review/history/claude_handoff_round_009.json"
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_008.json + supervisor_to_claude_round_008.md (FR8-01 P1, FR8-02 P2, FR8-03 P1, FR8-04 P2; reviewer answers: cancelled writes stay 'stopped'; isolated_request_response stays an offline declaration; use strict open/bridge constraints, before/after, positive controls and the actual next command)",
-    "the reviewer's probes (review/formal_round_008_evidence/software_round008_fault_probe.py, software_round008_authorbus_control.py) were mirrored: a strict mode of the author FakeFrameBus refuses I/O on a closed port and torque/position/request I/O without the bridge; close is idempotent"
+    "review/supervisor_formal_round_009.json + supervisor_to_claude_round_009.md (round 9 accepted for limited offline geometry; FR9-01 P3 non-blocking; reviewer answers: 190 mm T-head may stay, single/pair stop pins both acceptable; per-variant axis hits 173.4/232.4/288.3 are the real numbers)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2)",
-  "git_commit": "81e283efee63e6808b5d50d264c75d58e7c9d69a",
-  "git_note": "round 10 commit stages only Claude-owned paths (src/, tests/, scripts/, review/claude_handoff.json, review/history/claude_handoff_round_009.json, 02_交流与审查记录.md).",
-  "human_readable_report": "02_交流与审查记录.md (第 10 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 11 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_010.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 11 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
-      "src/nexarm_transfer/guarded_follower.py",
-      "src/nexarm_transfer/fake_bus.py",
-      "tests/test_guarded_follower.py",
-      "scripts/m2_fault_injection_log.py"
+      "cad/camera_stand/stand_parameters.json",
+      "cad/camera_stand/build_camera_stand.py"
     ],
     "added": [
-      "review/history/claude_handoff_round_009.json"
+      "review/history/claude_handoff_round_010.json"
+    ],
+    "regenerated_outputs": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/bom.json",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/mesh_report.json",
+      "cad/camera_stand/out/parts_manifest.json",
+      "cad/camera_stand/out/step/assembly_camera_stand.step"
     ],
     "untouched_by_design": [
-      "cad/",
-      "simulation/",
-      "experiments/",
-      "scripts/m0_*",
-      "src/nexarm_transfer/{protocol,state_validity,command_guard,contracts,offline_acceptance}.py",
-      "CLAUDE.md",
-      "docx"
+      "all part geometry (same STL hashes as round 9)",
+      "src/",
+      "tests/",
+      "scripts/"
     ]
   },
   "file_sha256": {
-    "src/nexarm_transfer/guarded_follower.py": "c8384bb09b70affdcab3d0b82960af6e1e8c24b4763ebb2fd4edccfe1935ed8e",
-    "src/nexarm_transfer/fake_bus.py": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1",
-    "tests/test_guarded_follower.py": "18054922452ebec292511e4f2d9ca89c58a38ab7fafbc44e98b3598437a97afc",
-    "scripts/m2_fault_injection_log.py": "c9b5b85bd2f191eb2f3286004c51b40c3746426e4cafbb3628083eddd073edc0",
-    "review/history/claude_handoff_round_009.json": "84c7284656779556323099839085c66680834a8fd678fee8fab59f492f7444e1"
+    "cad/camera_stand/stand_parameters.json": "df7d1a2fc094a4bc7580a7466f8b0d481c3148a759b9913070469c613b66ea8b",
+    "cad/camera_stand/build_camera_stand.py": "1cb015344ebed16f7fd272439540a0b32273ebc648707577ae263419ee607f14",
+    "cad/camera_stand/out/assembly_manifest.json": "d5dd2abb49bada2d253c62f95712831352b9ebb548ecbc44eb2ca39b613d79a5",
+    "cad/camera_stand/out/bom.json": "a14703b497f97bbf398cbacf6519dc35f624a1e822a9dd91dd6a23b3e922a88c",
+    "cad/camera_stand/out/interference_report.json": "851eab341a7b5e77b985710ad1b121babb7bcad083b013913a6ad1ef5f2aa8ee",
+    "cad/camera_stand/out/mesh_report.json": "df67883809a87863a48a53f5e4f54b4ce7ac054dac71156830a433a7d3aed349",
+    "cad/camera_stand/out/parts_manifest.json": "86f533704bcb01e2ad89f42d3e43514ef631d86be1699d83f51e77ad53471983",
+    "cad/camera_stand/out/step/assembly_camera_stand.step": "842c35c772ff82199045852d44dcd3906376c9c07f781f161ed1aa578c0b7f87",
+    "stl": {
+      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
+      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
+      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
+      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
+      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "0d0d5d7138c52a54ea9ba155255d6b558966dfe63d341eb9454c4c8459412d68",
+      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
+      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
+      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
+      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
+      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
+      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
+      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
+      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
+      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
+      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
+      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
+      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
+      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
+      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
+      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    }
   },
   "commands_run": [
     {
-      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
       "exit_code": 0,
-      "result": "313 passed, 0 failed (round 8: 287)",
-      "log": "outputs/m0/pytest_round10.txt"
-    },
-    {
-      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m2_fault_injection_log.py",
-      "exit_code": 0,
-      "result": "44 scenarios through the real wrapper (FR4/FR6 sets re-run under the new cleanup chain + 12 FR8 scenarios incl. strict-bus variants), all_ok=True",
-      "log": "outputs/m2/fault_injection_round10.json"
+      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
+      "result": "stand pass; symmetry pass for the default scene (cam_angle_block_75deg fraction 1.0) and for the 65/70/75 variants ([('65deg', True), ('70deg', True), ('75deg', True)]); negative controls: mutated angle block fraction 0.66442 -> checker False; missing instance -> checker False; 23.6 s"
     }
   ],
-  "evidence_files": {
-    "outputs/m0/pytest_round10.txt": "0ed9319c78099ab5662265257b7952b05a260a1a81508ffd274c4f938591989d",
-    "outputs/m2/fault_injection_round10.json": "5e92f1da344d16dd80a3030580f629fa87edb09f0f8b297ed124664fa1c4ac7a"
-  },
   "hardware_connected": false,
   "hardware_actions": "none",
   "issues_addressed": [
     {
-      "id": "FR8-01",
+      "id": "FR9-01",
       "status": "closed_offline",
-      "change": "States split into live (connected/armed/stopped/fault) and isolation (cleanup_pending/manual_recovery). _fault() never leaves an isolation state (it logs io_error_in_isolation); every read/enable/write exception branch re-checks epoch/state before faulting; clear_stop() returns False while a transport call is outstanding, while cleanup is pending or when the channel is not confirmed open+bridged; arm() additionally requires a usable channel; after a discarded stale reply the flush is skipped on a non-usable channel; a boundary during the pre-request flush abandons the read without issuing a request.",
-      "evidence": "fault_injection_round10.json 'FR8-01 failed cleanup inside a read, then discard-flush fault' (cleanup_pending kept, clear_stop False, no write), 'successful disconnect inside a read, no flush on the closed port'; tests test_fr8_01_* (4 paths incl. read/enable/write exceptions after a failed teardown; strict and author bus)"
-    },
-    {
-      "id": "FR8-02",
-      "status": "closed_offline",
-      "change": "Dependency-ordered cleanup: torque-off needs the bridged port (the bridge is re-entered only to deliver a pending torque-off), exit-bridge only after torque-off succeeded (or not wanted / never touched), close only after both; a failed dependent step keeps the channel open and stays pending (disconnect() retries). disconnect(force_close=True) abandons unconfirmed steps, closes the port and enters manual_recovery: connect() refused until acknowledge_manual_recovery(user_present=True) after the operator checked the device. FakeFrameBus(strict=True) refuses I/O on a closed port / without the bridge.",
-      "evidence": "scenarios 'FR8-02 set_torque/exit_bridge fails on a strict channel, close deferred, retry' (no refused_closed_or_no_bridge call ever issued), 'persistent torque-off failure -> force_close -> manual_recovery'; tests test_fr8_02_* and the updated FR4-02/FR6-03 teardown tests (3 retries for 3 one-shot faults)"
-    },
-    {
-      "id": "FR8-03",
-      "status": "closed_offline",
-      "change": "disconnect() while a transport call is outstanding withdraws permission immediately (state cleanup_pending, boundary advanced, cleanup_pending={'outstanding_io': kind}) and returns False; the resource cleanup is DEFERRED and runs in the _call() finally block as soon as the outstanding call has returned (torque is recorded known_on when the enable returned, then turned off by the deferred cleanup). A later disconnect() is idempotent only once the cleanup is confirmed.",
-      "evidence": "scenarios 'FR8-03 disconnect inside enable (before/after-effect, strict False/True)': inner disconnect False, device OFF after the enable returned, no armed, second disconnect True with zero extra calls; tests test_fr8_03_*"
-    },
-    {
-      "id": "FR8-04",
-      "status": "closed_offline",
-      "change": "connect() runs in state 'connecting' with its own epoch; after open / enter_bridge / flush it re-checks that no boundary happened; a disconnect() requested inside any of those calls is deferred and cancels the connect (resources acquired so far are released by the deferred cleanup; the connect ends disconnected or cleanup_pending, never connected). connect() and clear_stop() are refused while a transport call is outstanding.",
-      "evidence": "scenarios 'FR8-04 disconnect during connect (open/enter_bridge/flush after)' on the strict bus; tests test_fr8_04_* (4 hooks x strict False/True) and the connect/clear_stop re-entrancy test"
+      "evidence": "cad/camera_stand/out/interference_report.json stand.symmetry.instances[*].resolved, stand.negative_controls.symmetry_check_detects_mutated_angle_block / symmetry_check_fails_on_missing_instance, pitch_variants[*].symmetry_pass"
     }
   ],
   "verified_results": [
-    "313 tests pass (pytest exit 0)",
-    "44 fault-injection scenarios pass through the real wrapper call chain (12 FR8 scenarios, strict and author bus)"
+    "generator exit 0 with the same 27 parts; symmetry checked on the real variant instances in all three pitch scenes; both new negative controls detected"
   ],
   "unverified_claims": [
-    "All I/O is the fake bus (deterministic callbacks inside transport calls); real serial timing, true concurrency and a real adapter's close/bridge semantics are untested; 'strict' only mirrors the reviewer's model of a serial adapter.",
-    "The controlled bridge re-entry for a pending torque-off and the manual_recovery acknowledgement are software states; whether the device is really de-energised must be checked on site.",
-    "isolated_request_response stays an unverifiable declaration (not used by default).",
-    "M2 control chain remains an offline candidate until re-reviewed."
+    "unchanged from round 9: nothing printed, sliced or load-tested; snap/clamp/vibration/arm-sweep untested"
   ],
   "needs_user": [
-    "unchanged: device replies/firmware identity capture, joint limits, stop/gravity policy, desk measurements for the camera stand"
+    "unchanged"
   ],
-  "next_step": "M3 offline tooling: camera capture manager with fake devices (three-way timestamps, drop/duplicate accounting, per-device mode enumeration placeholders for the 0.5 MP wrist cameras) and a LeRobot dataset schema / episode-split checker; CAD: await the round 9 symmetric-stand review.",
-  "questions_for_reviewer": [
-    "FR8-02: the bridge is re-entered during cleanup solely to deliver a pending torque-off (logged cleanup_reenter_bridge). Acceptable as the 'controlled re-entry' path, or should a pending torque-off with the bridge already off go straight to manual_recovery?",
-    "FR8-03: a disconnect requested inside an outstanding call returns False and completes in the call's finally block (same Python stack). Is that synchronous deferral acceptable, or should the completion be exposed only through a later explicit disconnect() so the caller never observes a state change it did not request?"
-  ]
+  "next_step": "M3 offline tooling (fake-device capture manager + LeRobot dataset schema / episode-split checker), then whatever the round 10 software review returns.",
+  "questions_for_reviewer": []
 }

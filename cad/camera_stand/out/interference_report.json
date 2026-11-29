@@ -5,6 +5,18 @@
       "pairwise_pass": true,
       "pairs_checked": 345,
       "interferences": [],
+      "symmetry_pass": true,
+      "symmetry_instances": {
+        "clamp_base": "clamp_base",
+        "clamp_wedge": "clamp_wedge",
+        "post_1": "post_1",
+        "post_2": "post_2",
+        "post_3": "post_3",
+        "t_head": "t_head",
+        "cam_angle_block": "cam_angle_block_65deg",
+        "cam_cradle": "cam_cradle",
+        "cam_retention_bar": "cam_retention_bar"
+      },
       "camera_mount_scene_pass": true,
       "camera_centre_mm": [
         450,
@@ -22,6 +34,18 @@
       "pairwise_pass": true,
       "pairs_checked": 345,
       "interferences": [],
+      "symmetry_pass": true,
+      "symmetry_instances": {
+        "clamp_base": "clamp_base",
+        "clamp_wedge": "clamp_wedge",
+        "post_1": "post_1",
+        "post_2": "post_2",
+        "post_3": "post_3",
+        "t_head": "t_head",
+        "cam_angle_block": "cam_angle_block_70deg",
+        "cam_cradle": "cam_cradle",
+        "cam_retention_bar": "cam_retention_bar"
+      },
       "camera_mount_scene_pass": true,
       "camera_centre_mm": [
         450,
@@ -39,6 +63,18 @@
       "pairwise_pass": true,
       "pairs_checked": 345,
       "interferences": [],
+      "symmetry_pass": true,
+      "symmetry_instances": {
+        "clamp_base": "clamp_base",
+        "clamp_wedge": "clamp_wedge",
+        "post_1": "post_1",
+        "post_2": "post_2",
+        "post_3": "post_3",
+        "t_head": "t_head",
+        "cam_angle_block": "cam_angle_block_75deg",
+        "cam_cradle": "cam_cradle",
+        "cam_retention_bar": "cam_retention_bar"
+      },
       "camera_mount_scene_pass": true,
       "camera_centre_mm": [
         450,
@@ -2334,48 +2370,63 @@
       "plane_x": 450,
       "instances": {
         "clamp_base": {
+          "resolved": "clamp_base",
           "volume_mm3": 277202.1,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
         },
         "clamp_wedge": {
+          "resolved": "clamp_wedge",
           "volume_mm3": 62424.0,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
         },
         "post_1": {
+          "resolved": "post_1",
           "volume_mm3": 106334.1,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
         },
         "post_2": {
+          "resolved": "post_2",
           "volume_mm3": 106334.1,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
         },
         "post_3": {
+          "resolved": "post_3",
           "volume_mm3": 106334.1,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
         },
         "t_head": {
+          "resolved": "t_head",
           "volume_mm3": 380481.7,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
         },
+        "cam_angle_block": {
+          "resolved": "cam_angle_block_75deg",
+          "volume_mm3": 115679.9,
+          "symmetric_fraction": 1.0,
+          "required": true,
+          "pass": true
+        },
         "cam_cradle": {
+          "resolved": "cam_cradle",
           "volume_mm3": 58299.7,
           "symmetric_fraction": 0.97068,
           "required": false,
           "pass": true
         },
         "cam_retention_bar": {
+          "resolved": "cam_retention_bar",
           "volume_mm3": 5510.6,
           "symmetric_fraction": 1.0,
           "required": true,
@@ -2396,22 +2447,27 @@
           "pass": true
         },
         "clamp_base": {
+          "instance": "clamp_base",
           "x": 450.0,
           "pass": true
         },
         "t_head": {
+          "instance": "t_head",
           "x": 450.0,
           "pass": true
         },
-        "cam_angle_block_75deg": {
+        "cam_angle_block": {
+          "instance": "cam_angle_block_75deg",
           "x": 450.0,
           "pass": true
         },
         "cam_cradle": {
+          "instance": "cam_cradle",
           "x": 450.0,
           "pass": true
         }
       },
+      "missing_required": [],
       "declared_local_asymmetry": [
         "cable_clip + pin_cable_clip on the +X bar hole",
         "usb_plug_envelope on the camera's +X side",
@@ -2465,8 +2521,16 @@
       "blocker_blocks_sweep": {
         "pass": true
       },
-      "symmetry_check_detects_offset_body": {
-        "fraction": 0.5,
+      "symmetry_check_detects_mutated_angle_block": {
+        "instance": "cam_angle_block_75deg",
+        "mutated_fraction": 0.66442,
+        "checker_pass": false,
+        "pass": true
+      },
+      "symmetry_check_fails_on_missing_instance": {
+        "missing_required": [
+          "cam_angle_block"
+        ],
         "pass": true
       },
       "all_pass": true
@@ -2518,9 +2582,9 @@
     }
   },
   "summary": {
-    "generated_at": "2026-11-29T01:20:13-0500",
+    "generated_at": "2026-11-29T01:36:19-0500",
     "cadquery": "2.8.0",
-    "seconds": 21.2,
+    "seconds": 23.6,
     "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
     "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
     "parts_exported": 27,

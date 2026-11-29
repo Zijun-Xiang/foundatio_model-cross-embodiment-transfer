@@ -1,8 +1,8 @@
 {
   "summary": {
-    "generated_at": "2026-11-29T01:20:13-0500",
+    "generated_at": "2026-11-29T01:36:19-0500",
     "cadquery": "2.8.0",
-    "seconds": 21.2,
+    "seconds": 23.6,
     "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
     "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
     "parts_exported": 27,
