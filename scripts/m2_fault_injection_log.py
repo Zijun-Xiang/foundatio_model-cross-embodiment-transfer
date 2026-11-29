@@ -1,11 +1,11 @@
-"""Round 6/8 evidence: FR4-01..06 and FR6-01..04 fault injection through the REAL GuardedFollower call chain, logged (no serial port).
+"""Round 6/8/10 evidence: FR4-01..06, FR6-01..04 and FR8-01..04 fault injection through the REAL GuardedFollower call chain, logged (no serial port).
 
 Each scenario drives the wrapper's public entry points only (connect / read_state / arm / command / stop /
 clear_stop / disconnect) against FakeFrameBus with a fault injected BEFORE or AFTER the transport acted, and
 records: the wrapper's event log, every transport call, the physical torque state the fake device holds, the
 wrapper's state / torque accounting / guard reference, and the assertion the scenario is meant to prove.
 
-Out: outputs/m2/fault_injection_round8.json  (exit 1 if any scenario's expectation fails)
+Out: outputs/m2/fault_injection_round10.json  (exit 1 if any scenario's expectation fails)
 
 Scope: software only. The physical stop policy (hold / torque off / gravity support) is NOT decided here.
 """
@@ -26,13 +26,13 @@ from nexarm_transfer.contracts import JOINT_NAMES  # noqa: E402
 from nexarm_transfer.fake_bus import FakeClock, FakeFrameBus, delayed, good_frame  # noqa: E402
 from nexarm_transfer.guarded_follower import GuardedFollower  # noqa: E402
 
-OUT = ROOT / "outputs" / "m2" / "fault_injection_round8.json"
+OUT = ROOT / "outputs" / "m2" / "fault_injection_round10.json"
 G2000 = good_frame((2000,) * 6)
 
 
-def make(replies=(), *, pending=(), fail=None, clock=None, **kw):
+def make(replies=(), *, pending=(), fail=None, clock=None, strict=False, **kw):
     clk = clock or FakeClock(100.0)
-    bus = FakeFrameBus(replies, pending=pending, fail=fail)
+    bus = FakeFrameBus(replies, pending=pending, fail=fail, strict=strict)
     f = GuardedFollower(bus, JOINT_NAMES, [JointLimits(n) for n in JOINT_NAMES], clock=clk,
                         validator_kwargs={"max_stale_s": 1.0}, guard_kwargs={"max_delta_per_tick": 100, "max_observation_age_s": 0.5}, **kw)
     return f, bus, clk
@@ -136,6 +136,9 @@ def main() -> int:
             ok = ok and (tq1 == "unknown" if method == "set_torque" else tq1 == "known_off")
             d2 = f.disconnect()
             steps.append(f"second disconnect -> complete={d2}, state {f.state}, torque {f.torque}, physical {bus.torque}, bridge {bus.bridge}, open {bus.is_open}")
+            if not d2:
+                d2 = f.disconnect()
+                steps.append(f"third disconnect (deferred close's one-shot fault consumed) -> complete={d2}, state {f.state}")
             ok = ok and d2 and f.state == "disconnected" and f.torque == "known_off" and not bus.is_open and not bus.bridge
             results.append(record(f"FR4-02 disconnect {method} raises {when}", "FR4-02/FR6-03", steps, f, bus,
                                   "send permission withdrawn and everything invalidated; the failed step stays pending (torque unknown when the disable was not confirmed) until a further disconnect() confirms it", ok))
@@ -251,13 +254,13 @@ def main() -> int:
 
     def reconnect():
         clk.advance(0.01)
-        f.disconnect(disable_torque=False)
-        f.connect()
+        f.disconnect(disable_torque=False)                       # deferred until the read returns; connect() inside is refused
         clk.advance(0.01)
 
     bus.hooks = {("request_positions", "after"): reconnect}
     bus.replies = [good_frame((1234,) * 6)]
     s = f.read_state()
+    f.connect()
     r = f.arm(user_present=True)
     results.append(record("FR6-01 disconnect+reconnect during an outstanding read", "FR6-01", [f"session {s0} -> {f.session}; read returned {s}", f"arm -> {r.reason}"], f, bus,
                           "the old request's reply is discarded; new session has no read", s is None and f.validator.frames_seen == 0 and not r.accepted))
@@ -313,9 +316,15 @@ def main() -> int:
     bus.fail = {"set_torque": OSError("t"), "exit_bridge": OSError("b"), "close": OSError("c")}
     d1 = f.disconnect()
     st1, pend1, tq1 = f.state, dict(f.cleanup_pending), f.torque
-    d2 = f.disconnect()
-    results.append(record("FR6-03 combined teardown failures, retry", "FR6-03", [f"first disconnect -> complete={d1}, state {st1}, pending {pend1}, torque {tq1}, device torque {bus.torque}", f"second disconnect -> complete={d2}, state {f.state}, torque {f.torque}, device torque {bus.torque}, bridge {bus.bridge}, open {bus.is_open}"], f, bus,
-                          "all three steps pending after the first call, all retried and confirmed by the second", not d1 and st1 == "cleanup_pending" and d2 and f.torque == "known_off" and not bus.is_open))
+    retries = []
+    done = False
+    for _ in range(5):
+        done = f.disconnect()
+        retries.append((done, dict(f.cleanup_pending), f.torque, bus.torque, bus.bridge, bus.is_open))
+        if done:
+            break
+    results.append(record("FR6-03 combined teardown failures, retry", "FR6-03/FR8-02", [f"first disconnect -> complete={d1}, state {st1}, pending {pend1}, torque {tq1}, device torque {bus.torque}", f"retries (complete, pending, torque, device, bridge, open): {retries}"], f, bus,
+                          "all three steps pending after the first call; strict chain torque-off -> exit-bridge -> close, each one-shot fault consumed on its own retry; complete after the chain", not d1 and st1 == "cleanup_pending" and done and f.torque == "known_off" and not bus.is_open and len(retries) == 3))
 
     # ------------------------------------------------------------------ FR6-04 overflow targets
     f, bus, clk = armed(max_consecutive_rejections=3)
@@ -326,6 +335,91 @@ def main() -> int:
         steps.append(f"command [10**400]*6 -> {r.rejected_reason}; rejections {f._consecutive_rejections}; state {f.state}")
     results.append(record("FR6-04 overflowing integer targets", "FR6-04", steps, f, bus, "structured target_not_convertible, counted, stop at the threshold, no write",
                           f.state == "stopped" and bus.written == [] and f._consecutive_rejections == 3))
+
+    # ------------------------------------------------------------------ FR8-01 isolation survives old I/O errors (strict channel)
+    f, bus, clk = armed()
+    bus.strict = True
+    inner = {}
+
+    def incomplete_disconnect():
+        bus.fail.update({"set_torque": OSError("t"), "exit_bridge": OSError("b"), "close": OSError("c")})
+        inner["result"] = f.disconnect()
+        bus.fail["flush"] = OSError("flush after discard")
+
+    bus.hooks = {("request_positions", "after"): incomplete_disconnect}
+    bus.replies = [good_frame((1234,) * 6)]
+    clk.advance(0.01)
+    s = f.read_state()
+    cs = f.clear_stop(user_present=True)
+    a = f.arm(user_present=True)
+    c = f.command([2050] * 6)
+    results.append(record("FR8-01 failed cleanup inside a read, then discard-flush fault", "FR8-01",
+                          [f"inner disconnect -> {inner['result']}; read -> {s}; state {f.state}; pending {f.cleanup_pending}", f"clear_stop -> {cs}; arm -> {a.reason}; command -> {c.rejected_reason}"], f, bus,
+                          "cleanup_pending survives the old read's flush error; clear_stop refused; nothing written", f.state == "cleanup_pending" and cs is False and bus.written == []))
+
+    f, bus, clk = armed(strict=True)
+    bus.hooks = {("request_positions", "after"): lambda: f.disconnect()}
+    bus.replies = [good_frame((1234,) * 6)]
+    clk.advance(0.01)
+    s = f.read_state()
+    cs = f.clear_stop(user_present=True)
+    results.append(record("FR8-01 successful disconnect inside a read, no flush on the closed port", "FR8-01", [f"read -> {s}; state {f.state}; clear_stop -> {cs}"], f, bus,
+                          "stays disconnected; the discard flush is skipped on the closed channel", f.state == "disconnected" and cs is False and not any(str(x[0]).endswith("refused_closed_or_no_bridge") for x in bus.calls)))
+
+    # ------------------------------------------------------------------ FR8-02 dependent step fails on a strict channel
+    for method in ("set_torque", "exit_bridge"):
+        f, bus, clk = armed(strict=True)
+        bus.fail = {method: OSError("x")}
+        d1 = f.disconnect()
+        st1, pend1, open1 = f.state, dict(f.cleanup_pending), bus.is_open
+        d2 = f.disconnect()
+        results.append(record(f"FR8-02 {method} fails on a strict channel, close deferred, retry", "FR8-02",
+                              [f"first disconnect -> {d1}, state {st1}, pending {pend1}, port open {open1}", f"second disconnect -> {d2}, state {f.state}, torque {f.torque}, device {bus.torque}, open {bus.is_open}"], f, bus,
+                              "the channel stays open until torque-off / exit-bridge succeed; the retry completes without talking to a closed port",
+                              not d1 and open1 and d2 and f.state == "disconnected" and not bus.is_open and not any(str(x[0]).endswith("refused_closed_or_no_bridge") for x in bus.calls)))
+    f, bus, clk = armed(strict=True)
+    bus.fail = {"set_torque": OSError("t")}
+    f.disconnect()
+    bus.fail = {"set_torque": OSError("t")}
+    d = f.disconnect(force_close=True)
+    st = f.state
+    try:
+        f.connect()
+        refused = False
+    except RuntimeError:
+        refused = True
+    f.acknowledge_manual_recovery(user_present=True)
+    f.connect()
+    results.append(record("FR8-02 persistent torque-off failure -> force_close -> manual_recovery", "FR8-02", [f"force_close -> {d}, state {st}, note {f.events[-3].detail[:80] if len(f.events) > 3 else ''}", f"connect refused while manual_recovery: {refused}; after acknowledge: {f.state}"], f, bus,
+                          "forced close enters an explicit manual-recovery isolation; connect only after the operator acknowledges", st == "manual_recovery" and refused and f.state == "connected"))
+
+    # ------------------------------------------------------------------ FR8-03 disconnect while an enable is outstanding
+    for strict in (False, True):
+        for when in ("before", "after"):
+            f, bus, clk = make([G2000], strict=strict)
+            f.connect()
+            f.read_state()
+            clk.advance(0.01)
+            inner = {}
+            bus.hooks = {("set_torque", when): lambda: inner.update(result=f.disconnect(), state=f.state)}
+            r = f.arm(user_present=True)
+            n = len(bus.calls)
+            again = f.disconnect()
+            results.append(record(f"FR8-03 disconnect inside enable ({when}-effect, strict={strict})", "FR8-03",
+                                  [f"inner disconnect -> {inner['result']} (state {inner['state']})", f"arm -> {r.reason}; final state {f.state}; torque {f.torque}; device {bus.torque}", f"second disconnect -> {again}, extra calls {bus.calls[n:]}"], f, bus,
+                                  "inner disconnect is deferred (pending), cleanup runs after the enable returned: device OFF, no armed, idempotent retry",
+                                  inner["result"] is False and not r.accepted and f.state == "disconnected" and bus.torque is False and again and bus.calls[n:] == []))
+
+    # ------------------------------------------------------------------ FR8-04 cancel during connect
+    for hook in (("open", "after"), ("enter_bridge", "after"), ("flush", "after")):
+        f, bus, clk = make([G2000], strict=True)
+        inner = {}
+        bus.hooks = {hook: lambda: inner.update(result=f.disconnect(), state=f.state)}
+        f.connect()
+        st = f.state
+        f.connect()
+        results.append(record(f"FR8-04 disconnect during connect ({hook[0]} {hook[1]})", "FR8-04", [f"inner disconnect -> {inner['result']} (state {inner['state']}); connect ended {st}; port open {bus.is_open if st != 'connected' else 'n/a'}", f"reconnect -> {f.state}"], f, bus,
+                              "a cancelled connect never ends 'connected'; resources released; a later connect works", inner["result"] is False and st == "disconnected" and f.state == "connected"))
 
     ok = all(r["ok"] for r in results)
     OUT.parent.mkdir(parents=True, exist_ok=True)

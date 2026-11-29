@@ -14,6 +14,9 @@ call chains are the very ones the tests exercise.
   torque    the PHYSICAL torque state as the fake device sees it (None = never set)
   attribution_guarantee  set to "isolated_request_response" to model an adapter that isolates request/response
             itself (used with GuardedFollower(transport_contract="isolated_request_response"))
+  strict    True = refuse I/O on a closed port and torque/position/request I/O without the bridge (like a real
+            serial adapter; mirrors the reviewer's round-8 bus): enter/exit_bridge and flush need the port open,
+            set_torque / request_positions / write_positions need open AND bridge; close() is idempotent
 """
 from __future__ import annotations
 
@@ -67,7 +70,8 @@ def delayed(frame: bytes | None, seconds: float, clock: FakeClock) -> Callable[[
 
 class FakeFrameBus:
     def __init__(self, replies: Sequence[Any] = (), pending: Sequence[bytes] = (), fail: dict | None = None, has_flush: bool = True,
-                 hooks: dict | None = None, attribution_guarantee: str | None = None):
+                 hooks: dict | None = None, attribution_guarantee: str | None = None, strict: bool = False):
+        self.strict = strict
         self.replies = list(replies)
         self.pending = list(pending)
         self.fail = dict(fail or {})
@@ -99,6 +103,11 @@ class FakeFrameBus:
         self.calls.append((f"{name}:raise_{when}", type(exc).__name__))
         raise exc
 
+    def _require(self, name: str, bridge: bool = False) -> None:
+        if self.strict and (not self._open or (bridge and not self.bridge)):
+            self.calls.append((f"{name}:refused_closed_or_no_bridge", self._open, self.bridge))
+            raise OSError(f"transport closed or bridge off: {name}")
+
     # ------------------------------------------------------------------ transport
     @property
     def is_open(self) -> bool:
@@ -117,18 +126,21 @@ class FakeFrameBus:
         self._maybe_fail("close", "after")
 
     def enter_bridge(self) -> None:
+        self._require("enter_bridge")
         self._maybe_fail("enter_bridge", "before")
         self.bridge = True
         self.calls.append(("enter_bridge",))
         self._maybe_fail("enter_bridge", "after")
 
     def exit_bridge(self) -> None:
+        self._require("exit_bridge")
         self._maybe_fail("exit_bridge", "before")
         self.bridge = False
         self.calls.append(("exit_bridge",))
         self._maybe_fail("exit_bridge", "after")
 
     def flush(self) -> None:
+        self._require("flush")
         self._maybe_fail("flush", "before")
         self.flushes += 1
         self.calls.append(("flush", len(self.pending)))
@@ -136,6 +148,7 @@ class FakeFrameBus:
         self._maybe_fail("flush", "after")
 
     def request_positions(self) -> bytes | None:
+        self._require("request_positions", bridge=True)
         self._maybe_fail("request_positions", "before")
         self.calls.append(("request_positions",))
         if self.pending:                       # residual bytes are returned before any real answer
@@ -150,12 +163,14 @@ class FakeFrameBus:
         return r
 
     def write_positions(self, positions: Sequence[int]) -> None:
+        self._require("write_positions", bridge=True)
         self._maybe_fail("write_positions", "before")
         self.written.append(list(positions))
         self.calls.append(("write_positions", list(positions)))
         self._maybe_fail("write_positions", "after")
 
     def set_torque(self, on: bool) -> None:
+        self._require("set_torque", bridge=True)
         self._maybe_fail("set_torque", "before")
         self.torque = bool(on)
         self.calls.append(("set_torque", bool(on)))
