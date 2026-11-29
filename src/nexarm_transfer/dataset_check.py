@@ -369,7 +369,7 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
     c.update(tr_checks)
     m.update(tr_metrics)
     if tr_metrics.get("capture_trace") == "present":
-        r.notes.append("capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; no images stored, no real camera)")
+        r.notes.append("capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)")
     r.notes.append("videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test")
     r.failures = [k for k, v in c.items() if not v]
     r.passed = not r.failures

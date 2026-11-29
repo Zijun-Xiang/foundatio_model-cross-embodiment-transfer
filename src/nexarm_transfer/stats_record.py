@@ -76,7 +76,7 @@ def _data_files(root: Path) -> list[Path]:
 def _metadata_files(root: Path) -> list[Path]:
     """Files that fix episode ranges, tasks and session grouping (bound for dataset-version integrity; reviewer answer round 20)."""
     out = [root / "meta" / "info.json", root / "meta" / "tasks.parquet", root / "meta" / "nexarm_splits.json",
-           root / "meta" / "nexarm_capture_trace.parquet", root / "meta" / "nexarm_capture_rejections.json"]   # capture trace + ledger when present (round 24)
+           root / "meta" / "nexarm_capture_trace.parquet", root / "meta" / "nexarm_capture_rejections.json", root / "meta" / "nexarm_segments.json"]   # capture trace, ledger, segments when present
     out += sorted((root / "meta" / "episodes").rglob("*.parquet")) if (root / "meta" / "episodes").exists() else []
     return [p for p in out if p.exists()]
 

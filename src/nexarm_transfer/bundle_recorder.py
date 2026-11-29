@@ -1,44 +1,41 @@
-"""Synthetic rehearsal of the capture -> dataset chain (M3; supervisor round 22 next_offline_scope, codex_to_claude_022, CLAUDE.md).
+"""Synthetic rehearsal of the capture -> dataset chain (M3; supervisor rounds 22-25, codex_to_claude_022-025, CLAUDE.md).
 OFFLINE. FAKE CAMERAS (FakeFrameSource) AND FAKE ROBOT BUSES (FakeFrameBus) ONLY.
 
-`EpisodeRecorder` takes, per tick, a `CaptureManager.select_for_tick()` bundle, the robot state of the same tick (either two
+`EpisodeRecorder` takes, per tick, a `CaptureManager.select_for_tick()` bundle, the robot state of the same tick (two
 `GuardedFollower.read_state()` samples - left and right arm - or a plain vector) and the action vector, and writes a
-LeRobot-v3-style dataset together with a CAPTURE TRACE that binds every written row to everything it came from:
+LeRobot-v3-style dataset that the LOCKED vendored reader can load, together with a CAPTURE TRACE that binds every written
+row to everything it came from:
 
   * acceptance gate: `bundle["complete"] is True`; every traced camera role has an unflagged, queue-verified frame with
-    0 <= age <= max_age; the bundle's session is the episode's single session; the owned-clock tick time advances; the state
-    and action vectors are finite and n-dim; when GuardedFollower samples are given they must be usable, all_valid, not late,
-    clock_ok, from one issuer/session per arm per episode with strictly increasing seq, sampled at or before the tick and no
-    older than max_state_age_s. Anything else is REJECTED with reasons and never becomes a row
-    (meta/nexarm_capture_rejections.json keeps offered / accepted / rejected per episode).
-  * images: the payload of every camera role that maps to a feature key must be an HxWx3 uint8 array; it is written as a PNG
-    under images/<feature_key>/episode_XXXXXX/frame_XXXXXX.png, its relative path is the row's value in that image column,
-    and the trace keeps the PNG sha256 + shape per role. The rehearsal images are SYNTHETIC patterns encoding (identity, seq)
-    (`synthetic_image` / `decode_synthetic_image`), which lets the checker verify image <-> frame identity; real pixels
-    would carry no such code and that check is declared in info (`image_content`).
-  * trace (meta/nexarm_capture_trace.parquet), one row per data row: episode/frame/global index, session_id, tick_now_s,
-    state_sample_time_s, complete, row_sha256 (sha256 of the exact state/action lists written), cameras_json (per role:
-    identity, seq, host/device stamps, provenance, queue_isolation, age, sync group, image path/sha256/shape) and state_json
-    (per arm: issuer, session, seq, generation, t, integrity, values_sha256; or "synthetic_vector" when no samples were given).
-  * one capture session per episode: meta/nexarm_splits.json maps every episode to "capture_session_<id>". Session ids are
-    unique only within ONE CaptureManager: a rehearsal must drive all episodes from the same manager.
+    0 <= age <= max_age; camera-key roles carry an HxWx3 uint8 image payload of the declared shape; the bundle's session is
+    the episode's single session; the owned-clock tick time advances; the action vector is finite and n-dim; with follower
+    samples: usable, all_valid, not late, clock_ok, one issuer/session per arm per episode with strictly increasing seq,
+    sampled within max_state_age_s before the tick, six uniquely named joints per arm mapped onto the contract BY NAME, and
+    the row's state time is DERIVED as min(left.t, right.t) (a disagreeing caller value rejects the tick). Anything else is
+    REJECTED with reasons and never becomes a row or an image (meta/nexarm_capture_rejections.json keeps offered / accepted /
+    rejected per capture episode).
+  * SEGMENTATION (round 26): a capture episode is cut into contiguous segments wherever the owned-clock gap between two
+    accepted ticks exceeds period + segment_gap_tol_s (a rejected tick, a stall) or the tick jitter inside a segment exceeds
+    tick_jitter_tol_s. Each segment becomes ONE LeRobot episode: frame_index 0..n-1, timestamp = frame_index / fps, which is
+    then a faithful description of real time inside the segment (verified against the owned clock) - the real gap between
+    segments is never compressed into a 1/fps row step. The locked reader clamps action chunks at episode boundaries, so a
+    chunk can never cross an unprocessed break; no action is fabricated to fill a short segment. meta/nexarm_segments.json
+    maps every LeRobot episode to (capture episode, capture session, segment index, row range, tick start/end, real gap
+    before). Every segment keeps the capture session of its episode (meta/nexarm_splits.json), so the dataset checker's
+    session rule keeps all segments of one session in one split; statistics use the train split only.
+  * images: written as a PNG under images/<feature_key>/capture_XXXXXX/row_XXXXXX.png AND embedded in the data parquet as
+    the HF `Image` struct {bytes, path} (the storage the locked reader decodes natively; a bare relative path column is NOT
+    loadable by it: the reader resolves it against the working directory). The trace keeps the PNG sha256 + shape per role.
+    Rehearsal images are SYNTHETIC patterns encoding (identity, seq) so the checker can verify image <-> frame identity.
+  * trace (meta/nexarm_capture_trace.parquet), one row per data row: LeRobot episode/frame/global index, capture episode /
+    capture row / segment index, session_id, tick_now_s, state_sample_time_s, complete, row_sha256, cameras_json, state_json.
 
-What it does NOT do: it is not a real exporter. No real SDK, no video encoding (PNG files instead of LeRobot mp4), no leader
-arm (the action vector is synthetic and labelled so), no real robot. The rejection ledger is the recorder's own account; a
-ledger rewritten to claim "nothing rejected" is arithmetically consistent and cannot be refuted from the dataset alone.
+Not a real exporter: no real SDK, no video encoding, no leader arm (the action vector is synthetic and labelled so), no real
+robot. Session ids are unique only within ONE CaptureManager. The rejection ledger is the recorder's own account.
 
-`verify_capture_trace()` (called by dataset_check) checks the chain fail-closed: trace rows <-> data rows one-to-one, row
-hashes recomputed, every traced bundle complete, session per episode == nexarm_splits, tick times increasing, camera fields
-present / verified / within max_age, image columns == trace paths with existing files whose sha256 and decoded shape (and
-synthetic identity/seq code) match, state provenance per arm (single issuer/session per episode, increasing seq, age within
-bound, values hash == the row's state), and the rejection ledger accounting. An absent trace keeps the dataset checks
-unchanged (layered) ONLY when the dataset never declared a rehearsal; a dataset whose info.json declares the trace must have the
-trace and the ledger readable (FR23-01). Camera ages are recomputed from tick_now_s - host_monotonic_s and must agree with the
-declared age within 1e-6 s and lie within max_age; a given state_sample_time_s must be finite and not after the tick (FR23-02).
-With follower samples the row's state_sample_time_s is DERIVED as min(left.t, right.t); a caller-given value that disagrees is a
-rejection, never an override, and the checker cross-checks the stored value against the arms' times (FR24-01). Joint values are
-mapped from JointSample.name onto the contract positions by NAME (count / duplicate / unknown / missing names reject the tick); the
-trace keeps source names, f32 values and the mapping so the checker can re-derive every contract position (FR24-02).
+`verify_capture_trace()` (called by dataset_check) checks the chain fail-closed, including (round 26) the segment policy:
+segments.json present and consistent with the episodes metadata, every trace row's capture episode / segment, in-segment
+tick spacing against the row timestamps, recorded real gaps at the breaks, and the HF image struct (path + bytes hash).
 """
 from __future__ import annotations
 
@@ -62,10 +59,17 @@ from .stats_record import compute_statistics, write_stats_record
 
 TRACE_REL_PATH = "meta/nexarm_capture_trace.parquet"
 REJECTIONS_REL_PATH = "meta/nexarm_capture_rejections.json"
-TRACE_COLUMNS = ("episode_index", "frame_index", "index", "session_id", "tick_now_s", "state_sample_time_s", "complete", "row_sha256", "cameras_json", "state_json")
+SEGMENTS_REL_PATH = "meta/nexarm_segments.json"
+TRACE_COLUMNS = ("episode_index", "frame_index", "index", "capture_episode_index", "capture_row_index", "segment_index", "session_id", "tick_now_s", "state_sample_time_s",
+                 "complete", "row_sha256", "cameras_json", "state_json")
 IMAGE_CONTENT_SYNTHETIC = "synthetic_identity_seq_pattern_v1"
+IMAGE_STORAGE_HF_STRUCT = "hf_image_struct_bytes_path_in_parquet_plus_png_file"
 ARMS = ("left", "right")
 AGE_TOL_S = 1e-6              # tolerance when comparing a declared age with tick_now_s - host_monotonic_s (float64 arithmetic)
+
+
+def _image_struct_type():
+    return pa.struct([("bytes", pa.binary()), ("path", pa.string())])
 
 
 def row_sha256(state: list[float], action: list[float]) -> str:
@@ -84,6 +88,58 @@ def _f32_list(v: Any, n: int) -> list[float] | None:
     if a.shape != (n,) or not np.all(np.isfinite(a)):
         return None
     return a.astype(np.float32).astype(np.float64).tolist()
+
+
+def _f32(v: float) -> float:
+    return float(np.float32(v))
+
+
+# ---------------------------------------------------------------------------- joint-name mapping (FR24-02)
+def arm_contract(arm: str, contract_names: list[str]) -> list[tuple[str, str]]:
+    """[(feature_name, base_joint)] of the contract for one arm, in contract order: 'left_shoulder_pan.pos' -> 'shoulder_pan'."""
+    out = []
+    for n in contract_names:
+        if n.startswith(f"{arm}_") and n.endswith(".pos"):
+            out.append((n, n[len(arm) + 1:-4]))
+    return out
+
+
+def normalise_joint_name(arm: str, name: str) -> str:
+    """Accept 'shoulder_pan', 'left_shoulder_pan' or 'left_shoulder_pan.pos' for arm 'left'; returns the base joint name."""
+    n = name
+    if n.endswith(".pos"):
+        n = n[:-4]
+    if n.startswith(f"{arm}_"):
+        n = n[len(arm) + 1:]
+    return n
+
+
+def map_arm_joints(arm: str, source: list[tuple[str, float]], contract_names: list[str]) -> tuple[list[float], dict[str, str], list[str]]:
+    """Map (source joint name, value) pairs of one arm onto the contract order BY NAME. Returns (ordered values, mapping
+    source_name -> feature_name, problems). Problems: count, duplicate:<name>, unknown:<name>, missing:<base>."""
+    contract = arm_contract(arm, contract_names)
+    expected = {base: feat for feat, base in contract}
+    problems: list[str] = []
+    seen: dict[str, float] = {}
+    mapping: dict[str, str] = {}
+    if len(source) != len(contract):
+        problems.append(f"count:{len(source)}!={len(contract)}")
+    for name, val in source:
+        base = normalise_joint_name(arm, name)
+        if base not in expected:
+            problems.append(f"unknown:{name}")
+            continue
+        if base in seen:
+            problems.append(f"duplicate:{name}")
+            continue
+        seen[base] = val
+        mapping[name] = expected[base]
+    for base in expected:
+        if base not in seen:
+            problems.append(f"missing:{base}")
+    if problems:
+        return [], mapping, problems
+    return [seen[base] for _, base in contract], mapping, []
 
 
 # ---------------------------------------------------------------------------- synthetic images
@@ -124,72 +180,26 @@ def load_png(path: Path) -> np.ndarray:
         return np.asarray(im.convert("RGB"))
 
 
-def _f32(v: float) -> float:
-    return float(np.float32(v))
-
-
-def arm_contract(arm: str, contract_names: list[str]) -> list[tuple[str, str]]:
-    """[(feature_name, base_joint)] of the contract for one arm, in contract order: 'left_shoulder_pan.pos' -> 'shoulder_pan'."""
-    out = []
-    for n in contract_names:
-        if n.startswith(f"{arm}_") and n.endswith(".pos"):
-            out.append((n, n[len(arm) + 1:-4]))
-    return out
-
-
-def normalise_joint_name(arm: str, name: str) -> str:
-    """Accept 'shoulder_pan', 'left_shoulder_pan' or 'left_shoulder_pan.pos' for arm 'left'; returns the base joint name."""
-    n = name
-    if n.endswith(".pos"):
-        n = n[:-4]
-    if n.startswith(f"{arm}_"):
-        n = n[len(arm) + 1:]
-    return n
-
-
-def map_arm_joints(arm: str, source: list[tuple[str, float]], contract_names: list[str]) -> tuple[list[float], dict[str, str], list[str]]:
-    """Map (source joint name, value) pairs of one arm onto the contract order BY NAME. Returns (ordered values, mapping
-    source_name -> feature_name, problems). Problems: count, duplicate:<name>, unknown:<name>, missing:<base>. FR24-02."""
-    contract = arm_contract(arm, contract_names)
-    expected = {base: feat for feat, base in contract}
-    problems: list[str] = []
-    seen: dict[str, float] = {}
-    mapping: dict[str, str] = {}
-    if len(source) != len(contract):
-        problems.append(f"count:{len(source)}!={len(contract)}")
-    for name, val in source:
-        base = normalise_joint_name(arm, name)
-        if base not in expected:
-            problems.append(f"unknown:{name}")
-            continue
-        if base in seen:
-            problems.append(f"duplicate:{name}")
-            continue
-        seen[base] = val
-        mapping[name] = expected[base]
-    for base in expected:
-        if base not in seen:
-            problems.append(f"missing:{base}")
-    if problems:
-        return [], mapping, problems
-    return [seen[base] for _, base in contract], mapping, []
-
-
 def _is_image(payload: Any) -> bool:
     return isinstance(payload, np.ndarray) and payload.ndim == 3 and payload.shape[2] == 3 and payload.dtype == np.uint8 and payload.shape[0] >= 1 and payload.shape[1] >= 1
 
 
+# ---------------------------------------------------------------------------- recorder
 class EpisodeRecorder:
-    """Accepts complete bundles (+ state samples) into episodes and writes the dataset + trace. Fake sources only."""
+    """Accepts complete bundles (+ state samples) into capture episodes, segments them at breaks and writes the dataset + trace."""
 
     def __init__(self, root: Path, fps: int, camera_keys: dict[str, str], traced_roles: tuple[str, ...], max_age_s: float, max_state_age_s: float = 0.1,
                  task: str = "synthetic rehearsal (no task semantics)", joint_names: list[str] | None = None, robot_type: str = "nexarm_dual_synthetic_rehearsal",
-                 image_shape: tuple[int, int, int] = (24, 32, 3), image_content: str = IMAGE_CONTENT_SYNTHETIC):
+                 image_shape: tuple[int, int, int] = (24, 32, 3), image_content: str = IMAGE_CONTENT_SYNTHETIC, segment_gap_tol_s: float | None = None,
+                 tick_jitter_tol_s: float | None = None):
         if pa is None:  # pragma: no cover
             raise RuntimeError("pyarrow is required")
         self.root = Path(root)
         self.fps = int(fps)
-        self.camera_keys = dict(camera_keys)          # role -> feature key: these roles' payloads are stored as PNG
+        self.period_s = 1.0 / self.fps
+        self.segment_gap_tol_s = float(segment_gap_tol_s) if segment_gap_tol_s is not None else 0.5 * self.period_s   # gap > period + tol -> new segment
+        self.tick_jitter_tol_s = float(tick_jitter_tol_s) if tick_jitter_tol_s is not None else 0.25 * self.period_s   # |(tick - t0) - k/fps| <= tol inside a segment
+        self.camera_keys = dict(camera_keys)          # role -> feature key: these roles' payloads are stored
         self.traced_roles = tuple(traced_roles)       # every role that must be present and complete in an accepted bundle
         if any(r not in self.traced_roles for r in self.camera_keys):
             raise ValueError("every camera key role must be a traced role")
@@ -203,7 +213,9 @@ class EpisodeRecorder:
         self.image_content = image_content
         self.rows: dict[str, list] = {"timestamp": [], "frame_index": [], "episode_index": [], "index": [], "task_index": [], "observation.state": [], "action": [], **{k: [] for k in self.camera_keys.values()}}
         self.trace: dict[str, list] = {c: [] for c in TRACE_COLUMNS}
-        self.episodes: list[dict] = []
+        self.episodes: list[dict] = []                # LeRobot episodes (= segments)
+        self.segments: list[dict] = []
+        self.capture_episodes: list[dict] = []
         self.rejections: dict[str, dict] = {}
         self._ep: dict | None = None
         self._g = 0
@@ -214,13 +226,13 @@ class EpisodeRecorder:
     def start_episode(self) -> int:
         if self._ep is not None:
             raise RuntimeError("end_episode() before start_episode()")
-        e = len(self.episodes)
-        self._ep = {"episode_index": e, "session_id": None, "frame": 0, "last_now": None, "from": self._g, "arm_session": {}, "arm_seq": {}}
+        e = len(self.rejections)
+        self._ep = {"capture_episode": e, "session_id": None, "last_now": None, "arm_session": {}, "arm_seq": {}, "buffer": []}
         self.rejections[str(e)] = {"offered": 0, "accepted": 0, "rejected": []}
         return e
 
     def _check_samples(self, samples: Any, now: float | None, reasons: list[str]) -> tuple[list[float] | None, dict | None]:
-        """Validate two GuardedFollower StateSamples (left, right); return (12-dim values, provenance dict)."""
+        """Validate two GuardedFollower StateSamples (left, right); return (12-dim values in contract order, provenance dict)."""
         if not isinstance(samples, dict) or set(samples) != set(ARMS):
             reasons.append("state_samples_must_be_left_and_right")
             return None, None
@@ -270,13 +282,11 @@ class EpisodeRecorder:
         return values, prov
 
     def record_tick(self, bundle: dict, state: Any = None, action: Any = None, state_sample_time_s: float | None = None, state_samples: dict | None = None) -> tuple[bool, list[str]]:
-        """Offer one tick. Returns (accepted, reasons). Only a complete bundle of the episode's session with an advancing clock,
-        valid images for every camera-key role, finite n-dim state/action (state from the two follower samples when given)
-        becomes a row; every rejection is recorded with its reasons."""
+        """Offer one tick. Returns (accepted, reasons). Accepted ticks are buffered in the capture episode and segmented at end_episode()."""
         if self._ep is None:
             raise RuntimeError("start_episode() first")
         ep = self._ep
-        led = self.rejections[str(ep["episode_index"])]
+        led = self.rejections[str(ep["capture_episode"])]
         led["offered"] += 1
         reasons: list[str] = []
         if not isinstance(bundle, dict):
@@ -339,7 +349,7 @@ class EpisodeRecorder:
         if reasons:
             led["rejected"].append({"tick_now_s": now if now_ok else None, "session_id": sid if isinstance(sid, int) else None, "reasons": reasons})
             return False, reasons
-        # ---- accepted: images, row and trace entry are written together
+        # ---- accepted: images are written now (capture numbering); the row joins the capture-episode buffer
         assert st is not None and ac is not None
         if ep["session_id"] is None:
             ep["session_id"] = sid
@@ -349,64 +359,102 @@ class EpisodeRecorder:
             for arm, p in prov.items():
                 ep["arm_session"][arm] = (p["issuer"], p["session"])
                 ep["arm_seq"][arm] = p["seq"]
-        fi = ep["frame"]
-        e = ep["episode_index"]
-        self.rows["timestamp"].append(fi / self.fps)
-        self.rows["frame_index"].append(fi)
-        self.rows["episode_index"].append(e)
-        self.rows["index"].append(self._g)
-        self.rows["task_index"].append(0)
-        self.rows["observation.state"].append(st)
-        self.rows["action"].append(ac)
-        cams = {}
+        ce, r = ep["capture_episode"], len(ep["buffer"])
+        cams: dict[str, Any] = {}
+        img_cols: dict[str, dict] = {}
         for role in self.traced_roles:
             fr = srcs[role]["frame"]
             cams[role] = {"identity": fr.identity, "seq": int(fr.seq), "host_monotonic_s": float(fr.host_monotonic_s), "device_time_s": None if fr.device_time_s is None else float(fr.device_time_s),
                           "time_provenance": fr.time_provenance, "queue_isolation": fr.queue_isolation, "age_s": float(srcs[role]["age_s"]), "sync_group": srcs[role].get("sync_group")}
             if role in self.camera_keys:
                 key = self.camera_keys[role]
-                rel = f"images/{key}/episode_{e:06d}/frame_{fi:06d}.png"
+                rel = f"images/{key}/capture_{ce:06d}/row_{r:06d}.png"
                 data = png_bytes(images[role])
                 p = self.root / rel
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_bytes(data)
-                self.rows[key].append(rel)
+                img_cols[key] = {"bytes": data, "path": rel}
                 cams[role].update({"image_path": rel, "image_sha256": hashlib.sha256(data).hexdigest(), "image_shape": list(images[role].shape)})
         state_json = {"source": self.state_source, "values_sha256": values_sha256(st), **({"arms": prov} if prov else {})}
-        t = self.trace
-        t["episode_index"].append(e); t["frame_index"].append(fi); t["index"].append(self._g); t["session_id"].append(sid)
-        t["tick_now_s"].append(float(now)); t["state_sample_time_s"].append(None if state_sample_time_s is None else float(state_sample_time_s)); t["complete"].append(True)
-        t["row_sha256"].append(row_sha256(st, ac)); t["cameras_json"].append(json.dumps(cams, sort_keys=True)); t["state_json"].append(json.dumps(state_json, sort_keys=True))
-        ep["frame"] += 1
+        ep["buffer"].append({"tick": float(now), "sst": None if state_sample_time_s is None else float(state_sample_time_s), "sid": sid, "st": st, "ac": ac, "cams": cams, "state_json": state_json, "img_cols": img_cols})
         ep["last_now"] = float(now)
-        self._g += 1
         led["accepted"] += 1
         return True, []
+
+    def _segment(self, buffer: list[dict]) -> list[tuple[int, int, str | None]]:
+        """Split the accepted rows of a capture episode into contiguous segments [(start, end, break_reason_of_this_segment)]."""
+        segs: list[tuple[int, int, str | None]] = []
+        start = 0
+        reason: str | None = None
+        for i in range(1, len(buffer) + 1):
+            if i == len(buffer):
+                segs.append((start, i, reason))
+                break
+            gap = buffer[i]["tick"] - buffer[i - 1]["tick"]
+            expected = (i - start) * self.period_s
+            jitter = abs((buffer[i]["tick"] - buffer[start]["tick"]) - expected)
+            if gap > self.period_s + self.segment_gap_tol_s:
+                segs.append((start, i, reason))
+                start, reason = i, f"gap:{gap:.6f}s>{self.period_s + self.segment_gap_tol_s:.6f}s"
+            elif jitter > self.tick_jitter_tol_s:
+                segs.append((start, i, reason))
+                start, reason = i, f"jitter:{jitter:.6f}s>{self.tick_jitter_tol_s:.6f}s"
+        return segs
 
     def end_episode(self) -> dict:
         if self._ep is None:
             raise RuntimeError("no open episode")
         ep = self._ep
-        if ep["frame"] == 0:
+        buf = ep["buffer"]
+        if not buf:
             raise RuntimeError("episode has no accepted rows (every offered tick was rejected); not written")
-        rec = {"episode_index": ep["episode_index"], "length": ep["frame"], "dataset_from_index": ep["from"], "dataset_to_index": self._g, "tasks": [self.task], "data/chunk_index": 0, "data/file_index": 0, "session_id": ep["session_id"]}
-        self.episodes.append(rec)
+        ce, sid = ep["capture_episode"], ep["session_id"]
+        made: list[int] = []
+        prev_end_tick: float | None = None
+        for si, (a, b, why) in enumerate(self._segment(buf)):
+            le = len(self.episodes)
+            row_from = self._g
+            for fi, row in enumerate(buf[a:b]):
+                self.rows["timestamp"].append(_f32(fi / self.fps))
+                self.rows["frame_index"].append(fi)
+                self.rows["episode_index"].append(le)
+                self.rows["index"].append(self._g)
+                self.rows["task_index"].append(0)
+                self.rows["observation.state"].append(row["st"])
+                self.rows["action"].append(row["ac"])
+                for key in self.camera_keys.values():
+                    self.rows[key].append(row["img_cols"][key])
+                t = self.trace
+                t["episode_index"].append(le); t["frame_index"].append(fi); t["index"].append(self._g); t["capture_episode_index"].append(ce); t["capture_row_index"].append(a + fi); t["segment_index"].append(si)
+                t["session_id"].append(row["sid"]); t["tick_now_s"].append(row["tick"]); t["state_sample_time_s"].append(row["sst"]); t["complete"].append(True)
+                t["row_sha256"].append(row_sha256(row["st"], row["ac"])); t["cameras_json"].append(json.dumps(row["cams"], sort_keys=True)); t["state_json"].append(json.dumps(row["state_json"], sort_keys=True))
+                self._g += 1
+            seg = {"lerobot_episode": le, "capture_episode": ce, "capture_session": sid, "segment_index": si, "row_from": row_from, "row_to": self._g, "n_rows": b - a,
+                   "capture_rows": [a, b], "tick_start_s": buf[a]["tick"], "tick_end_s": buf[b - 1]["tick"], "gap_before_s": None if prev_end_tick is None else buf[a]["tick"] - prev_end_tick, "break_reason": why}
+            self.segments.append(seg)
+            self.episodes.append({"episode_index": le, "length": b - a, "dataset_from_index": row_from, "dataset_to_index": self._g, "tasks": [self.task], "data/chunk_index": 0, "data/file_index": 0,
+                                  "meta/episodes/chunk_index": 0, "meta/episodes/file_index": 0, "session_id": sid})
+            made.append(le)
+            prev_end_tick = buf[b - 1]["tick"]
+        rec = {"capture_episode": ce, "session_id": sid, "accepted_rows": len(buf), "lerobot_episodes": made, "n_segments": len(made)}
+        self.capture_episodes.append(rec)
         self._ep = None
         return rec
 
     # ------------------------------------------------------------------ output
-    def finalize(self, train_episodes: list[int], generator_name: str = "nexarm_transfer.bundle_recorder.EpisodeRecorder", parameters: dict | None = None) -> Path:
+    def finalize(self, train_capture_episodes: list[int], generator_name: str = "nexarm_transfer.bundle_recorder.EpisodeRecorder", parameters: dict | None = None) -> Path:
         if self._ep is not None:
             raise RuntimeError("end_episode() before finalize()")
         if not self.episodes:
             raise RuntimeError("no episodes")
+        n_cap = len(self.capture_episodes)
+        train_cap = sorted(int(e) for e in train_capture_episodes)
+        if not train_cap or any(e < 0 or e >= n_cap for e in train_cap) or train_cap != list(range(len(train_cap))):
+            raise ValueError("train capture episodes must be the leading contiguous range 0..k-1 of the capture episodes (LeRobot split ranges)")
+        train = sorted(le for ce in train_cap for le in self.capture_episodes[ce]["lerobot_episodes"])    # every segment of a train capture episode
         n_ep = len(self.episodes)
-        train = sorted(int(e) for e in train_episodes)
-        if not train or any(e < 0 or e >= n_ep for e in train):
-            raise ValueError("train_episodes must be a non-empty subset of the written episodes")
         val = [e for e in range(n_ep) if e not in train]
-        if any(train[i] + 1 != train[i + 1] for i in range(len(train) - 1)) or train[0] != 0:
-            raise ValueError("train episodes must be the leading contiguous range 0..k-1 (LeRobot split ranges)")
+        assert train == list(range(len(train)))
         root = self.root
         (root / "meta" / "episodes" / "chunk-000").mkdir(parents=True, exist_ok=True)
         (root / "data" / "chunk-000").mkdir(parents=True, exist_ok=True)
@@ -415,44 +463,62 @@ class EpisodeRecorder:
                  **{key: {"dtype": "image", "shape": [h, w, c], "names": ["height", "width", "channels"]} for key in self.camera_keys.values()},
                  "timestamp": {"dtype": "float32", "shape": [1]}, "frame_index": {"dtype": "int64", "shape": [1]}, "episode_index": {"dtype": "int64", "shape": [1]}, "index": {"dtype": "int64", "shape": [1]}, "task_index": {"dtype": "int64", "shape": [1]}}
         info = {"codebase_version": "v3.0", "robot_type": self.robot_type, "fps": self.fps, "total_episodes": n_ep, "total_frames": self._g, "total_tasks": 1, "chunks_size": 1000,
+                "data_files_size_in_mb": 100, "video_files_size_in_mb": 200,
                 "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet", "video_path": None,
                 "splits": {"train": f"0:{len(train)}", "val": f"{len(train)}:{n_ep}"} if val else {"train": f"0:{n_ep}"}, "features": feats,
                 "nexarm_rehearsal": {"synthetic": True, "image_sources": "FakeFrameSource bundles carrying synthetic uint8 HxWx3 payloads", "images_stored": True,
-                                     "image_storage": "PNG file per row and camera under images/<feature_key>/episode_XXXXXX/frame_XXXXXX.png; the data column holds the relative path (not LeRobot mp4 video)",
+                                     "image_storage": IMAGE_STORAGE_HF_STRUCT,
+                                     "image_storage_note": "data column = HF Image struct {bytes, path} (decoded natively by the locked reader); the same PNG is on disk at `path` (images/<key>/capture_XXXXXX/row_XXXXXX.png). A bare relative-path column is NOT loadable by the locked reader (resolved against the working directory).",
                                      "image_content": self.image_content, "image_shape": [h, w, c],
                                      "camera_roles_traced": list(self.traced_roles), "camera_role_to_feature": self.camera_keys, "max_age_s": self.max_age_s,
                                      "state_source": self.state_source, "max_state_age_s": self.max_state_age_s, "action_source": "synthetic vector (no leader arm modelled)",
                                      "state_joint_contract": {arm: [f for f, _ in arm_contract(arm, self.names)] for arm in ARMS},
                                      "state_sample_time_rule": "min over the two arms' StateSample.t (samples path); caller-given value must agree within 1e-6 s or the tick is rejected",
-                                     "acceptance_gate": "bundle.complete is True AND every traced role has an unflagged verified frame within max_age AND camera-key roles carry an image payload of the declared shape AND one capture session per episode AND tick time advancing AND (two usable GuardedFollower samples: one issuer/session per arm per episode, increasing seq, sampled within max_state_age_s before the tick | finite n-dim vector) AND finite n-dim action",
+                                     "segmentation": {"policy": "one LeRobot episode per contiguous segment of accepted ticks; a new segment starts when the owned-clock gap exceeds period + segment_gap_tol_s or the in-segment jitter exceeds tick_jitter_tol_s; timestamp = frame_index / fps is faithful to real time inside a segment; the real gap between segments is recorded, never compressed; no action is fabricated; the locked reader clamps action chunks at episode boundaries",
+                                                      "period_s": self.period_s, "segment_gap_tol_s": self.segment_gap_tol_s, "tick_jitter_tol_s": self.tick_jitter_tol_s, "segments": SEGMENTS_REL_PATH,
+                                                      "split_rule": "train = every segment of the train CAPTURE episodes (leading range); every segment keeps its capture session in nexarm_splits.json so no session spans two splits; statistics from the train split only"},
+                                     "task": self.task,
+                                     "acceptance_gate": "bundle.complete is True AND every traced role has an unflagged verified frame within max_age AND camera-key roles carry an image payload of the declared shape AND one capture session per episode AND tick time advancing AND (two usable GuardedFollower samples mapped by joint name with derived min time | finite n-dim vector) AND finite n-dim action",
                                      "trace": TRACE_REL_PATH, "rejections": REJECTIONS_REL_PATH}}
         (root / "meta" / "info.json").write_text(json.dumps(info), encoding="utf-8")
-        pq.write_table(pa.table({"task": [self.task], "task_index": [0]}), root / "meta" / "tasks.parquet")
-        eps = {k: [e[k] for e in self.episodes] for k in ("episode_index", "length", "dataset_from_index", "dataset_to_index", "tasks", "data/chunk_index", "data/file_index")}
+        import pandas as pd
+
+        pd.DataFrame({"task_index": [0]}, index=pd.Index([self.task], name="task")).to_parquet(root / "meta" / "tasks.parquet")
+        eps = {k: [e[k] for e in self.episodes] for k in ("episode_index", "length", "dataset_from_index", "dataset_to_index", "tasks", "data/chunk_index", "data/file_index", "meta/episodes/chunk_index", "meta/episodes/file_index")}
         pq.write_table(pa.table(eps), root / "meta" / "episodes" / "chunk-000" / "file-000.parquet")
-        pq.write_table(pa.table(self.rows), root / "data" / "chunk-000" / "file-000.parquet")
+        data_schema = pa.schema([("timestamp", pa.float32()), ("frame_index", pa.int64()), ("episode_index", pa.int64()), ("index", pa.int64()), ("task_index", pa.int64()),
+                                 ("observation.state", pa.list_(pa.float32(), self.n)), ("action", pa.list_(pa.float32(), self.n)), *[(key, _image_struct_type()) for key in self.camera_keys.values()]])
+        pq.write_table(pa.table({k: pa.array(self.rows[k], type=data_schema.field(k).type) for k in data_schema.names}, schema=data_schema), root / "data" / "chunk-000" / "file-000.parquet")
         (root / "meta" / "nexarm_splits.json").write_text(json.dumps({"sessions": {str(e["episode_index"]): f"capture_session_{e['session_id']}" for e in self.episodes},
-                                                                      "note": "episode -> CaptureManager session (one session per episode, enforced by the recorder); splits must not cut a session"}), encoding="utf-8")
+                                                                      "note": "LeRobot episode (segment) -> CaptureManager session of its capture episode; splits must not cut a session"}), encoding="utf-8")
+        (root / SEGMENTS_REL_PATH).write_text(json.dumps({"policy": info["nexarm_rehearsal"]["segmentation"], "capture_episodes": self.capture_episodes, "segments": self.segments,
+                                                          "train_capture_episodes": train_cap, "train_lerobot_episodes": train}, indent=1), encoding="utf-8")
         stats, _ = compute_statistics(root, train, ["observation.state", "action"])
         (root / "meta" / "stats.json").write_text(json.dumps(stats), encoding="utf-8")
-        schema = pa.schema([("episode_index", pa.int64()), ("frame_index", pa.int64()), ("index", pa.int64()), ("session_id", pa.int64()), ("tick_now_s", pa.float64()),
-                            ("state_sample_time_s", pa.float64()), ("complete", pa.bool_()), ("row_sha256", pa.string()), ("cameras_json", pa.string()), ("state_json", pa.string())])
+        schema = pa.schema([("episode_index", pa.int64()), ("frame_index", pa.int64()), ("index", pa.int64()), ("capture_episode_index", pa.int64()), ("capture_row_index", pa.int64()), ("segment_index", pa.int64()),
+                            ("session_id", pa.int64()), ("tick_now_s", pa.float64()), ("state_sample_time_s", pa.float64()), ("complete", pa.bool_()), ("row_sha256", pa.string()), ("cameras_json", pa.string()), ("state_json", pa.string())])
         pq.write_table(pa.table(self.trace, schema=schema), root / TRACE_REL_PATH)
         (root / REJECTIONS_REL_PATH).write_text(json.dumps(self.rejections, indent=1), encoding="utf-8")
-        write_stats_record(root, train, "train", generator_name, Path(__file__), {"fps": self.fps, "episodes": n_ep, "train": train, "synthetic": True, "images_stored": True, "state_source": self.state_source, **(parameters or {})})
+        write_stats_record(root, train, "train", generator_name, Path(__file__), {"fps": self.fps, "capture_episodes": n_cap, "lerobot_episodes": n_ep, "train": train, "synthetic": True, "images_stored": True,
+                                                                                   "state_source": self.state_source, "segmentation": True, **(parameters or {})})
         self.finalized = True
         return root
 
 
 # ---------------------------------------------------------------------------- verification
+def _image_cell(val: Any) -> tuple[str | None, bytes | None]:
+    if isinstance(val, dict):
+        p, b = val.get("path"), val.get("bytes")
+        return (p if isinstance(p, str) else None), (bytes(b) if isinstance(b, (bytes, bytearray)) else None)
+    return None, None
+
+
 def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = None) -> tuple[dict[str, bool], dict[str, Any]]:
-    """Fail-closed verification of the row provenance chain (see module docstring). Layered: no trace -> no checks, metrics only."""
+    """Fail-closed verification of the row provenance chain (see module docstring). Layered: a dataset that never declared a
+    rehearsal and has no trace -> no checks; a declared trace/ledger must be present and readable (FR23-01)."""
     root = Path(root)
     checks: dict[str, bool] = {}
     metrics: dict[str, Any] = {}
-    # FR23-01: the CURRENT declaration decides whether the trace is required. A dataset whose info.json declares a
-    # nexarm_rehearsal block (trace / rejections paths) must have both files readable; a legacy dataset that never declared a
-    # capture trace and has none is simply "absent" (no capture_trace checks).
     try:
         info = json.loads((root / "meta" / "info.json").read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
@@ -488,9 +554,12 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
     role_to_key = reh.get("camera_role_to_feature") if isinstance(reh.get("camera_role_to_feature"), dict) else {}
     image_shape = reh.get("image_shape") if isinstance(reh.get("image_shape"), list) else None
     state_source = reh.get("state_source")
+    seg_policy = reh.get("segmentation") if isinstance(reh.get("segmentation"), dict) else {}
+    fps = info.get("fps")
     checks["capture_trace_declared_in_info"] = bool(roles) and max_age is not None and isinstance(images_stored, bool) and state_source in ("guarded_follower_samples", "synthetic_vector") \
-        and (not images_stored or (bool(role_to_key) and image_shape is not None and all(k in feats and feats[k].get("dtype") == "image" for k in role_to_key.values())))
-    # data rows (incl. image columns)
+        and (not images_stored or (bool(role_to_key) and image_shape is not None and reh.get("image_storage") == IMAGE_STORAGE_HF_STRUCT and all(k in feats and feats[k].get("dtype") == "image" for k in role_to_key.values()))) \
+        and isinstance(fps, int) and fps > 0 and all(isinstance(seg_policy.get(k), (int, float)) for k in ("period_s", "segment_gap_tol_s", "tick_jitter_tol_s"))
+    # data rows (incl. image struct columns)
     files = sorted((root / "data").rglob("*.parquet"))
     data: dict[tuple[int, int, int], dict] = {}
     dup_data = 0
@@ -559,7 +628,6 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
             age = c.get("age_s")
             if not isinstance(age, (int, float)) or not math.isfinite(age) or age < 0 or (max_age is not None and age > max_age):
                 cam_problems.append(f"row{i}:{role}:age_out_of_range:{age!r}")
-            # FR23-02: the declared age must be the tick clock minus the camera host stamp (finite, non-negative, within max_age)
             tick = tr["tick_now_s"][i]
             host = c.get("host_monotonic_s")
             if isinstance(tick, (int, float)) and math.isfinite(tick) and isinstance(host, (int, float)) and math.isfinite(host):
@@ -573,18 +641,22 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
             if images_stored and role in role_to_key:
                 key = role_to_key[role]
                 rel, sha, shp = c.get("image_path"), c.get("image_sha256"), c.get("image_shape")
-                col_val = data.get(k, {}).get("images", {}).get(key) if k in data else None
                 if not isinstance(rel, str) or not rel.startswith("images/"):
                     img_problems.append(f"row{i}:{role}:trace_image_path_missing")
                     continue
-                if col_val != rel:
-                    img_problems.append(f"row{i}:{role}:data_column_path_mismatch:{col_val!r}")
+                col_path, col_bytes = _image_cell(data.get(k, {}).get("images", {}).get(key)) if k in data else (None, None)
+                if col_path != rel:
+                    img_problems.append(f"row{i}:{role}:data_column_path_mismatch:{col_path!r}")
+                if col_bytes is None:
+                    img_problems.append(f"row{i}:{role}:data_column_bytes_missing")
+                elif hashlib.sha256(col_bytes).hexdigest() != sha:
+                    img_problems.append(f"row{i}:{role}:data_column_bytes_sha256_mismatch")
                 p = root / rel
                 if not p.exists():
                     img_problems.append(f"row{i}:{role}:file_missing:{rel}")
                     continue
-                data_bytes = p.read_bytes()
-                if hashlib.sha256(data_bytes).hexdigest() != sha:
+                file_bytes = p.read_bytes()
+                if hashlib.sha256(file_bytes).hexdigest() != sha:
                     img_problems.append(f"row{i}:{role}:sha256_mismatch:{rel}")
                 try:
                     arr = load_png(p)
@@ -606,8 +678,8 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
     checks["capture_trace_images_bound"] = not img_problems and (not images_stored or n_tr > 0)
     metrics["capture_trace_camera_problems"] = cam_problems[:10]
     metrics["capture_trace_image_problems"] = img_problems[:10]
-    metrics["capture_trace_images"] = {"stored": images_stored, "rows_checked": n_tr if images_stored else 0, "roles": sorted(role_to_key)}
-    # state provenance
+    metrics["capture_trace_images"] = {"stored": images_stored, "storage": reh.get("image_storage"), "rows_checked": n_tr if images_stored else 0, "roles": sorted(role_to_key)}
+    # state provenance (FR24-01/02 cross-checks)
     st_problems: list[str] = []
     arm_sess: dict[tuple[int, str], set[tuple[str, str]]] = {}
     arm_last_seq: dict[tuple[int, str], int] = {}
@@ -627,13 +699,11 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
             if set(arms) != set(ARMS):
                 st_problems.append(f"row{i}:arms_missing")
                 continue
-            # FR24-01: the stored state_sample_time_s must be min(arms.t), not merely within range
             arm_ts = [p.get("t") for p in arms.values() if isinstance(p, dict)]
             sst = tr["state_sample_time_s"][i]
             if all(isinstance(t_, (int, float)) and math.isfinite(t_) for t_ in arm_ts) and len(arm_ts) == 2:
                 if sst is None or not isinstance(sst, (int, float)) or not math.isfinite(sst) or abs(sst - min(arm_ts)) > AGE_TOL_S:
                     st_problems.append(f"row{i}:state_sample_time_not_min_arms_t:stored={sst!r},min={min(arm_ts)}")
-            # FR24-02: source joint names / values / mapping must reproduce the row's state at the contract positions
             feat_names = list((feats.get("observation.state") or {}).get("names") or [])
             row_state = data[k]["state"] if k in data else None
             for arm, p in arms.items():
@@ -675,16 +745,111 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
     checks["capture_trace_state_provenance"] = not st_problems and n_tr > 0
     metrics["capture_trace_state_problems"] = st_problems[:10]
     metrics["capture_trace_state_source"] = state_source
-    # rejection ledger
+    # ---- segmentation (round 26): segments.json <-> episodes metadata <-> trace <-> timestamps
+    seg_problems: list[str] = []
+    sp = root / (seg_policy.get("segments") if isinstance(seg_policy.get("segments"), str) else SEGMENTS_REL_PATH)
+    segs_doc: dict | None = None
+    try:
+        segs_doc = json.loads(sp.read_text(encoding="utf-8"))
+        assert isinstance(segs_doc, dict) and isinstance(segs_doc.get("segments"), list)
+    except Exception:  # noqa: BLE001
+        seg_problems.append("segments_file_missing_or_unreadable")
+    ep_meta: dict[int, dict] = {}
+    try:
+        for f in sorted((root / "meta" / "episodes").rglob("*.parquet")):
+            em = pq.read_table(f).to_pydict()
+            for j in range(len(em["episode_index"])):
+                ep_meta[int(em["episode_index"][j])] = {"from": int(em["dataset_from_index"][j]), "to": int(em["dataset_to_index"][j]), "length": int(em["length"][j])}
+    except Exception:  # noqa: BLE001
+        seg_problems.append("episodes_metadata_unreadable")
+    period = seg_policy.get("period_s") if isinstance(seg_policy.get("period_s"), (int, float)) else (1.0 / fps if isinstance(fps, int) and fps > 0 else None)
+    gap_tol = seg_policy.get("segment_gap_tol_s") if isinstance(seg_policy.get("segment_gap_tol_s"), (int, float)) else None
+    jit_tol = seg_policy.get("tick_jitter_tol_s") if isinstance(seg_policy.get("tick_jitter_tol_s"), (int, float)) else None
+    if segs_doc is not None and period is not None and gap_tol is not None and jit_tol is not None:
+        segs = segs_doc["segments"]
+        by_le: dict[int, dict] = {}
+        for sgm in segs:
+            if not isinstance(sgm, dict) or not isinstance(sgm.get("lerobot_episode"), int):
+                seg_problems.append("malformed_segment_entry")
+                continue
+            if sgm["lerobot_episode"] in by_le:
+                seg_problems.append(f"duplicate_segment_for_episode:{sgm['lerobot_episode']}")
+            by_le[sgm["lerobot_episode"]] = sgm
+        trace_eps = sorted(set(k[0] for k in tkeys))
+        if set(by_le) != set(trace_eps) or set(by_le) != set(ep_meta):
+            seg_problems.append(f"episode_sets_differ:segments={sorted(by_le)},trace={trace_eps},meta={sorted(ep_meta)}")
+        order = sorted(by_le.values(), key=lambda s_: (s_.get("capture_episode", -1), s_.get("segment_index", -1)))
+        if [s_["lerobot_episode"] for s_ in order] != sorted(by_le):
+            seg_problems.append("episode_order_not_by_capture_episode_and_segment")
+        rows_by_ep: dict[int, list[int]] = {}
+        for i, k in enumerate(tkeys):
+            rows_by_ep.setdefault(k[0], []).append(i)
+        prev_by_cap: dict[int, dict] = {}
+        for le in sorted(by_le):
+            sgm = by_le[le]
+            idxs = sorted(rows_by_ep.get(le, []), key=lambda i: tkeys[i][1])
+            if not idxs:
+                seg_problems.append(f"episode{le}:no_trace_rows")
+                continue
+            gidx = [tkeys[i][2] for i in idxs]
+            if sgm.get("row_from") != min(gidx) or sgm.get("row_to") != max(gidx) + 1 or sgm.get("n_rows") != len(idxs):
+                seg_problems.append(f"episode{le}:row_range_mismatch:segment=[{sgm.get('row_from')},{sgm.get('row_to')}),trace=[{min(gidx)},{max(gidx) + 1})")
+            m = ep_meta.get(le)
+            if m is None or m["from"] != sgm.get("row_from") or m["to"] != sgm.get("row_to") or m["length"] != sgm.get("n_rows"):
+                seg_problems.append(f"episode{le}:episodes_metadata_mismatch")
+            if any(int(tr["capture_episode_index"][i]) != sgm.get("capture_episode") or int(tr["segment_index"][i]) != sgm.get("segment_index") for i in idxs):
+                seg_problems.append(f"episode{le}:trace_capture_or_segment_index_mismatch")
+            cap_rows = [int(tr["capture_row_index"][i]) for i in idxs]
+            if cap_rows != list(range(cap_rows[0], cap_rows[0] + len(cap_rows))) or list(sgm.get("capture_rows", [None, None])) != [cap_rows[0], cap_rows[-1] + 1]:
+                seg_problems.append(f"episode{le}:capture_rows_not_contiguous_or_mismatch")
+            if sess.get(str(le)) != f"capture_session_{sgm.get('capture_session')}":
+                seg_problems.append(f"episode{le}:session_mismatch_with_splits")
+            ticks = [tr["tick_now_s"][i] for i in idxs]
+            if ticks[0] != sgm.get("tick_start_s") or ticks[-1] != sgm.get("tick_end_s"):
+                seg_problems.append(f"episode{le}:tick_bounds_mismatch")
+            for j in range(1, len(ticks)):
+                if ticks[j] - ticks[j - 1] > period + gap_tol + AGE_TOL_S:
+                    seg_problems.append(f"episode{le}:unsplit_gap_inside_segment:{ticks[j] - ticks[j - 1]:.6f}")
+                    break
+            for j, i in enumerate(idxs):
+                if abs((ticks[j] - ticks[0]) - tkeys[i][1] * period) > jit_tol + AGE_TOL_S:
+                    seg_problems.append(f"episode{le}:row_timestamp_unfaithful_to_owned_clock:frame={tkeys[i][1]}")
+                    break
+            prev = prev_by_cap.get(sgm.get("capture_episode"))
+            gb = sgm.get("gap_before_s")
+            if prev is None:
+                if gb is not None or sgm.get("segment_index") != 0:
+                    seg_problems.append(f"episode{le}:first_segment_must_have_no_gap_before")
+            else:
+                real_gap = ticks[0] - prev["tick_end_s"]
+                if not isinstance(gb, (int, float)) or abs(gb - real_gap) > AGE_TOL_S or (real_gap <= period + gap_tol - AGE_TOL_S and not str(sgm.get("break_reason", "")).startswith("jitter")):
+                    seg_problems.append(f"episode{le}:gap_before_mismatch_or_not_a_break:recorded={gb},real={real_gap:.6f}")
+                if sgm.get("segment_index") != prev.get("segment_index", -1) + 1:
+                    seg_problems.append(f"episode{le}:segment_index_not_consecutive")
+            prev_by_cap[sgm.get("capture_episode")] = sgm
+        caps = segs_doc.get("capture_episodes") if isinstance(segs_doc.get("capture_episodes"), list) else []
+        for ce in caps:
+            if not isinstance(ce, dict) or sorted(ce.get("lerobot_episodes", [])) != sorted(s_["lerobot_episode"] for s_ in by_le.values() if s_.get("capture_episode") == ce.get("capture_episode")):
+                seg_problems.append(f"capture_episode{ce.get('capture_episode') if isinstance(ce, dict) else '?'}:segment_list_mismatch")
+            elif isinstance(ce, dict) and ce.get("accepted_rows") != sum(by_le[le].get("n_rows", 0) for le in ce.get("lerobot_episodes", [])):
+                seg_problems.append(f"capture_episode{ce.get('capture_episode')}:accepted_rows_mismatch")
+    elif segs_doc is not None:
+        seg_problems.append("segmentation_policy_not_declared")
+    checks["capture_trace_segments_consistent"] = not seg_problems and n_tr > 0
+    metrics["capture_trace_segment_problems"] = seg_problems[:10]
+    metrics["capture_trace_segments"] = {"lerobot_episodes": len(segs_doc["segments"]) if segs_doc else None, "capture_episodes": len(segs_doc.get("capture_episodes", [])) if segs_doc else None,
+                                         "breaks": sum(1 for s_ in (segs_doc["segments"] if segs_doc else []) if isinstance(s_, dict) and s_.get("break_reason"))}
+    # rejection ledger (per CAPTURE episode)
     try:
         led = json.loads(lp.read_text(encoding="utf-8"))
         assert isinstance(led, dict)
     except Exception:  # noqa: BLE001
         led = None
-    rows_per_ep: dict[str, int] = {}
-    for k in tkeys:
-        rows_per_ep[str(k[0])] = rows_per_ep.get(str(k[0]), 0) + 1
-    led_ok = isinstance(led, dict) and set(led) >= set(rows_per_ep)
+    rows_per_cap: dict[str, int] = {}
+    for i in range(n_tr):
+        ce = str(int(tr["capture_episode_index"][i]))
+        rows_per_cap[ce] = rows_per_cap.get(ce, 0) + 1
+    led_ok = isinstance(led, dict) and set(led) >= set(rows_per_cap)
     n_rej = 0
     if led_ok:
         for e, l in led.items():
@@ -692,8 +857,8 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
                 led_ok = False
                 break
             n_rej += len(l["rejected"])
-            if l["accepted"] != rows_per_ep.get(e, 0) or l["offered"] != l["accepted"] + len(l["rejected"]) or any(not isinstance(r, dict) or not r.get("reasons") for r in l["rejected"]):
+            if l["accepted"] != rows_per_cap.get(e, 0) or l["offered"] != l["accepted"] + len(l["rejected"]) or any(not isinstance(r, dict) or not r.get("reasons") for r in l["rejected"]):
                 led_ok = False
     checks["capture_trace_rejections_accounted"] = bool(led_ok)
-    metrics["capture_trace_rejections"] = {"episodes": len(led) if isinstance(led, dict) else None, "rejected_ticks": n_rej, "accepted_rows": n_tr}
+    metrics["capture_trace_rejections"] = {"capture_episodes": len(led) if isinstance(led, dict) else None, "rejected_ticks": n_rej, "accepted_rows": n_tr}
     return checks, metrics

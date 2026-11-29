@@ -11,7 +11,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from nexarm_transfer.bundle_recorder import (IMAGE_CONTENT_SYNTHETIC, REJECTIONS_REL_PATH, TRACE_REL_PATH, EpisodeRecorder, decode_synthetic_image, identity_digest8,
+from nexarm_transfer.bundle_recorder import (IMAGE_CONTENT_SYNTHETIC, IMAGE_STORAGE_HF_STRUCT, REJECTIONS_REL_PATH, TRACE_REL_PATH, EpisodeRecorder, decode_synthetic_image, identity_digest8,
                                              load_png, row_sha256, synthetic_image, values_sha256, verify_capture_trace)
 from nexarm_transfer.capture import CaptureManager, FakeFrameSource, regular_schedule
 from nexarm_transfer.command_guard import JointLimits
@@ -135,8 +135,9 @@ def test_clean_rehearsal_binds_images_state_and_cameras_to_every_row(tmp_path):
     assert r.passed, r.failures
     tc = {k: v for k, v in r.checks.items() if k.startswith("capture_trace_")}
     assert tc and all(tc.values()) and {"capture_trace_images_bound", "capture_trace_state_provenance"} <= set(tc)
-    assert r.metrics["capture_trace_images"] == {"stored": True, "rows_checked": 55, "roles": sorted(CAM_KEYS)} and r.metrics["capture_trace_state_source"] == "guarded_follower_samples"
-    assert r.metrics["capture_trace_rejections"] == {"episodes": 2, "rejected_ticks": 0, "accepted_rows": 55}
+    assert r.metrics["capture_trace_images"] == {"stored": True, "storage": IMAGE_STORAGE_HF_STRUCT, "rows_checked": 55, "roles": sorted(CAM_KEYS)} and r.metrics["capture_trace_state_source"] == "guarded_follower_samples"
+    assert r.metrics["capture_trace_rejections"] == {"capture_episodes": 2, "rejected_ticks": 0, "accepted_rows": 55}
+    assert r.metrics["capture_trace_segments"] == {"lerobot_episodes": 2, "capture_episodes": 2, "breaks": 0}      # no stall -> one segment per capture episode
     info = json.loads((ds / "meta" / "info.json").read_text(encoding="utf-8"))
     assert info["nexarm_rehearsal"]["images_stored"] is True and info["nexarm_rehearsal"]["image_content"] == IMAGE_CONTENT_SYNTHETIC and info["features"]["observation.images.zed_left"]["dtype"] == "image"
     assert json.loads((ds / "meta" / "nexarm_splits.json").read_text(encoding="utf-8"))["sessions"] == {"0": "capture_session_1", "1": "capture_session_2"}
@@ -146,7 +147,8 @@ def test_clean_rehearsal_binds_images_state_and_cameras_to_every_row(tmp_path):
     cams = json.loads(tr["cameras_json"][i])
     assert set(cams) == set(ROLES) and "image_path" not in cams["zed_right"]                        # traced but not stored (no feature key)
     rel = cams["wrist_left"]["image_path"]
-    assert d["observation.images.wrist_left"][i] == rel and rel == "images/observation.images.wrist_left/episode_000000/frame_000007.png"
+    cell = d["observation.images.wrist_left"][i]
+    assert cell["path"] == rel and rel == "images/observation.images.wrist_left/capture_000000/row_000007.png" and cell["bytes"] == (ds / rel).read_bytes()   # HF Image struct = file bytes
     img = load_png(ds / rel)
     assert img.shape == SHAPE and decode_synthetic_image(img) == (cams["wrist_left"]["seq"], identity_digest8("usb-1.2:wrist"))
     assert row_sha256(d["observation.state"][i], d["action"][i]) == tr["row_sha256"][i]
@@ -176,7 +178,18 @@ def test_stalled_camera_ticks_are_rejected_and_never_become_rows(tmp_path):
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert r.passed, r.failures
     gaps = np.diff(np.asarray(_trace(ds)["tick_now_s"]))
-    assert gaps.max() > 0.3 and (gaps > 0).all()                 # the stall is an owned-clock gap in the trace, not stretched row timestamps
+    assert gaps.max() > 0.3 and (gaps > 0).all()                 # the stall is an owned-clock gap in the trace ...
+    segs = json.loads((ds / "meta" / "nexarm_segments.json").read_text(encoding="utf-8"))
+    assert len(segs["segments"]) == 2 and r.metrics["episodes"]["n"] == 2 and r.metrics["capture_trace_segments"]["breaks"] == 1   # ... and a SEGMENT boundary, never a 0.05 s row step
+    s1 = segs["segments"][1]
+    assert s1["capture_episode"] == 0 and s1["segment_index"] == 1 and s1["gap_before_s"] > 0.3 and s1["break_reason"].startswith("gap:") and s1["capture_rows"][0] == segs["segments"][0]["capture_rows"][1]
+    tr = _trace(ds)
+    for le in (0, 1):
+        ticks = [t for t, e in zip(tr["tick_now_s"], tr["episode_index"]) if e == le]
+        frames = [f for f, e in zip(tr["frame_index"], tr["episode_index"]) if e == le]
+        assert frames == list(range(len(ticks))) and max(abs((t - ticks[0]) - f / FPS) for t, f in zip(ticks, frames)) < 1e-9   # row timestamps faithful to the owned clock inside each segment
+    assert json.loads((ds / "meta" / "nexarm_splits.json").read_text(encoding="utf-8"))["sessions"] == {"0": "capture_session_1", "1": "capture_session_1"}
+    assert json.loads((ds / "meta" / "info.json").read_text(encoding="utf-8"))["splits"] == {"train": "0:2"}       # both segments of the train capture episode are train
     assert len(list((ds / "images").rglob("*.png"))) == 3 * led["accepted"]   # no image file for a rejected tick
 
 
@@ -273,7 +286,7 @@ def test_tampered_data_row_breaks_row_and_state_hashes(tmp_path):
     f0 = ds / "data" / "chunk-000" / "file-000.parquet"
     d = pq.read_table(f0).to_pydict()
     d["observation.state"][3] = [v + 1.0 for v in d["observation.state"][3]]
-    pq.write_table(pa.table(d), f0)
+    pq.write_table(pa.table(d, schema=pq.read_schema(f0)), f0)
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert {"capture_trace_row_hash_matches", "capture_trace_state_provenance", "stats_record_data_files_bound"} <= set(r.failures)
     assert r.metrics["capture_trace_row_hash_mismatches"] == [(0, 3, 3)] and "row3:values_sha256_mismatch" in r.metrics["capture_trace_state_problems"]
@@ -309,7 +322,7 @@ def test_image_tamper_swap_missing_and_column_mismatch_fail(tmp_path):
     f0 = ds / "data" / "chunk-000" / "file-000.parquet"
     d = pq.read_table(f0).to_pydict()
     d["observation.images.wrist_right"][2], d["observation.images.wrist_right"][3] = d["observation.images.wrist_right"][3], d["observation.images.wrist_right"][2]
-    pq.write_table(pa.table(d), f0)
+    pq.write_table(pa.table(d, schema=pq.read_schema(f0)), f0)
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert "capture_trace_images_bound" in r.failures and any(p.startswith("row2:wrist_right:data_column_path_mismatch") for p in r.metrics["capture_trace_image_problems"])
     code, out = _cli(ds)
@@ -357,7 +370,7 @@ def test_trace_rows_removed_added_or_phantom_data_break_one_to_one(tmp_path):
     for k in d:
         d[k] = d[k] + [d[k][-1]]
     d["frame_index"][-1], d["index"][-1], d["timestamp"][-1] = 12, 12, 12 / FPS
-    pq.write_table(pa.table(d), f0)
+    pq.write_table(pa.table(d, schema=pq.read_schema(f0)), f0)
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert "capture_trace_rows_one_to_one" in r.failures and r.metrics["capture_trace_rows"]["data_only"] == 1
 
@@ -573,11 +586,11 @@ def test_explicit_state_time_conflicting_with_the_samples_is_rejected_and_the_de
     assert not ok and len(why) == 1 and why[0].startswith("state_sample_time_conflicts_with_samples:given=99.97") and "min_arm_t=100.012" in why[0]
     assert rec.rejections["0"]["accepted"] == 0 and not list((tmp_path / "ds").rglob("*.png"))                  # no row, no image
     assert rec.record_tick(b, action=np.zeros(12), state_samples=s, state_sample_time_s=100.012) == (True, [])   # agreeing value accepted
-    assert rec.trace["state_sample_time_s"][0] == 100.012 == min(left.t, right.t)
+    assert rec._ep["buffer"][0]["sst"] == 100.012 == min(left.t, right.t)
     b2 = tick(100.07)
     s2 = {a: arm.f.read_state() for a, arm in arms.items()}
     assert rec.record_tick(b2, action=np.zeros(12), state_samples=s2) == (True, [])                            # None -> derived
-    assert rec.trace["state_sample_time_s"][1] == min(s2["left"].t, s2["right"].t) == 100.07
+    assert rec._ep["buffer"][1]["sst"] == min(s2["left"].t, s2["right"].t) == 100.07
     ok, why = rec.record_tick(b2, action=np.zeros(12), state_samples=s2, state_sample_time_s=float("nan"))   # NaN is reported as invalid, never silently replaced
     assert not ok and "state_sample_time_invalid" in why and "state_seq_not_advancing:left:2<=2" in why
 
@@ -641,7 +654,7 @@ def test_prefixed_source_joint_names_are_accepted_and_normalised(tmp_path):
     b = tick(100.02)
     s = {a: arm.f.read_state() for a, arm in arms.items()}
     assert rec.record_tick(b, action=np.zeros(12), state_samples=s) == (True, [])
-    right = json.loads(rec.trace["state_json"][0])["arms"]["right"]
+    right = rec._ep["buffer"][0]["state_json"]["arms"]["right"]
     assert right["mapping"] == {f"right_{n}.pos": f"right_{n}.pos" for n in JOINT_NAMES}
 
 
@@ -674,3 +687,130 @@ def test_trace_joint_mapping_edits_fail(tmp_path):
         _rewrite_trace(ds, edit)
         r = check_dataset(ds, ExpectedSchema(fps=FPS))
         assert "capture_trace_state_provenance" in r.failures and any(token in p for p in r.metrics["capture_trace_state_problems"]), (name, r.metrics["capture_trace_state_problems"])
+
+
+# ----------------------------------------------------------------------------- round 26: segmentation at breaks, split by capture session
+def _segments(ds):
+    return json.loads((ds / "meta" / "nexarm_segments.json").read_text(encoding="utf-8"))
+
+
+def test_two_capture_episodes_with_a_stall_split_by_capture_session_not_by_segment(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 30), (200.0, 20)), stall={"wrist_right": (100.4, 100.8)}, train=(0,))
+    segs = _segments(ds)
+    assert [s["capture_episode"] for s in segs["segments"]] == [0, 0, 1] and [s["segment_index"] for s in segs["segments"]] == [0, 1, 0]
+    assert segs["train_capture_episodes"] == [0] and segs["train_lerobot_episodes"] == [0, 1]
+    info = json.loads((ds / "meta" / "info.json").read_text(encoding="utf-8"))
+    assert info["splits"] == {"train": "0:2", "val": "2:3"}
+    assert json.loads((ds / "meta" / "nexarm_splits.json").read_text(encoding="utf-8"))["sessions"] == {"0": "capture_session_1", "1": "capture_session_1", "2": "capture_session_2"}
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert r.passed, r.failures
+    assert r.metrics["stats_provenance"].startswith("declared_train_subset") and r.metrics["capture_trace_segments"] == {"lerobot_episodes": 3, "capture_episodes": 2, "breaks": 1}
+    # guard: a split that cuts the segments of ONE capture session across train / val is refused by the session rule
+    info["splits"] = {"train": "0:1", "val": "1:3"}
+    (ds / "meta" / "info.json").write_text(json.dumps(info), encoding="utf-8")
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert "no_session_spans_two_splits" in r.failures and r.metrics["session_split_leaks"] == {"capture_session_1": ["train", "val"]}
+
+
+def test_finalize_refuses_non_leading_train_capture_episodes(tmp_path):
+    rec = EpisodeRecorder(tmp_path / "ds", FPS, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE)
+    clk = FakeClock(99.99)
+    cm = rig(clk, 100.0, n=40)
+    for k, start in enumerate((100.0, 103.0)):
+        clk.t = start - 0.01
+        if k:
+            for role, src in cm.sources.items():
+                src.extend(imaged(role, sched(role, start, n=40)))
+        cm.open_all(first)
+        rec.start_episode()
+        clk.t = start + 0.02
+        cm.poll()
+        b = cm.select_for_tick(None, 0.06)
+        assert b["complete"], b
+        assert rec.record_tick(b, state=np.full(12, 2000.0), action=np.full(12, 2000.0))[0]
+        rec.end_episode()
+        cm.close_all()
+    with pytest.raises(ValueError):
+        rec.finalize([1])
+
+
+def test_jitter_beyond_tolerance_starts_a_new_segment_without_a_large_gap(tmp_path):
+    rec = EpisodeRecorder(tmp_path / "ds", FPS, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE)
+    clk = FakeClock(99.99)
+    cm = rig(clk, 100.0, n=60)
+    cm.open_all(first)
+    rec.start_episode()
+    ticks = [100.02, 100.07, 100.12, 100.19, 100.24, 100.29]       # third step is 0.07 s: +0.02 s jitter > 0.25 x period (0.0125 s), gap still <= period + tol (0.075 s)
+    for t in ticks:
+        clk.t = t
+        cm.poll()
+        b = cm.select_for_tick(None, 0.06)
+        assert b["complete"], b
+        assert rec.record_tick(b, state=np.full(12, t), action=np.full(12, 2000.0))[0]
+    rec.end_episode()
+    cm.close_all()
+    rec.finalize([0])
+    segs = _segments(tmp_path / "ds")["segments"]
+    assert len(segs) == 2 and segs[1]["break_reason"].startswith("jitter:") and abs(segs[1]["gap_before_s"] - 0.07) < 1e-9 and segs[1]["capture_rows"] == [3, 6]
+    r = check_dataset(tmp_path / "ds", ExpectedSchema(fps=FPS))
+    assert r.passed, r.failures
+
+
+def test_segment_metadata_edits_fail_closed(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    sp = ds / "meta" / "nexarm_segments.json"
+    orig = sp.read_text(encoding="utf-8")
+
+    def mutate(fn):
+        doc = json.loads(orig)
+        fn(doc)
+        sp.write_text(json.dumps(doc), encoding="utf-8")
+        from nexarm_transfer.stats_record import write_stats_record
+        write_stats_record(ds, [0, 1], "train", "test_rebind", None, {})          # isolate the semantic check from the metadata sha
+        return check_dataset(ds, ExpectedSchema(fps=FPS))
+
+    r = mutate(lambda d: d["segments"][0].__setitem__("row_to", d["segments"][0]["row_to"] + 1))
+    assert "capture_trace_segments_consistent" in r.failures and any("episode0:row_range_mismatch" in p for p in r.metrics["capture_trace_segment_problems"])
+    r = mutate(lambda d: d["segments"][1].__setitem__("gap_before_s", 0.05))
+    assert any("episode1:gap_before_mismatch_or_not_a_break" in p for p in r.metrics["capture_trace_segment_problems"])
+    r = mutate(lambda d: d["segments"][1].__setitem__("capture_session", 9))
+    assert any("episode1:session_mismatch_with_splits" in p for p in r.metrics["capture_trace_segment_problems"])
+    r = mutate(lambda d: d["segments"].pop())
+    assert any("episode_sets_differ" in p for p in r.metrics["capture_trace_segment_problems"])
+    r = mutate(lambda d: d["capture_episodes"][0].__setitem__("accepted_rows", 1))
+    assert any("capture_episode0:accepted_rows_mismatch" in p for p in r.metrics["capture_trace_segment_problems"])
+    sp.unlink()
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert "capture_trace_segments_consistent" in r.failures and "segments_file_missing_or_unreadable" in r.metrics["capture_trace_segment_problems"]
+    # merging two segments in the EPISODES metadata (what a reader would use for chunk bounds) is caught against segments.json
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    ep_path = ds / "meta" / "episodes" / "chunk-000" / "file-000.parquet"
+    em = pq.read_table(ep_path).to_pydict()
+    em["dataset_to_index"][0] = em["dataset_to_index"][1]
+    em["length"][0] = em["dataset_to_index"][1] - em["dataset_from_index"][0]
+    pq.write_table(pa.table(em), ep_path)
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert any("episode0:episodes_metadata_mismatch" in p for p in r.metrics["capture_trace_segment_problems"])
+    # a trace tick moved so that a segment hides a real gap -> unsplit gap detected
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    seg0_last = _segments(ds)["segments"][0]["n_rows"] - 1
+    _rewrite_trace(ds, lambda d: d["tick_now_s"].__setitem__(seg0_last, d["tick_now_s"][seg0_last] + 0.3))
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert any("episode0:unsplit_gap_inside_segment" in p or "episode0:tick_bounds_mismatch" in p for p in r.metrics["capture_trace_segment_problems"])
+
+
+def test_image_struct_bytes_tamper_is_detected_separately_from_the_file(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 8),))
+    f0 = ds / "data" / "chunk-000" / "file-000.parquet"
+    schema = pq.read_schema(f0)
+    d = pq.read_table(f0).to_pydict()
+    cell = dict(d["observation.images.zed_left"][2])
+    cell["bytes"] = cell["bytes"][:-1] + bytes([cell["bytes"][-1] ^ 0x01])             # embedded bytes differ from the PNG on disk
+    d["observation.images.zed_left"][2] = cell
+    pq.write_table(pa.table(d, schema=schema), f0)
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert "capture_trace_images_bound" in r.failures and any(p.startswith("row2:zed_left:data_column_bytes_sha256_mismatch") for p in r.metrics["capture_trace_image_problems"])
+    assert not any("sha256_mismatch:images/" in p for p in r.metrics["capture_trace_image_problems"])   # the file itself is untouched

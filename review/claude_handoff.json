@@ -1,7 +1,7 @@
 {
-  "stage": "Round 25 (software, FR24-01 P2 + FR24-02 P2 from supervisor_formal_round_024.json): state semantics of the rehearsal recorder. FR24-01: with follower samples the row's state_sample_time_s is DERIVED as min(left.t, right.t); a caller-given value that disagrees by more than 1e-6 s rejects the tick (no row, no image), a non-finite given value is reported invalid, None derives; the checker cross-checks the stored value against the arms' times. FR24-02: joint values are mapped onto the contract positions BY JointSample.name per arm (base names, arm-prefixed or '.pos' forms accepted and normalised); count / duplicate / unknown / missing names reject the tick with a structured reason; the trace stores source names, f32 source values and the name->feature mapping, and the checker re-derives every contract position (mapping, names and values). info.json declares state_joint_contract and the state_sample_time_rule. Nothing else changed; still a synthetic rehearsal (fake cameras, fake buses, PNG, synthetic action).",
+  "stage": "Round 26 (software, next_offline_scope of supervisor_formal_round_025.json / codex_to_claude_025 items 1-4): (1) SEGMENTATION - a capture episode is cut into contiguous segments at every break where the owned-clock gap between accepted ticks exceeds period + tolerance or the in-segment jitter exceeds its tolerance; each segment is one LeRobot episode whose timestamps (frame_index / fps) are verified against the owned clock inside the segment; the real gap is recorded in meta/nexarm_segments.json and never compressed into a row step; no action is fabricated. (2) SPLIT by capture session - train = every segment of the leading train CAPTURE episodes; every segment keeps its capture session in nexarm_splits.json so the dataset checker refuses a split that cuts a session; statistics from the train split only, bound by the stats record. (3) ACTION CHUNKS - the locked reader clamps delta-timestamp queries at episode (= segment) boundaries, verified item by item (values, source rows, is_pad mask). (4) LOCKED READER LOAD - images are embedded as the HF Image struct {bytes, path} (the storage the vendored reader decodes natively; a bare relative-path column FAILS to load - resolved against the working directory), and scripts/m3_reader_load_check.py loads the dataset with the vendored LeRobotDataset and cross-checks every item (indices, timestamps, pixel-exact images, state, clamped action chunks, task). Still a synthetic rehearsal: fake cameras, fake buses, synthetic action, PNG images, no hardware, not training-ready as data.",
   "date": "2026-11-29",
-  "round": 25,
+  "round": 26,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -26,41 +26,52 @@
     "review/history/claude_handoff_round_021.json",
     "review/history/claude_handoff_round_022.json",
     "review/history/claude_handoff_round_023.json",
-    "review/history/claude_handoff_round_024.json"
+    "review/history/claude_handoff_round_024.json",
+    "review/history/claude_handoff_round_025.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_024.json + supervisor_to_claude_round_024.md (FR23-01/02 closed; 24 rows / 72 PNG / dual GuardedFollower chain verified; FR24-01 P2 explicit state time overrides samples; FR24-02 P2 joint values concatenated by position; PNG sufficient for the synthetic image binding; next: segmentation / explicit resampling, session mapping, action-chunk boundaries, locked reader load; action still synthetic)",
-    "review/codex_to_claude_024.md (fix FR24-01/02 first with the API counterexamples, positive controls and on-disk inconsistency controls; keep PNG, verify with the locked reader later; segmentation next; boundaries kept)"
+    "review/supervisor_formal_round_025.json + supervisor_to_claude_round_025.md (FR24-01/02 closed; proceed with contiguous segments / explicit resampling, session mapping, no chunk across a break, locked reader load; PNG and native image feature storage preferred; no user approval needed for the local diagnostics)",
+    "review/codex_to_claude_025.md (four-point scope; record commands, exit codes, versions and sample output; action stays synthetic; no GPU/hardware/CAD)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
-  "git_commit": "79c8b651b6cfc7792c3e6fe1acb19d96de0ee9e7",
-  "git_note": "round 25 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, tests/test_bundle_recorder.py, review/claude_handoff.json, review/history/claude_handoff_round_024.json, 02_交流与审查记录.md). All other sources, scripts and cad/** untouched (geometry unchanged).",
-  "human_readable_report": "02_交流与审查记录.md (第 25 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot imported from vendor/lerobot-nexarm/src)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 26 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, stats_record.py, reader_load.py, scripts/m3_reader_load_check.py, tests/test_bundle_recorder.py, tests/test_reader_load.py, review/claude_handoff.json, review/history/claude_handoff_round_025.json, 02_交流与审查记录.md). outputs/ is git-ignored (report files listed below with sha256 for the reviewer's own regeneration). vendor/ untouched; cad/** untouched (geometry unchanged).",
+  "human_readable_report": "02_交流与审查记录.md (第 26 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
       "src/nexarm_transfer/bundle_recorder.py",
+      "src/nexarm_transfer/stats_record.py",
       "tests/test_bundle_recorder.py"
     ],
     "added": [
-      "review/history/claude_handoff_round_024.json"
+      "src/nexarm_transfer/reader_load.py",
+      "scripts/m3_reader_load_check.py",
+      "tests/test_reader_load.py",
+      "review/history/claude_handoff_round_025.json"
     ],
     "untouched_by_design": [
-      "dataset_check.py",
-      "stats_record.py",
-      "capture.py",
-      "guarded_follower.py / state_validity.py / contracts.py (JointSample.name is consumed, not changed)",
-      "CLI",
+      "dataset_check.py (verify_capture_trace wiring unchanged)",
+      "capture.py / guarded_follower.py / vendor",
+      "CLI m3_dataset_check.py",
       "cad/**",
       "root paths"
     ]
   },
   "file_sha256": {
-    "src/nexarm_transfer/bundle_recorder.py": "181e5383b17db8dea22456a84edde985d54d9f8e4030cfe02f74741f8426cad8",
-    "tests/test_bundle_recorder.py": "dac759cda95622c8214e0e5f815280418edc00c5259e343e484ddf40872c64ec",
+    "src/nexarm_transfer/bundle_recorder.py": "26f2695a092504e9a3cc5cca005d4e0de2716b170d31498263b754da52a5529e",
+    "src/nexarm_transfer/stats_record.py": "405927361d1b1fe579ff297c3a488a05b773636382d5abb6a5fc72f5a2661c8b",
+    "tests/test_bundle_recorder.py": "6f1726d243a4c6a6cba93666f486b4ba9b94df74f8c126c9b55b63a71b6a5435",
+    "src/nexarm_transfer/reader_load.py": "adb47d985a97df07e6287cd02e8d9fc0affb74d06bbbe7764f7d013a0921e289",
+    "scripts/m3_reader_load_check.py": "dbbde13cf17f3c191d83f81b4366ecc3d446a807c05124ea923bdf418bb50623",
+    "tests/test_reader_load.py": "6c9e7d8bbc4e861143c937a2568c732411b49147ec2e7957865249ff38adb238",
+    "git_ignored_outputs": {
+      "outputs/m3/rehearsal_round26_reader_load.json": "85b973f596deb06ed1cfa4e646e47d2ba5d946392a69ae3478f3d8494090c8ba",
+      "outputs/m3/rehearsal_round26_dataset_check.json": "536861a01bae514ca55764357dc58d4f511be0ceb641b8bafbfeb1dc2b195d93",
+      "outputs/m0/pytest_round26.txt": "0fb929b1b353fb0781c366108d01a5826d4e569a114c9cdedc67aa2cab9c0ce0"
+    },
     "unchanged": {
-      "src/nexarm_transfer/dataset_check.py": "fe91b81a63da1d16f6236dc1112c492b51677fad5b3039cf955c9e2b8e6b0816",
-      "src/nexarm_transfer/stats_record.py": "3757e9513c616394155a76e6d663f99a5552e2375aaaa0472b94f74552a752ef",
+      "src/nexarm_transfer/dataset_check.py": "b2772f50e0e02e462558fe4c6b76cc1ac86cf35545e9f6305040cba35e971f04",
       "src/nexarm_transfer/synthetic_dataset.py": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
       "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
       "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
@@ -79,40 +90,128 @@
     {
       "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
       "exit_code": 0,
-      "log": "outputs/m0/pytest_round25.txt",
-      "result": "481 passed, 0 failed (new: explicit-time conflict / agreement / None / NaN, on-disk time not min(arms.t) with re-bound metadata, reversed right joint names mapped by name, 4 name-set faults, prefixed names normalised, 6 trace mapping edits)"
+      "log": "outputs/m0/pytest_round26.txt",
+      "result": "491 passed, 0 failed (rehearsal tests incl. 5 segmentation tests, 5 reader tests importing the vendored lerobot)"
+    },
+    {
+      "cmd": "python (tests helper run_rehearsal) -> outputs/m3/rehearsal_round26 (2 capture episodes, wrist_right stalled 100.4-100.8 s, train = capture episode 0)",
+      "exit_code": 0,
+      "result": "3 LeRobot episodes = 2 segments of capture episode 0 (one break) + 1 of capture episode 1; 36 rows (30 + 14 ticks offered, 8 rejected during the stall); 108 PNG"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_dataset_check.py --root outputs/m3/rehearsal_round26 --fps 20 --out outputs/m3/rehearsal_round26_dataset_check.json",
+      "exit_code": 0,
+      "result": "passed=True, 68 checks, segments={'lerobot_episodes': 3, 'capture_episodes': 2, 'breaks': 1}, provenance=declared_train_subset_recomputed_consistent_history_self_declared"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_reader_load_check.py --root outputs/m3/rehearsal_round26 --chunk 10 --out outputs/m3/rehearsal_round26_reader_load.json",
+      "exit_code": 0,
+      "result": "passed=True; frames=36, episodes=3, images pixel-exact=108, action chunks=36, padded positions=134; construct 0.03 s, iterate 0.174 s",
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          2010.0,
+          2452.0,
+          1642.0
+        ],
+        "action_chunk_shape": [
+          10,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "synthetic rehearsal (no task semantics)"
+      }
     }
   ],
   "hardware_connected": false,
-  "hardware_actions": "none",
-  "fr24_01": {
-    "change": "EpisodeRecorder.record_tick(samples path): derived = min(arm t); a given state_sample_time_s that is finite and differs from derived by > 1e-6 s -> reason 'state_sample_time_conflicts_with_samples:given=..,min_arm_t=..' (tick rejected, no row/image); a non-finite given value -> 'state_sample_time_invalid'; None or an agreeing value -> the derived time is stored. verify_capture_trace(): for follower rows the stored state_sample_time_s must equal min(arms.t) within 1e-6 s ('state_sample_time_not_min_arms_t'), in addition to the finiteness / <= tick / max_state_age checks of round 24. Plain-vector rows (synthetic_vector) keep the None / finite behaviour.",
-    "closure_evidence": {
-      "api_counterexample": "tests/test_bundle_recorder.py::test_explicit_state_time_conflicting_with_the_samples_is_rejected_and_the_derived_time_is_min_arms_t (reviewer's call: real left/right samples at 100.012 / 100.017, state_sample_time_s = tick - 0.04 -> rejected with the conflict reason, accepted 0, no PNG; agreeing 100.012 accepted and stored; None derives 100.07; NaN reported invalid)",
-      "on_disk_control": "tests/test_bundle_recorder.py::test_trace_state_time_in_range_but_not_min_arms_t_fails_the_consistency_check (stored time set to min - 1 ms, still finite / <= tick / within max_state_age; stats record re-bound so only the semantic check fails: capture_trace_state_provenance with state_sample_time_not_min_arms_t, CLI exit 1)",
-      "positive_controls": "clean rehearsal stores min(left.t, right.t) per row; synthetic_vector path with None still passes (test_synthetic_vector_state_path_still_passes)"
-    }
+  "hardware_actions": "none (fake cameras, fake buses; no GPU training; no download: the vendored lerobot is imported from the checkout, the reader is constructed with root= and download_videos=False)",
+  "segmentation": {
+    "rule": "within a capture episode, a new segment starts when tick[i] - tick[i-1] > period + segment_gap_tol_s (default 0.5 period -> any rejected tick) or |(tick[i] - tick[seg_start]) - k * period| > tick_jitter_tol_s (default 0.25 period); a segment = one LeRobot episode with frame_index 0..n-1 and timestamp = frame_index / fps (float32)",
+    "what_is_preserved": "trace keeps tick_now_s per row plus capture_episode_index / capture_row_index / segment_index; meta/nexarm_segments.json keeps per segment: capture episode, capture session, segment index, row range, capture row range, tick start/end, gap_before_s (real), break_reason; capture_episodes: accepted rows and their LeRobot episodes",
+    "fixed_fps_inside_segment": "declared explicitly (info.nexarm_rehearsal.segmentation.policy) and VERIFIED: the checker fails if any in-segment gap exceeds period + tol or any row's (tick - tick0) deviates from frame_index / fps by more than the jitter tolerance; a stall of 0.35-0.4 s therefore becomes a break with gap_before_s ~0.35-0.4 s, never a 0.05 s row step",
+    "no_fabrication": "short segments stay short (min 1 row); nothing is interpolated or padded in the data; the reader's own is_pad mask marks positions past the segment end",
+    "split": "train capture episodes must be the leading range 0..k-1; train LeRobot episodes = all their segments (leading range); nexarm_splits.json maps every segment to capture_session_<id>; the dataset checker's no_session_spans_two_splits refuses a split that separates segments of one session (tested); stats from the train split, bound by the stats record (which now also hashes segments.json, the trace and the ledger)",
+    "checker": "capture_trace_segments_consistent: segments.json readable; episode sets (segments / trace / episodes metadata) equal; ordering by (capture episode, segment); per segment row range == trace == episodes metadata; capture rows contiguous; session == splits; tick bounds; no unsplit gap; row timestamps faithful to the owned clock; gap_before_s == real gap and a real break (or jitter reason); segment indices consecutive; capture_episodes accepted rows == sum of segment rows"
   },
-  "fr24_02": {
-    "change": "map_arm_joints(arm, [(JointSample.name, value)], contract_names): the contract positions of an arm are the info feature names '<arm>_<joint>.pos'; each source name is normalised (accepts '<joint>', '<arm>_<joint>', '<arm>_<joint>.pos') and must map onto exactly the six contract joints: problems 'count:k!=6', 'duplicate:<name>', 'unknown:<name>', 'missing:<joint>' -> reason 'state_joint_names_invalid:<arm>:<problems>' and the tick is rejected. Values are placed by name, never by position. The trace state_json.arms[arm] stores source_names (source order), source_values (f32) and mapping (source name -> feature). The checker re-runs the mapping from the stored names/values against the info feature names, compares the stored mapping, and checks that every contract position of the row's state equals the mapped source value ('joint_names_missing' / 'joint_names_invalid:..' / 'joint_mapping_mismatch' / 'joint_value_mismatch:<feature>'). info.nexarm_rehearsal.state_joint_contract lists the six features per arm.",
-    "closure_evidence": {
-      "api_counterexample": "tests/test_bundle_recorder.py::test_reversed_right_joint_names_are_mapped_by_name_not_by_position (right GuardedFollower configured with the six names reversed; every tick accepted; for every row and every source name the value lands on '<arm>_<name>.pos' - the gripper value is on right_gripper.pos, never on right_shoulder_pan.pos; dataset passes)",
-      "name_set_faults": "tests/test_bundle_recorder.py::test_duplicate_missing_unknown_or_extra_joint_names_are_rejected[missing|extra_duplicate|unknown|duplicate_replaces] (five joints, seven with a duplicate, an unknown 'elbow', a duplicate replacing the gripper -> structured reasons, no row/image; the genuine samples then pass)",
-      "prefixed_names": "tests/test_bundle_recorder.py::test_prefixed_source_joint_names_are_accepted_and_normalised",
-      "on_disk_controls": "tests/test_bundle_recorder.py::test_trace_joint_mapping_edits_fail (names permuted against values -> joint_value_mismatch; values permuted -> joint_value_mismatch; source_names or mapping removed -> joint_names_missing; unknown name -> joint_names_invalid; mapping edited -> joint_mapping_mismatch); tampered state row additionally reports joint_value_mismatch (test_tampered_data_row_breaks_row_and_state_hashes)"
-    }
+  "locked_reader": {
+    "how": "nexarm_transfer.reader_load.reader_load_check(root, chunk): LeRobotDataset(repo_id='local/nexarm_synthetic_rehearsal', root=root, delta_timestamps={'action': [i/fps for i in range(chunk)]}, download_videos=False) from the vendored checkout (vendor/lerobot-nexarm/src, locked commit per references/source_manifest.json); metadata + data loaded from the local files only",
+    "image_storage_decision": "data column = HF Image struct {bytes, path} (what the vendored writer's embed_images produces and what get_hf_features_from_features maps to datasets.Image); the same PNG is kept on disk at `path` for the trace. PROBED AND TESTED: a bare relative-path string column raises FileNotFoundError inside the reader (path resolved against the working directory) -> not loadable; the checker also refuses it (bytes missing). MP4 not required (reviewer/codex); image dtype 'image', shape [H, W, 3]",
+    "format_details": "tasks.parquet written with pandas index named 'task' (reader: tasks.iloc[task_index].name); episodes parquet has episode_index, length, dataset_from_index, dataset_to_index, tasks, data/ and meta/episodes chunk/file indices; data parquet typed float32 lists for state/action, float32 timestamp, int64 indices; info.json carries data_files_size_in_mb / video_files_size_in_mb and video_path null; the reader ignores the nexarm_rehearsal block (unknown-field warning only)",
+    "checks_per_item": [
+      "episode_index / frame_index / index equal the data row; timestamp == frame_index / fps",
+      "each image key: (3, H, W) float32 in [0, 1]; uint8 round-trip == PNG referenced by the trace (pixel-exact)",
+      "observation.state == data row",
+      "action chunk (chunk, 12): is_pad == [abs_idx + j >= segment end]; values == data actions of the clamped source rows computed from segments.json; every source row inside the segment",
+      "task is a string"
+    ],
+    "boundary_exercised": "134 padded chunk positions over 36 chunks in the reference run (segments shorter than the 10-step chunk and every segment tail)",
+    "negative_controls": [
+      "episodes metadata merged across a break (episode 0 declared to span segment 1): the reader returns chunk values from segment 1 rows -> action_chunks_within_segment fails; the dataset checker also fails capture_trace_segments_consistent",
+      "bare relative-path image column -> items_accessible fails with FileNotFoundError",
+      "embedded image bytes tampered -> pixels_differ_from_trace_png",
+      "all earlier trace / record negative controls retained"
+    ],
+    "not_claimed": "reader compatibility of SYNTHETIC data with the locked commit only; no training, no policy, no real images; LeRobot video (mp4) path untested; multi-file chunking untested"
   },
   "verified_results": [
-    "pytest 481 passed, exit 0 (outputs/m0/pytest_round25.txt)",
-    "both reviewer API counterexamples no longer produce internally inconsistent CLI-0 data: the conflicting time rejects the tick, the reversed names are mapped by name",
-    "stored-trace inconsistencies (time not min(arms.t), permuted names/values, missing or edited mapping) fail closed with CLI exit 1"
+    "pytest 491 passed, exit 0 (outputs/m0/pytest_round26.txt)",
+    "reference rehearsal: dataset checker exit 0 with the segment checks, reader load exit 0 with pixel-exact images and clamped chunks (reports in outputs/m3, hashes above)",
+    "a stall now yields a segment boundary with the real gap recorded; row timestamps inside segments verified against the owned clock",
+    "a split cutting one capture session across train / val is refused; the bare-path storage is refused by both the reader and the checker"
   ],
   "unverified_claims": [
-    "synthetic rehearsal only (fake cameras, fake buses, PNG files, synthetic action); the timestamp policy for rejected-tick gaps is unchanged and NOT training-ready; no locked-reader load yet; no hardware"
+    "synthetic cameras / buses / action; PNG + struct storage, not mp4; the reader's video path and multi-chunk files untested",
+    "segment policy tolerances (0.5 / 0.25 period) are design defaults, not tuned on real capture timing",
+    "training readiness is NOT claimed: the data are synthetic and the action has no leader source",
+    "no hardware"
   ],
   "needs_user": [
     "unchanged"
   ],
-  "next_step": "Await the FR24-01/02 re-review. Then, per the reviewer and codex_024: the segmentation / explicit-resampling policy for rejected-tick breaks (segments mapped to the original session, same-session segments never split across train/heldout, no action chunk across an unprocessed break, no fabricated actions), followed by an actual load of images and action chunks with the locked LeRobot reader.",
-  "questions_for_reviewer": []
+  "next_step": "Await the targeted review of the segmentation and reader stage. No further offline step planned without review or root input.",
+  "questions_for_reviewer": [
+    "Should very short segments (e.g. 1-3 rows, shorter than the policy's action chunk) be kept as LeRobot episodes (current: kept, is_pad marks the tail) or dropped with a recorded reason, given that nothing may be fabricated?"
+  ]
 }
