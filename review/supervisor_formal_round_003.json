@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "review_id": "supervisor_formal_round_003",
+  "summary": "Round 3 的原始实体干涉和横销错轴已修正：55 个网格、162 实例 STEP 的全部 13,041 对、7 个角度实体均独立通过；可继续离线 CAD/软件迭代。但止退小销仍无正向防脱，验收脚本存在假通过，manifest 精度、插入路径/顺序与顶部软垫保持方案尚需整改，不能称为最终可打印装配或强度通过。",
+  "verdict": {
+    "status": "allow_offline_iteration_with_open_design_and_verification_findings",
+    "allow_offline_cad_and_round4_software": true,
+    "final_printable_assembly_accepted": false,
+    "hardware_fit_or_load_rating_accepted": false,
+    "severity_definition": {
+      "P1": "相关锁止接口尚不能宣称闭合；优先补设计，不阻止离线工作。",
+      "P2": "本轮交付的几何表示或验收缺陷，下一机械轮修正后复核。"
+    },
+    "scope_boundary": "未安装依赖、未下载模型、未连接串口/相机、未发运动/打印指令；未改 cad/、simulation/、Claude 实现或 handoff。未审查 Word、Colab、仿真渲染。"
+  },
+  "reviewed_baseline": {
+    "repository": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "declared_cad_commit": "668c284e77efc39b9bcd6857a44cc97170b1782f",
+    "captured_head": "85651d58dd37e2296b99f3a3e5aa0941cc828fd3",
+    "captured_start_utc": "2026-11-29T04:21:23.927189+00:00",
+    "captured_end_utc": "2026-11-29T04:21:24.694251+00:00",
+    "cad_diff_from_declared_commit_exit_code": 0,
+    "frozen_files": 140,
+    "frozen_bytes": 45691328,
+    "full_snapshot_directory": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round003_snapshot",
+    "hash_manifest": "review/formal_round_003_evidence/cad_round003_snapshot_manifest.json",
+    "frozen_handoff": "review/formal_round_003_evidence/baseline/review/claude_handoff.json",
+    "key_sha256": {
+      "cad/build_cad.py": "140c0f55518c252b303792aebce2e999e41b6292f85a709ccca2d6937827915d",
+      "cad/design_parameters.json": "f9de2fd546765fef753ff64acdcc2b3f1fd54eda7bb0bab8849cd0578f99ac42",
+      "cad/detail_parameters.json": "05156a70c2e7b53761e9cc826f27de292aa266ba00aac1ae9bb0e84e63d6c038",
+      "cad/out/assembly_manifest.json": "dd2b2ac323c85a48335867fc86f56d0e69a997d9d394870b44b8c366fc3b17f2",
+      "cad/out/interference_report.json": "b291b6480ee7c45a68092ab529b112bbc8767e5ab37f6fd77cc94c0787ac1672",
+      "cad/out/mesh_report.json": "aa2aa3d77cef321d9ff855b19505fc10c13940ac8a0e157e2129473dcbccd726",
+      "cad/out/parts_manifest.json": "b462ec6e23f2915fe81764cecc767b94fdf6190f4673d29a6e2ccebc41c18971",
+      "review/claude_handoff.json": "bda4a5d799ea8ce1a90ab643ad3d59def4fe330ab16aa19c1a25477f8e2a2ab5",
+      "review/codex_to_claude_004.md": "8ad8a6cb7fe193184dfdd548a170d0be226464aba25a608be3bbd6b8f8466490",
+      "review/codex_to_claude_005.md": "3147fe3028f1138da8868b1941ac0532db999d4f984278910d5c05c1dba957c7",
+      "references/source_manifest.json": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d",
+      "references/robot_model_research/source_manifest.json": "df34ad515513a29fdde599958774fa240cf2e79f8efd514311edbfb5d21ba6aa",
+      "references/robot_model_research/official_imitation_learning/cad_reference/NexArm Baseplate.stp": "8a6cf3ec3c831d7c093d0157d2736af11dc6d8d9142d69358bb5f141898fbc07"
+    },
+    "end_check": {
+      "completed_utc": "2026-11-29T04:36:26.375621+00:00",
+      "head": {
+        "exit_code": 0,
+        "stdout": "15b1a431f7a5ab8d6cb0ae0daa2f8f4c3d4dcef7\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit_code": 0,
+        "stdout": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M cad/design_parameters.json\n M cad/detail_parameters.json\n M configs/hardware_inventory.json\n M experiments/NexArm_SmolVLA_Environment_Check.executed.ipynb\n M simulation/VIEWING.txt\n M simulation/build_scene.py\n M simulation/cad_assembly.py\n M simulation/official_robot.py\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/overview.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/render_with_word.ps1\n?? experiments/restore_synthetic_checkpoint.py\n?? references/user_measurements/\n?? review/codex_to_claude_006.md\n?? review/codex_to_claude_007.md\n?? review/history/document_v01/\n?? simulation/inspect_base_axes.py\n?? simulation/renders/base_axes_inspection.png\n?? simulation/validation/\n?? tools/update_layout_documents.py\n",
+        "stderr": ""
+      },
+      "baseline_files_changed_since_capture": [
+        "cad/design_parameters.json",
+        "cad/detail_parameters.json",
+        "review/claude_handoff.json"
+      ],
+      "cad_files_changed_since_capture": [
+        "cad/design_parameters.json",
+        "cad/detail_parameters.json"
+      ],
+      "frozen_files_sha256_rechecked": 140,
+      "frozen_snapshot_unchanged": true,
+      "note": "并行会话已更新软件、handoff 及部分 CAD 参数；这些不属于本次旧基线。本报告只依据冻结的 Round 3，140 个已冻结文件重验 SHA256 均未变化。"
+    },
+    "baseline_note": "捕获时工作树已有主对话文档和 Claude 软件改动；当时 cad/ 与 Round 3 提交完全一致。结束时 handoff 已进入 Round 4，design/detail 参数也被并行会话修改；冻结的 140 个文件全部 SHA256 不变，本报告不使用新内容倒改旧基线。"
+  },
+  "findings": [
+    {
+      "id": "FR3-01",
+      "severity": "P1",
+      "classification": "confirmed_nominal_locking_design_gap",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "line": 101
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 356
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 736
+        },
+        {
+          "file": "cad/detail_parameters.json",
+          "line": 50
+        }
+      ],
+      "issue": "17 处 retaining_peg 都是单端有头的直销，名义直径 3 mm，横孔直径 3.6 mm，无倒扣、弹性卡止或另一端捕获；主销由小销止退，但小销自身尚无正向防脱。作者已披露依赖 coupon，这仍是设计未闭合，不能由孔轴对齐/零干涉推导锁止完成。",
+      "evidence": [
+        "从 STEP 圆柱面独立读得小销半径 1.5 mm、横孔半径 1.8 mm。",
+        "17 个小销沿实际 +X 轴平移 12 mm 的完整圆柱扫掠全部无碰撞，可以离开横孔；这证明名义自由度存在，不证明实物一定掉销。",
+        "cad_round003_contact_lock_results.json；cad_round003_acceptance_results.json#/minimum_clearance_strokes"
+      ],
+      "requested_change": "增加可拆卸的正向防脱/捕获结构，明确安装和释放动作及材料；重新生成小销/主销、实例和扫掠。不能只把孔缩小或把未来 coupon 当作现有防脱结构的证据。",
+      "closure_conditions": [
+        "装配后小销的退出自由度被明确的几何锁止限制，释放路径仍可操作。",
+        "全部 17 处以及相机压条锁销的保持方式在 BOM/装配顺序中明确；几何、打印配合与振动保持分别验收。"
+      ]
+    },
+    {
+      "id": "FR3-02",
+      "severity": "P2",
+      "classification": "confirmed_acceptance_false_pass",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "line": 134
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 141
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 794
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 796
+        }
+      ],
+      "issue": "布尔交集/体积异常被转换为 0，pairwise 因而显示通过；volume_matches_cad_within_1pct 也未纳入 mesh ok。",
+      "evidence": [
+        "注入明确的 RuntimeError：pairwise 返回 pairs_checked=1、interferences=[]、pass=true。",
+        "注入封闭单实体 1000 mm3 网格和 100 mm3 CAD 记录：volume_matches_cad_within_1pct=false，但 ok=true。",
+        "本次真实 55 网格和独立布尔检查均正常；这些负对照证明门禁缺陷，不宣称本次真实网格坏了。"
+      ],
+      "requested_change": "布尔/体积异常、无效形体、非有限值一律作为失败并保留零件对/异常信息；体积一致性进入 mesh ok 和进程非零退出条件。",
+      "closure_conditions": [
+        "针对布尔异常、NaN/Inf、体积超差的负对照在最终 main 报告和退出码中失败。",
+        "正常基线重新运行并通过，缺失角度/场景不能被省略后仍汇总为通过。"
+      ]
+    },
+    {
+      "id": "FR3-03",
+      "severity": "P2",
+      "classification": "confirmed_manifest_precision_mismatch",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "line": 456
+        }
+      ],
+      "issue": "manifest 将各实例平移/旋转分别保留三位小数；相邻零间隙面被独立舍入后，清单导入几何与完整 STEP 不再满足同一 0.01 mm3 干涉阈值。",
+      "evidence": [
+        "按公开约定独立使用 Rz*Ry*Rx、随后平移，162 实例共 13,041 对：angle_block/cradle=0.36981059 mm3，rear_pad/camera=0.61768646 mm3，camera/top_pad=0.06491986 mm3。",
+        "未舍入的完整 STEP 同样 13,041 对无穿透、无排除项、无布尔异常。该问题是小于千分之一毫米量级的表示误差，不是原实体的大尺度碰撞。"
+      ],
+      "requested_change": "保存足够精度的刚体变换或完整矩阵，用实际导出的清单和零件再次构建并验收；如允许容差接触，明确长度/体积容差，不能默默跳过接触对。",
+      "closure_conditions": [
+        "清单重建与 STEP 的位姿误差满足明示界限，按发布物执行的同一干涉验收通过。"
+      ]
+    },
+    {
+      "id": "FR3-04",
+      "severity": "P2",
+      "classification": "confirmed_insertion_direction_and_staging_gap",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "line": 549
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 550
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 699
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 750
+        }
+      ],
+      "issue": "名为 from_+X 的小销接近扫描实际向 -X 延伸；bench 的相机路径检查使用独立 mount 子场景，未包含最终线夹、斜撑等。整架最终无干涉不等于任意顺序都可插销。",
+      "evidence": [
+        "相机小销实际头位于 +X；作者扫描在世界 X=406..466，检查了另一侧。真实 +X 60 mm 接近扫掠与 pin_cable_clip 交集 106.40977927 mm3。",
+        "必要的 12 mm 小销行程可以通过，因此没有证据称该接头不可装配；较长接近空间需调整顺序或明确可用行程。",
+        "109 个销/小销按必要行程独立复核，只有 pin_tile_y_0_2_m/p 和 pin_tile_y_5_2_m/p 被 foot_L/R 遮挡；先装这四根台面销、再装支脚即可避免。",
+        "7 个角度的实际压条、含燕尾的托架、相机和 USB 实体路径离散采样均通过；这不冒充连续完整路径认证。"
+      ],
+      "requested_change": "从实例实际头/尖端轴定义扫掠方向和必要行程，在整架的对应装配阶段检查；补装配/拆卸顺序，明确前置未装零件和被排除对象的理由。",
+      "closure_conditions": [
+        "纠正 +X 扫描，使用包含真实销头/销身的路径；移入阻挡件时检测必须失败。",
+        "给出四根台面销先于支脚、线夹/相机/斜撑相互接近空间的可执行顺序。"
+      ]
+    },
+    {
+      "id": "FR3-05",
+      "severity": "P2",
+      "classification": "confirmed_pad_gap_and_contact_check_gap",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "line": 197
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 525
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 526
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 537
+        },
+        {
+          "file": "cad/build_cad.py",
+          "line": 538
+        }
+      ],
+      "issue": "顶部软垫虽然贴到名义相机，离压条仍有 0.3 mm 空隙，未建立压条—软垫—相机的接触链/预紧。现 contact_pass 只检查重叠体积为零，连完全离开的软垫也会通过。",
+      "evidence": [
+        "完整 STEP 距离：floor/rear/top pad 到相机均约 0；top pad 到 retention_bar=0.3000000000047 mm。",
+        "相机连同顶垫沿托架法向移动 0.1/0.29/0.3 mm 均无实体碰撞；0.31 mm 时顶垫才与压条交叠 12.45 mm3，USB 占位包络未作为承力约束。",
+        "把顶垫向 X 移走 1000 mm 后，与相机距离 875.5 mm、重叠体积 0，现判据仍通过。"
+      ],
+      "requested_change": "明确采用有允许游隙的包络保持还是软垫压紧，并设计软垫保持方式；若要压紧，定义自由厚度、预压量及装配路径。接触验收同时检查距离、接触位置/面积和不允许穿透；不能只用零体积。",
+      "closure_conditions": [
+        "发布所采用的保持策略和允许位移，修正接触链及负对照。",
+        "仅几何可证的范围写入报告；材料压缩、真实夹持和振动仍需实物验证。"
+      ]
+    }
+  ],
+  "first_round_disposition": [
+    {
+      "id": "FR1-05",
+      "status": "original_bar_cradle_overlap_fixed_offline",
+      "evidence": "7 个角度的 STEP 压条/托架无穿透；实际压条平移采样通过。原 120 mm3 重叠不再存在。",
+      "remaining": "顶部软垫间隙及保持方式转 FR3-05；打印配合仍未验证。"
+    },
+    {
+      "id": "FR1-06",
+      "status": "axis_mismatch_fixed_but_retention_closure_partial",
+      "evidence": "实际长销穿过共同孔轴，销头位于 +Y；主销、横孔和小销的最终实体及必要行程无穿透。原横杆阻挡横销问题已修正。",
+      "remaining": "FR3-01 小销防脱未闭合，FR3-04 扫描方向/顺序需修正；不能将整条原关闭条件记为完全通过。"
+    },
+    {
+      "id": "FR1-07",
+      "status": "original_nominal_envelope_collision_and_usb_height_fixed",
+      "evidence": "名义相机/前唇无穿透，三个垫片确实接触相机；USB 名义实体和直线拔出采样通过。",
+      "remaining": "光学窗口、实际连接器/弯线和 5 mm 前唇仍未实测；FR3-05 接触/保持策略未闭合，不能批准实物适配。"
+    }
+  ],
+  "verified_scope": {
+    "independent_geometry": {
+      "parts": 55,
+      "printed_part_types": 51,
+      "mesh_pass": 55,
+      "all_printed_extents_within_280_mm": true,
+      "instances": 162,
+      "printed_instances": 156,
+      "full_step_pairs": 13041,
+      "full_step_exclusions": 0,
+      "full_step_interferences_above_0_01_mm3": 0,
+      "full_step_boolean_errors": 0,
+      "camera_angles_checked": [
+        20,
+        30,
+        40,
+        50,
+        65,
+        70,
+        75
+      ]
+    },
+    "source_rebuild": "在独立 work/cad_round003_rebuilt 执行冻结脚本，exit 0，28.7 秒；55 个 STL 的 SHA256 全部与冻结产物相同；assembly_manifest 除生成时间外完全相同。未覆盖原产物。",
+    "official_baseplate": {
+      "size_mm": [
+        168.0000002000001,
+        120.00000020000027,
+        5.000000200000013
+      ],
+      "valid": true,
+      "source_volume_mm3": 99961.63721215774,
+      "aligned_export_volume_mm3": 99961.63721215741,
+      "symmetric_difference_volume_mm3": -5.238689482212067e-10
+    },
+    "front_opening": "名义开口左右各 3 mm 间隙，范围 left: X=63..237、right: X=663..837、Y 从前缘 0 到 138 mm；官方 168×120×5 STEP 原尺寸刚体平移后置于 X 中心 150/750、Y=75、Z=0..5。左右对应开口与官方板无干涉。",
+    "mounting_scope": "本轮是原厂底板/夹具承力、打印台面围合的布局；夹具未建模，底板厚度仍为官方名义值。台面顶 30 mm，底板顶 5 mm，相差 25 mm。",
+    "nominal_view_70": {
+      "camera_centre_mm": [
+        460.0,
+        467.2092374869605,
+        641.8267861936406
+      ],
+      "axis_hit_mm": [
+        460.0,
+        244.52249878572334,
+        30.0
+      ],
+      "corners": [
+        {
+          "point_mm": [
+            250,
+            150,
+            30
+          ],
+          "horizontal_angle_deg": -17.081021619693832,
+          "vertical_angle_deg": 7.405045284050643,
+          "within_assumed_90x60": true
+        },
+        {
+          "point_mm": [
+            250,
+            450,
+            30
+          ],
+          "horizontal_angle_deg": -19.878009012937987,
+          "vertical_angle_deg": -18.38883032132381,
+          "within_assumed_90x60": true
+        },
+        {
+          "point_mm": [
+            650,
+            150,
+            30
+          ],
+          "horizontal_angle_deg": 15.536626685644926,
+          "vertical_angle_deg": 7.405045284050643,
+          "within_assumed_90x60": true
+        },
+        {
+          "point_mm": [
+            650,
+            450,
+            30
+          ],
+          "horizontal_angle_deg": 18.114293575999348,
+          "vertical_angle_deg": -18.38883032132381,
+          "within_assumed_90x60": true
+        }
+      ],
+      "assumptions": "Nominal 90 x 60 degree rectilinear FOV; housing centre used as optical centre; no occlusion/calibration claim."
+    },
+    "check_limits": "几何布尔/网格/路径检查不证明层间强度、挠度、相机标定、机器人可达性、动态碰撞或任务成功。必要行程扫掠不含手指、工具和柔性线缆的完整空间。"
+  },
+  "questions_for_reviewer": [
+    {
+      "question": "是否接受打印平台围绕原厂夹桌底板，而不设计打印承力适配板？",
+      "answer": "是，符合 codex_to_claude_004 的授权布局。保留原厂底板及夹桌承力，打印平台围合；没有实测和结构验证，不把打印适配板改为唯一承力路径。下一机械轮按新增 180×120 mm 设计包络另加间隙，官方 STEP 不缩放。"
+    },
+    {
+      "question": "70 度 front-leaning block 是否可作为名义默认？",
+      "answer": "可保留为离线名义默认。独立复算实际装配中心约 [460,467.209,641.827] mm，光轴落点约 [460,244.522,30]，在假设 90×60 度视场下四个暂定工作区角点均在视锥内。此结论不接受真实光学标定、前唇遮挡或机械防脱。65/75 度可继续作为候选。"
+    }
+  ],
+  "remaining_offline_design": [
+    {
+      "id": "OD3-01",
+      "status": "acknowledged_not_designed",
+      "item": "门架 Y 向支撑、支脚到桌面的锚固",
+      "next": "按 codex_to_claude_005 补参数化前后斜撑/夹紧设计、桌厚/行程范围、实际实例/BOM、销轴与分阶段装配路径。明确目前未设计，不将其计入强度通过，也不因此停止离线 CAD。"
+    },
+    {
+      "id": "OD3-02",
+      "status": "design_completion_needed",
+      "item": "打印/装配工艺",
+      "next": "给每种结构件指定打印朝向、支撑和拆除通道。pins 的 STL 轴是 Z，不能仅用全局一句主载荷位于 XY 作为工艺证明；Bambu Studio 切片、试样和材料仍需验证。"
+    },
+    {
+      "id": "OD3-03",
+      "status": "nominal_layout_decision_open",
+      "item": "25 mm 台面高差、外缘突出 6 mm 榫键及腕部相机安装接口",
+      "next": "按真实底座/机器人范围评估台面高度，明确外围榫键收口和两腕部相机支架/线缆接口；本轮未检查主对话机器人仿真。"
+    },
+    {
+      "id": "OD3-04",
+      "status": "post_baseline_user_input",
+      "item": "新增底座外包络",
+      "next": "下一机械轮使用 180×120 mm 暂定设计包络 + 独立可调间隙；例如 3 mm/侧对应开口宽 186 mm。不能直接把旧 174 mm 开口当成覆盖整个 170–180 mm 用户估计范围的证据。"
+    }
+  ],
+  "post_baseline_user_evidence": {
+    "sources": [
+      {
+        "path": "references/user_measurements/measurements.json",
+        "sha256": "336108254f1c7c2a4ebb46cb7324dc7ab7c903f05399b3a9e150a64b10cb7d9e"
+      },
+      {
+        "path": "review/codex_to_claude_006.md",
+        "sha256": "fcb42c17974ef3bc0040f82de45d7faf82a54b49497dd6f23de336155b10b3e5"
+      }
+    ],
+    "statement": "2026-11-28 用户近似报告一只底座长 170–180 mm、宽约 120 mm；长边沿桌边、控制面板朝操作者。",
+    "treatment": "只作为冻结后的新增输入，不倒算为 Round 3 当时的精确尺寸或缺陷。另一只底座、外缘凸出件、孔位、夹具、桌厚、官方板是否同一实物仍待确认。未重缩放官方 STEP，未更改旧 CAD。"
+  },
+  "needs_user_measurement": [
+    "两只实际底座的完整外轮廓、前后朝向、孔位、厚度及夹具/控制接口/线缆包络；170–180 mm 为近似值且只覆盖拍摄的一只。",
+    "桌面厚度、可夹紧边缘和夹具行程；实际两底座中心间距与距前缘位置。",
+    "ZED Mini 外壳、光学窗口下缘、USB-C 位置/插头方向、线缆弯曲半径和实际分辨率/FOV 模式。",
+    "可用材料、喷嘴及打印后 coupon 配合；软垫压缩/固定、整架假载稳定和受监督振动检查。"
+  ],
+  "not_verified": [
+    "真实机器人/相机适配、夹桌和插销防脱性能",
+    "切片可制造性、装配手部空间与全部连续路径",
+    "材料强度、台面/门架承重、倾覆/挠度/动态振动",
+    "真实 FOV、曝光/标定、光学窗口遮挡及双臂可达性",
+    "任何真实训练、推理任务成功或机械动作；软件 Round 4 将另行冻结审查"
+  ],
+  "reproduction": {
+    "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe",
+    "evidence_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\review\\formal_round_003_evidence",
+    "full_frozen_assets": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round003_snapshot",
+    "commands": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round003_independent_probe.py",
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round003_rebuild.py",
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round003_acceptance_probe.py",
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round003_contact_lock_probe.py"
+    ],
+    "exit_codes": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "notes": "rebuild 脚本要求目标目录尚不存在；重放请选新目录，禁止删除或覆盖已冻结证据。探针只读冻结源，输出到监督 work；negative controls 都标记为注入测试。"
+  },
+  "requested_next_handoff": [
+    "修正 FR3-01..05，附重新生成的源/参数/实例清单和哈希。",
+    "报告区分原实体、清单重建、检查器负对照、装配分阶段路径和实物待测。",
+    "补 Y 向支撑/桌面锚固与新底座包络；保留 168×120×5 官方参考未缩放。",
+    "无需等待实物测量才能修复已确认离线问题；最终打印/配合/载荷验收仍保留现场条件。"
+  ]
+}

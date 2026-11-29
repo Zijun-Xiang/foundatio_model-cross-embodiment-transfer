@@ -1,0 +1,1995 @@
+{
+  "source_rebuild": {
+    "stl_sha256_equal": {
+      "coupon_dovetail_male": true,
+      "coupon_dovetail_female_c0.2": true,
+      "coupon_dovetail_female_c0.3": true,
+      "coupon_dovetail_female_c0.4": true,
+      "coupon_dovetail_female_c0.5": true,
+      "coupon_pin": true,
+      "coupon_pin_hole_c0.2": true,
+      "coupon_pin_hole_c0.3": true,
+      "coupon_pin_hole_c0.4": true,
+      "coupon_pin_hole_c0.5": true,
+      "coupon_square_socket": true,
+      "coupon_square_plug_c0.2": true,
+      "coupon_square_plug_c0.3": true,
+      "coupon_square_plug_c0.4": true,
+      "coupon_square_plug_c0.5": true,
+      "coupon_peg_hole": true,
+      "zed_cradle": true,
+      "zed_retention_bar": true,
+      "pin_bar_18": true,
+      "pin_lock_14": true,
+      "soft_pad_floor": true,
+      "soft_pad_rear": true,
+      "soft_pad_top": true,
+      "camera_envelope_nominal": true,
+      "usb_plug_envelope": true,
+      "angle_block_20deg": true,
+      "angle_block_30deg": true,
+      "angle_block_40deg": true,
+      "angle_block_50deg": true,
+      "angle_block_65deg": true,
+      "angle_block_70deg": true,
+      "angle_block_75deg": true,
+      "crossbar_segment_200": true,
+      "crossbar_segment_260": true,
+      "post_segment": true,
+      "corner_connector": true,
+      "double_plug": true,
+      "foot": true,
+      "brace_spacer": true,
+      "pin_long_60": true,
+      "pin_tube_52": true,
+      "pin_foot_62": true,
+      "pin_conn_68": true,
+      "pin_tube_42": true,
+      "pin_brace_70": true,
+      "pin_tile_28": true,
+      "retaining_peg": true,
+      "platform_tile": true,
+      "platform_tile_cutout_R": true,
+      "platform_tile_cutout_L": true,
+      "cable_clip": true,
+      "nexarm_baseplate_official": true,
+      "nexarm_base_link_envelope": true,
+      "brace_L": true,
+      "brace_R": true
+    },
+    "assembly_manifest_equal_except_timestamp": true
+  },
+  "full_precision_pad_distances": {
+    "cam_soft_pad_floor": {
+      "cam_camera_envelope_nominal": 0.0,
+      "cam_cradle": 0.0,
+      "cam_pin_dovetail_lock": 5.575293396413703e-12
+    },
+    "cam_soft_pad_rear": {
+      "cam_camera_envelope_nominal": 0.0,
+      "cam_cradle": 0.0
+    },
+    "cam_soft_pad_top": {
+      "cam_camera_envelope_nominal": 7.62464998711367e-12,
+      "cam_retention_bar": 0.3000000000047041
+    }
+  },
+  "injected_boolean_exception": {
+    "pairs_checked": 1,
+    "tolerance_mm3": 0.01,
+    "interferences": [],
+    "pass": true
+  },
+  "injected_mesh_volume_mismatch": {
+    "synthetic_test_only": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 1000.0,
+      "volume_matches_cad_within_1pct": false,
+      "extents_mm": [
+        10.0,
+        10.0,
+        10.0
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    }
+  },
+  "minimum_clearance_strokes": {
+    "pin_tile_y_0_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_0_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_0_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_0_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_0_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_0_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_0_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_0_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [
+        {
+          "blocked_by": "foot_L",
+          "volume_mm3": 603.1857894892399
+        }
+      ],
+      "pass": false
+    },
+    "pin_tile_x_0_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_0_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [
+        {
+          "blocked_by": "foot_L",
+          "volume_mm3": 481.0133854796543
+        }
+      ],
+      "pass": false
+    },
+    "pin_tile_x_0_3_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_0_3_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_1_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_1_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_1_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_1_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_1_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_1_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_3_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_1_3_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_2_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_2_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_2_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_2_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_2_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_2_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_3_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_2_3_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_3_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_3_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_3_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_3_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_3_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_3_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_3_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_3_3_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_4_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_4_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_4_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_4_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_4_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_4_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_4_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_4_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_4_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_4_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_4_3_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_x_4_3_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_5_0_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_5_0_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_5_1_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_5_1_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_tile_y_5_2_m": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [
+        {
+          "blocked_by": "foot_R",
+          "volume_mm3": 481.01338547965315
+        }
+      ],
+      "pass": false
+    },
+    "pin_tile_y_5_2_p": {
+      "travel_mm": 30.0,
+      "withdrawal_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "collisions": [
+        {
+          "blocked_by": "foot_R",
+          "volume_mm3": 603.1857894892408
+        }
+      ],
+      "pass": false
+    },
+    "pin_foot_L": {
+      "travel_mm": 64.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_foot_L": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_post_joint_L": {
+      "travel_mm": 54.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_post_joint_L": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_post_connector_L": {
+      "travel_mm": 70.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_post_connector_L": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_foot_R": {
+      "travel_mm": 64.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_foot_R": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_post_joint_R": {
+      "travel_mm": 54.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_post_joint_R": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_post_connector_R": {
+      "travel_mm": 70.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_post_connector_R": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_crossbar_joint_0": {
+      "travel_mm": 44.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_crossbar_joint_0": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_crossbar_joint_1": {
+      "travel_mm": 44.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_crossbar_joint_1": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_crossbar_joint_2": {
+      "travel_mm": 44.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_crossbar_joint_2": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_crossbar_right_connector": {
+      "travel_mm": 70.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_crossbar_right_connector": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_crossbar_left_connector": {
+      "travel_mm": 70.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_crossbar_left_connector": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "cam_pin_block_crossbar": {
+      "travel_mm": 62.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "cam_peg_block_crossbar": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "cam_pin_dovetail_lock": {
+      "travel_mm": 16.0,
+      "withdrawal_axis": [
+        0.0,
+        -0.9396926207859083,
+        0.3420201433256688
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "cam_pin_ear_left": {
+      "travel_mm": 20.0,
+      "withdrawal_axis": [
+        0.0,
+        -0.9396926207859083,
+        0.3420201433256688
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "cam_pin_ear_right": {
+      "travel_mm": 20.0,
+      "withdrawal_axis": [
+        0.0,
+        -0.9396926207859083,
+        0.3420201433256688
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_cable_clip": {
+      "travel_mm": 62.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_cable_clip": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_brace_post_L": {
+      "travel_mm": 72.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_brace_post_L": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_brace_crossbar_L": {
+      "travel_mm": 72.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_brace_crossbar_L": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_brace_post_R": {
+      "travel_mm": 72.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_brace_post_R": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "pin_brace_crossbar_R": {
+      "travel_mm": 72.0,
+      "withdrawal_axis": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    },
+    "peg_brace_crossbar_R": {
+      "travel_mm": 12,
+      "withdrawal_axis": [
+        1.0,
+        0.0,
+        6.123233995736766e-17
+      ],
+      "collisions": [],
+      "pass": true
+    }
+  },
+  "tile_pin_sequence": {
+    "blocked_pins": [
+      "pin_tile_y_0_2_m",
+      "pin_tile_y_0_2_p",
+      "pin_tile_y_5_2_m",
+      "pin_tile_y_5_2_p"
+    ],
+    "all_blockers_are_feet": true,
+    "required_order": "Install these four tile pins before placing the feet; reverse this order for service."
+  },
+  "correct_60mm_cam_peg_approach": {
+    "withdrawal_axis": [
+      1.0,
+      0.0,
+      6.123233995736766e-17
+    ],
+    "blocked_by_pin_cable_clip_mm3": 106.40977926996334,
+    "minimum_12mm_stroke_pass": true,
+    "interpretation": "60 mm approach reservation collides with later clip pin; 12 mm withdrawal is clear. This is a direction/staging check, not proof that assembly is impossible."
+  },
+  "author_peg_sweep_direction": {
+    "actual_installed_head_side": "+X",
+    "actual_required_start_side": "+X",
+    "author_cylinder_direction": "-X",
+    "author_cylinder_x_bounds_mm": [
+      406.0,
+      466.0
+    ],
+    "author_sweep_vs_clip_pin_mm3": 0.0
+  },
+  "actual_component_path_samples": {
+    "20": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.3420201433256687,
+          0.9396926207859084
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ],
+    "30": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.49999999999999994,
+          0.8660254037844387
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ],
+    "40": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.6427876096865393,
+          0.766044443118978
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ],
+    "50": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.766044443118978,
+          0.6427876096865394
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ],
+    "65": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.9063077870366499,
+          0.42261826174069944
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ],
+    "70": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.9396926207859083,
+          0.3420201433256688
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ],
+    "75": [
+      {
+        "part": "retention_bar",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "cradle",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60,
+          100,
+          160
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "cradle",
+          "pin_dovetail_lock",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_floor",
+          "soft_pad_rear",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "camera_envelope_nominal",
+        "direction": [
+          0.0,
+          -0.9659258262890683,
+          0.25881904510252074
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      },
+      {
+        "part": "usb_plug_envelope",
+        "direction": [
+          1,
+          0,
+          0
+        ],
+        "sample_offsets_mm": [
+          0,
+          1,
+          5,
+          15,
+          30,
+          60
+        ],
+        "excluded": [
+          "camera_envelope_nominal",
+          "usb_plug_envelope"
+        ],
+        "collisions": [],
+        "pass": true
+      }
+    ]
+  }
+}

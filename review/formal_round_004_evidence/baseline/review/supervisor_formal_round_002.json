@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "review_id": "supervisor_formal_round_002",
+  "summary": "Round 2 已显著修复首轮问题，冻结快照132项测试及审查者独立本地模型重放均通过。但实际组合调用仍确认4项问题：legacy诊断流的校验重合帧可升级成可信状态、混合新旧读数掩盖消费时钟倒退、验收器接受缺失/无效指标、模型产物哈希尚未纳入父子进程验收绑定。可继续M2纯离线开发并纳入整改，当前控制链不通过集成验收，不放行实机。",
+  "verdict": "changes_requested",
+  "reviewed_baseline": {
+    "implementation_commit": "78e0ea47da484569eb7b8f2245be5bdc66cf0386",
+    "head": "2fb2ade63cde77f38e9d520812d2e61abfcf7f10",
+    "captured_start_utc": "2026-11-29T03:52:10.776183+00:00",
+    "captured_end_utc": "2026-11-29T03:52:11.600133+00:00",
+    "repository": "C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer",
+    "handoff": "review/claude_handoff.json, round=2",
+    "frozen_copy": "review/formal_round_002_evidence/round002_snapshot",
+    "line_number_basis": "所有源码行号均指此冻结快照；不引用正在修改的后续文件行号。",
+    "files_sha256_recorded": 40,
+    "files_copied": 39,
+    "handoff_code_hashes": "11/11匹配。",
+    "large_external_asset": {
+      "path": "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/model.safetensors",
+      "bytes": 906712520,
+      "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "note": "为避免复制大型权重，已计算完整SHA256并在结束时复核，未复制该文件。"
+    },
+    "initial_worktree": "软件审查范围无改动；.gitignore已修改，references/robot_model_research及simulation为范围外新增工作。",
+    "end_check": {
+      "utc": "2026-11-29T04:00:41.012766+00:00",
+      "head": "2fb2ade63cde77f38e9d520812d2e61abfcf7f10",
+      "selected_files_unchanged": 40,
+      "changed_selected_files": [],
+      "note": "结束时检测到范围外CAD/实验/仿真工作正在变化，未审查，也未把准备中产物判断为通过或失败。",
+      "evidence": "review/formal_round_002_evidence/round002_end_check.json"
+    },
+    "manifest": "review/formal_round_002_evidence/round002_baseline.json"
+  },
+  "findings": [
+    {
+      "id": "FR2-01",
+      "severity": "P1",
+      "classification": "已确认实际调用链缺陷",
+      "related_first_round": [
+        "FR1-03"
+      ],
+      "location": "src/nexarm_transfer/protocol.py:178-185、234-240；tests/test_protocol.py:207-210；src/nexarm_transfer/state_validity.py:196-211",
+      "issue": "显式传入legacy诊断策略时，解析器仍优先判断完整校验。若短校验与完整校验数值相同，就把来源不明或已损坏的短校验帧标为full/payload_verified=True；下游会把它作为有效测量写入缓存、允许训练和动作。role检查也仅在elif短校验分支执行。",
+      "reproduction": {
+        "probe": "review/formal_round_002_evidence/round002_logic_probe.py",
+        "result": "review/formal_round_002_evidence/round002_logic_results.json",
+        "synthetic_fixture": "构造仅校验头部的短校验帧，载荷[2048,2048,2048,2048,2048,2000]；将第一个载荷字节XOR 1，保留原短校验字节。载荷字节和由255变成256，完整校验与短校验恰好相同。",
+        "actual_chain": "parse_position_reply(legacy=policy,device_role='leader') -> StateValidator.update(decoded.raw,integrity=decoded.integrity) -> seed_from_sample -> guard_sample。",
+        "observed": {
+          "decoded_raw": [
+            2049,
+            2048,
+            2048,
+            2048,
+            2048,
+            2000
+          ],
+          "integrity": "full",
+          "trusted": true,
+          "all_valid": true,
+          "motion_ok": true,
+          "training_ok": true,
+          "seed_accepted": true,
+          "guard_sent": [
+            2199,
+            2198,
+            2198,
+            2198,
+            2198,
+            2150
+          ],
+          "rejection": null
+        },
+        "additional": "同一policy的role='leader'，调用device_role='follower'，该重合帧也通过；非重合短校验帧则正确拒绝角色不匹配。",
+        "boundary": "夹具只是离线测试证据，不是真实固件抓包。本项不是要求消除8位校验的固有碰撞，而是要求已选择的legacy诊断上下文不能因校验数值重合而升级为控制级完整性。"
+      },
+      "requested_change": "将严格工作通道与legacy诊断通道明确分离，或在会话中固定校验模式。诊断上下文中的所有返回值均保持弱完整性/诊断类型，即使同时满足完整校验公式；角色绑定应在该上下文入口检查。不能仅依靠本包字节去推断发送端采用哪一种校验。",
+      "acceptance_criteria": [
+        "增加本例以及未改写但payload sum mod256=0的短校验帧；在legacy诊断上下文中均不能变成trusted、training_ok、motion_ok或有效seed。",
+        "沿parser->state->seed->guard测试，而非只检查Frame字段；缓存不得写入这类弱来源测量。",
+        "严格已确认full模式的正常帧仍可通过；不得简单把所有校验重合帧都当坏帧而混淆协议模式。",
+        "修订当前test_full_checksum_frame_stays_full_even_with_policy测试所固定的自动升级行为。"
+      ]
+    },
+    {
+      "id": "FR2-02",
+      "severity": "P1",
+      "classification": "已确认消费时间校验缺口",
+      "related_first_round": [
+        "FR1-01"
+      ],
+      "location": "src/nexarm_transfer/state_validity.py:85-92；src/nexarm_transfer/command_guard.py:203-209",
+      "issue": "StateSample.age_s只用now减最旧有效时间，未检查now是否早于本帧时间或任何较新的关节测量。混合替代值与新测量时，较旧时间可把一次时钟倒退隐藏为正年龄，guard_sample随即放行。",
+      "reproduction": {
+        "probe": "review/formal_round_002_evidence/round002_logic_probe.py",
+        "result": "review/formal_round_002_evidence/round002_logic_results.json",
+        "steps": [
+          "StateValidator(['a','b']).update([2000,2000],now=100.0)，用该完整样本初始化guard。",
+          "update([None,2100],now=100.1)：last_valid_time分别为100.0和100.1，motion_ok=true。",
+          "guard_sample([2200,2200],sample,now=100.05)：当前消费时间比sample.t早，但age_s返回约0.05。"
+        ],
+        "observed": {
+          "sample_t": 100.1,
+          "consumer_now": 100.05,
+          "last_valid_times": [
+            100,
+            100.1
+          ],
+          "guard_sent": [
+            2150,
+            2150
+          ],
+          "rejection": null
+        },
+        "positive_control": "直接调用StateValidator.update(now=99)的倒退路径已正确拒绝且保留旧有效缓存；缺陷在随后的样本消费时间检查。"
+      },
+      "requested_change": "在计算最旧测量年龄前，验证消费时间不早于sample.t和各测量时间；异常返回不可用年龄或明确clock错误，guard必须拒绝且不更新发送历史。M2统一时间源及会话代次，避免跨时钟或重连前样本混入。",
+      "acceptance_criteria": [
+        "覆盖混合时间、所有关节同时间、重复时间、消费时间倒退、非有限时间与恢复路径。",
+        "now<sample.t或任一last_valid_time时拒绝；合法的替代样本仍按最旧真实测量时间过期。",
+        "在失败前后检查last_sent及有效测量缓存，证明拒绝不推进动作历史。"
+      ]
+    },
+    {
+      "id": "FR2-03",
+      "severity": "P2",
+      "classification": "已确认自动验收仍可假绿",
+      "related_first_round": [
+        "FR1-04"
+      ],
+      "location": "src/nexarm_transfer/offline_acceptance.py:50-51、86-90；scripts/m0_offline_smolvla_check.py:109-127",
+      "issue": "missing_keys/unexpected_keys只要求字段存在，随后用value or []把null等缺失值当空列表；绝对误差门槛只检查有限且<=tol，负误差也能通过。真实main据此写ok=true并返回0。",
+      "reproduction": {
+        "probe": "review/formal_round_002_evidence/round002_acceptance_probe.py",
+        "result": "review/formal_round_002_evidence/round002_acceptance_results.json",
+        "method": "运行冻结的真实main及acceptance函数，仅把run_primary替换成报告故障夹具，并stub主函数的torch导入；不执行模型或设备。",
+        "cases": [
+          {
+            "mutation": "weights.missing_keys=null，unexpected_keys=null",
+            "ok": true,
+            "exit_code": 0
+          },
+          {
+            "mutation": "repeat差值=-1、replay chunk差值=-5、target12 reload差值=-7",
+            "ok": true,
+            "exit_code": 0
+          }
+        ],
+        "positive_controls": "真实缺键列表、子进程exit=9、陈旧run_id及NaN重放误差均正确得到ok=false、退出码1。",
+        "boundary": "这不是当前真实推理失败；问题是验收器将未知或不可能成立的指标判断为通过。"
+      },
+      "requested_change": "先验证报告字段类型和语义，再进行阈值比较。权重键必须是明确的字符串列表，不能把null/空字符串/错误容器解释成无缺键；绝对误差要求0<=value<=tol。错误结构应形成明确失败结果。",
+      "acceptance_criteria": [
+        "经main端到端注入null键列表、错误类型、负误差等，必须ok=false且非零退出。",
+        "保留已有坏keys、非有限值、形状、子进程及旧报告故障测试。",
+        "正常真实模型路径继续通过；不通过放宽阈值或修改文案解决。"
+      ]
+    },
+    {
+      "id": "FR2-04",
+      "severity": "P2",
+      "classification": "已确认首轮产物绑定要求尚未完成",
+      "related_first_round": [
+        "FR1-04"
+      ],
+      "location": "scripts/m0_offline_smolvla_check.py:153-160、257-274、350-380；src/nexarm_transfer/offline_acceptance.py:54-70、75-115",
+      "issue": "父进程记录了下载模型SHA256，但acceptance不要求该字段；重放进程只哈希offline_batch.pt，未哈希实际加载模型/配置/processor及其他参考输入。run_id和一份batch哈希已绑定，但模型产物尚未建立父子进程可验证绑定。",
+      "reproduction": {
+        "probe": "review/formal_round_002_evidence/round002_acceptance_probe.py",
+        "result": "review/formal_round_002_evidence/round002_acceptance_results.json",
+        "cases": [
+          {
+            "mutation": "删除download.model_safetensors_sha256",
+            "ok": true,
+            "exit_code": 0
+          },
+          {
+            "mutation": "父报告model hash='0'*64，子报告声明model hash='f'*64",
+            "ok": true,
+            "exit_code": 0
+          }
+        ],
+        "static_evidence": "run_replay第352行只计算batch_file哈希；第355行加载的模型没有相应的子进程哈希检查。",
+        "boundary": "当前磁盘模型在本次审查开始和结束的SHA256一致，真实重放也一致；未发现这次运行模型被替换。本项针对验收规则缺失。"
+      },
+      "requested_change": "父进程在保存完成后生成本次导出物清单，至少覆盖模型、config、pre/postprocessor配置与统计、输入/噪声、动作参考和target12参考；子进程对实际读取文件计算相同清单并核对。绑定导出模型哈希，而非假定转换或重新序列化后一定等于源checkpoint字节。",
+      "acceptance_criteria": [
+        "缺失、错误、不同run的模型或processor/参考文件清单均导致非零退出，不能只显示哈希。",
+        "run_id、完整输入绑定和子进程退出码检查继续保留。",
+        "使用当前本地缓存作一次正常短重放证明清单可通过，不需要下载或训练。"
+      ]
+    }
+  ],
+  "first_round_disposition": [
+    {
+      "id": "FR1-01",
+      "status": "部分修复，消费时间边界仍开放",
+      "verified": "guard的NaN/±Inf/负/缺失年龄拒绝；StateValidator更新时的时钟倒退与非有限时间拒绝；替代值不刷新最后有效时间；独立reset清空状态。",
+      "remaining": "FR2-02；真实wrapper的connect/reconnect/episode reset与队列失效尚未实现。"
+    },
+    {
+      "id": "FR1-02",
+      "status": "原复现缺陷已修复，组件层通过",
+      "verified": "无seed拒绝；越界、错误维度和非有限seed拒绝；reset([100])不再产生250，reset([])不再抛IndexError；配置验证及最终位置/增量约束存在。",
+      "remaining": "M2必须用完整、新鲜、同会话样本调用seed_from_sample。裸reset(measured_positions)本身没有时间信息，不能把它当新鲜测量认证；真实限位与生命周期仍未验证。"
+    },
+    {
+      "id": "FR1-03",
+      "status": "部分修复，诊断完整性不升级要求未满足",
+      "verified": "文件存在/非空/哈希验证和非占位字段检查已实现；非重合短帧默认拒绝、角色错配拒绝，正常弱完整性路径不污染有效缓存且不允许训练/动作。",
+      "remaining": "FR2-01；文件哈希验证只证明构造时文件内容与声明一致，不证明实际固件、抓包真实性或设备身份。"
+    },
+    {
+      "id": "FR1-04",
+      "status": "主要故障路径已修复，仍需关闭FR2-03/04",
+      "verified": "唯一run目录、旧run拒绝、非有限值/超容差/缺键/子进程失败门槛已进入真实main；目标12维processor确实在独立子进程重载。",
+      "remaining": "错误报告结构仍可假绿，模型/完整产物绑定缺失。当前真实6维模型及合成12维processor重放通过，不能据此关闭所有审核器故障路径。"
+    }
+  ],
+  "verified_scope": [
+    {
+      "item": "快照与来源",
+      "result": "40个选定文件完整SHA256固定；handoff中11个源码/测试哈希匹配；39个小文件已复制，906MB模型未重复复制但首尾哈希一致。"
+    },
+    {
+      "item": "冻结代码测试",
+      "result": "132 passed in 9.04s，项目既有.venv，插件自动加载和pytest缓存关闭；无串口、相机、安装或下载。",
+      "evidence": "review/formal_round_002_evidence/round002_pytest.log"
+    },
+    {
+      "item": "实际组合调用",
+      "result": "明确串起parse_position_reply->StateValidator.update(integrity=decoded.integrity)->seed_from_sample/guard_sample，复现FR2-01；串起混合状态->age_s->guard_sample复现FR2-02。",
+      "evidence": "review/formal_round_002_evidence/round002_logic_results.json"
+    },
+    {
+      "item": "弱完整性缓存",
+      "result": "普通legacy帧保留之前完整测量的值和last_valid_time，不把弱读数写入有效缓存；motion/training均false、guard拒绝。校验重合帧例外见FR2-01。"
+    },
+    {
+      "item": "LegacyChecksumPolicy",
+      "result": "独立确认不存在文件、错误哈希、占位固件字段被拒绝；原测试亦覆盖空文件。策略是文件级验证，不能验证真实硬件。没有实际固件证据被本次离线夹具替代。"
+    },
+    {
+      "item": "审核脚本主函数",
+      "result": "真实main与实际acceptance函数的故障注入确认已修复路径及FR2-03/04残余假绿，不只调用孤立测试断言。",
+      "evidence": "review/formal_round_002_evidence/round002_acceptance_results.json"
+    },
+    {
+      "item": "真实本地模型短重放",
+      "result": "审查者独立进程PID51444，冻结run_replay函数，HF离线模式；6维chunk/actions最大差值均0，shape=[1,50,6]；目标12维processor独立重载的状态及往返差值均0。约37.48秒，原报告与产物未覆盖。",
+      "input_sha256": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+      "evidence": "review/formal_round_002_evidence/round002_replay_results.json",
+      "boundary": "仍为6维基础策略和合成12维processor机械一致性；没有12维目标策略训练、真实数据统计或任务结果。"
+    },
+    {
+      "item": "M2调用位置静态检查",
+      "result": "生产src中目前是纯组件；reset主要出现在组件初始化、测试和审计。未发现已完成的项目follower/leader wrapper或连接生命周期实现，因此不将M2集成列为通过。"
+    }
+  ],
+  "questions_for_reviewer": [
+    {
+      "question": "替代帧在最后真实测量未过期时可喂guard_sample，而训练只接收training_ok，是否接受？",
+      "answer": "可作为受约束的离线接口设计，但motion_ok只是guard的候选条件，不能等同实机安全放行。必须只使用之前完整校验且未过期的测量，保留替代标记/原始值/最后有效时间，限制连续替代次数和动作变化，并先修复FR2-02。",
+      "conditions": [
+        "替代样本不能用于重新seed，也不能作为新鲜训练观测。",
+        "弱完整性、无有效缓存、超时、时钟异常必须拒绝；M2应区分短暂缺帧与需要锁存停用的故障。",
+        "重连或episode切换后禁止复用之前会话的样本和seed，直到取得新的完整有效测量。",
+        "具体停止/恢复策略及物理安全性需另行验证。"
+      ]
+    },
+    {
+      "question": "legacy路径是否应另设diagnostic-only入口？",
+      "answer": "建议现在分离，或使用等效的显式会话模式，且严格工作接口不接受legacy策略。FR2-01说明只改标签或只在短校验elif分支打降级标志不够；诊断来源不得经数值重合自动升级。",
+      "conditions": [
+        "诊断结果类型或模式不能被训练/seed/动作路径误当完整测量。",
+        "角色与证据验证在诊断入口执行；保留抓包路径/哈希/声明固件，但明确只是证据记录，不是实物身份认证。",
+        "保持严格默认模式，待现场抓包后再确定固件行为。"
+      ]
+    }
+  ],
+  "m2_decision": {
+    "may_continue_offline_implementation": true,
+    "current_integrated_control_chain_accepted": false,
+    "hardware_motion_released": false,
+    "rationale": "发现不妨碍继续纯离线实现，但应先把FR2-01/02作为控制入口的整改门槛；FR2-03/04必须在用M0自动报告作为后续验收凭据前关闭。M2尚未开始集成的部分保持开放。",
+    "required_offline_integration_checks": [
+      "串口解码结果的完整性和角色沿调用链保留；不能拆成raw数组后用StateValidator默认integrity='full'恢复信任。",
+      "connect之前、disconnect、重连和episode切换清空StateValidator、CommandGuard、策略动作队列和待处理观测；使用会话代次或等效措施拒绝迟到旧包/旧样本。",
+      "没有本会话完整且新鲜的测量时保持unseeded；以seed_from_sample建立基准，而非用任意reset(raw)绕过时间检查。",
+      "用FakeBus覆盖失联、弱校验、乱序时间、重连、首命令及发送失败；明确last_sent是计划值还是已确认发送值，不能让发送失败推进不可见的控制状态。",
+      "训练采集仅接受training_ok，保留raw/valid/substituted/integrity/时间日志，并检查关节名字/顺序及左右臂对应。",
+      "未实测limits时建立实际动作出口禁止发送门槛；JointLimits.measured字段只是标记，不能视为已完成测量。"
+    ]
+  },
+  "not_verified": [
+    {
+      "category": "现场硬件",
+      "items": [
+        "用户实物标签、主从角色及固件版本",
+        "双方真实CMD96报文、短校验是否存在、设备身份",
+        "CMD56、速度0、扭矩启停、故障停止与失电行为",
+        "实际关节限位、方向、零位、夹爪和编码值语义",
+        "实机断连/重连与恢复后的首命令"
+      ]
+    },
+    {
+      "category": "M2及后续学习",
+      "items": [
+        "实际follower/leader wrapper接入及生命周期",
+        "真实相机时戳/同步",
+        "目标12维策略、真实训练split统计、训练和任务成功率"
+      ]
+    },
+    {
+      "category": "本轮范围外",
+      "items": [
+        "正在修复的CAD及打印/装配/承重",
+        "主对话新增MuJoCo场景、synthetic servos、接触模型",
+        "原始URDF与用户硬件的物理标定"
+      ]
+    },
+    {
+      "category": "权限和执行边界",
+      "items": [
+        "未连接机器人或相机，未打印，未训练，未下载安装依赖或模型",
+        "未修改src/tests/scripts、CAD、simulation或Claude handoff",
+        "只新增本轮review报告及证据；未启动后台轮询"
+      ]
+    }
+  ],
+  "reproduction": {
+    "evidence_index": "review/formal_round_002_evidence/index.json",
+    "frozen_source": "review/formal_round_002_evidence/round002_snapshot",
+    "original_probe_directory": "C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work",
+    "commands": [
+      {
+        "purpose": "纯接口调用链",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/round002_logic_probe.py'"
+      },
+      {
+        "purpose": "真实main故障注入",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/round002_acceptance_probe.py'"
+      },
+      {
+        "purpose": "本地真实模型重放",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/round002_replay_probe.py'",
+        "environment": [
+          "HF_HUB_OFFLINE=1",
+          "TRANSFORMERS_OFFLINE=1",
+          "HF_HUB_DISABLE_TELEMETRY=1",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ]
+      },
+      {
+        "purpose": "冻结132项测试",
+        "cwd": "C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/round002_snapshot",
+        "command": "& 'C:/Users/xiang/Documents/GitHub/foundatio_model-cross-embodiment-transfer/.venv/Scripts/python.exe' -m pytest -c pyproject.toml tests -p no:cacheprovider --basetemp 'C:/Users/xiang/Documents/Codex/2026-11-28/smolvla-nexarm-supervision/work/round002_pytest_tmp'",
+        "environment": [
+          "PYTEST_DISABLE_PLUGIN_AUTOLOAD=1",
+          "PYTHONDONTWRITEBYTECODE=1"
+        ]
+      }
+    ],
+    "note": "归档含源码、探针和输出。重跑时复制证据到scratch以免覆盖审查证据；真实重放依赖未复制的大型模型，须先核对本轮哈希。"
+  },
+  "requested_next_handoff": "以新commit逐项回复FR2-01..04，附失败注入和正常路径日志；M2若同时实施，应单列集成生命周期与设备出口测试，不把组件测试或MuJoCo运动当作实机验证。"
+}
+

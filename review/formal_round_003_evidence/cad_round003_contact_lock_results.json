@@ -1,0 +1,160 @@
+{
+  "pin_long_60_cylindrical_faces": [
+    {
+      "radius_mm": 4.0,
+      "axis_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "axis_location_mm": [
+        0.0,
+        0.0,
+        60.0
+      ]
+    },
+    {
+      "radius_mm": 2.5,
+      "axis_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "axis_location_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "radius_mm": 1.8,
+      "axis_direction": [
+        -1.0,
+        -0.0,
+        -0.0
+      ],
+      "axis_location_mm": [
+        -4.5,
+        0.0,
+        3.0
+      ]
+    }
+  ],
+  "retaining_peg_cylindrical_faces": [
+    {
+      "radius_mm": 3.0,
+      "axis_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "axis_location_mm": [
+        0.0,
+        0.0,
+        12.0
+      ]
+    },
+    {
+      "radius_mm": 1.5,
+      "axis_direction": [
+        -0.0,
+        -0.0,
+        -1.0
+      ],
+      "axis_location_mm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "pad_contact_negative_control": {
+    "test": "Move only the top pad 1000 mm along X; apply the existing <=0.01 overlap criterion",
+    "camera_distance_mm": 875.5,
+    "overlap_mm3": 0.0,
+    "author_criterion_pass": true
+  },
+  "free_camera_and_top_pad_motion": [
+    {
+      "along_cradle_normal_mm": 0.1,
+      "collisions": [],
+      "note": "USB is an assumed non-structural envelope; excluded. No pad deformation assumed."
+    },
+    {
+      "along_cradle_normal_mm": 0.29,
+      "collisions": [],
+      "note": "USB is an assumed non-structural envelope; excluded. No pad deformation assumed."
+    },
+    {
+      "along_cradle_normal_mm": 0.3,
+      "collisions": [],
+      "note": "USB is an assumed non-structural envelope; excluded. No pad deformation assumed."
+    },
+    {
+      "along_cradle_normal_mm": 0.31,
+      "collisions": [
+        {
+          "a": "cam_soft_pad_top",
+          "b": "cam_retention_bar",
+          "volume_mm3": 12.449999994060962
+        }
+      ],
+      "note": "USB is an assumed non-structural envelope; excluded. No pad deformation assumed."
+    }
+  ],
+  "independent_nominal_view_70": {
+    "camera_centre_mm": [
+      460.0,
+      467.2092374869605,
+      641.8267861936406
+    ],
+    "axis_hit_mm": [
+      460.0,
+      244.52249878572334,
+      30.0
+    ],
+    "corners": [
+      {
+        "point_mm": [
+          250,
+          150,
+          30
+        ],
+        "horizontal_angle_deg": -17.081021619693832,
+        "vertical_angle_deg": 7.405045284050643,
+        "within_assumed_90x60": true
+      },
+      {
+        "point_mm": [
+          250,
+          450,
+          30
+        ],
+        "horizontal_angle_deg": -19.878009012937987,
+        "vertical_angle_deg": -18.38883032132381,
+        "within_assumed_90x60": true
+      },
+      {
+        "point_mm": [
+          650,
+          150,
+          30
+        ],
+        "horizontal_angle_deg": 15.536626685644926,
+        "vertical_angle_deg": 7.405045284050643,
+        "within_assumed_90x60": true
+      },
+      {
+        "point_mm": [
+          650,
+          450,
+          30
+        ],
+        "horizontal_angle_deg": 18.114293575999348,
+        "vertical_angle_deg": -18.38883032132381,
+        "within_assumed_90x60": true
+      }
+    ],
+    "assumptions": "Nominal 90 x 60 degree rectilinear FOV; housing centre used as optical centre; no occlusion/calibration claim."
+  }
+}

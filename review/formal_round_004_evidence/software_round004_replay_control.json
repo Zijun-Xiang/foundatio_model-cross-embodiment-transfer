@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-28T23:42:14-0500",
+  "mode": "replay",
+  "run_id": "20261128T232502_f5f7fa3a",
+  "run_dir": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_bundle",
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+  "device": "cuda",
+  "model_id": "lerobot/smolvla_base",
+  "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "hardware_connected": false,
+  "scope": "software load/run/round-trip only; synthetic inputs; no robot semantics, no task result, no transfer claim",
+  "ok": true,
+  "input_sha256": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+  "artifact_sha256": {
+    "reload_test/config.json": "e50fb2a24809f9e47d40f8eb4395ee4a0911e3543b5d93f5419523f05a29e5c6",
+    "reload_test/model.safetensors": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "reload_test/policy_postprocessor.json": "f9dddc832597a49fef22a83d94f188776d1b8c8313f75d4f1c7344455fc7e4a3",
+    "reload_test/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8",
+    "reload_test/policy_preprocessor.json": "04c7b26bae55f612870904291e49ba99035cc32bb772024742a86231439128c4",
+    "reload_test/policy_preprocessor_step_5_normalizer_processor.safetensors": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8",
+    "target12/policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+    "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+    "target12/policy_preprocessor.json": "fdcc1eb1e1d7bf2fdd93e1b02861ff5801fa5bd72f53429cda937857617bbe1a",
+    "target12/policy_preprocessor_step_5_normalizer_processor.safetensors": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+    "offline_batch.pt": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+    "offline_actions.pt": "4ffd5a283c61d33b38cb4389bb3622ae831b456a19ab071ccd9db734e0c08443",
+    "target12_batch.pt": "5b997c4080d50910080a0e7194e3eb6cfd6d56711b74c4b9bcf1f1aceec25dc0"
+  },
+  "replay": {
+    "chunk_max_abs_diff_vs_primary": 0.0,
+    "actions_max_abs_diff_vs_primary": 0.0,
+    "shape": [
+      1,
+      50,
+      6
+    ],
+    "process": "fresh python process",
+    "pid": 63788
+  },
+  "target12_reload": {
+    "normalized_state_max_abs_diff": 0.0,
+    "roundtrip_max_abs_diff": 0.0,
+    "process": "fresh python process"
+  },
+  "acceptance": {
+    "passed": true,
+    "failures": [],
+    "checks": {
+      "replay_report_present": true,
+      "replay_run_id_matches": true,
+      "replay_input_sha256_matches": true,
+      "replay_revision_matches": true,
+      "replay_fresh_process": true,
+      "replay_chunk_diff_within_tol": true,
+      "replay_actions_diff_within_tol": true,
+      "replay_shape": true,
+      "target12_independent_reload_state_within_tol": true,
+      "target12_independent_reload_roundtrip_within_tol": true,
+      "replay_hardware_connected_false": true,
+      "replay_artifact_manifest_complete": true,
+      "replay_artifact_manifest_matches_primary": true
+    }
+  }
+}

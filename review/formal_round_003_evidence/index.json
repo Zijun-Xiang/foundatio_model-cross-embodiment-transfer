@@ -1,0 +1,153 @@
+{
+  "review": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\review\\supervisor_formal_round_003.json",
+  "review_sha256": "9d1ad3ffc15cb956f862a7a6d9f1c41bc78519da91d078267e628f0f4c486081",
+  "output_copy": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\outputs\\supervisor_formal_round_003.json",
+  "output_sha256": "9d1ad3ffc15cb956f862a7a6d9f1c41bc78519da91d078267e628f0f4c486081",
+  "files": [
+    {
+      "path": "baseline/cad/build_cad.py",
+      "bytes": 63268,
+      "sha256": "140c0f55518c252b303792aebce2e999e41b6292f85a709ccca2d6937827915d"
+    },
+    {
+      "path": "baseline/cad/design_parameters.json",
+      "bytes": 4260,
+      "sha256": "f9de2fd546765fef753ff64acdcc2b3f1fd54eda7bb0bab8849cd0578f99ac42"
+    },
+    {
+      "path": "baseline/cad/detail_parameters.json",
+      "bytes": 6484,
+      "sha256": "05156a70c2e7b53761e9cc826f27de292aa266ba00aac1ae9bb0e84e63d6c038"
+    },
+    {
+      "path": "baseline/cad/out/assembly_manifest.json",
+      "bytes": 89904,
+      "sha256": "dd2b2ac323c85a48335867fc86f56d0e69a997d9d394870b44b8c366fc3b17f2"
+    },
+    {
+      "path": "baseline/cad/out/interference_report.json",
+      "bytes": 43458,
+      "sha256": "b291b6480ee7c45a68092ab529b112bbc8767e5ab37f6fd77cc94c0787ac1672"
+    },
+    {
+      "path": "baseline/cad/out/mesh_report.json",
+      "bytes": 23111,
+      "sha256": "aa2aa3d77cef321d9ff855b19505fc10c13940ac8a0e157e2129473dcbccd726"
+    },
+    {
+      "path": "baseline/cad/out/parts_manifest.json",
+      "bytes": 25831,
+      "sha256": "b462ec6e23f2915fe81764cecc767b94fdf6190f4673d29a6e2ccebc41c18971"
+    },
+    {
+      "path": "baseline/references/robot_model_research/official_imitation_learning/cad_reference/NexArm Baseplate.stp",
+      "bytes": 95354,
+      "sha256": "8a6cf3ec3c831d7c093d0157d2736af11dc6d8d9142d69358bb5f141898fbc07"
+    },
+    {
+      "path": "baseline/references/robot_model_research/source_manifest.json",
+      "bytes": 9342,
+      "sha256": "df34ad515513a29fdde599958774fa240cf2e79f8efd514311edbfb5d21ba6aa"
+    },
+    {
+      "path": "baseline/references/source_manifest.json",
+      "bytes": 2301,
+      "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d"
+    },
+    {
+      "path": "baseline/review/claude_handoff.json",
+      "bytes": 13907,
+      "sha256": "bda4a5d799ea8ce1a90ab643ad3d59def4fe330ab16aa19c1a25477f8e2a2ab5"
+    },
+    {
+      "path": "baseline/review/codex_to_claude_004.md",
+      "bytes": 1676,
+      "sha256": "8ad8a6cb7fe193184dfdd548a170d0be226464aba25a608be3bbd6b8f8466490"
+    },
+    {
+      "path": "baseline/review/codex_to_claude_005.md",
+      "bytes": 1889,
+      "sha256": "3147fe3028f1138da8868b1941ac0532db999d4f984278910d5c05c1dba957c7"
+    },
+    {
+      "path": "cad_round003_acceptance_probe.log",
+      "bytes": 529,
+      "sha256": "66d29103753f3bff2cbbbc2471e9761ed8f5ee14d9b18c49d2a53c0377fe04b3"
+    },
+    {
+      "path": "cad_round003_acceptance_probe.py",
+      "bytes": 7798,
+      "sha256": "01ee5ca61e49c18ae618026d6732040eafed807b5f9d219eb0c0552412878554"
+    },
+    {
+      "path": "cad_round003_acceptance_results.json",
+      "bytes": 40308,
+      "sha256": "e82d8a7e666f566a996b0ae66188b72b01eefa6d27c6fc382dd60ff9582f0993"
+    },
+    {
+      "path": "cad_round003_contact_lock_probe.log",
+      "bytes": 3580,
+      "sha256": "8550575d9f4f5a577f128bf5eaeb2c6cb266b2a9af95325c8510779811be54ef"
+    },
+    {
+      "path": "cad_round003_contact_lock_probe.py",
+      "bytes": 3258,
+      "sha256": "67862f36d89554a45d0fef303bba31829b6b0a46c67984c9e62d6362fab1971f"
+    },
+    {
+      "path": "cad_round003_contact_lock_results.json",
+      "bytes": 3578,
+      "sha256": "4571498b39c06e47329ef4e6b496afb1c5ebfd54f5f19bddabac9969588f44f5"
+    },
+    {
+      "path": "cad_round003_end_check.json",
+      "bytes": 2066,
+      "sha256": "ba76ffa488f7604e94ed5e1d17ea586e7a721877267cc803c4d829c1d15cf796"
+    },
+    {
+      "path": "cad_round003_independent_probe.log",
+      "bytes": 352,
+      "sha256": "9a07884e76e4332eaa4d66554b26e43ae31476282cdc87ea39483a760c8419b0"
+    },
+    {
+      "path": "cad_round003_independent_probe.py",
+      "bytes": 8805,
+      "sha256": "85a5037d5da9ef67d21504c567e65d126522b3b9da97a36c56942e1f36bd96d3"
+    },
+    {
+      "path": "cad_round003_independent_results.json",
+      "bytes": 92349,
+      "sha256": "ecb13e09436d66b59c597655c9a69fdcc507c01b1fd56b1cd8ad471a6205abd5"
+    },
+    {
+      "path": "cad_round003_rebuild.log",
+      "bytes": 2012,
+      "sha256": "9eac1fd16c563dcde6579b82dcbe0b1a728fb8d8759eb7f2aa9f5ddf98a2dceb"
+    },
+    {
+      "path": "cad_round003_rebuild.py",
+      "bytes": 933,
+      "sha256": "a6620be2858b626c08be6c04169f7360f3d809ca003a265e7492c27c22573370"
+    },
+    {
+      "path": "cad_round003_snapshot_manifest.json",
+      "bytes": 31786,
+      "sha256": "ca94d8d7b88a86747e9f44227642c2877154546d13b19181f22cb9d53efbbafe"
+    },
+    {
+      "path": "freeze_cad_round003.py",
+      "bytes": 2412,
+      "sha256": "cd82e0a79878943eca00473a4f0e1025657db3169ed155f17e7c15b842d15113"
+    },
+    {
+      "path": "post_baseline_evidence/references/user_measurements/measurements.json",
+      "bytes": 1184,
+      "sha256": "336108254f1c7c2a4ebb46cb7324dc7ab7c903f05399b3a9e150a64b10cb7d9e"
+    },
+    {
+      "path": "post_baseline_evidence/review/codex_to_claude_006.md",
+      "bytes": 1383,
+      "sha256": "fcb42c17974ef3bc0040f82de45d7faf82a54b49497dd6f23de336155b10b3e5"
+    }
+  ]
+}

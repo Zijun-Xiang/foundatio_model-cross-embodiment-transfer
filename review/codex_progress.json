@@ -1,0 +1,46 @@
+{
+  "updated_local": "2026-11-28T23:51:08.498630-05:00",
+  "user_update": "Base long side along front desk edge; approximate 170-180 x 120 mm; two followers only in simulation",
+  "measurement_record": "references/user_measurements/measurements.json",
+  "simulation": {
+    "cad_snapshot": "simulation/cad_snapshot/dd2b2ac323c85a48",
+    "current_scene_sha256": "92a31f3f5476a02de11e5665b9173cc8376781e6a8aea1a986d3fb76a20994b6",
+    "fixed_base_panels_face_operator": true,
+    "upper_arm_pose": "joint1 +55/-55 degrees nominal, not encoder calibration",
+    "current_slots_mm": 174,
+    "next_design_slot_width_mm": 186,
+    "future_slot_width_basis": "180 mm keepout + 3 mm each side, pending CAD handoff and fit",
+    "latest_validation": "simulation/renders/validation.json",
+    "robot_collision_validated": false,
+    "hardware_connected": false
+  },
+  "documents": {
+    "guide": "01_Claude实施指导.docx",
+    "review": "02_交流与审查记录.docx",
+    "visual_qa": ".artifacts/qa_v02_round4/qa_summary.json"
+  },
+  "claude": {
+    "verified_in_ui": "Read codex notes 006,007,008 and formal CAD Round 3; working on Round 5 CAD",
+    "software_handoff": "bcfa428e7f058b975253ddee44202da289eb1dd4",
+    "cad_handoff_pending": true
+  },
+  "supervision": {
+    "round3_report": "review/supervisor_formal_round_003.json",
+    "round4_independent_review": "complete; FR2-01/02/03 fixed; M2 not accepted, 3 P1 + 3 P2 findings",
+    "monitoring": "Existing supervisor chat authorized to continue bounded checks of complete handoffs; no installed Codex background daemon",
+    "round4_report": "review/supervisor_formal_round_004.json"
+  },
+  "training": {
+    "local": "5 synthetic optimizer steps; fresh-process resume separately reviewed",
+    "colab": "5 synthetic optimizer steps; metadata export integrity verified",
+    "real_task_training": false,
+    "export_integrity": "outputs/training_smoke/colab_001/export_integrity.json"
+  },
+  "needs_user_now": false,
+  "future_measurements": [
+    "desk thickness",
+    "actual base center spacing",
+    "precise fit dimensions of both bases and ZED",
+    "filament and nozzle"
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "offline_environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_DATASETS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1"
+  },
+  "baseline_run_id": "20261128T232502_f5f7fa3a",
+  "model_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+  "replay_command": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_snapshot\\scripts\\m0_offline_smolvla_check.py",
+    "--replay",
+    "--device",
+    "cuda",
+    "--run-dir",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_bundle",
+    "--run-id",
+    "20261128T232502_f5f7fa3a"
+  ],
+  "control": {
+    "exit_code": 0,
+    "seconds": 32.33358039999439,
+    "ok": true,
+    "acceptance": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "replay_report_present": true,
+        "replay_run_id_matches": true,
+        "replay_input_sha256_matches": true,
+        "replay_revision_matches": true,
+        "replay_fresh_process": true,
+        "replay_chunk_diff_within_tol": true,
+        "replay_actions_diff_within_tol": true,
+        "replay_shape": true,
+        "target12_independent_reload_state_within_tol": true,
+        "target12_independent_reload_roundtrip_within_tol": true,
+        "replay_hardware_connected_false": true,
+        "replay_artifact_manifest_complete": true,
+        "replay_artifact_manifest_matches_primary": true
+      }
+    },
+    "replay": {
+      "chunk_max_abs_diff_vs_primary": 0.0,
+      "actions_max_abs_diff_vs_primary": 0.0,
+      "shape": [
+        1,
+        50,
+        6
+      ],
+      "process": "fresh python process",
+      "pid": 63788
+    },
+    "target12_reload": {
+      "normalized_state_max_abs_diff": 0.0,
+      "roundtrip_max_abs_diff": 0.0,
+      "process": "fresh python process"
+    },
+    "hash_mismatches_from_parent": {}
+  },
+  "injected_changes": [
+    {
+      "file": "target12/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "key": "action.mean",
+      "shape": [
+        12
+      ],
+      "added_to_each_mean": 100.0,
+      "old_values": [
+        499.96929931640625,
+        773.1788330078125,
+        1045.6617431640625,
+        1316.90625,
+        1588.570068359375,
+        1864.4615478515625,
+        2133.322998046875,
+        2405.51318359375,
+        2680.029541015625,
+        2948.93994140625,
+        3225.36474609375,
+        3500.884765625
+      ],
+      "new_values": [
+        599.9692993164062,
+        873.1788330078125,
+        1145.6617431640625,
+        1416.90625,
+        1688.570068359375,
+        1964.4615478515625,
+        2233.322998046875,
+        2505.51318359375,
+        2780.029541015625,
+        3048.93994140625,
+        3325.36474609375,
+        3600.884765625
+      ],
+      "before_sha256": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+      "after_sha256": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2"
+    },
+    {
+      "file": "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "key": "action.mean",
+      "shape": [
+        12
+      ],
+      "added_to_each_mean": 100.0,
+      "old_values": [
+        499.96929931640625,
+        773.1788330078125,
+        1045.6617431640625,
+        1316.90625,
+        1588.570068359375,
+        1864.4615478515625,
+        2133.322998046875,
+        2405.51318359375,
+        2680.029541015625,
+        2948.93994140625,
+        3225.36474609375,
+        3500.884765625
+      ],
+      "new_values": [
+        599.9692993164062,
+        873.1788330078125,
+        1145.6617431640625,
+        1416.90625,
+        1688.570068359375,
+        1964.4615478515625,
+        2233.322998046875,
+        2505.51318359375,
+        2780.029541015625,
+        3048.93994140625,
+        3325.36474609375,
+        3600.884765625
+      ],
+      "before_sha256": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+      "after_sha256": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2"
+    }
+  ],
+  "perturbed_stats": {
+    "exit_code": 0,
+    "seconds": 25.61170689998835,
+    "ok": true,
+    "acceptance": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "replay_report_present": true,
+        "replay_run_id_matches": true,
+        "replay_input_sha256_matches": true,
+        "replay_revision_matches": true,
+        "replay_fresh_process": true,
+        "replay_chunk_diff_within_tol": true,
+        "replay_actions_diff_within_tol": true,
+        "replay_shape": true,
+        "target12_independent_reload_state_within_tol": true,
+        "target12_independent_reload_roundtrip_within_tol": true,
+        "replay_hardware_connected_false": true,
+        "replay_artifact_manifest_complete": true,
+        "replay_artifact_manifest_matches_primary": true
+      }
+    },
+    "replay": {
+      "chunk_max_abs_diff_vs_primary": 0.0,
+      "actions_max_abs_diff_vs_primary": 0.0,
+      "shape": [
+        1,
+        50,
+        6
+      ],
+      "process": "fresh python process",
+      "pid": 65804
+    },
+    "target12_reload": {
+      "normalized_state_max_abs_diff": 0.0,
+      "roundtrip_max_abs_diff": 0.0,
+      "process": "fresh python process"
+    },
+    "hash_mismatches_from_parent": {
+      "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+        "expected": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+        "actual": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2"
+      },
+      "target12/policy_preprocessor_step_5_normalizer_processor.safetensors": {
+        "expected": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+        "actual": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2"
+      }
+    }
+  },
+  "primary_evaluate_only_after_stats_mutation": {
+    "command": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_snapshot\\scripts\\m0_offline_smolvla_check.py",
+      "--evaluate-only",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_bundle\\primary_report.json",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_bundle\\replay_report.json"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"ok\": true, \"failures\": [], \"n_checks\": 36}\n",
+    "stderr": ""
+  },
+  "original_model_unchanged": true,
+  "original_statistics_unchanged": {
+    "target12/policy_preprocessor_step_5_normalizer_processor.safetensors": true,
+    "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "source": "User supplied photo and approximate dimensions",
+  "photo": "references/user_measurements/20261128_base_closeup.jpg",
+  "photo_sha256": "35f41bc7b6f61606482df14a723289a1afb2fc1a0a8b19aba09e31004ed8c8fa",
+  "user_statement": "底座这样放的，长约17-18cm宽约12cm",
+  "outer_length_mm_range": [
+    170,
+    180
+  ],
+  "outer_width_mm_approx": 120,
+  "orientation": "Long side parallel to operator-side desk edge; control panel faces operator; original clamps retain the base",
+  "precision": "approximate user measurement, not a manufacturing drawing or hole-spacing measurement",
+  "measured_scope": "one photographed follower base; other base not independently measured",
+  "hole_pattern_mm": null,
+  "plate_thickness_mm_measured": null,
+  "desk_thickness_mm": null,
+  "comparison": "Official reference STEP remains 168 x 120 x 5 mm, not resized and not confirmed identical to this physical part",
+  "provisional_design_keepout_xy_mm": [
+    180,
+    120
+  ],
+  "fit_clearance_note": "Keepout is a design choice accommodating the reported upper length, before separate adjustable clearance; fit not validated"
+}

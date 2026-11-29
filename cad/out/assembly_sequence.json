@@ -1,0 +1,280 @@
+{
+  "status": "nominal assembly path over instance names; fit not validated",
+  "steps": [
+    {
+      "step": 0,
+      "title": "pre-existing references (not assembled by this design)",
+      "instances": [
+        "baseplate_left",
+        "base_link_envelope_left",
+        "baseplate_right",
+        "base_link_envelope_right"
+      ],
+      "note": "the official clamp baseplates are fixed to the desk edge by the user with the original clamps BEFORE the platform is laid; base-link envelopes stand in for the arms"
+    },
+    {
+      "step": 1,
+      "title": "platform tiles",
+      "instances": [
+        "tile_0_0_cutout_R",
+        "tile_0_1",
+        "tile_0_2_brace_anchor_L",
+        "tile_0_3_anchor_L",
+        "tile_1_0_cutout_L",
+        "tile_1_1",
+        "tile_1_2",
+        "tile_1_3",
+        "tile_2_0",
+        "tile_2_1",
+        "tile_2_2",
+        "tile_2_3",
+        "tile_3_0",
+        "tile_3_1",
+        "tile_3_2",
+        "tile_3_3",
+        "tile_4_0_cutout_R",
+        "tile_4_1",
+        "tile_4_2",
+        "tile_4_3",
+        "tile_5_0_cutout_L",
+        "tile_5_1",
+        "tile_5_2_brace_anchor_R",
+        "tile_5_3_anchor_R"
+      ],
+      "note": "row by row from the desk front edge around the already-clamped baseplates; cut-out, anchor and brace-anchor tiles at their mapped cells"
+    },
+    {
+      "step": 2,
+      "title": "tile lock pins",
+      "instances": [
+        "pin_tile_y_0_0_m",
+        "pin_tile_y_0_0_p",
+        "pin_tile_x_0_1_m",
+        "pin_tile_y_0_1_m",
+        "pin_tile_x_0_1_p",
+        "pin_tile_y_0_1_p",
+        "pin_tile_x_0_2_m",
+        "pin_tile_y_0_2_m",
+        "pin_tile_x_0_2_p",
+        "pin_tile_y_0_2_p",
+        "pin_tile_x_0_3_m",
+        "pin_tile_x_0_3_p",
+        "pin_tile_x_1_0_m",
+        "pin_tile_y_1_0_m",
+        "pin_tile_x_1_0_p",
+        "pin_tile_y_1_0_p",
+        "pin_tile_x_1_1_m",
+        "pin_tile_y_1_1_m",
+        "pin_tile_x_1_1_p",
+        "pin_tile_y_1_1_p",
+        "pin_tile_x_1_2_m",
+        "pin_tile_y_1_2_m",
+        "pin_tile_x_1_2_p",
+        "pin_tile_y_1_2_p",
+        "pin_tile_x_1_3_m",
+        "pin_tile_x_1_3_p",
+        "pin_tile_x_2_0_m",
+        "pin_tile_y_2_0_m",
+        "pin_tile_x_2_0_p",
+        "pin_tile_y_2_0_p",
+        "pin_tile_x_2_1_m",
+        "pin_tile_y_2_1_m",
+        "pin_tile_x_2_1_p",
+        "pin_tile_y_2_1_p",
+        "pin_tile_x_2_2_m",
+        "pin_tile_y_2_2_m",
+        "pin_tile_x_2_2_p",
+        "pin_tile_y_2_2_p",
+        "pin_tile_x_2_3_m",
+        "pin_tile_x_2_3_p",
+        "pin_tile_x_3_0_m",
+        "pin_tile_y_3_0_m",
+        "pin_tile_x_3_0_p",
+        "pin_tile_y_3_0_p",
+        "pin_tile_x_3_1_m",
+        "pin_tile_y_3_1_m",
+        "pin_tile_x_3_1_p",
+        "pin_tile_y_3_1_p",
+        "pin_tile_x_3_2_m",
+        "pin_tile_y_3_2_m",
+        "pin_tile_x_3_2_p",
+        "pin_tile_y_3_2_p",
+        "pin_tile_x_3_3_m",
+        "pin_tile_x_3_3_p",
+        "pin_tile_y_4_0_m",
+        "pin_tile_y_4_0_p",
+        "pin_tile_x_4_1_m",
+        "pin_tile_y_4_1_m",
+        "pin_tile_x_4_1_p",
+        "pin_tile_y_4_1_p",
+        "pin_tile_x_4_2_m",
+        "pin_tile_y_4_2_m",
+        "pin_tile_x_4_2_p",
+        "pin_tile_y_4_2_p",
+        "pin_tile_x_4_3_m",
+        "pin_tile_x_4_3_p",
+        "pin_tile_y_5_0_m",
+        "pin_tile_y_5_0_p",
+        "pin_tile_y_5_1_m",
+        "pin_tile_y_5_1_p",
+        "pin_tile_y_5_2_m",
+        "pin_tile_y_5_2_p"
+      ],
+      "note": "pin_tile_28 from above across every seam (incl. the four under each foot plate: must precede the feet)"
+    },
+    {
+      "step": 3,
+      "title": "desk edge clamps",
+      "instances": [
+        "desk_clamp_375",
+        "clamp_wedge_375",
+        "pin_clamp_375",
+        "desk_clamp_525",
+        "clamp_wedge_525",
+        "pin_clamp_525"
+      ],
+      "note": "clamp over tile front + desk edge, drive the wedge, snap the retention pin through the bottom arm"
+    },
+    {
+      "step": 4,
+      "title": "feet + anchor pins",
+      "instances": [
+        "foot_L",
+        "pin_anchor_L_mm",
+        "pin_anchor_L_mp",
+        "pin_anchor_L_pm",
+        "pin_anchor_L_pp",
+        "foot_R",
+        "pin_anchor_R_mm",
+        "pin_anchor_R_mp",
+        "pin_anchor_R_pm",
+        "pin_anchor_R_pp"
+      ],
+      "note": "foot plate on its anchor tile, 4 x pin_tile_28 from above into the blind holes"
+    },
+    {
+      "step": 5,
+      "title": "posts",
+      "instances": [
+        "post_L_1",
+        "post_L_2",
+        "pin_foot_L",
+        "pin_post_joint_L",
+        "post_R_1",
+        "post_R_2",
+        "pin_foot_R",
+        "pin_post_joint_R"
+      ],
+      "note": "post 1 into the foot socket, post 2 onto post 1; snap pins from +Y"
+    },
+    {
+      "step": 6,
+      "title": "corner connectors",
+      "instances": [
+        "connector_L",
+        "pin_post_connector_L",
+        "connector_R",
+        "pin_post_connector_R"
+      ],
+      "note": "pocket over the post plug; snap pin from +Y"
+    },
+    {
+      "step": 7,
+      "title": "crossbar",
+      "instances": [
+        "double_plug_L",
+        "crossbar_0",
+        "crossbar_1",
+        "crossbar_2",
+        "pin_crossbar_joint_0",
+        "pin_crossbar_joint_1",
+        "pin_crossbar_joint_2",
+        "pin_crossbar_right_connector",
+        "pin_crossbar_left_connector"
+      ],
+      "note": "double plug into the left connector, segments toward the right connector; snap pins from +Y"
+    },
+    {
+      "step": 8,
+      "title": "XZ braces",
+      "instances": [
+        "brace_xz_L",
+        "brace_spacer_L",
+        "pin_brace_post_L",
+        "pin_brace_crossbar_L",
+        "brace_xz_R",
+        "brace_spacer_R",
+        "pin_brace_post_R",
+        "pin_brace_crossbar_R"
+      ],
+      "note": "flat bars on the -Y faces with the 5 mm spacer; snap pins from +Y"
+    },
+    {
+      "step": 9,
+      "title": "YZ braces",
+      "instances": [
+        "brace_yz_front_L",
+        "pin_brace_yz_front_L_post",
+        "pin_brace_yz_front_L_lug",
+        "brace_yz_rear_L",
+        "pin_brace_yz_rear_L_post",
+        "pin_brace_yz_rear_L_lug",
+        "brace_yz_front_R",
+        "pin_brace_yz_front_R_post",
+        "pin_brace_yz_front_R_lug",
+        "brace_yz_rear_R",
+        "pin_brace_yz_rear_R_post",
+        "pin_brace_yz_rear_R_lug"
+      ],
+      "note": "front and rear braces on the outer post faces; snap pins from outside (-X left, +X right)"
+    },
+    {
+      "step": 10,
+      "title": "camera block",
+      "instances": [
+        "cam_angle_block_70deg",
+        "cam_pin_block_crossbar"
+      ],
+      "note": "full-wrap saddle at the mapped crossbar hole; snap pin from +Y"
+    },
+    {
+      "step": 11,
+      "title": "cradle + lock pin",
+      "instances": [
+        "cam_cradle",
+        "cam_pin_dovetail_lock"
+      ],
+      "note": "slide the cradle onto the dovetail (+X); lock pin from the EMPTY cavity"
+    },
+    {
+      "step": 12,
+      "title": "pads + camera + bar",
+      "instances": [
+        "cam_soft_pad_floor",
+        "cam_soft_pad_rear",
+        "cam_camera_envelope_nominal",
+        "cam_soft_pad_top",
+        "cam_retention_bar",
+        "cam_pin_ear_left",
+        "cam_pin_ear_right",
+        "cam_usb_plug_envelope"
+      ],
+      "note": "floor/rear pads, camera, top pad in the bar pocket, slide the bar in (+X) compressing the pads 0.5 mm, snap the ear pins from above"
+    },
+    {
+      "step": 13,
+      "title": "cable clip",
+      "instances": [
+        "cable_clip",
+        "pin_cable_clip"
+      ],
+      "note": "strain relief on the next crossbar hole; snap pin from +Y"
+    },
+    {
+      "step": 14,
+      "title": "unassigned (must be empty)",
+      "instances": [],
+      "note": ""
+    }
+  ]
+}

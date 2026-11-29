@@ -1,0 +1,25 @@
+{
+  "completed_utc": "2026-11-29T04:36:26.375621+00:00",
+  "head": {
+    "exit_code": 0,
+    "stdout": "15b1a431f7a5ab8d6cb0ae0daa2f8f4c3d4dcef7\n",
+    "stderr": ""
+  },
+  "status": {
+    "exit_code": 0,
+    "stdout": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M cad/design_parameters.json\n M cad/detail_parameters.json\n M configs/hardware_inventory.json\n M experiments/NexArm_SmolVLA_Environment_Check.executed.ipynb\n M simulation/VIEWING.txt\n M simulation/build_scene.py\n M simulation/cad_assembly.py\n M simulation/official_robot.py\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/overview.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/render_with_word.ps1\n?? experiments/restore_synthetic_checkpoint.py\n?? references/user_measurements/\n?? review/codex_to_claude_006.md\n?? review/codex_to_claude_007.md\n?? review/history/document_v01/\n?? simulation/inspect_base_axes.py\n?? simulation/renders/base_axes_inspection.png\n?? simulation/validation/\n?? tools/update_layout_documents.py\n",
+    "stderr": ""
+  },
+  "baseline_files_changed_since_capture": [
+    "cad/design_parameters.json",
+    "cad/detail_parameters.json",
+    "review/claude_handoff.json"
+  ],
+  "cad_files_changed_since_capture": [
+    "cad/design_parameters.json",
+    "cad/detail_parameters.json"
+  ],
+  "frozen_files_sha256_rechecked": 140,
+  "frozen_snapshot_unchanged": true,
+  "note": "并行会话已更新软件、handoff 及部分 CAD 参数；这些不属于本次旧基线。本报告只依据冻结的 Round 3，140 个已冻结文件重验 SHA256 均未变化。"
+}

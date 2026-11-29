@@ -11,7 +11,14 @@
       280
     ],
     "material_candidate": "PETG",
-    "orientation_rule": "Dovetail rails, keys and pins are modelled so that the main load path lies in the XY (layer) plane when printed as oriented in the STL; verify in Bambu Studio preview."
+    "orientation_rule": "Dovetail rails, keys and pins are modelled so that the main load path lies in the XY (layer) plane when printed as oriented in the STL; verify in Bambu Studio preview.",
+    "orientation_rule_by_group": {
+      "platform": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "gantry": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "zed": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "coupon": "as built, flat",
+      "reference": "not printed"
+    }
   },
   "coupons": {
     "dovetail_clearances": [
@@ -47,8 +54,15 @@
     "length": 18,
     "head_diameter": 8,
     "head_height": 2,
-    "peg_diameter": 3.0,
-    "peg_length": 12.0
+    "snap_tip": {
+      "tine_length": 12.0,
+      "slot_width": 1.4,
+      "barb_height": 0.6,
+      "barb_lead_in": 1.5,
+      "barb_length": 2.5,
+      "min_engagement_beyond_exit_face": 0.5,
+      "note": "positive capture: two barbed tines compress through the 5.6 mm hole and spring out behind the exit face; release by squeezing the tines (pliers) and pushing back; stiffness/force are design values pending coupon tests; print pins lying flat with the slot horizontal"
+    }
   },
   "zed_cradle": {
     "camera_envelope_LxDxH": [
@@ -64,7 +78,7 @@
     "front_lip_height": 5.0,
     "front_lip_note": "pending_measurement: must stay below the lower edge of the optical windows; NOT approved for fit acceptance; set to 0 for the fully-open-front variant",
     "contact_pad_thickness": 1.5,
-    "contact_pad_note": "TPU pad on floor/rear/bar if available; pads never touch optical windows or the USB connector",
+    "contact_pad_note": "TPU pads: free 2.0 mm, installed 1.5 mm (0.5 mm preload) on floor, rear and top; located by pockets (floor/rear in the cradle, top in the bar underside); never touch optical windows or the USB connector",
     "retention_bar": {
       "width": 10,
       "thickness": 4,
@@ -95,7 +109,9 @@
       90,
       60
     ],
-    "fov_note": "Stereolabs nominal max FOV (H x V) used only for a geometric footprint check; not a calibration; pending verification of the actual lens/resolution mode"
+    "fov_note": "Stereolabs nominal max FOV (H x V) used only for a geometric footprint check; not a calibration; pending verification of the actual lens/resolution mode",
+    "contact_pad_free_thickness": 2.0,
+    "pad_pocket_depth": 0.5
   },
   "angle_block": {
     "size_x": 60,
@@ -130,26 +146,41 @@
     "wall": 3.5,
     "segment_length": 250,
     "plug_length": 25,
-    "hole_pitch": 50
+    "hole_pitch": 50,
+    "x_hole_offset": 25,
+    "x_holes_note": "second cross-hole row along X, offset 25 mm from the Y row, for YZ-plane (front/rear) braces"
   },
   "foot": {
     "plate": [
       120,
-      120,
+      150,
       12
     ],
     "boss": 54,
     "boss_height": 28,
     "socket_depth": 22,
-    "clamp_hole_diameter": 6.5,
-    "note": "desk fixing method pending user decision (clamp vs. non-slip pad); holes are optional"
+    "anchor_pin_square": 80,
+    "rear_lug": {
+      "width_x": 20,
+      "thickness_y": 10,
+      "height": 50,
+      "y_from_centre": 65
+    },
+    "note": "150 mm plate fits one tile row; anchored to a platform_tile_anchor with 4 vertical pins; rear lug takes the YZ rear brace; desk fixing of the platform itself is the desk_edge_clamp (pending desk thickness)"
   },
   "brace": {
     "width": 20,
     "thickness": 10,
     "end_margin": 12,
     "spacer_thickness": 5,
-    "note": "hole pitch computed per instance from the chosen post/crossbar holes"
+    "note": "hole pitch computed per instance from the chosen post/crossbar holes",
+    "front_anchor_dy": 125,
+    "post_hole_target_height_above_tile": 220,
+    "anchor_lug": {
+      "width_x": 20,
+      "thickness_y": 12,
+      "height": 40
+    }
   },
   "tile": {
     "size": 150,
@@ -164,13 +195,14 @@
       "offset": 37.5
     },
     "cutout": {
-      "baseplate_footprint_xy": [
-        168,
+      "design_keepout_xy": [
+        180,
         120
       ],
       "clearance": 3.0,
       "open_to_front_edge": true,
-      "note": "pending_measurement: footprint from the official baseplate STEP (168 x 120 x 5); long side assumed along X; clamp hardware not modelled"
+      "source": "user approximate outer size 170-180 x 120 mm (references/user_measurements/measurements.json); official STEP 168 x 120 x 5 kept as an unscaled reference",
+      "note": "pending_measurement: outer edge, protrusions, clamp/connector/cable space and desk thickness; clearance is an adjustable fit-trial start"
     }
   },
   "base_adapter": {
@@ -209,5 +241,20 @@
       "source": "nexarm_description/meshes/base_link.STL bbox 0.11 x 0.11 x 0.07 m"
     },
     "note": "reference geometry only; hole pattern and clamp not verified"
+  },
+  "desk_edge_clamp": {
+    "width_x": 40,
+    "arm_depth_y": 60,
+    "top_arm_thickness": 6,
+    "web_thickness": 8,
+    "bottom_arm_thickness": 8,
+    "desk_thickness_nominal": 25,
+    "clamp_travel": 10,
+    "wedge_length": 60,
+    "positions_x": [
+      375,
+      525
+    ],
+    "note": "pending_measurement: desk thickness, edge profile and material; wedge-locked C-clamp over tile front + desk edge; clamp force and slip not validated"
   }
 }

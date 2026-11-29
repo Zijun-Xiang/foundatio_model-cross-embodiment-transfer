@@ -26,7 +26,12 @@
     "mount": "official clamp baseplate 168 x 120 x 5 mm (references/robot_model_research/.../NexArm Baseplate.stp) clamped to the desk edge; the printed platform is cut out around it and does NOT carry the arm",
     "previous_assumption_retired": "150 x 150 printed base adapter at (150,375)/(750,375) conflicts with the 168 mm baseplate width and the front-edge clamp position; retired, listed separately",
     "actual_hole_pattern": null,
-    "base_adapter_outer_size": null
+    "base_adapter_outer_size": null,
+    "base_keepout_design_xy_mm": [
+      180,
+      120
+    ],
+    "base_keepout_source": "user approximate 170-180 x 120 mm; official STEP 168 x 120 x 5 unscaled reference; hole pattern and clamp geometry unmeasured"
   },
   "camera_gantry": {
     "nominal_height_above_platform": 650,
@@ -53,7 +58,7 @@
       60,
       840
     ],
-    "gantry_y": 500,
+    "gantry_y": 525,
     "crossbar_segments_mm": [
       260,
       260,
@@ -66,7 +71,8 @@
       30
     ],
     "nominal_pitch_deg": 70,
-    "pitch_note": "optical-axis depression below horizontal; 20-50 deg options kept for shallow views, 65/70/75 added for the shared-workspace view; actual FOV coverage reported by build_cad.py view_check"
+    "pitch_note": "optical-axis depression below horizontal; 20-50 deg options kept for shallow views, 65/70/75 added for the shared-workspace view; actual FOV coverage reported by build_cad.py view_check",
+    "gantry_y_note": "moved from 500 to 525 so each 120 x 150 foot sits entirely on one anchor tile (row 3, y 450..600)"
   },
   "zed_cradle": {
     "nominal_manufacturer_envelope": [

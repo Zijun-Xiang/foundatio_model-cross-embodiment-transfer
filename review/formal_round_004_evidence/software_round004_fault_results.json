@@ -1,0 +1,1774 @@
+{
+  "write_failure_advances_reference": {
+    "before": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 100.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    },
+    "error": {
+      "exception": "OSError",
+      "message": "injected write_positions"
+    },
+    "after_error": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2100,
+        2100,
+        2100,
+        2100,
+        2100,
+        2100
+      ],
+      "last_sample_t": 100.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    },
+    "retry": {
+      "returned": {
+        "sent": [
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200
+        ],
+        "requested": [
+          3000.0,
+          3000.0,
+          3000.0,
+          3000.0,
+          3000.0,
+          3000.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected_reason": null,
+        "limits_measured": false,
+        "seeded": true
+      }
+    },
+    "after_retry": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2200,
+        2200,
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "last_sample_t": 100.0,
+      "writes": 1,
+      "success_writes": [
+        [
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    }
+  },
+  "enable_failure_after_side_effect": {
+    "error": {
+      "exception": "OSError",
+      "message": "injected torque_on"
+    },
+    "after_error": {
+      "state": "connected",
+      "torque_flag": false,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 100.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        }
+      ]
+    },
+    "disconnect": {
+      "returned": null
+    },
+    "after_disconnect": {
+      "state": "disconnected",
+      "torque_flag": false,
+      "fake_bus_torque": true,
+      "bus_open": false,
+      "generation": 2,
+      "seeded": false,
+      "last_sent": null,
+      "last_sample_t": null,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "caches and seed cleared"
+        }
+      ]
+    },
+    "bus_calls": [
+      "open",
+      "enter_bridge",
+      "request_positions",
+      "torque_on",
+      "exit_bridge",
+      "close"
+    ]
+  },
+  "disconnect_failure_cleanup": {
+    "torque_off": {
+      "before": {
+        "state": "armed",
+        "torque_flag": true,
+        "fake_bus_torque": true,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "last_sample_t": 100.0,
+        "writes": 0,
+        "success_writes": [],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          }
+        ]
+      },
+      "error": {
+        "exception": "OSError",
+        "message": "injected torque_off"
+      },
+      "after_error": {
+        "state": "armed",
+        "torque_flag": true,
+        "fake_bus_torque": false,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "last_sample_t": 100.0,
+        "writes": 0,
+        "success_writes": [],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "requested": [
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque_flag": true,
+        "fake_bus_torque": false,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "last_sample_t": 100.0,
+        "writes": 1,
+        "success_writes": [
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ]
+        ],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          }
+        ]
+      },
+      "bus_calls": [
+        "open",
+        "enter_bridge",
+        "request_positions",
+        "torque_on",
+        "torque_off",
+        "write_positions"
+      ],
+      "fake_bus_write_does_not_check_open": "Used to expose wrapper state. A real closed bus may fail again; wrapper must reject before calling it."
+    },
+    "exit_bridge": {
+      "before": {
+        "state": "armed",
+        "torque_flag": true,
+        "fake_bus_torque": true,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "last_sample_t": 100.0,
+        "writes": 0,
+        "success_writes": [],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          }
+        ]
+      },
+      "error": {
+        "exception": "OSError",
+        "message": "injected exit_bridge"
+      },
+      "after_error": {
+        "state": "armed",
+        "torque_flag": false,
+        "fake_bus_torque": false,
+        "bus_open": false,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "last_sample_t": 100.0,
+        "writes": 0,
+        "success_writes": [],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "on disconnect (gravity handling policy pending on site)"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "requested": [
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque_flag": false,
+        "fake_bus_torque": false,
+        "bus_open": false,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "last_sample_t": 100.0,
+        "writes": 1,
+        "success_writes": [
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ]
+        ],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "on disconnect (gravity handling policy pending on site)"
+          }
+        ]
+      },
+      "bus_calls": [
+        "open",
+        "enter_bridge",
+        "request_positions",
+        "torque_on",
+        "torque_off",
+        "exit_bridge",
+        "close",
+        "write_positions"
+      ],
+      "fake_bus_write_does_not_check_open": "Used to expose wrapper state. A real closed bus may fail again; wrapper must reject before calling it."
+    },
+    "close": {
+      "before": {
+        "state": "armed",
+        "torque_flag": true,
+        "fake_bus_torque": true,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "last_sample_t": 100.0,
+        "writes": 0,
+        "success_writes": [],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          }
+        ]
+      },
+      "error": {
+        "exception": "OSError",
+        "message": "injected close"
+      },
+      "after_error": {
+        "state": "armed",
+        "torque_flag": false,
+        "fake_bus_torque": false,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "last_sample_t": 100.0,
+        "writes": 0,
+        "success_writes": [],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "on disconnect (gravity handling policy pending on site)"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "requested": [
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0,
+            2400.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque_flag": false,
+        "fake_bus_torque": false,
+        "bus_open": true,
+        "generation": 1,
+        "seeded": true,
+        "last_sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "last_sample_t": 100.0,
+        "writes": 1,
+        "success_writes": [
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ]
+        ],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "generation=1; torque stays off"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "on disconnect (gravity handling policy pending on site)"
+          }
+        ]
+      },
+      "bus_calls": [
+        "open",
+        "enter_bridge",
+        "request_positions",
+        "torque_on",
+        "torque_off",
+        "exit_bridge",
+        "close",
+        "write_positions"
+      ],
+      "fake_bus_write_does_not_check_open": "Used to expose wrapper state. A real closed bus may fail again; wrapper must reject before calling it."
+    }
+  },
+  "partial_connect": {
+    "error": {
+      "exception": "OSError",
+      "message": "injected enter_bridge"
+    },
+    "after_error": {
+      "state": "disconnected",
+      "torque_flag": false,
+      "fake_bus_torque": false,
+      "bus_open": true,
+      "generation": 0,
+      "seeded": false,
+      "last_sent": null,
+      "last_sample_t": null,
+      "writes": 0,
+      "success_writes": [],
+      "events": []
+    },
+    "disconnect": {
+      "returned": null
+    },
+    "after_disconnect": {
+      "state": "disconnected",
+      "torque_flag": false,
+      "fake_bus_torque": false,
+      "bus_open": true,
+      "generation": 0,
+      "seeded": false,
+      "last_sent": null,
+      "last_sample_t": null,
+      "writes": 0,
+      "success_writes": [],
+      "events": []
+    },
+    "bus_calls": [
+      "open",
+      "enter_bridge"
+    ]
+  },
+  "read_exception_then_old_sample_command": {
+    "read_error": {
+      "exception": "OSError",
+      "message": "injected request_positions"
+    },
+    "after_error": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 100.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    },
+    "next_command": {
+      "returned": {
+        "sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "requested": [
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected_reason": null,
+        "limits_measured": false,
+        "seeded": true
+      }
+    },
+    "final": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2100,
+        2100,
+        2100,
+        2100,
+        2100,
+        2100
+      ],
+      "last_sample_t": 100.0,
+      "writes": 1,
+      "success_writes": [
+        [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    }
+  },
+  "same_session_old_sample_bypasses_latest_rejection": {
+    "latest_motion_ok": false,
+    "latest_reasons": [
+      "rejected:too_many_substitutions",
+      "rejected:too_many_substitutions",
+      "rejected:too_many_substitutions",
+      "rejected:too_many_substitutions",
+      "rejected:too_many_substitutions",
+      "rejected:too_many_substitutions"
+    ],
+    "old_sample_generation": 1,
+    "current_generation": 1,
+    "before_command": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 100.04,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        },
+        {
+          "t": 100.01,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.02,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.03,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.04,
+          "kind": "frame_error",
+          "detail": "timeout"
+        }
+      ]
+    },
+    "command": {
+      "returned": {
+        "sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "requested": [
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected_reason": null,
+        "limits_measured": false,
+        "seeded": true
+      }
+    },
+    "after_command": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2100,
+        2100,
+        2100,
+        2100,
+        2100,
+        2100
+      ],
+      "last_sample_t": 100.04,
+      "writes": 1,
+      "success_writes": [
+        [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        },
+        {
+          "t": 100.01,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.02,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.03,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.04,
+          "kind": "frame_error",
+          "detail": "timeout"
+        }
+      ]
+    }
+  },
+  "clear_stop_reuses_pre_stop_sample": {
+    "arm": {
+      "returned": {
+        "accepted": true,
+        "reason": null,
+        "seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "generation": 1
+      }
+    },
+    "after": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 100.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "stop",
+          "detail": "review injected stop"
+        },
+        {
+          "t": 100.0,
+          "kind": "clear_stop",
+          "detail": "guard unseeded; arm() required again"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    },
+    "read_calls": 1
+  },
+  "consumer_time_rolls_back_between_commands": {
+    "first": {
+      "returned": {
+        "sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "requested": [
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected_reason": null,
+        "limits_measured": false,
+        "seeded": true
+      }
+    },
+    "second": {
+      "returned": {
+        "sent": [
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200
+        ],
+        "requested": [
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0,
+          2400.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected_reason": null,
+        "limits_measured": false,
+        "seeded": true
+      }
+    },
+    "after": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2200,
+        2200,
+        2200,
+        2200,
+        2200,
+        2200
+      ],
+      "last_sample_t": 100.0,
+      "writes": 2,
+      "success_writes": [
+        [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        [
+          2200,
+          2200,
+          2200,
+          2200,
+          2200,
+          2200
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    }
+  },
+  "sample_from_other_follower": {
+    "left_generation": 1,
+    "right_generation": 1,
+    "right_reads_before_arm": 0,
+    "arm": {
+      "returned": {
+        "accepted": true,
+        "reason": null,
+        "seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "generation": 1
+      }
+    },
+    "after": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": null,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    }
+  },
+  "reconnect_loses_known_torque_state": {
+    "before_reconnect": {
+      "state": "disconnected",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": false,
+      "generation": 2,
+      "seeded": false,
+      "last_sent": null,
+      "last_sample_t": null,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "caches and seed cleared"
+        }
+      ]
+    },
+    "after_reconnect": {
+      "state": "connected",
+      "torque_flag": false,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 3,
+      "seeded": false,
+      "last_sent": null,
+      "last_sample_t": null,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "caches and seed cleared"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=3; torque stays off"
+        }
+      ]
+    },
+    "bus_calls": [
+      "open",
+      "enter_bridge",
+      "request_positions",
+      "torque_on",
+      "exit_bridge",
+      "close",
+      "open",
+      "enter_bridge"
+    ]
+  },
+  "delayed_reply_no_deadline": {
+    "request_started_at": 100.0,
+    "return_clock": 102.0,
+    "sample_t": 102.0,
+    "sample_motion_ok": true,
+    "arm": {
+      "returned": {
+        "accepted": true,
+        "reason": null,
+        "seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "generation": 1
+      }
+    },
+    "after": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 102.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 102.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    },
+    "scope": "The fake returned a prequeued frame after 2 s. Current bytes-only transport has no acquisition/request identity; this establishes missing latency/provenance gating, not the measurement time of any real reply."
+  },
+  "malformed_target_raises_before_guard": {
+    "results": [
+      {
+        "exception": "ValueError",
+        "message": "could not convert string to float: 'bad'"
+      },
+      {
+        "exception": "ValueError",
+        "message": "could not convert string to float: 'bad'"
+      },
+      {
+        "exception": "ValueError",
+        "message": "could not convert string to float: 'bad'"
+      }
+    ],
+    "consecutive_rejections": 0,
+    "after": {
+      "state": "armed",
+      "torque_flag": true,
+      "fake_bus_torque": true,
+      "bus_open": true,
+      "generation": 1,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "last_sample_t": 100.0,
+      "writes": 0,
+      "success_writes": [],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "generation=1; torque stays off"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) generation=1"
+        }
+      ]
+    }
+  },
+  "prior_issue_regression": {
+    "short": {
+      "diagnostic_error": "None",
+      "integrity": "diagnostic",
+      "trusted": false,
+      "training_ok": false,
+      "motion_ok": false,
+      "seed": {
+        "accepted": false,
+        "reason": "sample_not_fully_valid",
+        "seed": null,
+        "generation": null
+      },
+      "guard": {
+        "sent": null,
+        "requested": [
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "no_valid_seed",
+        "limits_measured": false,
+        "seeded": false
+      },
+      "strict_accepts": false,
+      "strict_error": "FrameError.LEGACY_SHORT_CHECKSUM_REJECTED"
+    },
+    "full": {
+      "diagnostic_error": "None",
+      "integrity": "diagnostic",
+      "trusted": false,
+      "training_ok": false,
+      "motion_ok": false,
+      "seed": {
+        "accepted": false,
+        "reason": "sample_not_fully_valid",
+        "seed": null,
+        "generation": null
+      },
+      "guard": {
+        "sent": null,
+        "requested": [
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "no_valid_seed",
+        "limits_measured": false,
+        "seeded": false
+      },
+      "strict_accepts": true,
+      "strict_error": "None"
+    },
+    "coincident": {
+      "diagnostic_error": "None",
+      "integrity": "diagnostic",
+      "trusted": false,
+      "training_ok": false,
+      "motion_ok": false,
+      "seed": {
+        "accepted": false,
+        "reason": "sample_not_fully_valid",
+        "seed": null,
+        "generation": null
+      },
+      "guard": {
+        "sent": null,
+        "requested": [
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "no_valid_seed",
+        "limits_measured": false,
+        "seeded": false
+      },
+      "strict_accepts": true,
+      "strict_error": "None"
+    },
+    "role_mismatch": {
+      "exception": "ValueError",
+      "message": "device_role 'follower' does not match policy role 'leader'"
+    },
+    "mixed_clock_original_repro": {
+      "sample_t": 100.1,
+      "joint_measurement_times": [
+        100.0,
+        100.1
+      ],
+      "age_result": [
+        null,
+        "consumer_clock_before_sample:100.05<100.1"
+      ]
+    }
+  },
+  "acceptance_faults": {
+    "null_missing_keys": {
+      "passed": false,
+      "failures": [
+        "missing_keys_is_str_list",
+        "missing_keys_allowlisted"
+      ],
+      "checks": {
+        "run_id_present": true,
+        "revision_pinned": true,
+        "model_safetensors_sha256_recorded": true,
+        "hardware_connected_false": true,
+        "no_exception": true,
+        "weights_section_present": true,
+        "missing_keys_is_str_list": false,
+        "unexpected_keys_is_str_list": true,
+        "missing_keys_allowlisted": false,
+        "unexpected_keys_allowlisted": true,
+        "total_params_positive_int": true,
+        "chunk_shape": true,
+        "actions_shape": true,
+        "actions_finite": true,
+        "repeat_same_noise_within_tol": true,
+        "input_sha256_present": true,
+        "replay_subprocess_exit_zero": true,
+        "target12_norm_matches_project": true,
+        "target12_left_right_differ": true,
+        "target12_roundtrip_within_tol": true,
+        "target12_same_process_reload_within_tol": true,
+        "artifact_manifest_complete": true,
+        "replay.replay_report_present": true,
+        "replay.replay_ok_flag": true,
+        "replay.replay_run_id_matches": true,
+        "replay.replay_input_sha256_matches": true,
+        "replay.replay_revision_matches": true,
+        "replay.replay_fresh_process": true,
+        "replay.replay_chunk_diff_within_tol": true,
+        "replay.replay_actions_diff_within_tol": true,
+        "replay.replay_shape": true,
+        "replay.target12_independent_reload_state_within_tol": true,
+        "replay.target12_independent_reload_roundtrip_within_tol": true,
+        "replay.replay_hardware_connected_false": true,
+        "replay.replay_artifact_manifest_complete": true,
+        "replay.replay_artifact_manifest_matches_primary": true
+      }
+    },
+    "negative_repeat_error": {
+      "passed": false,
+      "failures": [
+        "repeat_same_noise_within_tol"
+      ],
+      "checks": {
+        "run_id_present": true,
+        "revision_pinned": true,
+        "model_safetensors_sha256_recorded": true,
+        "hardware_connected_false": true,
+        "no_exception": true,
+        "weights_section_present": true,
+        "missing_keys_is_str_list": true,
+        "unexpected_keys_is_str_list": true,
+        "missing_keys_allowlisted": true,
+        "unexpected_keys_allowlisted": true,
+        "total_params_positive_int": true,
+        "chunk_shape": true,
+        "actions_shape": true,
+        "actions_finite": true,
+        "repeat_same_noise_within_tol": false,
+        "input_sha256_present": true,
+        "replay_subprocess_exit_zero": true,
+        "target12_norm_matches_project": true,
+        "target12_left_right_differ": true,
+        "target12_roundtrip_within_tol": true,
+        "target12_same_process_reload_within_tol": true,
+        "artifact_manifest_complete": true,
+        "replay.replay_report_present": true,
+        "replay.replay_ok_flag": true,
+        "replay.replay_run_id_matches": true,
+        "replay.replay_input_sha256_matches": true,
+        "replay.replay_revision_matches": true,
+        "replay.replay_fresh_process": true,
+        "replay.replay_chunk_diff_within_tol": true,
+        "replay.replay_actions_diff_within_tol": true,
+        "replay.replay_shape": true,
+        "replay.target12_independent_reload_state_within_tol": true,
+        "replay.target12_independent_reload_roundtrip_within_tol": true,
+        "replay.replay_hardware_connected_false": true,
+        "replay.replay_artifact_manifest_complete": true,
+        "replay.replay_artifact_manifest_matches_primary": true
+      }
+    },
+    "all_four_stats_hashes_changed": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "run_id_present": true,
+        "revision_pinned": true,
+        "model_safetensors_sha256_recorded": true,
+        "hardware_connected_false": true,
+        "no_exception": true,
+        "weights_section_present": true,
+        "missing_keys_is_str_list": true,
+        "unexpected_keys_is_str_list": true,
+        "missing_keys_allowlisted": true,
+        "unexpected_keys_allowlisted": true,
+        "total_params_positive_int": true,
+        "chunk_shape": true,
+        "actions_shape": true,
+        "actions_finite": true,
+        "repeat_same_noise_within_tol": true,
+        "input_sha256_present": true,
+        "replay_subprocess_exit_zero": true,
+        "target12_norm_matches_project": true,
+        "target12_left_right_differ": true,
+        "target12_roundtrip_within_tol": true,
+        "target12_same_process_reload_within_tol": true,
+        "artifact_manifest_complete": true,
+        "replay.replay_report_present": true,
+        "replay.replay_ok_flag": true,
+        "replay.replay_run_id_matches": true,
+        "replay.replay_input_sha256_matches": true,
+        "replay.replay_revision_matches": true,
+        "replay.replay_fresh_process": true,
+        "replay.replay_chunk_diff_within_tol": true,
+        "replay.replay_actions_diff_within_tol": true,
+        "replay.replay_shape": true,
+        "replay.target12_independent_reload_state_within_tol": true,
+        "replay.target12_independent_reload_roundtrip_within_tol": true,
+        "replay.replay_hardware_connected_false": true,
+        "replay.replay_artifact_manifest_complete": true,
+        "replay.replay_artifact_manifest_matches_primary": true
+      }
+    },
+    "all_four_stats_hashes_missing": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "run_id_present": true,
+        "revision_pinned": true,
+        "model_safetensors_sha256_recorded": true,
+        "hardware_connected_false": true,
+        "no_exception": true,
+        "weights_section_present": true,
+        "missing_keys_is_str_list": true,
+        "unexpected_keys_is_str_list": true,
+        "missing_keys_allowlisted": true,
+        "unexpected_keys_allowlisted": true,
+        "total_params_positive_int": true,
+        "chunk_shape": true,
+        "actions_shape": true,
+        "actions_finite": true,
+        "repeat_same_noise_within_tol": true,
+        "input_sha256_present": true,
+        "replay_subprocess_exit_zero": true,
+        "target12_norm_matches_project": true,
+        "target12_left_right_differ": true,
+        "target12_roundtrip_within_tol": true,
+        "target12_same_process_reload_within_tol": true,
+        "artifact_manifest_complete": true,
+        "replay.replay_report_present": true,
+        "replay.replay_ok_flag": true,
+        "replay.replay_run_id_matches": true,
+        "replay.replay_input_sha256_matches": true,
+        "replay.replay_revision_matches": true,
+        "replay.replay_fresh_process": true,
+        "replay.replay_chunk_diff_within_tol": true,
+        "replay.replay_actions_diff_within_tol": true,
+        "replay.replay_shape": true,
+        "replay.target12_independent_reload_state_within_tol": true,
+        "replay.target12_independent_reload_roundtrip_within_tol": true,
+        "replay.replay_hardware_connected_false": true,
+        "replay.replay_artifact_manifest_complete": true,
+        "replay.replay_artifact_manifest_matches_primary": true
+      }
+    }
+  }
+}

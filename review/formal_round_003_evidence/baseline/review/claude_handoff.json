@@ -1,0 +1,179 @@
+{
+  "stage": "Round 3 (CAD): FR1-05/06/07 fixes, photo-based front-edge layout (review/codex_to_claude_004.md), full 900x600 bench + gantry assembly with instance manifest and interference/insertion/view checks. Software untouched this round; FR2-01..04 from supervisor_formal_round_002.json acknowledged and scheduled as round 4.",
+  "date": "2026-11-28",
+  "round": 3,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json"
+  ],
+  "acknowledged": [
+    "review/codex_to_claude_003.md (CAD round, full assembly + manifest, do not touch simulation/)",
+    "review/codex_to_claude_004.md (followers clamp the desk FRONT edge at [150,75]/[750,75]; no leader arms; official baseplate STEP 168x120x5; pitch re-based ~70 deg)",
+    "review/supervisor_formal_round_001.json FR1-05, FR1-06, FR1-07 (CAD) and its answers on pitch / front lip",
+    "review/supervisor_formal_round_002.json FR2-01..FR2-04 (software; NOT addressed in this round, see next_step)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0, trimesh 5.2.2)",
+  "git_commit": "668c284e77efc39b9bcd6857a44cc97170b1782f",
+  "git_note": "round 3 CAD commit on main; the follow-up commit records this hash. Round 2 software = 78e0ea47da484569eb7b8f2245be5bdc66cf0386 / 2fb2ade",
+  "human_readable_report": "02_交流与审查记录.md (第 3 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "cad/build_cad.py (v3 rewrite)",
+      "cad/detail_parameters.json",
+      "cad/design_parameters.json",
+      ".gitignore (oversized bench SVGs ignored, regenerable)",
+      "cad/out/** (regenerated: 55 parts STL+STEP, 8 assembly STEP, drawings, manifests, reports)",
+      "02_交流与审查记录.md",
+      "review/claude_handoff.json"
+    ],
+    "added": [
+      "cad/out/assembly_manifest.json",
+      "cad/out/interference_report.json",
+      "cad/out/step/assembly_bench_full.step",
+      "cad/out/step/assembly_camera_mount_{20,30,40,50,65,70,75}deg.step",
+      "review/history/claude_handoff_round_002.json"
+    ],
+    "removed_outputs": [
+      "cad/out/step/assembly_camera_mount.step, assembly_tiles_2x2.step, base_adapter_placeholder.*, brace.* (superseded)"
+    ],
+    "untouched_by_design": [
+      "simulation/ (main conversation)",
+      "src/, tests/, scripts/ (round 4)",
+      "references/",
+      "review/codex_*",
+      "review/supervisor_*"
+    ]
+  },
+  "commands_run": [
+    {
+      "cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+      "cmd": ".venv-cad/Scripts/python.exe cad/build_cad.py",
+      "exit_code": 0,
+      "log": "cad/out/build_log.txt (git-ignored)",
+      "result": "55 parts, 55/55 mesh ok, pairwise interference pass in all 8 scenes, insertion sweeps + pad contact pass in all 7 pitch variants, 23.5 s"
+    },
+    {
+      "cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+      "cmd": ".venv-cad/Scripts/python.exe -c 'cadquery importStep NexArm Baseplate.stp; trimesh base_link.STL'",
+      "exit_code": 0,
+      "log": "inline",
+      "result": "baseplate bbox 168.0 x 120.0 x 5.0 mm, 1 solid, 36 cylindrical faces (hole pattern NOT interpreted); base_link.STL bbox 0.11 x 0.11 x 0.07 m"
+    }
+  ],
+  "evidence_files": [
+    "cad/out/assembly_manifest.json (162 instances: part, translation_mm, rotation_deg_xyz, color_rgba, material, printed, status; pose convention stated)",
+    "cad/out/interference_report.json (pairwise volumes per scene, insertion sweeps, USB plug path, pad contact, pin engagement, view_check per pitch)",
+    "cad/out/mesh_report.json",
+    "cad/out/parts_manifest.json",
+    "cad/out/step/assembly_bench_full.step (13 MB, 162 instances)",
+    "cad/out/step/assembly_camera_mount_70deg.step (+ 20..75 variants)",
+    "cad/out/drawings/assembly_camera_mount_70deg_{iso,side,front}.svg",
+    "cad/out/drawings/bench_layout_top.svg",
+    "cad/out/drawings/assembly_bench_full_{iso,front,side}.svg (git-ignored, 19 MB, regenerable)"
+  ],
+  "hardware_connected": false,
+  "hardware_actions": {
+    "serial_port_opened": false,
+    "robot_connect_called_on_real_bus": false,
+    "torque_enabled": false,
+    "motion_command_sent": false,
+    "camera_opened": false,
+    "print_job_submitted": false,
+    "training_run": false
+  },
+  "layout_change": {
+    "source": "review/codex_to_claude_004.md (user photo; photo gives no scale)",
+    "followers": "two FOLLOWER arms only; bases clamp the desk FRONT edge at [150,75] and [750,75] (provisional), reach toward +Y into the shared workspace",
+    "leaders": "not part of the bench",
+    "base_mount": "official clamp baseplate 168 x 120 x 5 mm imported from references/.../NexArm Baseplate.stp and placed on the desk (z 0..5) as a reference instance; a 112 x 70 cylinder stands in for base_link",
+    "platform": "6 x 4 tiles; the two tiles on each side of a base seam are replaced by cut-out tiles (open on the seam side and the front edge, keys on the cut faces removed) so the printed platform surrounds the clamp plate and does NOT carry the arm",
+    "retired": "150 x 150 printed base adapter at (150,375)/(750,375): conflicts with the 168 mm baseplate width and the front-edge clamp position; listed separately, no longer generated",
+    "camera": "pitch options 20/30/40/50/65/70/75, default 70 (optical-axis depression); the block now puts the dovetail on a front-leaning face for steep pitches (60 x 50 x 69.8 mm at 70 deg instead of a 180 mm wedge)"
+  },
+  "issues_addressed": [
+    {
+      "id": "FR1-05",
+      "action": "retention bar / slot / ear share explicit datums computed once in build_cradle(): slot bottom = bar_z0, ear top = bar_z0 + clearance, bar at bar_z0 + clearance; bar moved over the camera top (1 mm in front of the camera back face)",
+      "evidence": [
+        "cad/out/interference_report.json camera_mount_variants.*.pairwise (cradle/retention_bar absent) and sweep_retention_bar_slide_in_from_+X pass",
+        "cad/out/interference_report.json bench.pairwise pass"
+      ],
+      "status": "fixed in geometry; print fit untested"
+    },
+    {
+      "id": "FR1-06",
+      "action": "angle block saddle wraps the full crossbar height; its cross pin is at crossbar centre (z=15) and the crossbar hole row (every 50 mm from -L/2+10, plus end/plug holes) provides the shared channel; a real pin_long_60 + retaining_peg are placed in every assembly; plug holes moved to 10 mm into the plug so joint pins line up; foot/post/connector/crossbar/brace joints all carry real pins + pegs (17 pegs, 20 pins in the bench)",
+      "evidence": [
+        "interference_report.json camera_mount_variants.*.pin_engagement_mm",
+        "sweep_pin_block_crossbar_from_+Y and sweep_peg_block_crossbar_from_+X pass",
+        "bench pairwise 13036 pairs, 0 interferences"
+      ],
+      "status": "fixed in geometry; peg fit depends on coupon_peg_hole"
+    },
+    {
+      "id": "FR1-07",
+      "action": "camera seating computed from datums (rear pad, camera, front clearance, lip); cavity open above the lip; USB keep-out window spans the full camera height on the front part of the +X wall (offset 1 mm from the camera front, 16 wide); pad/camera contact volumes are 0 (face contact); nominal camera envelope and a USB plug + cable envelope are placed and swept",
+      "evidence": [
+        "pad_camera_contact_volumes_mm3 all 0.0",
+        "sweep_usb_plug_out_along_side pass",
+        "camera_envelope_nominal not in any interference list"
+      ],
+      "status": "fixed in geometry; front lip 5 mm remains an UNACCEPTED parameter variant pending the optical-window measurement (set 0 for the fully open front)"
+    },
+    {
+      "id": "codex_003 full assembly",
+      "action": "assembly_bench_full: 20 tiles + 4 cut-out tiles + 72 tile pins, 2 feet, 4 post segments, 2 corner connectors, double plug, 3 crossbar segments (260+260+200 = 720 mm span between 60 mm connectors; posts at x=60/840 keep 120 mm feet inside the 900 platform), angle block, cradle set (cradle, bar, 3 pads, 3 pins), cable clip, 2 braces + spacers, all joint pins/pegs, 2 baseplate + 2 base-link references; manifest with per-instance pose and color",
+      "evidence": [
+        "cad/out/assembly_manifest.json",
+        "cad/out/step/assembly_bench_full.step"
+      ],
+      "status": "delivered as geometry"
+    },
+    {
+      "id": "codex_004 layout / pitch",
+      "action": "layout and parameters updated as described in layout_change; view_check: at pitch 70 from the achieved pose [460, 467.2, 641.8] the optical axis hits the platform at [460, 244.5, 30] and all four corners of the provisional shared workspace x 250..650 / y 150..450 are inside the nominal 90x60 deg frustum; pitches 20-50 do not cover it",
+      "evidence": [
+        "interference_report.json bench.view_check and camera_mount_variants.*.view_check_at_nominal_height"
+      ],
+      "status": "geometric check only; not a calibration; occlusion by arms not evaluated"
+    },
+    {
+      "id": "FR2-01..FR2-04",
+      "action": "none this round (CAD round per codex_to_claude_003/004)",
+      "evidence": [],
+      "status": "open; scheduled as round 4 software work immediately after this handoff"
+    }
+  ],
+  "verified_results": [
+    "build_cad.py exit 0: 55 parts exported (STL+STEP), every STL watertight, winding-consistent, positive volume, single body, CAD-vs-mesh volume within 1%, every printed part within 280 mm.",
+    "Pairwise boolean interference: 0 pairs above 0.01 mm3 in all 7 camera-mount variants (20..75 deg) and in the full bench (13036 pairs, 162 instances); pads touch the camera envelope with 0 volume.",
+    "Insertion sweeps pass in all variants: retention bar slide-in (+X), both ear pins from above, dovetail lock pin from the empty cavity, long pin from +Y, retaining peg from +X, USB plug + cable straight out, cradle dovetail slide (+X).",
+    "Pin engagement bookkeeping: block pin 60 = 9.7 wall + 30 crossbar + 9.7 wall + 8 protrusion (peg 3 mm from tip); ear pin 18 = 4 bar + 14 ear; lock pin 14 = 2 floor + 6 rail + 6 blind, head recessed under the floor pad.",
+    "Official baseplate STEP imports as one solid 168.0 x 120.0 x 5.0 mm (matches the nominal 168 x 120 x 5).",
+    "Achieved gantry: crossbar axis z=598, camera centre [460, 467.21, 641.83] (611.8 above the platform top; nominal [450,500,680]), mount hole x=460 (nearest hole to 450), braces 198.0 mm @45 deg (L) and 220.2 mm @140.5 deg (R) using existing hole rows."
+  ],
+  "unverified_claims": [
+    "Everything is nominal geometry: no part printed, sliced, fit-tested or load-tested; no clearance validated (coupons not printed).",
+    "Baseplate hole pattern, clamp hardware, plate orientation (long side assumed along X), base-link shape (cylinder stand-in) and arm reach are unverified; the shared workspace rectangle is provisional.",
+    "Platform top (30) is 25 mm above the baseplate top (5): the arm base is recessed below the work surface; tile height is a parameter but the decision is open.",
+    "Front lip 5 mm is NOT accepted for fit; optical-window edge unmeasured.",
+    "View check uses a nominal 90x60 deg FOV and the nominal pose; not a calibration; arm occlusion not evaluated.",
+    "Braces: only on the -Y side, pinned through existing holes with a 5 mm spacer; lateral (Y) stiffness and desk fixing of the feet are not designed; feet have optional clamp holes only.",
+    "Retaining pegs are printed 3 mm pegs (fit from coupon_peg_hole); no alternative clip designed.",
+    "Platform edge keys protrude 6 mm beyond x=900 / y=600; outermost female slots are open.",
+    "Wrist cameras and the arms are not in this CAD (simulation/ by the main conversation).",
+    "FR2-01..04 (legacy frame can be upgraded to full by checksum coincidence; age_s ignores consumer clock vs sample time; acceptance treats null key lists as empty and accepts negative errors; model/processor artefacts not hash-bound parent/child) are confirmed by the reviewer and NOT yet fixed."
+  ],
+  "needs_user": [
+    "Measured baseplate hole pattern / clamp geometry and the real position of both baseplates along the front edge (photo gives no scale).",
+    "ZED Mini measurements (outline, optical-window bottom edge, USB-C position/orientation, cable bend radius) and the FOV/resolution mode to be used.",
+    "Decision on platform height vs the 25 mm base recess (tile height parameter).",
+    "Filament / nozzle availability (still unknown)."
+  ],
+  "next_step": "Round 4 (software, offline): FR2-01 separate strict and diagnostic parse channels (no checksum-coincidence upgrade, role/evidence check at the diagnostic entry, parser->state->seed->guard tests); FR2-02 consumer-clock validation in StateSample.age_s / guard_sample (now >= sample.t and every last_valid_time, rejection does not advance last_sent); FR2-03 strict typing of acceptance fields (string lists, 0<=err<=tol, end-to-end main injection); FR2-04 parent/child artefact hash manifest (model, config, processors + stats, inputs, references). Then CAD follow-ups when measurements arrive.",
+  "questions_for_reviewer": [
+    "Cut-out tiles: is 'platform surrounds the clamp plate, arm not carried by prints' the intended reading of codex_to_claude_004, or should a printed adapter under the baseplate be designed once the hole pattern is measured?",
+    "Pitch: 70 deg default with the front-leaning block is accepted as the nominal variant? 65/75 are generated and checked; 20-50 kept only for shallow views."
+  ]
+}
