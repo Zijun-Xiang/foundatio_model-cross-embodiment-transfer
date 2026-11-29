@@ -62,11 +62,12 @@ def rig(clk, start, n=400, stall=None, bad_payload_roles=()):
 class FakeArm:
     """A GuardedFollower on a FakeFrameBus whose CMD 96 replies follow a smooth synthetic trajectory (no robot semantics)."""
 
-    def __init__(self, clk, seed, n_reads=2000):
+    def __init__(self, clk, seed, n_reads=2000, joint_names=JOINT_NAMES):
         self.rng = np.random.default_rng(seed)
         self.pos = self.rng.uniform(1500, 2500, size=6).round().astype(int)
+        self.names = tuple(joint_names)
         self.bus = FakeFrameBus([self._reply for _ in range(n_reads)])
-        self.f = GuardedFollower(self.bus, JOINT_NAMES, [JointLimits(n) for n in JOINT_NAMES], clock=clk, validator_kwargs={"max_stale_s": 1.0}, guard_kwargs={"max_delta_per_tick": 100, "max_observation_age_s": 0.5})
+        self.f = GuardedFollower(self.bus, self.names, [JointLimits(n) for n in self.names], clock=clk, validator_kwargs={"max_stale_s": 1.0}, guard_kwargs={"max_delta_per_tick": 100, "max_observation_age_s": 0.5})
         self.f.connect()
 
     def _reply(self, _bus):
@@ -74,7 +75,7 @@ class FakeArm:
         return good_frame(tuple(int(v) for v in self.pos))
 
 
-def run_rehearsal(root, episodes=((100.0, 30), (200.0, 25)), stall=None, train=(0,), fps=FPS, max_age=0.06, use_samples=True, bad_payload_roles=()):
+def run_rehearsal(root, episodes=((100.0, 30), (200.0, 25)), stall=None, train=(0,), fps=FPS, max_age=0.06, use_samples=True, bad_payload_roles=(), right_names=JOINT_NAMES):
     """ONE CaptureManager and two FakeArms for the whole rehearsal; one capture session per episode (close_all / open_all
     between episodes); ticks every 1/fps, 20 ms after the nominal frame time; both arms read right after the selection."""
     rng = np.random.default_rng(0)
@@ -82,7 +83,7 @@ def run_rehearsal(root, episodes=((100.0, 30), (200.0, 25)), stall=None, train=(
     log = []
     clk = FakeClock(episodes[0][0] - 0.01)
     cm = rig(clk, episodes[0][0], stall=stall, bad_payload_roles=bad_payload_roles)
-    arms = {"left": FakeArm(clk, 1), "right": FakeArm(clk, 2)}
+    arms = {"left": FakeArm(clk, 1), "right": FakeArm(clk, 2, joint_names=right_names)}
     for k, (start, n_ticks) in enumerate(episodes):
         clk.t = start - 0.01
         if k > 0:
@@ -275,7 +276,8 @@ def test_tampered_data_row_breaks_row_and_state_hashes(tmp_path):
     pq.write_table(pa.table(d), f0)
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert {"capture_trace_row_hash_matches", "capture_trace_state_provenance", "stats_record_data_files_bound"} <= set(r.failures)
-    assert r.metrics["capture_trace_row_hash_mismatches"] == [(0, 3, 3)] and r.metrics["capture_trace_state_problems"] == ["row3:values_sha256_mismatch"]
+    assert r.metrics["capture_trace_row_hash_mismatches"] == [(0, 3, 3)] and "row3:values_sha256_mismatch" in r.metrics["capture_trace_state_problems"]
+    assert any(p.startswith("row3:left:joint_value_mismatch") for p in r.metrics["capture_trace_state_problems"])   # the per-joint mapping check sees the same tamper
     code, out = _cli(ds)
     assert code == 1 and "capture_trace_row_hash_matches" in out["failures"]
 
@@ -540,3 +542,135 @@ def test_state_sample_time_non_finite_fails_and_none_or_finite_pass(tmp_path, ba
     _rewrite_trace(ds, lambda d: d["state_sample_time_s"].__setitem__(5, d["tick_now_s"][5] + 1.0))   # state sampled after the tick
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert any("row5:state_sample_time_out_of_range" in p for p in r.metrics["capture_trace_state_time_problems"])
+
+
+# ----------------------------------------------------------------------------- FR24-01 / FR24-02 (supervisor round 24)
+def _arms_rig(tmp_path, right_names=JOINT_NAMES):
+    rec = EpisodeRecorder(tmp_path / "ds", FPS, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE, max_state_age_s=0.1)
+    clk = FakeClock(99.99)
+    cm = rig(clk, 100.0)
+    cm.open_all(first)
+    arms = {"left": FakeArm(clk, 1), "right": FakeArm(clk, 2, joint_names=right_names)}
+    rec.start_episode()
+
+    def tick(t):
+        clk.t = t
+        cm.poll()
+        return cm.select_for_tick(None, 0.06)
+    return rec, clk, cm, arms, tick
+
+
+def test_explicit_state_time_conflicting_with_the_samples_is_rejected_and_the_derived_time_is_min_arms_t(tmp_path):
+    rec, clk, cm, arms, tick = _arms_rig(tmp_path)
+    b = tick(100.02)
+    clk.t = 100.012
+    left = arms["left"].f.read_state()
+    clk.t = 100.017
+    right = arms["right"].f.read_state()
+    clk.t = 100.02
+    s = {"left": left, "right": right}
+    ok, why = rec.record_tick(b, action=np.zeros(12), state_samples=s, state_sample_time_s=100.02 - 0.04)       # reviewer's case: tick-0.04 = 99.98
+    assert not ok and len(why) == 1 and why[0].startswith("state_sample_time_conflicts_with_samples:given=99.97") and "min_arm_t=100.012" in why[0]
+    assert rec.rejections["0"]["accepted"] == 0 and not list((tmp_path / "ds").rglob("*.png"))                  # no row, no image
+    assert rec.record_tick(b, action=np.zeros(12), state_samples=s, state_sample_time_s=100.012) == (True, [])   # agreeing value accepted
+    assert rec.trace["state_sample_time_s"][0] == 100.012 == min(left.t, right.t)
+    b2 = tick(100.07)
+    s2 = {a: arm.f.read_state() for a, arm in arms.items()}
+    assert rec.record_tick(b2, action=np.zeros(12), state_samples=s2) == (True, [])                            # None -> derived
+    assert rec.trace["state_sample_time_s"][1] == min(s2["left"].t, s2["right"].t) == 100.07
+    ok, why = rec.record_tick(b2, action=np.zeros(12), state_samples=s2, state_sample_time_s=float("nan"))   # NaN is reported as invalid, never silently replaced
+    assert not ok and "state_sample_time_invalid" in why and "state_seq_not_advancing:left:2<=2" in why
+
+
+def test_trace_state_time_in_range_but_not_min_arms_t_fails_the_consistency_check(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 12),))
+    tr = _trace(ds)
+    arms = json.loads(tr["state_json"][2])["arms"]
+    min_t = min(arms["left"]["t"], arms["right"]["t"])
+    assert tr["state_sample_time_s"][2] == min_t
+    _rewrite_trace(ds, lambda d: d["state_sample_time_s"].__setitem__(2, min_t - 0.001))                        # still finite, <= tick, within max_state_age
+    from nexarm_transfer.stats_record import write_stats_record
+    write_stats_record(ds, [0], "train", "test_rebind", None, {})                                                # isolate the semantic check from the metadata sha
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert r.checks["stats_record_metadata_files_bound"] and r.checks["capture_trace_state_sample_times_valid"]
+    assert "capture_trace_state_provenance" in r.failures and any(p.startswith("row2:state_sample_time_not_min_arms_t:stored=") for p in r.metrics["capture_trace_state_problems"])
+    code, out = _cli(ds)
+    assert code == 1 and "capture_trace_state_provenance" in out["failures"]
+
+
+def test_reversed_right_joint_names_are_mapped_by_name_not_by_position(tmp_path):
+    ds = tmp_path / "ds"
+    rev = tuple(reversed(JOINT_NAMES))
+    rec, log, arms = run_rehearsal(ds, episodes=((100.0, 12),), right_names=rev)
+    assert all(ok for *_, ok, _ in log)
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert r.passed, r.failures
+    tr = _trace(ds)
+    d = pq.read_table(ds / "data" / "chunk-000" / "file-000.parquet").to_pydict()
+    names = json.loads((ds / "meta" / "info.json").read_text(encoding="utf-8"))["features"]["observation.state"]["names"]
+    for i in range(12):
+        right = json.loads(tr["state_json"][i])["arms"]["right"]
+        assert right["source_names"] == list(rev) and right["mapping"] == {n: f"right_{n}.pos" for n in rev}
+        for src_name, src_val in zip(right["source_names"], right["source_values"]):
+            assert d["observation.state"][i][names.index(f"right_{src_name}.pos")] == src_val       # the gripper value lands on right_gripper, never on right_shoulder_pan
+        assert d["observation.state"][i][names.index("right_gripper.pos")] == right["source_values"][0]   # reversed source: gripper comes first
+    info = json.loads((ds / "meta" / "info.json").read_text(encoding="utf-8"))["nexarm_rehearsal"]
+    assert info["state_joint_contract"]["right"] == [f"right_{n}.pos" for n in JOINT_NAMES]
+
+
+@pytest.mark.parametrize("edit, token", [
+    (lambda js: js[:5], "count:5!=6,missing:gripper"),
+    (lambda js: js + (js[0],), "count:7!=6,duplicate:shoulder_pan"),
+    (lambda js: (dataclasses.replace(js[2], name="elbow"),) + js[:2] + js[3:], "unknown:elbow,missing:elbow_flex"),
+    (lambda js: js[:5] + (dataclasses.replace(js[5], name="shoulder_pan"),), "duplicate:shoulder_pan,missing:gripper"),
+], ids=["missing", "extra_duplicate", "unknown", "duplicate_replaces"])
+def test_duplicate_missing_unknown_or_extra_joint_names_are_rejected(tmp_path, edit, token):
+    rec, clk, cm, arms, tick = _arms_rig(tmp_path)
+    b = tick(100.02)
+    s = {a: arm.f.read_state() for a, arm in arms.items()}
+    bad = dataclasses.replace(s["right"], joints=edit(s["right"].joints))
+    ok, why = rec.record_tick(b, action=np.zeros(12), state_samples={"left": s["left"], "right": bad})
+    assert not ok and why == [f"state_joint_names_invalid:right:{token}"], why
+    assert rec.rejections["0"]["accepted"] == 0 and not list((tmp_path / "ds").rglob("*.png"))
+    assert rec.record_tick(b, action=np.zeros(12), state_samples=s) == (True, [])                               # the genuine samples still pass
+
+
+def test_prefixed_source_joint_names_are_accepted_and_normalised(tmp_path):
+    rec, clk, cm, arms, tick = _arms_rig(tmp_path, right_names=tuple(f"right_{n}.pos" for n in JOINT_NAMES))
+    b = tick(100.02)
+    s = {a: arm.f.read_state() for a, arm in arms.items()}
+    assert rec.record_tick(b, action=np.zeros(12), state_samples=s) == (True, [])
+    right = json.loads(rec.trace["state_json"][0])["arms"]["right"]
+    assert right["mapping"] == {f"right_{n}.pos": f"right_{n}.pos" for n in JOINT_NAMES}
+
+
+def test_trace_joint_mapping_edits_fail(tmp_path):
+    ds = tmp_path / "ds"
+
+    def edit_right(i, fn):
+        def _e(d):
+            sj = json.loads(d["state_json"][i])
+            fn(sj["arms"]["right"])
+            d["state_json"][i] = json.dumps(sj, sort_keys=True)
+        return _e
+
+    def swap_names(p):
+        p["source_names"][0], p["source_names"][5] = p["source_names"][5], p["source_names"][0]        # names permuted, values and mapping not -> mapping/value disagree
+
+    def swap_values(p):
+        p["source_values"][0], p["source_values"][5] = p["source_values"][5], p["source_values"][0]
+
+    cases = {
+        "names_swapped": (edit_right(1, swap_names), "row1:right:joint_value_mismatch"),            # names permuted against the values: the gripper value would land on shoulder_pan
+        "mapping_edited": (edit_right(6, lambda p: p["mapping"].__setitem__(p["source_names"][0], "right_gripper.pos")), "row6:right:joint_mapping_mismatch"),
+        "values_swapped": (edit_right(2, swap_values), "row2:right:joint_value_mismatch"),
+        "names_missing": (edit_right(3, lambda p: p.pop("source_names")), "row3:right:joint_names_missing"),
+        "mapping_missing": (edit_right(4, lambda p: p.pop("mapping")), "row4:right:joint_names_missing"),
+        "unknown_name": (edit_right(5, lambda p: p["source_names"].__setitem__(0, "elbow")), "row5:right:joint_names_invalid:unknown:elbow"),
+    }
+    for name, (edit, token) in cases.items():
+        run_rehearsal(ds, episodes=((100.0, 8),))
+        _rewrite_trace(ds, edit)
+        r = check_dataset(ds, ExpectedSchema(fps=FPS))
+        assert "capture_trace_state_provenance" in r.failures and any(token in p for p in r.metrics["capture_trace_state_problems"]), (name, r.metrics["capture_trace_state_problems"])

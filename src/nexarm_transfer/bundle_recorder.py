@@ -35,6 +35,10 @@ bound, values hash == the row's state), and the rejection ledger accounting. An 
 unchanged (layered) ONLY when the dataset never declared a rehearsal; a dataset whose info.json declares the trace must have the
 trace and the ledger readable (FR23-01). Camera ages are recomputed from tick_now_s - host_monotonic_s and must agree with the
 declared age within 1e-6 s and lie within max_age; a given state_sample_time_s must be finite and not after the tick (FR23-02).
+With follower samples the row's state_sample_time_s is DERIVED as min(left.t, right.t); a caller-given value that disagrees is a
+rejection, never an override, and the checker cross-checks the stored value against the arms' times (FR24-01). Joint values are
+mapped from JointSample.name onto the contract positions by NAME (count / duplicate / unknown / missing names reject the tick); the
+trace keeps source names, f32 values and the mapping so the checker can re-derive every contract position (FR24-02).
 """
 from __future__ import annotations
 
@@ -120,6 +124,57 @@ def load_png(path: Path) -> np.ndarray:
         return np.asarray(im.convert("RGB"))
 
 
+def _f32(v: float) -> float:
+    return float(np.float32(v))
+
+
+def arm_contract(arm: str, contract_names: list[str]) -> list[tuple[str, str]]:
+    """[(feature_name, base_joint)] of the contract for one arm, in contract order: 'left_shoulder_pan.pos' -> 'shoulder_pan'."""
+    out = []
+    for n in contract_names:
+        if n.startswith(f"{arm}_") and n.endswith(".pos"):
+            out.append((n, n[len(arm) + 1:-4]))
+    return out
+
+
+def normalise_joint_name(arm: str, name: str) -> str:
+    """Accept 'shoulder_pan', 'left_shoulder_pan' or 'left_shoulder_pan.pos' for arm 'left'; returns the base joint name."""
+    n = name
+    if n.endswith(".pos"):
+        n = n[:-4]
+    if n.startswith(f"{arm}_"):
+        n = n[len(arm) + 1:]
+    return n
+
+
+def map_arm_joints(arm: str, source: list[tuple[str, float]], contract_names: list[str]) -> tuple[list[float], dict[str, str], list[str]]:
+    """Map (source joint name, value) pairs of one arm onto the contract order BY NAME. Returns (ordered values, mapping
+    source_name -> feature_name, problems). Problems: count, duplicate:<name>, unknown:<name>, missing:<base>. FR24-02."""
+    contract = arm_contract(arm, contract_names)
+    expected = {base: feat for feat, base in contract}
+    problems: list[str] = []
+    seen: dict[str, float] = {}
+    mapping: dict[str, str] = {}
+    if len(source) != len(contract):
+        problems.append(f"count:{len(source)}!={len(contract)}")
+    for name, val in source:
+        base = normalise_joint_name(arm, name)
+        if base not in expected:
+            problems.append(f"unknown:{name}")
+            continue
+        if base in seen:
+            problems.append(f"duplicate:{name}")
+            continue
+        seen[base] = val
+        mapping[name] = expected[base]
+    for base in expected:
+        if base not in seen:
+            problems.append(f"missing:{base}")
+    if problems:
+        return [], mapping, problems
+    return [seen[base] for _, base in contract], mapping, []
+
+
 def _is_image(payload: Any) -> bool:
     return isinstance(payload, np.ndarray) and payload.ndim == 3 and payload.shape[2] == 3 and payload.dtype == np.uint8 and payload.shape[0] >= 1 and payload.shape[1] >= 1
 
@@ -193,13 +248,20 @@ class EpisodeRecorder:
                 reasons.append(f"state_sample_time_out_of_range:{arm}:t={t!r},now={now!r}")
                 continue
             try:
-                vals = [float(j.value) for j in flags["joints"]]
-                assert all(getattr(j, "valid", False) for j in flags["joints"])
+                joints = list(flags["joints"])
+                assert joints and all(getattr(j, "valid", False) for j in joints)
+                source = [(str(j.name), float(j.value)) for j in joints]
+                assert all(math.isfinite(v) for _, v in source)
             except Exception:  # noqa: BLE001
                 reasons.append(f"state_sample_joints_invalid:{arm}")
                 continue
-            values.extend(vals)
-            prov[arm] = {"issuer": flags["issuer"], "session": flags["session"], "seq": flags["seq"], "generation": flags["generation"], "t": float(t), "integrity": flags["integrity"], "n_joints": len(vals)}
+            ordered, mapping, name_problems = map_arm_joints(arm, source, self.names)      # FR24-02: by NAME, never by position
+            if name_problems:
+                reasons.append(f"state_joint_names_invalid:{arm}:" + ",".join(name_problems))
+                continue
+            values.extend(ordered)
+            prov[arm] = {"issuer": flags["issuer"], "session": flags["session"], "seq": flags["seq"], "generation": flags["generation"], "t": float(t), "integrity": flags["integrity"], "n_joints": len(ordered),
+                         "source_names": [n for n, _ in source], "source_values": [_f32(v) for _, v in source], "mapping": mapping}
         if len(prov) != 2:
             return None, None
         if len(values) != self.n:
@@ -256,8 +318,13 @@ class EpisodeRecorder:
                 reasons.append("state_source_mixed:samples_after_synthetic")
             st_vals, prov = self._check_samples(state_samples, now if now_ok else None, reasons)
             st = _f32_list(st_vals, self.n) if st_vals is not None else None
-            if state_sample_time_s is None and prov:
-                state_sample_time_s = min(p["t"] for p in prov.values())
+            if prov:
+                derived = min(p["t"] for p in prov.values())                 # FR24-01: the samples are the time source
+                given = state_sample_time_s
+                if given is not None and isinstance(given, (int, float)) and math.isfinite(given) and abs(float(given) - derived) > AGE_TOL_S:
+                    reasons.append(f"state_sample_time_conflicts_with_samples:given={given},min_arm_t={derived}")
+                if given is None or (isinstance(given, (int, float)) and math.isfinite(given)):
+                    state_sample_time_s = derived                               # never a silent override: derived always wins or the tick is rejected
         else:
             if self.state_source == "guarded_follower_samples":
                 reasons.append("state_source_mixed:synthetic_after_samples")
@@ -355,6 +422,8 @@ class EpisodeRecorder:
                                      "image_content": self.image_content, "image_shape": [h, w, c],
                                      "camera_roles_traced": list(self.traced_roles), "camera_role_to_feature": self.camera_keys, "max_age_s": self.max_age_s,
                                      "state_source": self.state_source, "max_state_age_s": self.max_state_age_s, "action_source": "synthetic vector (no leader arm modelled)",
+                                     "state_joint_contract": {arm: [f for f, _ in arm_contract(arm, self.names)] for arm in ARMS},
+                                     "state_sample_time_rule": "min over the two arms' StateSample.t (samples path); caller-given value must agree within 1e-6 s or the tick is rejected",
                                      "acceptance_gate": "bundle.complete is True AND every traced role has an unflagged verified frame within max_age AND camera-key roles carry an image payload of the declared shape AND one capture session per episode AND tick time advancing AND (two usable GuardedFollower samples: one issuer/session per arm per episode, increasing seq, sampled within max_state_age_s before the tick | finite n-dim vector) AND finite n-dim action",
                                      "trace": TRACE_REL_PATH, "rejections": REJECTIONS_REL_PATH}}
         (root / "meta" / "info.json").write_text(json.dumps(info), encoding="utf-8")
@@ -558,6 +627,36 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
             if set(arms) != set(ARMS):
                 st_problems.append(f"row{i}:arms_missing")
                 continue
+            # FR24-01: the stored state_sample_time_s must be min(arms.t), not merely within range
+            arm_ts = [p.get("t") for p in arms.values() if isinstance(p, dict)]
+            sst = tr["state_sample_time_s"][i]
+            if all(isinstance(t_, (int, float)) and math.isfinite(t_) for t_ in arm_ts) and len(arm_ts) == 2:
+                if sst is None or not isinstance(sst, (int, float)) or not math.isfinite(sst) or abs(sst - min(arm_ts)) > AGE_TOL_S:
+                    st_problems.append(f"row{i}:state_sample_time_not_min_arms_t:stored={sst!r},min={min(arm_ts)}")
+            # FR24-02: source joint names / values / mapping must reproduce the row's state at the contract positions
+            feat_names = list((feats.get("observation.state") or {}).get("names") or [])
+            row_state = data[k]["state"] if k in data else None
+            for arm, p in arms.items():
+                if not isinstance(p, dict):
+                    continue
+                names_, vals_, mapping_ = p.get("source_names"), p.get("source_values"), p.get("mapping")
+                if not isinstance(names_, list) or not isinstance(vals_, list) or not isinstance(mapping_, dict) or len(names_) != len(vals_):
+                    st_problems.append(f"row{i}:{arm}:joint_names_missing")
+                    continue
+                ordered, mapping_chk, probs = map_arm_joints(arm, list(zip([str(n) for n in names_], [float(v) if isinstance(v, (int, float)) else float("nan") for v in vals_])), feat_names)
+                if probs:
+                    st_problems.append(f"row{i}:{arm}:joint_names_invalid:" + ",".join(probs))
+                    continue
+                if mapping_ != mapping_chk:
+                    st_problems.append(f"row{i}:{arm}:joint_mapping_mismatch")
+                    continue
+                if row_state is not None:
+                    for feat, base in arm_contract(arm, feat_names):
+                        idx = feat_names.index(feat)
+                        src_val = next(v for n, v in zip(names_, vals_) if normalise_joint_name(arm, str(n)) == base)
+                        if idx >= len(row_state) or _f32(row_state[idx]) != _f32(src_val):
+                            st_problems.append(f"row{i}:{arm}:joint_value_mismatch:{feat}")
+                            break
             for arm, p in arms.items():
                 if not isinstance(p, dict) or not isinstance(p.get("issuer"), str) or not p["issuer"] or not isinstance(p.get("session"), str) or not p["session"] or not isinstance(p.get("seq"), int):
                     st_problems.append(f"row{i}:{arm}:provenance_malformed")
