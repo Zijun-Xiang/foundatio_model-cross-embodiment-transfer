@@ -32,7 +32,9 @@ def label(a,title):
     small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',16)
     draw.rectangle((0,0,im.width,74),fill=(20,29,40))
     draw.text((22,12),title,font=f,fill='white')
-    draw.text((22,43),'OFFICIAL ROBOT MESHES | Mounts / optics provisional | Gripper fixed | No hardware / policy',font=small,fill=(255,194,99))
+    manifest=json.loads((HERE/'scene_manifest.json').read_text(encoding='utf-8'))
+    note='SUPERSEDED SHAPE | Symmetric replacement pending | Fit / strength unverified' if manifest.get('superseded_by_symmetry_request') else 'CAD CANDIDATE | Fit / strength under review | Gripper fixed | No hardware / policy'
+    draw.text((22,43),note,font=small,fill=(255,194,99))
     return im
 
 def main():
@@ -63,7 +65,7 @@ def main():
         return
     initial=contacts(m,d)
     renderer=mujoco.Renderer(m,height=900,width=1440)
-    views=[('overview','Two followers at the front edge | no leader arms'),('front','Front view | clamp mounting concept'),('top','Top view | 900 x 600 mm platform'),('mount_close','ZED Mini | imported screw-free CAD assembly'),('zed_left','ZED left eye | assumed FOV'),('follower_left_wrist','Left wrist camera | nominal mount'),('follower_right_wrist','Right wrist camera | nominal mount')]
+    views=[('overview','Two followers | compact camera stand on the existing desk'),('front','Front view | OEM bases retained, no printed platform'),('top','Top view | provisional 900 x 600 mm existing desk'),('mount_close','ZED Mini | screw-free camera cradle candidate'),('support_close','Compact stand | frozen source assembly'),('support_front','Stand front | camera, post and clamp alignment'),('support_side','Stand side | camera offset and support geometry'),('clamp_close','Rear-edge camera clamp | nominal desk thickness'),('zed_left','ZED left eye | assumed FOV'),('follower_left_wrist','Left wrist camera | uncalibrated optical pose'),('follower_right_wrist','Right wrist camera | uncalibrated optical pose')]
     for name,title in views:
         renderer.update_scene(d,camera=name)
         label(renderer.render(),title).save(OUT/f'{name}.png')

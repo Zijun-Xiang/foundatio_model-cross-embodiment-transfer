@@ -1,0 +1,275 @@
+{
+  "review_round": 7,
+  "reviewed_utc": "2026-11-29T06:07:46.797063+00:00",
+  "review_type": "independent_frozen_camera_stand_CAD",
+  "summary": "本轮已收束为历史候选审查：27网格/STEP和28实例全部378对（无排除）通过，TPU自由态制造文件与装配压缩态映射独立通过。桌夹仍有3项确认缺陷：楔块可侧抽、保持销可上提后移出、19–27mm连续厚度宣称漏掉中间失败区间。用户审查期间新增“左右对称”要求，旧单侧造型不再作为最终方案，不追加其无关全场检查；复用桌夹仍须修正这些问题。",
+  "verdict": {
+    "historical_candidate_display": "allowed_with_findings_and_superseded_shape_label",
+    "final_symmetric_shape_accepted": false,
+    "print_or_install_release": false,
+    "offline_symmetric_CAD_iteration": "allowed",
+    "software_round8": "continue separately"
+  },
+  "baseline": {
+    "implementation_commit": "3bc023928ad5cf87ca2d3c839b374ba1d5d3c0bc",
+    "captured_HEAD": "724bf0a5f637b12c195f3742d5e3d7f06c2f37ee",
+    "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round007_snapshot",
+    "files": 82,
+    "total_bytes": 8898829,
+    "declared_hashes": 41,
+    "all_declared_hashes_match": true,
+    "implementation_diff": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "snapshot_manifest": "review/formal_round_007_evidence/cad_round007_snapshot_manifest.json",
+    "manifest_sha256": "e755477fb4ef1e996511691a2d508e33919172e16ee3c66362c7e50d60877adc",
+    "dependencies": [
+      "cad/build_cad.py",
+      "cad/detail_parameters.json",
+      "cad/design_parameters.json",
+      "cad/camera_stand/build_camera_stand.py",
+      "cad/camera_stand/stand_parameters.json"
+    ],
+    "scope_at_capture": "011紧凑相机支架；013对称要求是捕获后新增，不倒算为当时缺陷。"
+  },
+  "findings": [
+    {
+      "id": "FR7-01",
+      "severity": "P1",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "98-102"
+        },
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "252-305"
+        }
+      ],
+      "issue": "新横销只阻止楔块沿局部+Y退回，桌夹两侧仍无捕获。装好保持销的楔块可以沿全局+X侧向完整抽出，因此FR5-01的正向保持未关闭。",
+      "reproduction": {
+        "evidence": "review/formal_round_007_evidence/cad_round007_geometry_results.json",
+        "section": "wedge_positive_X_exit",
+        "method": "楔块为X向等截面挤出，延长截面挤出精确构造平移0..80mm的连续扫掠。",
+        "all_other_instances_checked": 27,
+        "max_intersection_mm3": 0.0,
+        "start_X_mm": [
+          301,
+          359
+        ],
+        "end_X_mm": [
+          381,
+          439
+        ],
+        "clamp_X_mm": [
+          300,
+          360
+        ],
+        "pin_and_desk_present": true
+      },
+      "requested_change": "新对称支架若复用该桌夹，增加楔块侧向正向捕获并保留可执行释放路径；不能用“+Y退路被挡”代表楔块所有脱出方向被挡。",
+      "closure_conditions": [
+        "从发布STEP/manifest检验楔块±X及设计退回方向，锁定状态不能完整退出。",
+        "释放动作完成后才存在完整可执行取出路径，桌体在场。",
+        "负对照移除/错位实际侧向保持构件必须使对应检查失败；不要只硬编码removed_pin pass=true。"
+      ]
+    },
+    {
+      "id": "FR7-02",
+      "severity": "P1",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "79-95"
+        },
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "177-181"
+        }
+      ],
+      "issue": "保持销的孔是向上开口的槽，轴心高于斜面1mm，没有Z向捕获。face_opening公式还用销半径2.5而非实际孔半径2.8，忽略斜面方向，报告4.583mm不是实际孔口。卡叉沿X防轴向退出，不能阻止整根销从开口向上脱离。",
+      "reproduction": {
+        "evidence": "review/formal_round_007_evidence/cad_round007_geometry_results.json",
+        "section": "pin_escape / pin_hole_opening",
+        "method": "用完整杆径、销头和最大卡肩半径构造保守连续扫掠包络，先+Z5mm，再+X80mm。包络包含实际销，起始交集1409.6221724mm3等于实际销体积；两段对其余27实例含楔块/桌体均零交集。",
+        "squeeze_or_tine_deformation": false,
+        "actual_face_chord_mm": 5.2453642536859295,
+        "declared_face_chord_mm": 4.583
+      },
+      "requested_change": "使用真正闭合的孔/颈部或独立正向保持件约束销的径向脱出，按实际孔径和斜面计算；不能只把opening数字改小而保持轴心在开放面上方。",
+      "closure_conditions": [
+        "公布销和夹体的实际保持截面/释放动作。",
+        "在未捏卡叉/未解除保持前，+Z抬起及组合退出路径被几何阻止。",
+        "负对照打开捕获面或去掉保持件应被检测；仍区分刚性几何保持与PETG弹性/疲劳实测。"
+      ]
+    },
+    {
+      "id": "FR7-03",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "112-120,265-300"
+        },
+        {
+          "file": "cad/camera_stand/stand_parameters.json",
+          "locator": "desk.thickness_range_design / clamp.pin_ladder_pitch / clamp.min_stop_height_mm"
+        }
+      ],
+      "issue": "19–27mm被写成连续可用范围，但4个验收点19/23/25/27均落在孔梯相同相位，漏掉满足不了自定止挡高度/游隙条件的中间区间。",
+      "reproduction": {
+        "evidence": "review/formal_round_007_evidence/cad_round007_geometry_results.json",
+        "section": "thickness_range",
+        "example": "19.5mm桌厚：heel_y=62.5、选孔y=75，stop_height=1.0mm<要求1.5mm，backout_play=9.7mm。",
+        "scan": "按0.01mm间隔的801点中，236点止挡高度不足；19.41mm还得到10.15mm游隙，超过10mm孔距。此采样是反例，不声称已证明连续区间全部边界。",
+        "end_to_end": "仅在审查者全新目录把名义桌厚设19.5，冻结main退出1，wedge/stand pass=false；check_errors与build_errors为空。",
+        "meaning": "当前检查器在实际选到19.5时会失败；缺陷是连续适用范围声明及默认覆盖样本不足，不是该反例被main假绿。"
+      },
+      "requested_change": "重设孔梯/止挡几何并覆盖整个宣称范围的临界厚度，或清楚列出真正支持的离散厚度/区间并拒绝其他配置。",
+      "closure_conditions": [
+        "逐个孔切换阈值两侧和最不利点验证止挡高度、游隙、插入与保持，不再只选同相位四点。",
+        "19.5mm反例通过修正后的全部条件，或被明确排除出适用范围。",
+        "修改后使用发布文件重建，并结合FR7-01/02检查三维退出，不把只沿Y的止挡高度作为全部保持。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR5-01",
+      "status": "open_in_reused_clamp",
+      "basis": "本轮+Y止退确有新几何，但侧抽与保持销径向退出仍存在，见FR7-01/02。"
+    },
+    {
+      "id": "FR5-02",
+      "status": "closed_offline_for_published_free_state_mapping",
+      "basis": "直接读取BOM引用STL：floor/rear/top自由厚度2/2.5/2.5mm，对应装配参考1.5/2/2mm，三处均0.5mm；自由件printed=true、压缩件printed=false。六处接触距离0且体积穿透0。压紧力/蠕变未测。"
+    },
+    {
+      "id": "FR5-03",
+      "status": "scope_cancelled_not_fixed",
+      "basis": "011取消平台脚板/锚固砖，保留历史；不在新支架重做其旧测试。"
+    }
+  ],
+  "verified_scope": {
+    "published_meshes": {
+      "parts": 27,
+      "pass": 27,
+      "checks": "STEP valid/single solid; STL watertight/consistent winding/single body/finite positive volume; STEP volume error<=1%; printed max edge<=200mm"
+    },
+    "assembly": {
+      "instances": 28,
+      "pairs_manifest": 378,
+      "pairs_full_STEP": 378,
+      "excluded_pairs": 0,
+      "interferences_above_0_01_mm3": 0,
+      "boolean_errors": 0,
+      "max_pose_bbox_difference_mm": 1.1425527191022411e-11
+    },
+    "clean_rebuild": {
+      "directory": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round007_rebuilt",
+      "exit_code": 0,
+      "seconds": 5.4,
+      "STL_files": 27,
+      "STL_byte_differences": []
+    },
+    "BOM": {
+      "distinct_printed_types": 19,
+      "printed_instances": 25,
+      "largest_printed_edge_mm": 175,
+      "solid_volume_mass_estimate_g": 1431.0,
+      "mass_scope": "作者明示实心CAD体积×假定密度；不是切片耗材、打印时间或强度。"
+    },
+    "pad_mapping": {
+      "soft_pad_floor_free": {
+        "BOM_STL": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+        "free_mm": 2.0,
+        "installed_reference_mm": 1.5,
+        "manufactured_part_printed": true,
+        "installed_reference_printed": false,
+        "delta_mm": 0.5
+      },
+      "soft_pad_rear_free": {
+        "BOM_STL": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+        "free_mm": 2.5,
+        "installed_reference_mm": 2.0,
+        "manufactured_part_printed": true,
+        "installed_reference_printed": false,
+        "delta_mm": 0.5
+      },
+      "soft_pad_top_free": {
+        "BOM_STL": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+        "free_mm": 2.5,
+        "installed_reference_mm": 2.0,
+        "manufactured_part_printed": true,
+        "installed_reference_printed": false,
+        "delta_mm": 0.5
+      }
+    },
+    "contact_chain": {
+      "cam_retention_bar|cam_soft_pad_top": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_soft_pad_top|cam_camera_envelope_nominal": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_camera_envelope_nominal|cam_soft_pad_floor": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_soft_pad_floor|cam_cradle": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_camera_envelope_nominal|cam_soft_pad_rear": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_soft_pad_rear|cam_cradle": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "scope_limit": "已完成名义装配及复用桌夹的关键几何检查；013到达后未继续扩大旧单侧形状/其他全场方案复核。"
+  },
+  "remaining_offline_design": [
+    "下一轮按013核查主承力结构左右对称、相机/柱/夹的共同中心线及短前伸是否避开光窗/名义视场；USB单侧局部功能差异不必伪造对称。",
+    "打印指导仍需切片核实：BOM所有水平放置圆头销均标no supports，但销头半径4mm/杆半径2.5mm使杆底离床1.5mm；这是几何悬空提示，不是已完成切片或实物失败结论，应完善朝向/支撑而非从网格合格推断可无支撑。",
+    "支撑刚度、夹持预载/滑移及允许游隙需明确；无需为已取消的大平台补强或重做测试。"
+  ],
+  "reviewer_answers": [
+    {
+      "question": "Camera height: 558 mm above the desk (3 x 150 segments). Prefer 2 segments (~410 mm, fewer parts, stiffer) if the arms stay below ~350 mm, or keep 3 for clearance?",
+      "answer": "013已使旧单侧造型成为历史，当前不批准其最终高度方案。下一对称候选可保留2/3节作为同件复用参数，减少打印量的2节方案仍须在新相机前伸/视场和真实两臂扫掠下检查；不能将未测“机械臂低于350mm”当成输入。现有约558mm仅是名义高度，不是刚度或遮挡验证。"
+    },
+    {
+      "question": "Clamp edge: the design assumes a free rear edge at y=600 behind the workspace. Should a side-edge variant (longer stub) be prepared now or only if the user reports a wall?",
+      "answer": "现在不追加旧单侧长横臂侧边变体。先交013要求的紧凑对称方案，后边缘可用性保留为待测接口；只有确实不能用后边缘时才基于新布局选侧边替代。"
+    }
+  ],
+  "scope_change": {
+    "time_local": "2026-11-29 01:03 America/New_York",
+    "authority": "用户明确“我希望这个支架是一个对称的形状”；review/codex_to_claude_013.md、configs/project_scope.json",
+    "treatment": "新增要求覆盖最终造型，旧单侧不合新要求不记成旧基线当时的错误。桌夹接口缺陷仍适用于任何复用；013不是修复证据。"
+  },
+  "not_verified": [
+    "实际桌厚/后缘是否靠墙/桌边材质轮廓",
+    "真实相机外形、光窗、USB出线及光学标定",
+    "切片/支撑可拆性、打印、样件配合、卡扣力和疲劳",
+    "夹持力、抗滑移、单柱刚度与振动、承重",
+    "机器人动态遮挡/碰撞和实机",
+    "未来对称候选与软件Round8"
+  ],
+  "evidence_manifest": "review/formal_round_007_evidence/evidence_manifest.json",
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_CAD_dependencies_and_outputs_changed": [],
+    "implementation_files_not_modified_by_reviewer": true
+  }
+}

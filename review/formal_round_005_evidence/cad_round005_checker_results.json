@@ -1,0 +1,60 @@
+{
+  "pairwise_bad_shape": {
+    "pairs_checked": 1,
+    "tolerance_mm3": 0.01,
+    "interferences": [],
+    "errors": [
+      {
+        "a": "a",
+        "b": "bad",
+        "error": "boolean/volume failure (see check_errors)"
+      }
+    ],
+    "pass": false
+  },
+  "sweep_bad_shape": {
+    "check": "reviewer_bad",
+    "excluded": [],
+    "blocked": [
+      {
+        "blocked_by": "a",
+        "volume_mm3": 1000.0
+      }
+    ],
+    "errors": [
+      "bad"
+    ],
+    "pass": false
+  },
+  "full_main_return_code": 1,
+  "full_main_check_errors": [
+    {
+      "op": "intersect",
+      "pair": "a|bad",
+      "error": "RuntimeError('reviewer injected Boolean input failure')"
+    },
+    {
+      "op": "intersect",
+      "pair": "sweep:reviewer_bad|bad",
+      "error": "RuntimeError('reviewer injected Boolean input failure')"
+    }
+  ],
+  "mesh_volume_negative": {
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_positive": true,
+    "volume_mm3": 5938.6,
+    "volume_matches_cad_within_1pct": false,
+    "extents_mm": [
+      124.5,
+      31.8,
+      1.5
+    ],
+    "within_part_limit": true,
+    "faces": 12,
+    "bodies": 1,
+    "printed": true,
+    "ok": false
+  },
+  "all_negative_controls_rejected": true
+}

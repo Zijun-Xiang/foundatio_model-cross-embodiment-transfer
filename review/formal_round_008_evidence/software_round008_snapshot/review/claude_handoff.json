@@ -1,0 +1,116 @@
+{
+  "stage": "Round 8 (software, offline): FR6-01..04 from supervisor_formal_round_006.json closed in the offline scope: request epoch binding for read/arm/write with single-owner re-entrancy refusal, explicit transport attribution contract (flush required or adapter-declared isolation; flush failure = fault; finite positive read budget), cleanup_pending state with step-wise retry, exception-free target parsing. CAD untouched (camera stand round 7 stands as delivered).",
+  "date": "2026-11-29",
+  "round": 8,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_006.json + review/supervisor_to_claude_round_006.md (FR6-01 P1, FR6-02 P1, FR6-03 P2, FR6-04 P2; reviewer answers: keep per-request flush and fix failure paths first; failed-connect asymmetry acceptable only with confirmed cleanup)",
+    "the in-flight scenarios were reproduced with the same technique as review/formal_round_006_evidence/software_round006_fault_probe.py (one-shot callbacks inside the fake transport call), no threads, no serial"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2, torch 2.11.0+cu128, lerobot 0.6.1 editable from vendor/)",
+  "git_commit": "8c7613fd69bc20614dc9fc91f0e4188f54efe424",
+  "git_note": "round 8 commit stages only Claude-owned paths (src/, tests/, scripts/, review/claude_handoff.json, review/history/claude_handoff_round_007.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 8 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/guarded_follower.py",
+      "src/nexarm_transfer/command_guard.py",
+      "src/nexarm_transfer/fake_bus.py",
+      "tests/test_guarded_follower.py",
+      "scripts/m2_fault_injection_log.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_007.json"
+    ],
+    "untouched_by_design": [
+      "cad/",
+      "simulation/",
+      "experiments/",
+      "scripts/m0_*",
+      "src/nexarm_transfer/{protocol,state_validity,contracts,offline_acceptance}.py",
+      "CLAUDE.md",
+      "docx"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/guarded_follower.py": "6698b576c311968049bf8df9e05bc7ba0a373a3eacbfa42fc9430d5e4cbf5ffb",
+    "src/nexarm_transfer/command_guard.py": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498",
+    "src/nexarm_transfer/fake_bus.py": "f24afc7a842e779eab77f3628b501c66c41ac8ec3e9363a62f7bc5532b3bcb31",
+    "tests/test_guarded_follower.py": "021452b210741e623fd77d168267df091185b43a749d1ebbb0cabb2413e4d6e1",
+    "scripts/m2_fault_injection_log.py": "0212dc16a711bdfb627728d89cef0a87ba9ecf7f5dfee93baaa1f5fbc072a1bc",
+    "review/history/claude_handoff_round_007.json": "ddde7aeba7f10d3172b7ecd2463c1d52eaea608425dbed57283ef2c358ff5f24"
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "result": "287 passed, 0 failed (round 6: 266)",
+      "log": "outputs/m0/pytest_round8.txt"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m2_fault_injection_log.py",
+      "exit_code": 0,
+      "result": "32 scenarios through the real wrapper (FR4 set re-run under the new cleanup semantics + 8 FR6 scenarios), all_ok=True",
+      "log": "outputs/m2/fault_injection_round8.json"
+    }
+  ],
+  "evidence_files": {
+    "outputs/m0/pytest_round8.txt": "299ccffd60845340d887a1e64c25dba02f6bf9f8577d6eca495875e4c057ac87",
+    "outputs/m2/fault_injection_round8.json": "1682ab798bc2345f5e1424b0e0428e597e65ca1978588e846d2cef9b08e04b63"
+  },
+  "hardware_connected": false,
+  "hardware_actions": "none",
+  "issues_addressed": [
+    {
+      "id": "FR6-01",
+      "status": "closed_offline",
+      "change": "GuardedFollower.epoch advances on every boundary (connect, stop, clear_stop, fault, disconnect). read_state() captures epoch+session before request_positions() and discards a reply that returns in another epoch/session (never fed to the validator, latest sample untouched, event stale_reply_discarded, flush afterwards). arm() captures the epoch before set_torque(True); if it returns after a boundary the wrapper never becomes armed, the seed is dropped, torque is recorded known_on (delivered) or unknown when another torque op overlapped. command() captures the epoch before write_positions(); a write returning after a boundary is reported as cancelled_after_write:bytes_sent (writes_unconfirmed += 1), never committed, state stays stopped/fault. Single owner: read/arm/command re-entered while a transport call is outstanding are refused (reentrant_call_refused), stop/clear/disconnect stay allowed.",
+      "evidence": "fault_injection_round8.json: 'FR6-01 stop+clear during an outstanding read' (frames_seen unchanged, arm needs a new read), 'disconnect+reconnect during an outstanding read' (old reply discarded, new session empty), 'enable completes after a stop' (not armed, torque known_on, no write), 'write completes after a stop' (bytes sent, confirmed 0, unconfirmed 1, stays stopped); tests test_fr6_01_*"
+    },
+    {
+      "id": "FR6-02",
+      "status": "closed_offline",
+      "change": "transport_contract parameter: 'flush_before_request' (default) requires a callable bus.flush() at construction and calls it on connect, before every request and after timeout/late replies; a flush that raises is a FAULT (before the request: no request is issued; after: nothing enters the cache) and recovery requires clear_stop + fresh read + arm. 'isolated_request_response' is accepted only when the bus object itself declares attribution_guarantee='isolated_request_response'; the connect event records that the wrapper relies on the adapter's guarantee. read_budget_s must be a finite positive number (inf/nan/0/negative/bool/str rejected).",
+      "evidence": "scenario 'FR6-02 flush raises before the request (residual frame present)' (flush-less bus refused; with a residual 1234 frame and a raising flush: no request, fault, nothing seeded); tests test_fr6_02_* incl. connect-flush failure and the budget parametrisation"
+    },
+    {
+      "id": "FR6-03",
+      "status": "closed_offline",
+      "change": "Resources are tracked (open/bridge: closed|open|unknown) and every cleanup step (torque off if requested, exit bridge, close) is attempted; a failing step stays in cleanup_pending and the wrapper enters state 'cleanup_pending': connect()/read_state() raise, arm/command are refused, and a further disconnect() retries ONLY the pending steps (cleanup_attempts counted). connect() failures after a partial open run the same cleanup and end 'disconnected' only when it is confirmed complete. Torque is unknown until a disable is confirmed.",
+      "evidence": "scenarios 'FR6-03 partial connect, close fails, retry' and 'combined teardown failures, retry'; the six FR4-02 disconnect scenarios now show cleanup_pending -> retry -> disconnected; tests test_fr6_03_*"
+    },
+    {
+      "id": "FR6-04",
+      "status": "closed_offline",
+      "change": "parse_target wraps the collection (any exception -> target_not_a_sequence:<Exc>) and the float conversion (OverflowError etc. -> target_not_convertible:<Exc>); the wrapper counts these like every other structured rejection.",
+      "evidence": "scenario 'FR6-04 overflowing integer targets' (3 x [10**400]*6 -> counted, stop at threshold 3, no write); tests test_fr6_04_*"
+    }
+  ],
+  "verified_results": [
+    "287 tests pass (pytest exit 0)",
+    "32 fault-injection scenarios pass through the real wrapper call chain with event + transport logs (8 new FR6 scenarios)"
+  ],
+  "unverified_claims": [
+    "The in-flight scenarios are deterministic callbacks inside the fake transport, like the reviewer's probe; real OS/firmware timing, true concurrency and a real serial adapter's flush/attribution semantics are untested.",
+    "'isolated_request_response' is an adapter DECLARATION the wrapper cannot verify; it is recorded, not proven.",
+    "Physical torque/hold/gravity behaviour and the site stop policy remain undecided; 'known_on' after a cancelled enable means delivered, not safe.",
+    "M2 control chain remains an offline candidate until re-reviewed."
+  ],
+  "needs_user": [
+    "unchanged: device replies/firmware identity capture, joint limits, stop/gravity policy, desk measurements for the camera stand"
+  ],
+  "next_step": "M3 offline tooling: camera capture manager with fake devices (three-way timestamps, drop logs, explicit per-device mode enumeration placeholder for the 0.5 MP wrist cameras) and a LeRobot dataset schema / episode-split checker; CAD camera stand awaits the round 7 review.",
+  "questions_for_reviewer": [
+    "FR6-01: after a write cancelled by a stop, the wrapper leaves torque/state as the stop left them and requires a fresh read (the position may have moved). Should a cancelled write ALSO latch 'fault' (requiring clear_stop) rather than the plain 'stopped' that the stop itself set?",
+    "FR6-02: is an adapter-side declaration (attribution_guarantee attribute) an acceptable form for the 'equivalent guarantee', given it cannot be verified offline, or should the isolated contract be removed until a real adapter exists?"
+  ]
+}

@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / ".artifacts"
 ART.mkdir(exist_ok=True)
-DATE = "2026年11月28日"
+DATE = "2026年11月29日"
 SHA = "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1"
 MODEL_SHA = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
 TEXT = []
@@ -64,7 +64,7 @@ def make_doc(label):
     h.paragraph_format.space_after = Pt(0)
     footer = sec.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    font(footer.add_run("v0.1  |  " + DATE + "  |  "), 8)
+    font(footer.add_run("v0.6  |  " + DATE + "  |  "), 8)
     fld = OxmlElement("w:fldSimple")
     fld.set(qn("w:instr"), "PAGE")
     footer._p.append(fld)
@@ -195,11 +195,11 @@ def bench_diagram():
             x, y = x0+i*150*scale, y0+j*150*scale*.72
             dr.rectangle((x,y,x+150*scale,y+150*scale*.72),outline="#AAB6C0",width=2,fill="#F6F8FA")
     for x, label in [(x0+150*scale, "左从臂"), (x0+750*scale, "右从臂")]:
-        y = y0+(600-375)*scale*.72
+        y = y0+(600-75)*scale*.72
         dr.rectangle((x-65,y-45,x+65,y+45),fill="#DCE7F1",outline=blue,width=3)
         dr.text((x-38,y-15),label,font=small,fill=ink)
-    dr.rectangle((x0+320*scale,y0+300*scale*.72,x0+580*scale,y0+540*scale*.72),outline=blue,width=3)
-    dr.text((x0+345*scale,y0+400*scale*.72),"操作区域",font=regular,fill=ink)
+    dr.rectangle((x0+250*scale,y0+150*scale*.72,x0+650*scale,y0+450*scale*.72),outline=blue,width=3)
+    dr.text((x0+345*scale,y0+280*scale*.72),"共同操作区域",font=regular,fill=ink)
     dr.line((x0+50*scale,y0+50*scale*.72,x0+850*scale,y0+50*scale*.72),fill=ink,width=13)
     for x in [x0+50*scale,x0+850*scale]:
         dr.rectangle((x-15,y0+20,x+15,y0+60),fill=ink)
@@ -207,11 +207,42 @@ def bench_diagram():
     dr.text((x0+375*scale,y0-35),"ZED Mini 龙门横梁",font=small,fill=ink)
     dr.text((x0+390*scale,655),"操作人员侧",font=regular,fill=ink)
     dr.text((1060,165),"结构约定",font=bold,fill=ink)
-    notes=["24 块 150 mm 平台模块","每块下方均有桌面支承","机器人座下设独立支承","双立柱及侧向三角撑","相机高度初值 650 mm","托架用滑片和插销固定","USB 线单独固定在横梁","先试装 再做动态验证"]
+    notes=["两从臂在操作者侧前缘","主臂不进入仿真场景","原厂底板夹桌承力","台面围绕底座留开口","前后支撑已进入候选版","托架用滑片和插销固定","USB 线单独固定在横梁","先试装 再做动态验证"]
     for k, s in enumerate(notes):
         dr.text((1060,220+k*47),s,font=small,fill=ink)
     path = ART/"bench_concept.png"
     im.save(path)
+    return path
+
+
+def symmetry_diagram():
+    """Engineering requirements sketch, not a manufactured CAD representation."""
+    im=Image.new('RGB',(1400,650),'white')
+    dr=ImageDraw.Draw(im)
+    regular=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',25)
+    small=ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',21)
+    bold=ImageFont.truetype('C:/Windows/Fonts/msyhbd.ttc',30)
+    ink='#202b36'; steel='#7791aa'; edge='#304b63'
+    dr.text((38,22),'对称造型要求  正视示意',font=bold,fill=ink)
+    dr.text((38,67),'尺寸与前伸待CAD确定；左右USB等设备细节按实物保留',font=small,fill=ink)
+    dr.rectangle((671,252,729,550),fill=steel,outline=edge,width=3)
+    for y in (350,450): dr.line((671,y,729,y),fill=edge,width=3)
+    dr.rectangle((480,222,920,256),fill=steel,outline=edge,width=3)
+    dr.rectangle((565,146,835,220),fill='#273846',outline=edge,width=3)
+    for x in (610,790): dr.ellipse((x-22,161,x+22,205),fill='#a9d9e9',outline='#152530',width=3)
+    dr.line((315,553,1085,553),fill='#866447',width=14)
+    dr.rectangle((640,539,760,580),fill=steel,outline=edge,width=3)
+    dr.line((647,580,647,603,753,603,753,580),fill=edge,width=6)
+    for y in range(117,621,19): dr.line((700,y,700,min(y+9,621)),fill='#b83c33',width=2)
+    for x0,x1 in [(480,685),(715,920)]:
+        dr.line((x0,284,x1,284),fill=ink,width=2)
+        dr.line((x0,276,x0,292),fill=ink,width=2);dr.line((x1,276,x1,292),fill=ink,width=2)
+    dr.text((516,296),'左侧长度 L',font=small,fill=ink)
+    dr.text((754,296),'右侧长度 L',font=small,fill=ink)
+    for xy,text_,line in [((945,164),'相机居中',((844,183),(930,183))),((945,390),'分段立柱居中',((735,405),(930,405))),((40,470),'桌夹居中',((198,490),(632,557))),((38,358),'短前伸在侧视图核查\n避免立柱遮挡画面',None)]:
+        dr.text(xy,text_,font=regular,fill=ink)
+        if line: dr.line(line,fill=ink,width=2)
+    path=ART/'symmetric_stand_requirement.png'; im.save(path)
     return path
 
 
@@ -221,19 +252,19 @@ def guide():
     d = make_doc("SmolVLA 向 NexArm 迁移实施指导")
     d.add_paragraph("SmolVLA 向 NexArm\n迁移实施指导", style="Title")
     p(d, "给 Claude 的工程任务书与实验验收依据", bold=True, size=13)
-    p(d, DATE + "  |  v0.1  |  文档与离线规划阶段")
-    p(d, "请在用户指定工作目录中建立可复现的 SmolVLA 微调、数据采集和实机评估流程，并完成相机与两个从臂共用实验台的参数化设计。先验证单臂，再扩展双臂；以可检查的代码、数据、打印文件和真实测试证据交付。")
-    p(d, "本版已核对论文、模型配置和厂家代码；尚未连接机械臂、完成训练或验证任何打印件承重。正文中的设计尺寸、数据预算和验收阈值是本项目建议，须按实测结果更新。", bold=True)
+    p(d, DATE + "  |  v0.6  |  紧凑对称相机支架与离线软件实施")
+    p(d, "请建立可复现的 SmolVLA 微调、数据采集和实机评估流程。机械交付已按用户要求缩减为紧凑、左右对称的 ZED Mini 支架；沿用现有桌面、两从臂原厂底板与夹具。先验证单臂，再扩展双臂，以代码、数据、打印文件和真实测试证据交付。")
+    p(d, "已建立双从臂 MuJoCo 布局并完成本地与 Colab 各五步合成数据短测；尚未完成真实任务训练或打印承重验证。尺寸、相机外参和伺服参数须实测。仿真只包含两个从臂，不包含主臂。", bold=True)
     head(d, "已知设备与任务边界", 2)
     table(d, ["项目", "当前事实", "证据状态"], [
-        ["机械臂", "Hiwonder 全金属 Advanced Kit 两套；按两主两从规划", "用户提供；型号标签和固件待核对"],
-        ["视觉", "ZED Mini 一台；从臂腕部相机两台", "用户提供；腕部型号待补充"],
+        ["机械臂", "Hiwonder Advanced Kit 两套；实物两主两从，仿真仅两从", "用户提供；型号标签和固件待核对"],
+        ["视觉", "ZED Mini 一台；两台50万像素腕部小相机", "用户报告及近照；实际视频模式待核对"],
         ["现场电脑", "Windows 11 26H2；RTX 4060 8GB", "用户提供；驱动与实测速度待核对"],
-        ["训练资源", "Google Colab", "GPU 型号与配额按会话记录"],
+        ["训练资源", "Google Colab 已连接 T4 并完成短测", "合成数据诊断；正式任务训练未开始"],
         ["打印资源", "12 台 Bambu Lab H2D FDM 打印机", "用户提供；材料和喷嘴待确认"],
-        ["实验台", "相机和两个从臂共用完整平台；桌面空间足够", "以既有坚固桌面承托的平台为设计假设"],
+        ["支架范围", "仅ZED支架；左右对称、相机居中、小件打印", "最新要求见codex_011与013；旧大平台取消"],
     ], [1.05,3.65,2.36])
-    p(d, "ZED Mini 必须无螺丝固定。机器人底座固定需遵循实物接口；用户尚未要求机器人底座也取消原厂紧固件。平台不以未经验证的打印长腿独立支撑。")
+    p(d, "ZED Mini 必须无螺丝夹持，保留现有腕部金属支架。第9轮居中T形对称候选已导入双从臂仿真；24个打印件、最长190mm。独立有限几何复核通过，仍须在现场验证打印配合、承重与视野。")
     p(d, "工作目录  C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", size=9)
 
     page(d, "1 明确迁移问题与对照实验")
@@ -269,7 +300,7 @@ def guide():
         "README 推荐的 nexarm extra 在核查版本 pyproject.toml 中未定义。hardware、training、smolvla 是可见的有效选项；执行安装前继续检查解析结果，不把警告当成硬件支持已安装。[S3]",
         "通过 import、配置解析、视频解码、离线样本推理和保存重载检查后，再准备硬件测试。禁止在探测电脑配置时调用 NexArmFollower.connect。",
     ])
-    p(d, "以下是给 Claude 改成平台脚本的命令模板；本次仅静态核查，未在用户机器人环境执行。", size=10)
+    p(d, "以下是环境重建命令模板；当前已完成无硬件的离线短测，安装选项仍须按实际用途选择。", size=10)
     code(d, """git clone https://github.com/Hiwonder/lerobot-nexarm.git vendor/lerobot-nexarm
 git -C vendor/lerobot-nexarm checkout 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1
 # 在已选择的 Python 3.12 或兼容版本虚拟环境中
@@ -306,7 +337,7 @@ lerobot-train --help""")
         ["left_wrist", "observation.images.camera2", "左从臂腕部相机"],
         ["right_wrist", "observation.images.camera3", "右从臂腕部相机"],
     ], [1.25,2.75,3.06])
-    p(d, "单臂初测使用全局视角和该臂腕部视角，缺失相机通过所选版本明确支持的 empty camera 机制处理，或显式配置对应视图。不要用另一相机的重复图像假装缺失视图。双臂阶段再固定上述三路顺序；训练与部署使用同一映射。")
+    p(d, "单臂初测使用全局和该臂腕部视角，缺失视图用当前版本支持的机制处理。双臂固定上述三路顺序，训练与部署映射一致。腕部50万像素是用户名义报告，官方外观参考图标0.3MP；型号差异待实物核对，不据此硬编码宽高、FPS或FOV。")
     p(d, "ZED Mini 可通过 UVC 获取左右并排视频，无需 CUDA；必须先按实际帧布局分离左右图像，再做颜色与尺寸处理。不得把整幅并排图拉伸成一张普通单目图。使用官方 SDK 计算深度需要兼容 NVIDIA GPU；深度不是当前 RGB 基线的默认输入。[S5][S6]")
     head(d, "采集程序的实施要求", 2)
     bullets(d, [
@@ -319,35 +350,35 @@ lerobot-train --help""")
     p(d, "目标先取 20 Hz 低速桌面任务，能稳定后再评估 30 Hz。建议连续采集 10 分钟，报告每路有效 FPS、丢帧、P50/P95 图像年龄和图像状态偏差；先以偏差不超过一个采样周期作为排查阈值，再按动作速度和任务精度收紧。阈值是工程起点，不是安全认证。")
     p(d, "同步运动可用多视角都可见的标记做端到端对齐检查。双臂三路视频共享 USB 带宽，应分别排查单相机与全部同时开启的吞吐。外部相机安装变化后重新检查视野；使用几何深度或坐标变换时再做相应内外参标定。")
 
-    page(d, "5 设计完整模块化实验台")
-    p(d, "按用户要求，两个从臂与相机安装在同一实验平台。当前设计是放在现有坚固桌面上的低平台，尺寸初值 900 × 600 × 30 mm。下面的布局是待实物验证的工程方案；尚未生成最终 STL，也未确定承重等级。")
-    d.add_picture(str(bench_diagram()), width=Inches(7.0))
-    p(d, "图 1  模块化实验台俯视布局。原点为操作人员侧左前角；图示不表示已完成机械强度分析。", size=9)
+    page(d, "5 设计紧凑对称相机支架")
+    p(d, "两从臂位于桌子前缘，原厂底板长边沿桌边、控制面板朝操作者。底座外形约170–180×120mm，沿用原厂夹具；不再制造平台、开口模块或机器人底座。主臂只用于后续遥操作，不进入布局仿真。")
+    d.add_picture(str(symmetry_diagram()), width=Inches(6.8))
+    p(d, "图 1  新增对称要求的正视示意。只表达造型与对齐关系，未指定制造尺寸；不是已验收CAD。", size=9)
     table(d, ["组件", "设计初值", "结构要求"], [
-        ["平台模块", "150 × 150 mm，6 列 4 行", "每模块落地支承；接缝有定位与独立锁止"],
-        ["机器人基座", "左中心 150,375；右中心 750,375 mm", "基座下独立支承，孔位按实物；使用原厂可靠固定方式"],
-        ["龙门架", "宽约 800 mm；相机高度初值 650 mm", "双立柱、三角撑、横梁分段防转连接"],
-        ["中央操作区", "先覆盖两臂可达区域的一部分", "按实测可达空间确定，避免先假定双臂互不碰撞"],
+        ["主支撑", "居中桌夹、分段立柱、等长T形顶部", "主承力结构左右对称；相机、立柱和桌夹中心线对齐"],
+        ["相机承托", "居中并按需向桌内短距离前伸", "检查光窗与画面遮挡；USB局部单侧差异按实物保留"],
+        ["机器人位置", "左150,75；右750,75 mm暂定", "600mm间距待测；官方168×120×5mm底板不缩放"],
+        ["打印负担", "单件最长边优先不超过200mm", "减少空梁和零件数；BOM必须列数量、尺寸、朝向和支撑"],
     ], [1.1,2.7,3.26])
-    p(d, "平台主要把载荷直接传到现有桌面，避免依赖长跨度打印板。桌边固定、防滑和抗倾覆仍需验证；桌面空间足够不代表能承受动态载荷。记录机械臂、夹具、相机和最大计划载荷。")
+    p(d, "第9轮959d48a2已实现对称候选：24个打印件、18类零件，最长190mm。冻结来源见simulation/cad_snapshot/22483a644c088adf。桌厚与后缘安装空间待测；当前布局和假定光学参数下，三个方块在双目图像中均未被支架遮挡。夹爪固定的仿真不验证抓取、动态碰撞或承重。")
 
     page(d, "6 实现无螺丝相机固定和打印交付")
     p(d, "ZED 托架采用底部承托、后侧定位和滑入锁片，锁片用打印插销防退。托架通过防转燕尾连接安装在角度块上；角度块与横梁用插销锁定。光学窗口前方完全开放，USB 接头保留插拔及弯曲空间，线缆另夹在横梁上承受拉力。")
     p(d, "以官方 STEP 和实物检查相机轮廓、长宽高方向、凸起与接口位置。官方标称包络 124.5 × 30.5 × 26.5 mm 仅供起点，不可直接当成最终夹持内腔。接触垫可用 TPU；无该材料时重新设计可更换垫片，不压迫镜片。[S5]")
     head(d, "给 Claude 的 CAD 任务", 2)
     bullets(d, [
-        "使用可参数化 CAD。分离相机托架、锁片、止退销、角度块、横梁段、立柱段、支撑脚、三角撑、平台模块、基座转接件及线夹。输出源文件、逐件 STL 和装配图。",
-        "以 configs 和 cad 中的 JSON 为初始参数，先补齐基座固定接口、相机插头包络、材料和喷嘴。不要靠缩放整个 STL 修正孔位或夹持间隙。",
+        "参数化设计居中桌夹、分段立柱、对称顶部、相机托架、锁片、止退销、角度块及线夹。先交正视和侧视预览，再交源文件、逐件STL/STEP、BOM和装配顺序。",
+        "软垫分别导出自由态制造件和压缩态装配参考，BOM绑定自由态。第7轮已给出0.5mm厚度差的映射；复用时继续核对实际导出文件，不能把几何压缩量当作已测保持力。",
         "同一连接做每侧 0.2、0.3、0.4、0.5 mm 间隙小样。先打印小样、托架和一组结构连接，再批量打印；12 台机器的材料、喷嘴、收缩和标定差异要记录。",
         "把受力路径放在层内，避开使插销或卡扣主要沿层间剥离的方向。优先可替换锁件，避免要求大幅弹性变形的一次性细卡扣。",
     ])
     table(d, ["打印事项", "项目起点与限制"], [
         ["H2D 打印范围", "单喷嘴 325 × 320 × 325 mm；双喷嘴公共范围 300 × 320 × 325 mm；350 mm 总范围不能当作普通单喷嘴宽度。[S9]"],
-        ["拆件上限", "优先控制单件在 280 × 280 × 280 mm 内，留出 brim、接缝和实际切片限制的余量"],
+        ["拆件目标", "优先每件最长边不超过200mm；第9轮对称版最长190mm。24件共18类，切片时留出brim等余量"],
         ["材料与参数", "结构件候选 PETG；0.2 mm 层高、6 道墙、35% 填充只是首轮试验值；按材料与受力调整"],
         ["网格验收", "毫米单位、封闭可流形、正体积、无自交；独立零件分开导出；检查 Bambu Studio 分层预览"],
     ], [1.2,5.86])
-    p(d, "先用替代载荷验证平台滑移、倾覆、连接退出、长时间蠕变和相机视角漂移；再装相机，最后在用户现场监督下做机械臂低速运动测试。未通过时禁止标注可承载实机或可直接批量使用。打印件可切片与实物可安全使用是两项验收。")
+    p(d, "先用替代载荷验证相机支架的夹桌滑移、连接退出、长时间蠕变和视角漂移，再安装相机。第9轮独立复核已关闭三项桌夹旧几何问题；对称检查器的角度块漏检FR9-01仍需补正。几何无穿透、可切片、实物可用分别验收。")
 
     page(d, "7 采集可用于迁移评估的数据")
     p(d, "先采 5 到 10 条完整试录，用于检查视频、时序、单位、动作标签和 episode 边界。正式采集按每个简单任务至少规划约 50 条训练示范，再另外保留验证及实机测试；官方约 50 条只是起点，不能保证双臂任务数据足够。[S2]")
@@ -385,7 +416,7 @@ lerobot-train --help""")
         "基础模型的 6 维特征与原训练统计不能直接用于双臂 12 维目标。创建目标数据 processor，检查标准化与反标准化往返；保存完整预处理和后处理文件。",
         "检查 missing keys、unexpected keys、实际训练参数和每层梯度；不要用 strict=False 掩盖加载失败后声称已使用预训练。",
         "先证明 FP32 或合适的混合精度流程能更新可训练权重。不要因节省显存而无检查地把全部可训练权重永久降精度。",
-        "当前 8GB 本地显存优先用于部署验证。Colab GPU 类型未知前，不照抄教程 batch 64 或 A100 耗时估计。",
+        "本地8GB与Colab T4已完成合成短测。每次重连仍须核对GPU与精度；本次T4的BF16非原生支持，不能据此估计正式训练吞吐。",
         "不要盲目复制模型卡的通用参数。以固定版本实际 CLI 为准，检查 push_to_hub、日志服务、精度与断点恢复的有效字段。",
     ])
     p(d, "同一模型导出包包含权重、目标特征配置、processor、训练统计、相机映射、关节顺序、动作表示、训练配置、源码 commit 和模型 revision。存储 checkpoint 时采用完整写入后替换，避免中断留下损坏的 last。")
@@ -420,12 +451,12 @@ lerobot-train --help""")
     head(d, "当前只需用户继续补充的事项", 2)
     bullets(d, [
         "两套设备的主从角色与标签，当前是否已能正常遥操作，以及固件版本或厂家安装资料。",
-        "两个从臂底座的固定方式和接口尺寸，USB 插头与相机接触部位尺寸；后续用测量表逐项填写。",
-        "腕部相机型号、可用打印材料与喷嘴；已有桌面是否稳定、可采用何种固定方式。",
-        "第一项目标任务，以及 Claude Code 还是网页 Claude。未知信息可暂留空，不阻塞离线审计。",
+        "后续补桌厚、桌边及下方可夹持空间、ZED接触尺寸和USB插头包络；不为已取消的打印底座追加孔距测量。",
+        "腕部相机型号与实际视频模式、可用材料及喷嘴；腕部现有金属支架继续使用。",
+        "第一项目标任务。Claude Code 已在共享目录实施，未知实物信息可暂留空，不阻塞离线审计。",
     ])
     head(d, "可直接交给 Claude 的起始任务", 2)
-    p(d, "阅读本文件、审查记录、CLAUDE.md 和 references/source_manifest.json。先提交 M0 环境与接口核查，解释初始问题 R01 到 R08 的状态；随后实现参数化平台与 ZED 无螺丝托架，先输出可试装小样。实现任何代码时区分静态检查、离线执行和实机验证，附文件路径、命令、日志及结果；不要把未做的验证写成通过。")
+    p(d, "新会话先阅读本文件、审查记录、CLAUDE.md 和最新 review/claude_handoff.json，再按正式监督报告继续未完成工作。已验证的离线步骤不重复执行；先整改遗留软件问题和机械连接，再推进数据采集与训练。区分静态检查、离线执行和实机验证，附路径、命令、日志及结果；不要把未做的验证写成通过。")
     p(d, "本次用户已明确的电脑、GPU、打印机和实验台范围保存在 configs/hardware_inventory.json。不要重新询问已提供的信息。")
 
     page(d, "11 来源与证据定位")
@@ -442,8 +473,8 @@ lerobot-train --help""")
         ["nexarm_smolvla_processor.py", "目标数据统计、归一化及逆变换"],
         ["smolvla_base_config.json", "三路图像、6 维特征、32 维填充与动作块"],
     ], [3.3,3.76])
-    p(d, "以上源码快照保留原许可证信息，仅供核查，不应作为已经安装且可直接执行的机器人软件。references 中的 PDF 是用户指定论文的参考副本。")
-    p(d, "阅读顺序：先读本指导第 1 到 4 节定义实验和接口，再读第 5 到 6 节做机械设计，第 7 到 9 节执行数据训练评估，按第 10 节提交证据。")
+    p(d, "源码快照保留原许可，仅供核查；references中的PDF是用户指定论文的参考副本。")
+    p(d, "阅读顺序：第1至4节确定实验与接口，第5至6节检查机械方案，第7至9节采集训练评估，第10节提交证据。")
     path = ROOT/"01_Claude实施指导.docx"
     d.save(path)
     (ART/"guide_text.txt").write_text("\n\n".join(TEXT), encoding="utf-8")

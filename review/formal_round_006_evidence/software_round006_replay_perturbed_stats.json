@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-11-29T00:39:30-0500",
+  "mode": "replay",
+  "run_id": "20261129T002340_34ded8ef",
+  "run_dir": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round006_replay_bundle",
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+  "device": "cuda",
+  "model_id": "lerobot/smolvla_base",
+  "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "hardware_connected": false,
+  "scope": "software load/run/round-trip only; synthetic inputs; no robot semantics, no task result, no transfer claim",
+  "ok": false,
+  "input_sha256": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+  "artifact_sha256": {
+    "reload_test/config.json": "e50fb2a24809f9e47d40f8eb4395ee4a0911e3543b5d93f5419523f05a29e5c6",
+    "reload_test/model.safetensors": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "reload_test/policy_postprocessor.json": "f9dddc832597a49fef22a83d94f188776d1b8c8313f75d4f1c7344455fc7e4a3",
+    "reload_test/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8",
+    "reload_test/policy_preprocessor.json": "04c7b26bae55f612870904291e49ba99035cc32bb772024742a86231439128c4",
+    "reload_test/policy_preprocessor_step_5_normalizer_processor.safetensors": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8",
+    "target12/policy_postprocessor.json": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460",
+    "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2",
+    "target12/policy_preprocessor.json": "fdcc1eb1e1d7bf2fdd93e1b02861ff5801fa5bd72f53429cda937857617bbe1a",
+    "target12/policy_preprocessor_step_5_normalizer_processor.safetensors": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2",
+    "offline_batch.pt": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08",
+    "offline_actions.pt": "4ffd5a283c61d33b38cb4389bb3622ae831b456a19ab071ccd9db734e0c08443",
+    "target12_batch.pt": "5b997c4080d50910080a0e7194e3eb6cfd6d56711b74c4b9bcf1f1aceec25dc0"
+  },
+  "processor_state_files": {
+    "reload_test/policy_postprocessor.json": [
+      "reload_test/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+    ],
+    "reload_test/policy_preprocessor.json": [
+      "reload_test/policy_preprocessor_step_5_normalizer_processor.safetensors"
+    ],
+    "target12/policy_postprocessor.json": [
+      "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors"
+    ],
+    "target12/policy_preprocessor.json": [
+      "target12/policy_preprocessor_step_5_normalizer_processor.safetensors"
+    ]
+  },
+  "artifact_binding": {
+    "ok": false,
+    "n_files": 13,
+    "n_expected": 13,
+    "missing": [],
+    "extra": [],
+    "changed": [
+      "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "target12/policy_preprocessor_step_5_normalizer_processor.safetensors"
+    ],
+    "state_files_unresolved": [],
+    "missing_required": []
+  },
+  "error": "Traceback (most recent call last):\n  File \"C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round006_snapshot\\scripts\\m0_offline_smolvla_check.py\", line 190, in main\n    run_replay(report, device, run_dir)\n  File \"C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round006_snapshot\\scripts\\m0_offline_smolvla_check.py\", line 430, in run_replay\n    raise RuntimeError(\"artefact binding failed before load: \" + json.dumps({k: binding[k] for k in keys}))\nRuntimeError: artefact binding failed before load: {\"missing\": [], \"extra\": [], \"changed\": [\"target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors\", \"target12/policy_preprocessor_step_5_normalizer_processor.safetensors\"], \"state_files_unresolved\": [], \"missing_required\": [], \"n_files\": 13, \"n_expected\": 13}\n",
+  "acceptance": {
+    "passed": false,
+    "failures": [
+      "replay_fresh_process",
+      "replay_chunk_diff_within_tol",
+      "replay_actions_diff_within_tol",
+      "replay_shape",
+      "target12_independent_reload_state_within_tol",
+      "target12_independent_reload_roundtrip_within_tol",
+      "replay_artifact_manifest_matches_primary",
+      "replay_artifact_binding_verified"
+    ],
+    "checks": {
+      "replay_report_present": true,
+      "replay_run_id_matches": true,
+      "replay_input_sha256_matches": true,
+      "replay_revision_matches": true,
+      "replay_fresh_process": false,
+      "replay_chunk_diff_within_tol": false,
+      "replay_actions_diff_within_tol": false,
+      "replay_shape": false,
+      "target12_independent_reload_state_within_tol": false,
+      "target12_independent_reload_roundtrip_within_tol": false,
+      "replay_hardware_connected_false": true,
+      "replay_artifact_manifest_complete": true,
+      "replay_artifact_manifest_matches_primary": false,
+      "replay_state_files_match_primary": true,
+      "replay_artifact_binding_verified": false
+    }
+  }
+}

@@ -1,0 +1,477 @@
+{
+  "captured_start_utc": "2026-11-29T05:57:42.977650+00:00",
+  "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round007_snapshot",
+  "head": {
+    "exit_code": 0,
+    "stdout": "724bf0a5f637b12c195f3742d5e3d7f06c2f37ee\n",
+    "stderr": ""
+  },
+  "status": {
+    "exit_code": 0,
+    "stdout": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M configs/hardware_inventory.json\n M experiments/NexArm_SmolVLA_Environment_Check.executed.ipynb\n M review/codex_progress.json\n M simulation/VIEWING.txt\n M simulation/assets/cad_pin_brace_70.stl\n M simulation/assets/cad_pin_conn_68.stl\n M simulation/assets/cad_pin_foot_62.stl\n M simulation/assets/cad_pin_long_60.stl\n M simulation/assets/cad_pin_tube_42.stl\n M simulation/assets/cad_pin_tube_52.stl\n M simulation/assets/cad_platform_tile_cutout_L.stl\n M simulation/assets/cad_platform_tile_cutout_R.stl\n M simulation/assets/cad_post_segment.stl\n M simulation/assets/cad_soft_pad_rear.stl\n M simulation/assets/cad_soft_pad_top.stl\n M simulation/assets/cad_zed_cradle.stl\n M simulation/assets/cad_zed_retention_bar.stl\n M simulation/build_scene.py\n M simulation/cad_assembly.py\n M simulation/cad_snapshot/active.json\n M simulation/official_robot.py\n M simulation/preview.py\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/mount_close.png\n M simulation/renders/overview.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/render_with_word.ps1\n?? configs/project_scope.json\n?? experiments/restore_synthetic_checkpoint.py\n?? references/robot_model_research/wrist_camera_research/\n?? references/user_measurements/wrist_camera_20261129/\n?? review/codex_to_claude_010.md\n?? review/codex_to_claude_011.md\n?? review/codex_to_claude_012.md\n?? review/formal_round_005_evidence/\n?? review/formal_round_006_evidence/\n?? review/history/document_v01/\n?? review/supervisor_formal_round_005.json\n?? review/supervisor_formal_round_006.json\n?? review/supervisor_to_claude_round_005.md\n?? review/supervisor_to_claude_round_006.md\n?? simulation/assets/cad_brace_xz_L.stl\n?? simulation/assets/cad_brace_xz_R.stl\n?? simulation/assets/cad_brace_yz_front_L.stl\n?? simulation/assets/cad_brace_yz_front_R.stl\n?? simulation/assets/cad_brace_yz_rear_L.stl\n?? simulation/assets/cad_brace_yz_rear_R.stl\n?? simulation/assets/cad_clamp_wedge.stl\n?? simulation/assets/cad_desk_edge_clamp.stl\n?? simulation/assets/cad_foot_L.stl\n?? simulation/assets/cad_foot_R.stl\n?? simulation/assets/cad_pin_clamp_52.stl\n?? simulation/assets/cad_pin_ear_43.stl\n?? simulation/assets/cad_platform_tile_anchor_L.stl\n?? simulation/assets/cad_platform_tile_anchor_R.stl\n?? simulation/assets/cad_platform_tile_brace_anchor_L.stl\n?? simulation/assets/cad_platform_tile_brace_anchor_R.stl\n?? simulation/cad_snapshot/9728d2128e873301/\n?? simulation/inspect_base_axes.py\n?? simulation/platform_support.py\n?? simulation/renders/base_axes_inspection.png\n?? simulation/renders/clamp_close.png\n?? simulation/renders/history/\n?? simulation/renders/support_close.png\n?? simulation/validation/\n?? tools/update_layout_documents.py\n",
+    "stderr": ""
+  },
+  "implementation_commit": "3bc023928ad5cf87ca2d3c839b374ba1d5d3c0bc",
+  "implementation_diff": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "path": "cad/build_cad.py",
+      "bytes": 87458,
+      "sha256": "6cbcb89eed19b816693aa5aee89192304ae70a42de253906e4c18db7dc3be760"
+    },
+    {
+      "path": "cad/camera_stand/build_camera_stand.py",
+      "bytes": 40929,
+      "sha256": "6b5fac34d7b164f74adaa264eab0c291e7a392c956fe274ad1160f425a7850b2"
+    },
+    {
+      "path": "cad/camera_stand/out/assembly_manifest.json",
+      "bytes": 22829,
+      "sha256": "e755477fb4ef1e996511691a2d508e33919172e16ee3c66362c7e50d60877adc"
+    },
+    {
+      "path": "cad/camera_stand/out/assembly_sequence.json",
+      "bytes": 3445,
+      "sha256": "09a3235458f1a4e087b6eccc46d9996c6129f1dac3f44a63cdd9f8e68925874d"
+    },
+    {
+      "path": "cad/camera_stand/out/bom.json",
+      "bytes": 15863,
+      "sha256": "52a4a3b90ccb9494dfb09b517bdc6a00aa31d412fc4cfcc5b26836f2574ab17e"
+    },
+    {
+      "path": "cad/camera_stand/out/build_log.txt",
+      "bytes": 1405,
+      "sha256": "bf6323e97b0c565ec5cf98daf16daba45d2f612a955d2c8edebd6c9f1863b8ba"
+    },
+    {
+      "path": "cad/camera_stand/out/drawings/assembly_camera_stand_front.svg",
+      "bytes": 1179951,
+      "sha256": "cf1580ce09a8f38a5cacaa64577cabb04fc1a6ba60019a43cd6ef62bc2182109"
+    },
+    {
+      "path": "cad/camera_stand/out/drawings/assembly_camera_stand_iso.svg",
+      "bytes": 1429478,
+      "sha256": "45f597ddd442d1938122ac19319bf699d0ee8797102316580ac31a3e3f4afca0"
+    },
+    {
+      "path": "cad/camera_stand/out/drawings/assembly_camera_stand_side.svg",
+      "bytes": 622695,
+      "sha256": "1f2823997a759fbd2b80796d734720cd59f932d985b761e9482d063a2aa42a72"
+    },
+    {
+      "path": "cad/camera_stand/out/interference_report.json",
+      "bytes": 52623,
+      "sha256": "754aabd8125c3703abc549341395d3b5bd778a9daf59f9edb6b3cb29a61f750b"
+    },
+    {
+      "path": "cad/camera_stand/out/mesh_report.json",
+      "bytes": 11972,
+      "sha256": "6c06f8d41e5524b93dde6d386a3e5d514585260e8b41ff77f84c6b4e5fcfa4ac"
+    },
+    {
+      "path": "cad/camera_stand/out/parts_manifest.json",
+      "bytes": 16322,
+      "sha256": "29eadfb30468d7e7202e74c9ed619f9781a7b1dfe2f4c8403b9ba7e4efc406a4"
+    },
+    {
+      "path": "cad/camera_stand/out/preview_front.png",
+      "bytes": 18508,
+      "sha256": "96e4ef885815add6fefb5ac8d6e9336f11772ad93115fd9e5f2f6eacecaeb0a3"
+    },
+    {
+      "path": "cad/camera_stand/out/preview_iso.png",
+      "bytes": 37882,
+      "sha256": "7c942ecd2e0da820ea65fcba6d335565662530bc3fcff282746eca9bb0603c55"
+    },
+    {
+      "path": "cad/camera_stand/out/preview_side.png",
+      "bytes": 19232,
+      "sha256": "70a09d7732d5221eda0091ee6bbead7e56dcec62855fd5f98f829da129f9fb6d"
+    },
+    {
+      "path": "cad/camera_stand/out/step/angle_block_65deg.step",
+      "bytes": 64961,
+      "sha256": "5b7528e16e4e3152d7d3e2c1b659e7035ef05a1259011704833d6d9df8a8b66a"
+    },
+    {
+      "path": "cad/camera_stand/out/step/angle_block_70deg.step",
+      "bytes": 65040,
+      "sha256": "75eb250b9687eb50766715bca6781aa02f31b6247e3aae91f3fd8d859125ef2d"
+    },
+    {
+      "path": "cad/camera_stand/out/step/angle_block_75deg.step",
+      "bytes": 66065,
+      "sha256": "03c24b07ad33d9a30fb16939e646b05337df7472460686fa25676f0dfc348bb4"
+    },
+    {
+      "path": "cad/camera_stand/out/step/assembly_camera_stand.step",
+      "bytes": 1888150,
+      "sha256": "8c909913ca92201bed78c3f0f8b2439208616be3247b3b1aeffd315e070229f0"
+    },
+    {
+      "path": "cad/camera_stand/out/step/cable_clip.step",
+      "bytes": 83132,
+      "sha256": "d3152be4a7db651331a3a2c9e128629dd6129a807a8ec61088ca27bf7c8b5308"
+    },
+    {
+      "path": "cad/camera_stand/out/step/camera_envelope_nominal.step",
+      "bytes": 15599,
+      "sha256": "b683840831a044dc6c6833ef08cbe91f8d72e3bcd46dd0e278ce34fcb2a81676"
+    },
+    {
+      "path": "cad/camera_stand/out/step/clamp_base.step",
+      "bytes": 108737,
+      "sha256": "76480e12b9e48752413794c223a1a1828e4c54255d8c3b5fc8c110c0d6f42b01"
+    },
+    {
+      "path": "cad/camera_stand/out/step/clamp_wedge.step",
+      "bytes": 15885,
+      "sha256": "0051e10cc06328eb2a38d98bcdfb843f28eb716fc1934c701339ecf9c03dd127"
+    },
+    {
+      "path": "cad/camera_stand/out/step/corner_connector.step",
+      "bytes": 88972,
+      "sha256": "07657d864463db8c3b06ea4044f9b22a955d065ae7d41392ed4908a58a992a78"
+    },
+    {
+      "path": "cad/camera_stand/out/step/crossbar_stub_150.step",
+      "bytes": 87897,
+      "sha256": "9dd053285a73f3f2ef99199b09009d8d2d316e7e4ba2c8d3e3e9fbfd8fac3ea8"
+    },
+    {
+      "path": "cad/camera_stand/out/step/desk_nominal_reference.step",
+      "bytes": 15532,
+      "sha256": "47d684d4b36289f420e1914faed26171efdfaac8687b5ee0eca4ce655b0f3fa3"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_brace_70.step",
+      "bytes": 64922,
+      "sha256": "e46259fcd3ac5821e3c0658291da2234bff2672de086be46f9093d8645ac7f08"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_conn_68.step",
+      "bytes": 64922,
+      "sha256": "20facd8bfb95de81d318f12ebe1815d39b02165474b202ce98ccc4e2e4fdf086"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_ear_43.step",
+      "bytes": 64922,
+      "sha256": "65e8372c3a2d8772875606987e54e22e4bb7fd6e4e81f54aba16e13fe848409c"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_foot_62.step",
+      "bytes": 64922,
+      "sha256": "86321b64f56b6ba868c9938099805cb58ebe3e423254c8b5fc634621939ab91d"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_lock_14.step",
+      "bytes": 9677,
+      "sha256": "f7c9274715ffe23b1dba40d90a9b91fde00c9c16a6f7f4ca81cccbaecc197bb8"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_long_60.step",
+      "bytes": 64922,
+      "sha256": "bdec4bf9e3788306a0a5f8b307068aa85a1385dd86e22f9a5ab858c84a5c2a2d"
+    },
+    {
+      "path": "cad/camera_stand/out/step/pin_tube_52.step",
+      "bytes": 64922,
+      "sha256": "0a50e922f417a96557d5c053415735b82da3d82edb69937af6ae2a54ca2e1511"
+    },
+    {
+      "path": "cad/camera_stand/out/step/post_segment_150.step",
+      "bytes": 117799,
+      "sha256": "6b16ff5127c65739a258f81dcfc6f387c47d4c54817986d34aee8cd524d49f84"
+    },
+    {
+      "path": "cad/camera_stand/out/step/soft_pad_floor.step",
+      "bytes": 15562,
+      "sha256": "c2b03c0bf52eed0cf0fcf91e017feebcce700842d0a8ffc43f1d1948c24a68fc"
+    },
+    {
+      "path": "cad/camera_stand/out/step/soft_pad_floor_free.step",
+      "bytes": 15549,
+      "sha256": "c1d7acd1b475036337170b3952629abb1491f4cb832bc84f1f831f4028ede5c5"
+    },
+    {
+      "path": "cad/camera_stand/out/step/soft_pad_rear.step",
+      "bytes": 15515,
+      "sha256": "5de272e59512b0907fee5199a6d29b2f4aea0a6d9862aa9abe8468ee219f3bf9"
+    },
+    {
+      "path": "cad/camera_stand/out/step/soft_pad_rear_free.step",
+      "bytes": 15571,
+      "sha256": "35c99eed11c9dcb68a997eb94a061ed865707bdea07687cd2ea97f70d60c1646"
+    },
+    {
+      "path": "cad/camera_stand/out/step/soft_pad_top.step",
+      "bytes": 15489,
+      "sha256": "5bbec575eff3298cdcd987fda62c214883390ea074af53e932f39ff085b8bde4"
+    },
+    {
+      "path": "cad/camera_stand/out/step/soft_pad_top_free.step",
+      "bytes": 15502,
+      "sha256": "69901b42d471f93e53d6674c4636228c691ff22d9a5c1668bb1ccc819cd482c6"
+    },
+    {
+      "path": "cad/camera_stand/out/step/usb_plug_envelope.step",
+      "bytes": 29099,
+      "sha256": "8e08349fbf78ffa7fe30a122e02f294bce11d4739b91e07428c6584d10603920"
+    },
+    {
+      "path": "cad/camera_stand/out/step/zed_cradle.step",
+      "bytes": 168716,
+      "sha256": "964ebde54dfcbaa43a2d48279f3b36d16bac09762aff60d631094a252f1ccbf2"
+    },
+    {
+      "path": "cad/camera_stand/out/step/zed_retention_bar.step",
+      "bytes": 39385,
+      "sha256": "898b9340e5dbdac1b87f5e9e6f9b82fdabe244251d807953fa350f24436f1c4a"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/angle_block_65deg.stl",
+      "bytes": 78484,
+      "sha256": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/angle_block_70deg.stl",
+      "bytes": 78484,
+      "sha256": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/angle_block_75deg.stl",
+      "bytes": 81084,
+      "sha256": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/cable_clip.stl",
+      "bytes": 54684,
+      "sha256": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/camera_envelope_nominal.stl",
+      "bytes": 684,
+      "sha256": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/clamp_base.stl",
+      "bytes": 103884,
+      "sha256": "f3612a7bd89fc106939c5564837a624d68fc027f888b20ea7a756c08bfd48d4b"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/clamp_wedge.stl",
+      "bytes": 684,
+      "sha256": "12a6b6dd68e49bd2fae19df9e2af8d4a7aa72987b30f7fb89cdcdd2a81d5cdf1"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/corner_connector.stl",
+      "bytes": 155484,
+      "sha256": "1274bd3a1aeab1f026c81b7b1f87401232e8197f1ad3b29c123c3b0561ad146b"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/crossbar_stub_150.stl",
+      "bytes": 230884,
+      "sha256": "d6831d1ca8a0366f9a955de5dc8e1dfbc000a491abdb3a9993daf12a6aed6627"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/desk_nominal_reference.stl",
+      "bytes": 684,
+      "sha256": "0d0d5d7138c52a54ea9ba155255d6b558966dfe63d341eb9454c4c8459412d68"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_brace_70.stl",
+      "bytes": 81584,
+      "sha256": "cdca8e5ed9ff3588b03a0c653994807ba00ba4fdd948f55c4529ae31222e667a"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_conn_68.stl",
+      "bytes": 81584,
+      "sha256": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_ear_43.stl",
+      "bytes": 81584,
+      "sha256": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_foot_62.stl",
+      "bytes": 81584,
+      "sha256": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_lock_14.stl",
+      "bytes": 50284,
+      "sha256": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_long_60.stl",
+      "bytes": 81584,
+      "sha256": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/pin_tube_52.stl",
+      "bytes": 81584,
+      "sha256": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/post_segment_150.stl",
+      "bytes": 383284,
+      "sha256": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/soft_pad_floor.stl",
+      "bytes": 684,
+      "sha256": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+      "bytes": 684,
+      "sha256": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/soft_pad_rear.stl",
+      "bytes": 684,
+      "sha256": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+      "bytes": 684,
+      "sha256": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/soft_pad_top.stl",
+      "bytes": 684,
+      "sha256": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+      "bytes": 684,
+      "sha256": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/usb_plug_envelope.stl",
+      "bytes": 1484,
+      "sha256": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/zed_cradle.stl",
+      "bytes": 109684,
+      "sha256": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab"
+    },
+    {
+      "path": "cad/camera_stand/out/stl/zed_retention_bar.stl",
+      "bytes": 52284,
+      "sha256": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    },
+    {
+      "path": "cad/camera_stand/render_preview.py",
+      "bytes": 4940,
+      "sha256": "84c2aec6b4a3dc387798e6abc9f968e547062bf1ce8b3ea53afdade9b4f4ba7d"
+    },
+    {
+      "path": "cad/camera_stand/stand_parameters.json",
+      "bytes": 5124,
+      "sha256": "848ef1e5e45a4d50e23c5fc3dac8cc1eaf2f8d1ed64e9f5a84f59b291bbc43b2"
+    },
+    {
+      "path": "cad/design_parameters.json",
+      "bytes": 4607,
+      "sha256": "30d7e2b95671c4bcde2ac7716e19465bbb10507e3918d79d75a825bbe06c19e5"
+    },
+    {
+      "path": "cad/detail_parameters.json",
+      "bytes": 8759,
+      "sha256": "121a6b03bdc94a83d16e95c4d128c24d65c031730b0ce8347ca9ed2b5340f8b6"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 5010,
+      "sha256": "f1dc1fe872d5bc6dd310c3c8242114a4d73bbf640bb21ff253a327274e0448e2"
+    },
+    {
+      "path": "configs/project_scope.json",
+      "bytes": 1572,
+      "sha256": "437d380e3c43cfe007fae0094c49fc1570b18cb5296dafc3c526b3eb2022928b"
+    },
+    {
+      "path": "references/source_manifest.json",
+      "bytes": 2301,
+      "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d"
+    },
+    {
+      "path": "review/claude_handoff.json",
+      "bytes": 31305,
+      "sha256": "ddde7aeba7f10d3172b7ecd2463c1d52eaea608425dbed57283ef2c358ff5f24"
+    },
+    {
+      "path": "review/codex_to_claude_011.md",
+      "bytes": 2677,
+      "sha256": "b587560111d739ac0aca87eca957f0561421869ebba679b37fe0350282135328"
+    },
+    {
+      "path": "review/codex_to_claude_012.md",
+      "bytes": 2229,
+      "sha256": "c074c6425fade54476555e2506a9837026fd9e15e1552d55614b901965efefda"
+    },
+    {
+      "path": "review/supervisor_formal_round_005.json",
+      "bytes": 18506,
+      "sha256": "e532edd98142daaca6799984a2bd2570ff10edb4f9b5c1be3776e89f0c34f907"
+    },
+    {
+      "path": "review/supervisor_formal_round_006.json",
+      "bytes": 28173,
+      "sha256": "7b8a732832bb35a472414ff589bd1d812b3009a2adcab03041874c75bb9dade2"
+    }
+  ],
+  "handoff_hash_matches": {
+    "cad/camera_stand/stand_parameters.json": true,
+    "cad/camera_stand/build_camera_stand.py": true,
+    "cad/camera_stand/render_preview.py": true,
+    "cad/camera_stand/out/assembly_manifest.json": true,
+    "cad/camera_stand/out/assembly_sequence.json": true,
+    "cad/camera_stand/out/bom.json": true,
+    "cad/camera_stand/out/interference_report.json": true,
+    "cad/camera_stand/out/mesh_report.json": true,
+    "cad/camera_stand/out/parts_manifest.json": true,
+    "cad/camera_stand/out/step/assembly_camera_stand.step": true,
+    "cad/camera_stand/out/preview_iso.png": true,
+    "cad/camera_stand/out/preview_front.png": true,
+    "cad/camera_stand/out/preview_side.png": true,
+    "cad/camera_stand/out/build_log.txt": true,
+    "cad/camera_stand/out/stl/angle_block_65deg.stl": true,
+    "cad/camera_stand/out/stl/angle_block_70deg.stl": true,
+    "cad/camera_stand/out/stl/angle_block_75deg.stl": true,
+    "cad/camera_stand/out/stl/cable_clip.stl": true,
+    "cad/camera_stand/out/stl/camera_envelope_nominal.stl": true,
+    "cad/camera_stand/out/stl/clamp_base.stl": true,
+    "cad/camera_stand/out/stl/clamp_wedge.stl": true,
+    "cad/camera_stand/out/stl/corner_connector.stl": true,
+    "cad/camera_stand/out/stl/crossbar_stub_150.stl": true,
+    "cad/camera_stand/out/stl/desk_nominal_reference.stl": true,
+    "cad/camera_stand/out/stl/pin_brace_70.stl": true,
+    "cad/camera_stand/out/stl/pin_conn_68.stl": true,
+    "cad/camera_stand/out/stl/pin_ear_43.stl": true,
+    "cad/camera_stand/out/stl/pin_foot_62.stl": true,
+    "cad/camera_stand/out/stl/pin_lock_14.stl": true,
+    "cad/camera_stand/out/stl/pin_long_60.stl": true,
+    "cad/camera_stand/out/stl/pin_tube_52.stl": true,
+    "cad/camera_stand/out/stl/post_segment_150.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_floor.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_floor_free.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_rear.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_rear_free.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_top.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_top_free.stl": true,
+    "cad/camera_stand/out/stl/usb_plug_envelope.stl": true,
+    "cad/camera_stand/out/stl/zed_cradle.stl": true,
+    "cad/camera_stand/out/stl/zed_retention_bar.stl": true
+  },
+  "captured_end_utc": "2026-11-29T05:57:43.270911+00:00"
+}

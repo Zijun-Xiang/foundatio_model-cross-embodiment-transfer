@@ -18,7 +18,7 @@ def quat(rpy):
     cr,sr,cp,sp,cy,sy=math.cos(r),math.sin(r),math.cos(p),math.sin(p),math.cos(y),math.sin(y)
     return [cr*cp*cy+sr*sp*sy,sr*cp*cy-cr*sp*sy,cr*sp*cy+sr*cp*sy,cr*cp*sy-sr*sp*cy]
 
-def add_robot(el,world,asset,actuator,pose,root,assets,prefix,x,y,z,yaw,leader=False):
+def add_robot(el,world,asset,actuator,pose,root,assets,prefix,x,y,z,yaw,leader=False,initial_joint1_deg=0):
     pkg=root/'references/robot_model_research/official_imitation_learning/nexarm_description'
     source=pkg/'urdf/nexarm.urdf'
     urdf=ET.parse(source).getroot()
@@ -33,6 +33,10 @@ def add_robot(el,world,asset,actuator,pose,root,assets,prefix,x,y,z,yaw,leader=F
         'fixed_for_layout':['gripper_base_joint','right_jaw_joint','left_jaw_joint'],
         'actuator_parameters':'synthetic position servos, gravity compensated; NOT manufacturer drive model',
         'contact':'mesh visual only; precise collision decomposition pending',
+        'attachment':{'fixed_base_yaw_deg':yaw,'initial_joint1_deg':initial_joint1_deg,
+            'joint1_axis_source':[0,0,-1],
+            'control_panel_local_outward_axis':[-1,0,0],
+            'pose_status':'nominal layout pose, not measured encoder calibration'},
         'leader':'same follower geometry reused for placement only; leader differences unverified' if leader else None}
     b=el(world,'body',name=prefix+'_base_link',pos=[x,y,z],euler=[0,0,yaw],gravcomp=1)
     def add_link(body,name):
@@ -52,7 +56,7 @@ def add_robot(el,world,asset,actuator,pose,root,assets,prefix,x,y,z,yaw,leader=F
         meshname='nexarm_'+name
         if not any(g.get('name')==meshname for g in asset.findall('mesh')):
             el(asset,'mesh',name=meshname,file=dest.name)
-        rgba=[.95,.56,.19,1] if name=='camera_link' and not leader else color
+        rgba=[.10,.12,.14,1] if name=='camera_link' and not leader else color
         el(body,'geom',name=prefix+'_'+name+'_visual',type='mesh',mesh=meshname,
             pos=vals(org,'xyz','0 0 0'),quat=quat(vals(org,'rpy','0 0 0')),
             rgba=rgba,contype=0,conaffinity=0,group=1)
@@ -64,9 +68,15 @@ def add_robot(el,world,asset,actuator,pose,root,assets,prefix,x,y,z,yaw,leader=F
             child=el(body,'body',name=prefix+'_'+ch,pos=vals(org,'xyz','0 0 0'),quat=quat(vals(org,'rpy','0 0 0')),gravcomp=1)
             if jname in ['joint1','joint2','joint3','joint4','joint5']:
                 limits=j.find('limit'); low,high=float(limits.get('lower')),float(limits.get('upper'))
+                if jname=='joint1':
+                    assert vals(org,'rpy','0 0 0')==[0,0,0]
+                    assert vals(j.find('axis'),'xyz','0 0 1')==[0,0,-1]
+                initial={'joint1':math.radians(initial_joint1_deg),'joint2':.35,'joint3':-.8,'joint4':1.1,'joint5':0}[jname]
+                if not low <= initial <= high:
+                    raise ValueError(f'{prefix}_{jname}: nominal pose exceeds source URDF limits')
                 el(child,'joint',name=prefix+'_'+jname,type='hinge',axis=vals(j.find('axis'),'xyz','0 0 1'),range=[math.degrees(low),math.degrees(high)])
                 el(actuator,'position',name=prefix+'_'+jname,joint=prefix+'_'+jname,kp=80,kv=8,ctrlrange=[low,high],forcerange=[-8,8])
-                pose.append({'joint1':0,'joint2':.35,'joint3':-.8,'joint4':1.1,'joint5':0}[jname])
+                pose.append(initial)
             add_link(child,ch)
     add_link(b,'base_link')
     return metadata

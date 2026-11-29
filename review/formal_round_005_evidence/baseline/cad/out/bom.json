@@ -1,0 +1,706 @@
+{
+  "status": "geometry-only BOM from assembly_manifest.json; no print or strength validation",
+  "parts": [
+    {
+      "part": "angle_block_70deg",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/angle_block_70deg.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "",
+      "instances": [
+        "cam_angle_block_70deg"
+      ]
+    },
+    {
+      "part": "brace_spacer",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_spacer.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "5 mm face offset between the 40 post and the 30 crossbar",
+      "instances": [
+        "brace_spacer_L",
+        "brace_spacer_R"
+      ]
+    },
+    {
+      "part": "brace_xz_L",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_xz_L.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "flat bar; local: along X, thickness along Z (z in [0,t])",
+      "instances": [
+        "brace_xz_L"
+      ]
+    },
+    {
+      "part": "brace_xz_R",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_xz_R.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "flat bar; local: along X, thickness along Z (z in [0,t])",
+      "instances": [
+        "brace_xz_R"
+      ]
+    },
+    {
+      "part": "brace_yz_front_L",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_yz_front_L.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "flat bar; local: along X, thickness along Z (z in [0,t])",
+      "instances": [
+        "brace_yz_front_L"
+      ]
+    },
+    {
+      "part": "brace_yz_front_R",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_yz_front_R.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "flat bar; local: along X, thickness along Z (z in [0,t])",
+      "instances": [
+        "brace_yz_front_R"
+      ]
+    },
+    {
+      "part": "brace_yz_rear_L",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_yz_rear_L.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "flat bar; local: along X, thickness along Z (z in [0,t])",
+      "instances": [
+        "brace_yz_rear_L"
+      ]
+    },
+    {
+      "part": "brace_yz_rear_R",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/brace_yz_rear_R.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "flat bar; local: along X, thickness along Z (z in [0,t])",
+      "instances": [
+        "brace_yz_rear_R"
+      ]
+    },
+    {
+      "part": "cable_clip",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/cable_clip.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "full-wrap saddle on the crossbar, pinned at crossbar centre height",
+      "instances": [
+        "cable_clip"
+      ]
+    },
+    {
+      "part": "camera_envelope_nominal",
+      "qty": 1,
+      "printed": false,
+      "material": "reference",
+      "group": "reference",
+      "stl": "cad/out/stl/camera_envelope_nominal.stl",
+      "print_orientation": "not printed",
+      "status_note": "Stereolabs nominal 124.5 x 30.5 x 26.5; pending_measurement",
+      "instances": [
+        "cam_camera_envelope_nominal"
+      ]
+    },
+    {
+      "part": "clamp_wedge",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/clamp_wedge.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "driven in from the desk edge; retained by the clamp's cross pin in its heel notch; final position depends on the real desk thickness",
+      "instances": [
+        "clamp_wedge_375",
+        "clamp_wedge_525"
+      ]
+    },
+    {
+      "part": "corner_connector",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/corner_connector.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "post plug pocket from below; crossbar plug / double plug pockets on both X faces",
+      "instances": [
+        "connector_L",
+        "connector_R"
+      ]
+    },
+    {
+      "part": "crossbar_segment_200",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/crossbar_segment_200.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y (hole_x_local) and, for posts, along local Z = global X when stood up",
+      "instances": [
+        "crossbar_2"
+      ]
+    },
+    {
+      "part": "crossbar_segment_260",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/crossbar_segment_260.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y (hole_x_local) and, for posts, along local Z = global X when stood up",
+      "instances": [
+        "crossbar_0",
+        "crossbar_1"
+      ]
+    },
+    {
+      "part": "desk_edge_clamp",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/desk_edge_clamp.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "pending_measurement: desk thickness, edge profile and material; wedge-locked C-clamp over tile front + desk edge; clamp force and slip not validated; nominal desk 25 mm, travel 10 mm",
+      "instances": [
+        "desk_clamp_375",
+        "desk_clamp_525"
+      ]
+    },
+    {
+      "part": "double_plug",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/double_plug.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "joins the left connector pocket and the first crossbar socket end",
+      "instances": [
+        "double_plug_L"
+      ]
+    },
+    {
+      "part": "foot_L",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/foot_L.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "150 mm plate fits one tile row; anchored to a platform_tile_anchor with 4 vertical pins; rear lug takes the YZ rear brace; desk fixing of the platform itself is the desk_edge_clamp (pending desk thickness)",
+      "instances": [
+        "foot_L"
+      ]
+    },
+    {
+      "part": "foot_R",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/foot_R.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "150 mm plate fits one tile row; anchored to a platform_tile_anchor with 4 vertical pins; rear lug takes the YZ rear brace; desk fixing of the platform itself is the desk_edge_clamp (pending desk thickness) (mirror of foot_L)",
+      "instances": [
+        "foot_R"
+      ]
+    },
+    {
+      "part": "nexarm_base_link_envelope",
+      "qty": 2,
+      "printed": false,
+      "material": "reference",
+      "group": "reference",
+      "stl": "cad/out/stl/nexarm_base_link_envelope.stl",
+      "print_orientation": "not printed",
+      "status_note": "nexarm_description/meshes/base_link.STL bbox 0.11 x 0.11 x 0.07 m; cylinder envelope only",
+      "instances": [
+        "base_link_envelope_left",
+        "base_link_envelope_right"
+      ]
+    },
+    {
+      "part": "nexarm_baseplate_official",
+      "qty": 2,
+      "printed": false,
+      "material": "reference",
+      "group": "reference",
+      "stl": "cad/out/stl/nexarm_baseplate_official.stl",
+      "print_orientation": "not printed",
+      "status_note": "official STEP, centred, UNSCALED; hole pattern not verified against the delivered arms",
+      "instances": [
+        "baseplate_left",
+        "baseplate_right"
+      ]
+    },
+    {
+      "part": "pin_brace_70",
+      "qty": 8,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "brace (+spacer) + tube; snap tip",
+      "instances": [
+        "pin_brace_post_L",
+        "pin_brace_crossbar_L",
+        "pin_brace_post_R",
+        "pin_brace_crossbar_R",
+        "pin_brace_yz_front_L_post",
+        "pin_brace_yz_rear_L_post",
+        "pin_brace_yz_front_R_post",
+        "pin_brace_yz_rear_R_post"
+      ]
+    },
+    {
+      "part": "pin_clamp_52",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/pin_clamp_52.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "desk clamp wedge retention across the 40 mm clamp; snap tip",
+      "instances": [
+        "pin_clamp_375",
+        "pin_clamp_525"
+      ]
+    },
+    {
+      "part": "pin_conn_68",
+      "qty": 4,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/pin_conn_68.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "60 connector; snap tip",
+      "instances": [
+        "pin_post_connector_L",
+        "pin_post_connector_R",
+        "pin_crossbar_right_connector",
+        "pin_crossbar_left_connector"
+      ]
+    },
+    {
+      "part": "pin_ear_43",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/pin_ear_43.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "ear pin: through bar + ear, snap tip below the ear",
+      "instances": [
+        "cam_pin_ear_left",
+        "cam_pin_ear_right"
+      ]
+    },
+    {
+      "part": "pin_foot_62",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/pin_foot_62.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "54 foot boss + post; snap tip",
+      "instances": [
+        "pin_foot_L",
+        "pin_foot_R"
+      ]
+    },
+    {
+      "part": "pin_lock_14",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/pin_lock_14.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)",
+      "instances": [
+        "cam_pin_dovetail_lock"
+      ]
+    },
+    {
+      "part": "pin_long_60",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/pin_long_60.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "angle block / cable clip through the crossbar; snap tip",
+      "instances": [
+        "cam_pin_block_crossbar",
+        "pin_cable_clip"
+      ]
+    },
+    {
+      "part": "pin_tile_28",
+      "qty": 80,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "vertical tile / anchor pin, plain: captured by gravity + recessed head + blind hole or desk below (no snap)",
+      "instances": [
+        "pin_tile_y_0_0_m",
+        "pin_tile_y_0_0_p",
+        "pin_tile_x_0_1_m",
+        "pin_tile_y_0_1_m",
+        "pin_tile_x_0_1_p",
+        "pin_tile_y_0_1_p",
+        "pin_tile_x_0_2_m",
+        "pin_tile_y_0_2_m",
+        "pin_tile_x_0_2_p",
+        "pin_tile_y_0_2_p",
+        "pin_tile_x_0_3_m",
+        "pin_tile_x_0_3_p",
+        "pin_tile_x_1_0_m",
+        "pin_tile_y_1_0_m",
+        "pin_tile_x_1_0_p",
+        "pin_tile_y_1_0_p",
+        "pin_tile_x_1_1_m",
+        "pin_tile_y_1_1_m",
+        "pin_tile_x_1_1_p",
+        "pin_tile_y_1_1_p",
+        "pin_tile_x_1_2_m",
+        "pin_tile_y_1_2_m",
+        "pin_tile_x_1_2_p",
+        "pin_tile_y_1_2_p",
+        "pin_tile_x_1_3_m",
+        "pin_tile_x_1_3_p",
+        "pin_tile_x_2_0_m",
+        "pin_tile_y_2_0_m",
+        "pin_tile_x_2_0_p",
+        "pin_tile_y_2_0_p",
+        "pin_tile_x_2_1_m",
+        "pin_tile_y_2_1_m",
+        "pin_tile_x_2_1_p",
+        "pin_tile_y_2_1_p",
+        "pin_tile_x_2_2_m",
+        "pin_tile_y_2_2_m",
+        "pin_tile_x_2_2_p",
+        "pin_tile_y_2_2_p",
+        "pin_tile_x_2_3_m",
+        "pin_tile_x_2_3_p",
+        "pin_tile_x_3_0_m",
+        "pin_tile_y_3_0_m",
+        "pin_tile_x_3_0_p",
+        "pin_tile_y_3_0_p",
+        "pin_tile_x_3_1_m",
+        "pin_tile_y_3_1_m",
+        "pin_tile_x_3_1_p",
+        "pin_tile_y_3_1_p",
+        "pin_tile_x_3_2_m",
+        "pin_tile_y_3_2_m",
+        "pin_tile_x_3_2_p",
+        "pin_tile_y_3_2_p",
+        "pin_tile_x_3_3_m",
+        "pin_tile_x_3_3_p",
+        "pin_tile_y_4_0_m",
+        "pin_tile_y_4_0_p",
+        "pin_tile_x_4_1_m",
+        "pin_tile_y_4_1_m",
+        "pin_tile_x_4_1_p",
+        "pin_tile_y_4_1_p",
+        "pin_tile_x_4_2_m",
+        "pin_tile_y_4_2_m",
+        "pin_tile_x_4_2_p",
+        "pin_tile_y_4_2_p",
+        "pin_tile_x_4_3_m",
+        "pin_tile_x_4_3_p",
+        "pin_tile_y_5_0_m",
+        "pin_tile_y_5_0_p",
+        "pin_tile_y_5_1_m",
+        "pin_tile_y_5_1_p",
+        "pin_tile_y_5_2_m",
+        "pin_tile_y_5_2_p",
+        "pin_anchor_L_mm",
+        "pin_anchor_L_mp",
+        "pin_anchor_L_pm",
+        "pin_anchor_L_pp",
+        "pin_anchor_R_mm",
+        "pin_anchor_R_mp",
+        "pin_anchor_R_pm",
+        "pin_anchor_R_pp"
+      ]
+    },
+    {
+      "part": "pin_tube_42",
+      "qty": 7,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "30 crossbar joints / brace+lug; snap tip",
+      "instances": [
+        "pin_crossbar_joint_0",
+        "pin_crossbar_joint_1",
+        "pin_crossbar_joint_2",
+        "pin_brace_yz_front_L_lug",
+        "pin_brace_yz_rear_L_lug",
+        "pin_brace_yz_front_R_lug",
+        "pin_brace_yz_rear_R_lug"
+      ]
+    },
+    {
+      "part": "pin_tube_52",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/pin_tube_52.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "40 post joints; snap tip",
+      "instances": [
+        "pin_post_joint_L",
+        "pin_post_joint_R"
+      ]
+    },
+    {
+      "part": "platform_tile",
+      "qty": 16,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "ribbed underside; rests on the desk",
+      "instances": [
+        "tile_0_1",
+        "tile_1_1",
+        "tile_1_2",
+        "tile_1_3",
+        "tile_2_0",
+        "tile_2_1",
+        "tile_2_2",
+        "tile_2_3",
+        "tile_3_0",
+        "tile_3_1",
+        "tile_3_2",
+        "tile_3_3",
+        "tile_4_1",
+        "tile_4_2",
+        "tile_4_3",
+        "tile_5_1"
+      ]
+    },
+    {
+      "part": "platform_tile_anchor_L",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile_anchor_L.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "foot anchor tile: solid zone + 4 blind holes for pin_tile_28 through the foot plate",
+      "instances": [
+        "tile_0_3_anchor_L"
+      ]
+    },
+    {
+      "part": "platform_tile_anchor_R",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile_anchor_R.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "foot anchor tile: solid zone + 4 blind holes for pin_tile_28 through the foot plate",
+      "instances": [
+        "tile_5_3_anchor_R"
+      ]
+    },
+    {
+      "part": "platform_tile_brace_anchor_L",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile_brace_anchor_L.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "front YZ-brace anchor tile: lug with X-axis pin hole on a solid zone",
+      "instances": [
+        "tile_0_2_brace_anchor_L"
+      ]
+    },
+    {
+      "part": "platform_tile_brace_anchor_R",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile_brace_anchor_R.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "front YZ-brace anchor tile: lug with X-axis pin hole on a solid zone",
+      "instances": [
+        "tile_5_2_brace_anchor_R"
+      ]
+    },
+    {
+      "part": "platform_tile_cutout_L",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile_cutout_L.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "tile RIGHT of a base seam, open on -X; keep-out [180, 120] + 3.0 mm per side, open to the front edge; pending_measurement: outer edge, protrusions, clamp/connector/cable space and desk thickness; clearance is an adjustable fit-trial start",
+      "instances": [
+        "tile_1_0_cutout_L",
+        "tile_5_0_cutout_L"
+      ]
+    },
+    {
+      "part": "platform_tile_cutout_R",
+      "qty": 2,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "platform",
+      "stl": "cad/out/stl/platform_tile_cutout_R.stl",
+      "print_orientation": "top face down? NO: tiles print top-plate DOWN on the bed (flat top), keys in-plane",
+      "status_note": "tile LEFT of a base seam, open on +X; keep-out [180, 120] + 3.0 mm per side, open to the front edge; pending_measurement: outer edge, protrusions, clamp/connector/cable space and desk thickness; clearance is an adjustable fit-trial start",
+      "instances": [
+        "tile_0_0_cutout_R",
+        "tile_4_0_cutout_R"
+      ]
+    },
+    {
+      "part": "post_segment",
+      "qty": 4,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/out/stl/post_segment.stl",
+      "print_orientation": "tubes stand on the socket end (plug up); connectors flat; braces flat; pins LYING FLAT with the slot horizontal",
+      "status_note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y (hole_x_local) and, for posts, along local Z = global X when stood up",
+      "instances": [
+        "post_L_1",
+        "post_L_2",
+        "post_R_1",
+        "post_R_2"
+      ]
+    },
+    {
+      "part": "soft_pad_floor",
+      "qty": 1,
+      "printed": true,
+      "material": "TPU candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/soft_pad_floor.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "",
+      "instances": [
+        "cam_soft_pad_floor"
+      ]
+    },
+    {
+      "part": "soft_pad_rear",
+      "qty": 1,
+      "printed": true,
+      "material": "TPU candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/soft_pad_rear.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "",
+      "instances": [
+        "cam_soft_pad_rear"
+      ]
+    },
+    {
+      "part": "soft_pad_top",
+      "qty": 1,
+      "printed": true,
+      "material": "TPU candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/soft_pad_top.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "",
+      "instances": [
+        "cam_soft_pad_top"
+      ]
+    },
+    {
+      "part": "usb_plug_envelope",
+      "qty": 1,
+      "printed": false,
+      "material": "reference",
+      "group": "reference",
+      "stl": "cad/out/stl/usb_plug_envelope.stl",
+      "print_orientation": "not printed",
+      "status_note": "assumed USB-C plug + straight cable stub; position pending_measurement",
+      "instances": [
+        "cam_usb_plug_envelope"
+      ]
+    },
+    {
+      "part": "zed_cradle",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/zed_cradle.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "cavity from NOMINAL envelope + default clearance; pending_measurement",
+      "instances": [
+        "cam_cradle"
+      ]
+    },
+    {
+      "part": "zed_retention_bar",
+      "qty": 1,
+      "printed": true,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/out/stl/zed_retention_bar.stl",
+      "print_orientation": "cradle on its floor (rail up needs supports) or rail down with supports; bar flat; pins lying flat",
+      "status_note": "slides along X through the wall slots; snap pins through both ears; top-pad pocket on the underside",
+      "instances": [
+        "cam_retention_bar"
+      ]
+    }
+  ],
+  "total_instances": 171,
+  "printed_instances": 165
+}

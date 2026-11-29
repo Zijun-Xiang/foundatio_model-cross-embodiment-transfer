@@ -1,0 +1,855 @@
+{
+  "captured_start_utc": "2026-11-29T05:02:22.372184+00:00",
+  "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round005_snapshot",
+  "head": {
+    "exit_code": 0,
+    "stdout": "3dfa78b193e661200d1b6a6b1e43c6c850e869ae\n",
+    "stderr": ""
+  },
+  "status": {
+    "exit_code": 0,
+    "stdout": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M configs/hardware_inventory.json\n M experiments/NexArm_SmolVLA_Environment_Check.executed.ipynb\n M simulation/VIEWING.txt\n M simulation/build_scene.py\n M simulation/cad_assembly.py\n M simulation/official_robot.py\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/mount_close.png\n M simulation/renders/overview.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/render_with_word.ps1\n?? experiments/restore_synthetic_checkpoint.py\n?? review/history/document_v01/\n?? simulation/inspect_base_axes.py\n?? simulation/platform_support.py\n?? simulation/renders/base_axes_inspection.png\n?? simulation/validation/\n?? tools/update_layout_documents.py\n",
+    "stderr": ""
+  },
+  "declared_commit_at_capture": "8e18760b7af9d29ddce52376e82f48f1d30dbafa",
+  "handoff_sha_matches": {
+    "cad/build_cad.py": true,
+    "cad/detail_parameters.json": true,
+    "cad/design_parameters.json": true,
+    "cad/out/assembly_manifest.json": true,
+    "cad/out/interference_report.json": true,
+    "cad/out/bom.json": true,
+    "cad/out/assembly_sequence.json": true,
+    "cad/out/mesh_report.json": true,
+    "cad/out/parts_manifest.json": true
+  },
+  "files": [
+    {
+      "path": "cad/build_cad.py",
+      "bytes": 87458,
+      "sha256": "6cbcb89eed19b816693aa5aee89192304ae70a42de253906e4c18db7dc3be760"
+    },
+    {
+      "path": "cad/design_parameters.json",
+      "bytes": 4607,
+      "sha256": "30d7e2b95671c4bcde2ac7716e19465bbb10507e3918d79d75a825bbe06c19e5"
+    },
+    {
+      "path": "cad/detail_parameters.json",
+      "bytes": 8759,
+      "sha256": "121a6b03bdc94a83d16e95c4d128c24d65c031730b0ce8347ca9ed2b5340f8b6"
+    },
+    {
+      "path": "cad/out/assembly_manifest.json",
+      "bytes": 96382,
+      "sha256": "9728d2128e873301c399150860415644177a1dfb36baea1fb161a13a5a0d60a1"
+    },
+    {
+      "path": "cad/out/assembly_sequence.json",
+      "bytes": 7994,
+      "sha256": "8c9735a0ba7ed0c2e23f28378fbd80ab9b91fd66bdd355a703f070f5ffaed3c6"
+    },
+    {
+      "path": "cad/out/bom.json",
+      "bytes": 25443,
+      "sha256": "4b559f2301ada55f6b07a3373050f9816aea8caefdc18bd8ec9d37da563a5c6f"
+    },
+    {
+      "path": "cad/out/build_log.txt",
+      "bytes": 1876,
+      "sha256": "00d10b0617e8d16b3e0c60c2b9129bd1ef677195535dc972ecc3c68462c2fc8d"
+    },
+    {
+      "path": "cad/out/drawings/assembly_bench_full_front.svg",
+      "bytes": 5887374,
+      "sha256": "3cc06f30c4d1689fcc37df7b52e8c53372dc909858fc7846330ac257f41ae431"
+    },
+    {
+      "path": "cad/out/drawings/assembly_bench_full_iso.svg",
+      "bytes": 10376554,
+      "sha256": "d7d401faaf6611ee885c203f05994579fe0aed9ddf1c443597337e9fdee8a31e"
+    },
+    {
+      "path": "cad/out/drawings/assembly_bench_full_side.svg",
+      "bytes": 5082610,
+      "sha256": "cccc7e7c07ef087fb0d7d09df469ff81d70047596edbb35ba4130f8e5573fc51"
+    },
+    {
+      "path": "cad/out/drawings/assembly_camera_mount_70deg_front.svg",
+      "bytes": 398200,
+      "sha256": "41875aafc54142a5d07ba24333e64f8471edc2af928b67d159a3554c356bc42a"
+    },
+    {
+      "path": "cad/out/drawings/assembly_camera_mount_70deg_iso.svg",
+      "bytes": 457034,
+      "sha256": "942566adeb7c4e07f44696b58c699bd29c995add7adf424f8a4ce998ffdee679"
+    },
+    {
+      "path": "cad/out/drawings/assembly_camera_mount_70deg_side.svg",
+      "bytes": 142719,
+      "sha256": "11f1e6d0bd69a2a2211e5cbb79a2bbeac454e58db3fc7591b62ffc9bbd2156e4"
+    },
+    {
+      "path": "cad/out/drawings/bench_layout_top.svg",
+      "bytes": 4154,
+      "sha256": "824e6aac98948576569e386ab4e740be14f1f7764d90c30db6f17074e9fcaf2e"
+    },
+    {
+      "path": "cad/out/interference_report.json",
+      "bytes": 181330,
+      "sha256": "9f6e8b1898f485412691fb8748c74ffa4d1b6f117346e58ec4564c342308b864"
+    },
+    {
+      "path": "cad/out/mesh_report.json",
+      "bytes": 27167,
+      "sha256": "8a0233c594885f95b6ddb354ef1b4113e814578ed62e5f65ec9d30381198a57b"
+    },
+    {
+      "path": "cad/out/parts_manifest.json",
+      "bytes": 32651,
+      "sha256": "8dc625410444fac64e55b895d24a10f5b1978fed71f25f3bdeeac0442bb2dd90"
+    },
+    {
+      "path": "cad/out/step/angle_block_20deg.step",
+      "bytes": 64992,
+      "sha256": "6b6ee4b942f5bd1a24c8f76980374c75eef3677e9a7ebce6f8dc9d42be412beb"
+    },
+    {
+      "path": "cad/out/step/angle_block_30deg.step",
+      "bytes": 64718,
+      "sha256": "0d9899fccdfec08363131a5b221ff4e0c1b31f7caf5d7270bfbf32670b9f0406"
+    },
+    {
+      "path": "cad/out/step/angle_block_40deg.step",
+      "bytes": 65001,
+      "sha256": "63d1c137e554ced05b74ade7bbb2457229b7e0890e5377f98a3e31ba96b8597a"
+    },
+    {
+      "path": "cad/out/step/angle_block_50deg.step",
+      "bytes": 64945,
+      "sha256": "146f194bc56af2de81d495765ecae02ee4bf4a3688dae0e8621e417bca19bbff"
+    },
+    {
+      "path": "cad/out/step/angle_block_65deg.step",
+      "bytes": 64963,
+      "sha256": "73549158bd4f3e5c241a27b9e4dd8d5e1c2b076382590d8ea730ce51f1b381ab"
+    },
+    {
+      "path": "cad/out/step/angle_block_70deg.step",
+      "bytes": 65042,
+      "sha256": "f617242518ea13e70d2cb45c30f02f8f9534c9b3795706cd7a3392353429557d"
+    },
+    {
+      "path": "cad/out/step/angle_block_75deg.step",
+      "bytes": 66067,
+      "sha256": "7f1c2b27193d857c0e3676530e8552dd59282c9bbf34807d8bc69dcf19f6af53"
+    },
+    {
+      "path": "cad/out/step/assembly_bench_full.step",
+      "bytes": 14587535,
+      "sha256": "a48ebf4a2f356adba383ac7343f1bc479bda64eea0582b82d0c7d20e019f6f0c"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_20deg.step",
+      "bytes": 718950,
+      "sha256": "7b95e298369f1de8399370c49790a231ec9e2d3ec182ab6b6775776da8e94fd1"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_30deg.step",
+      "bytes": 714007,
+      "sha256": "1182bf73b3922482fe472cd5be460f06038edf79c0e3c94d55846589929d79ce"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_40deg.step",
+      "bytes": 719377,
+      "sha256": "e20e851e70cd67f86555b95c9b7350f54484de1b188cf97319f4b59ff8fcf210"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_50deg.step",
+      "bytes": 719062,
+      "sha256": "b0d8031731e86257e8276cf80b5b1818a9fcb782de28e948534bc4016fa205dd"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_65deg.step",
+      "bytes": 719076,
+      "sha256": "0f13c39da8dfa261d6a3699cfb55db26a42c842736c116a02e7b0a7394d6d6fd"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_70deg.step",
+      "bytes": 719178,
+      "sha256": "9cc4c9293ca8a8048a939a7f85742ceb05aee31767ad515ed5069718c698bf48"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount_75deg.step",
+      "bytes": 720430,
+      "sha256": "ba7f694e63e96377a0ddcc2abef8a5c260dcc39e8d89cd9ea6f27b34eb92570d"
+    },
+    {
+      "path": "cad/out/step/brace_spacer.step",
+      "bytes": 20190,
+      "sha256": "f395d2c5ca2bfdc9de9998be2b8549256c72910756ff900cb13af73aa1234a63"
+    },
+    {
+      "path": "cad/out/step/brace_xz_L.step",
+      "bytes": 25597,
+      "sha256": "00079aeebca74242fdb386171d1f3b1b3c41abf7261b7b3c445e7b19e59d8dfe"
+    },
+    {
+      "path": "cad/out/step/brace_xz_R.step",
+      "bytes": 25597,
+      "sha256": "a885e1b68f9379b9c037cdd3dbdc620ffe8b1a8b0a65136c3a4d4f5b95ecc417"
+    },
+    {
+      "path": "cad/out/step/brace_yz_front_L.step",
+      "bytes": 25597,
+      "sha256": "e4dec5cfa59c8c18aaffebe49d2d31f35057df5fdc338107845fec2cc2352f3c"
+    },
+    {
+      "path": "cad/out/step/brace_yz_front_R.step",
+      "bytes": 25597,
+      "sha256": "2f78edb52bd67bc6e47c138fa1c85313da0c9692ae177e45c4ff16f704822838"
+    },
+    {
+      "path": "cad/out/step/brace_yz_rear_L.step",
+      "bytes": 25582,
+      "sha256": "e6d18d159450225f3366b4aecd93e0dd01f594e62ca73074996cd8735b25ee36"
+    },
+    {
+      "path": "cad/out/step/brace_yz_rear_R.step",
+      "bytes": 25582,
+      "sha256": "b4647fb377ae018358821794d7a3c2b15c92a21e9ff6d00e70862847eaed47a4"
+    },
+    {
+      "path": "cad/out/step/cable_clip.step",
+      "bytes": 83134,
+      "sha256": "038dff4184daac73f39a979d02fc336bad3e66a65011c165e212c18e8010e905"
+    },
+    {
+      "path": "cad/out/step/camera_envelope_nominal.step",
+      "bytes": 15601,
+      "sha256": "e7f37c66606390c7d5a062ad979b156c9aefa77ad4eefd555db5530bcd72913c"
+    },
+    {
+      "path": "cad/out/step/clamp_wedge.step",
+      "bytes": 12532,
+      "sha256": "61091e46eb66322be75e91f4db8ff5c5df25584172c83c4488710ccbb7779101"
+    },
+    {
+      "path": "cad/out/step/corner_connector.step",
+      "bytes": 88974,
+      "sha256": "f1c85ff603cfd19edb9aa9da0ce6557d2bdd34b38f06b5b4ecf06df7526a46c2"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.2.step",
+      "bytes": 59271,
+      "sha256": "92dda931a339189774a98b2c6564e41a4d7925668364e4c63231664ea554bbe4"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.3.step",
+      "bytes": 74109,
+      "sha256": "6f815a2cf92aa34949fd55336aa0186d55b0cd6c28c88084336f10a26e7c9d8c"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.4.step",
+      "bytes": 88881,
+      "sha256": "cee6329e50ff6e3b08f0f779df3c71c66e682db3aa587b161d6035b2e05de905"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.5.step",
+      "bytes": 103701,
+      "sha256": "81d3e18a8d96e5533cfaa44762821b7cf850c4e2714991c3f978baba775fe75b"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_male.step",
+      "bytes": 29078,
+      "sha256": "7eebac4e045c0ef9a891d68f3e7654eefb04e393c6b4d4aa462e0a8accd062df"
+    },
+    {
+      "path": "cad/out/step/coupon_pin.step",
+      "bytes": 64922,
+      "sha256": "e4f0d95aecc9ed3b20f85a92bb0f0d17d0ad6ff39746e0af5b42881530605f23"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.2.step",
+      "bytes": 48551,
+      "sha256": "c4fe8251f6d1f2d55bc51a487090c0c312c34961e9c9a308f42999dbdf8d041d"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.3.step",
+      "bytes": 63292,
+      "sha256": "440208bcad07ad0b0c9af83ddd11da49fc05c3a67fa07f8aab57cc3921e171a6"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.4.step",
+      "bytes": 74288,
+      "sha256": "9bce28c5310149ecf8c453a1c4ea5b3d65a477dde54d620502b693b6cb9f9c22"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.5.step",
+      "bytes": 74272,
+      "sha256": "074ede25f762ba1c5142d667a4e39b927e749181391b67fbbe3b8f502cb9a10a"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.2.step",
+      "bytes": 58206,
+      "sha256": "3dea4e9d0571f9ff5480638b7d1e92af998d7d4e727d04c535b65f220c6792fa"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.3.step",
+      "bytes": 73034,
+      "sha256": "49b85b65c39db09040c319baed7002b8a8673402b5e7e184881cf6af1d15c828"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.4.step",
+      "bytes": 87847,
+      "sha256": "6f6bd711b498c414200305c13e66af8a61af8468282579788a65c8712c43e33c"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.5.step",
+      "bytes": 102667,
+      "sha256": "f1833a7a3daa7c5f393aab0a4f5fdf9e485f8d6d5f4e854e9c264b0d91d67dba"
+    },
+    {
+      "path": "cad/out/step/coupon_square_socket.step",
+      "bytes": 29759,
+      "sha256": "135d8ed53886d295918d9547bce4117a65250b607d0de8ec2ab8fdba7c4e66af"
+    },
+    {
+      "path": "cad/out/step/crossbar_segment_200.step",
+      "bytes": 97827,
+      "sha256": "6c88a89ed3b7d52953d624a173b5eb5d5c4e1e2b65e21208fbdb8feeb9ee9a35"
+    },
+    {
+      "path": "cad/out/step/crossbar_segment_260.step",
+      "bytes": 107724,
+      "sha256": "d86b31cb141c4e052e3d22f22fb2bbe9111f979356daf160d150146b0e36956e"
+    },
+    {
+      "path": "cad/out/step/desk_edge_clamp.step",
+      "bytes": 33218,
+      "sha256": "ad713494abb9ad2ffea4c8ee278f1d33dcb74ec32289040d48c958cee4315e47"
+    },
+    {
+      "path": "cad/out/step/double_plug.step",
+      "bytes": 25033,
+      "sha256": "ffd37aba0aa80fcfbb8470f5aa50ae8b77a3e1890bab0acd0e1554e173544b0a"
+    },
+    {
+      "path": "cad/out/step/foot_L.step",
+      "bytes": 111098,
+      "sha256": "6ea832a76eec536934288f3a3a569725d0111af79bc80d466fb87fc792b18694"
+    },
+    {
+      "path": "cad/out/step/foot_R.step",
+      "bytes": 103087,
+      "sha256": "83939e87deeeaa4c4ab9e0585b7765380c750c607573b60de6cda450cbee472d"
+    },
+    {
+      "path": "cad/out/step/nexarm_base_link_envelope.step",
+      "bytes": 5756,
+      "sha256": "774973805fb0038e59eff4da3084c0ee5f2f0f4099f98494e9062d67dedb8f81"
+    },
+    {
+      "path": "cad/out/step/nexarm_baseplate_official.step",
+      "bytes": 191890,
+      "sha256": "a13a39f7ef1f20643fc86d8d23b3fb7a01d18b1bcc2b63720bea8dd3d7e344ac"
+    },
+    {
+      "path": "cad/out/step/pin_brace_70.step",
+      "bytes": 64922,
+      "sha256": "d5dc8647f909b9702ff454a7058eff91eae62650c3312e691fbb27cb712c0e73"
+    },
+    {
+      "path": "cad/out/step/pin_clamp_52.step",
+      "bytes": 64922,
+      "sha256": "fdccea63dfd96cb9cd62e5ad5626d04e9b9d5aa553086c580629be6fff16b116"
+    },
+    {
+      "path": "cad/out/step/pin_conn_68.step",
+      "bytes": 64922,
+      "sha256": "efe4bdfb55cc209d861f00975f1b1d624e908858b123eb4d5bf40e98c49a5423"
+    },
+    {
+      "path": "cad/out/step/pin_ear_43.step",
+      "bytes": 64922,
+      "sha256": "26d5d2b0e8347d514b2a27abe834e8a8f090151522a5b981117a98bb70d4ab23"
+    },
+    {
+      "path": "cad/out/step/pin_foot_62.step",
+      "bytes": 64922,
+      "sha256": "fb2ea2687da9d9d1de6a7e60eb55ffd9135ec6a72e8816222d1bc3527d02fcf7"
+    },
+    {
+      "path": "cad/out/step/pin_lock_14.step",
+      "bytes": 9677,
+      "sha256": "a4dafd42f32f78bcd850f81d3a0b4790bcf762d43c967a12ebcce3566246da78"
+    },
+    {
+      "path": "cad/out/step/pin_long_60.step",
+      "bytes": 64922,
+      "sha256": "93876197a95c30ff3902ca8acce55a4099ce1481bea5f026ddd6919e11c6286c"
+    },
+    {
+      "path": "cad/out/step/pin_tile_28.step",
+      "bytes": 9677,
+      "sha256": "0cb816d5a00209e22188dc1d6159ec1af811183dcc2fc142f95dcb927c79c011"
+    },
+    {
+      "path": "cad/out/step/pin_tube_42.step",
+      "bytes": 64922,
+      "sha256": "fe5b6606f6c78ba73a5f6b358ef0634b38bbd11eedd4336bb53c64b3f203e346"
+    },
+    {
+      "path": "cad/out/step/pin_tube_52.step",
+      "bytes": 64922,
+      "sha256": "872db4b973a8d1a1f4a811eb179216424b80fe5394f4d046eab8dbc52fa4ebf7"
+    },
+    {
+      "path": "cad/out/step/platform_tile.step",
+      "bytes": 373229,
+      "sha256": "2da454d3991e6b0db77cf775e518f42eda2113666e10b6245730512cc5b013fe"
+    },
+    {
+      "path": "cad/out/step/platform_tile_anchor_L.step",
+      "bytes": 420984,
+      "sha256": "51741d0c2240e33ddc9b70d475d8ce897759c8d581821b369d2d3eee32f414b6"
+    },
+    {
+      "path": "cad/out/step/platform_tile_anchor_R.step",
+      "bytes": 421004,
+      "sha256": "e4845cf92a9ceaad8519af5d0515970cb475baee04758cac6f58f5e3a7dc0367"
+    },
+    {
+      "path": "cad/out/step/platform_tile_brace_anchor_L.step",
+      "bytes": 400638,
+      "sha256": "e947a37f26b0f064eb8e142cd14ef30b57e423e801f789a10b703e3c1b5fc223"
+    },
+    {
+      "path": "cad/out/step/platform_tile_brace_anchor_R.step",
+      "bytes": 406023,
+      "sha256": "6ccd0c9a4b3d30d48d5e5ff977a206e2692868602cf786ba7008ed8e72a09106"
+    },
+    {
+      "path": "cad/out/step/platform_tile_cutout_L.step",
+      "bytes": 229048,
+      "sha256": "c46d2da19d3a0330a6d93780a25a382e881f00788ff228334b4e10df17b93d8c"
+    },
+    {
+      "path": "cad/out/step/platform_tile_cutout_R.step",
+      "bytes": 268085,
+      "sha256": "89f6f296b10aa0356edd750929cde666961bb223e5540b096ac4839de107456f"
+    },
+    {
+      "path": "cad/out/step/post_segment.step",
+      "bytes": 157573,
+      "sha256": "0943cdecfd44ae05bbc32947cd98a6aa45331ae76bb899c3fca8196d24f18803"
+    },
+    {
+      "path": "cad/out/step/soft_pad_floor.step",
+      "bytes": 15562,
+      "sha256": "859eb003ec09642bfbcb522574f4985ea28fca7c2396e076bdfc74f66d045bc6"
+    },
+    {
+      "path": "cad/out/step/soft_pad_rear.step",
+      "bytes": 15515,
+      "sha256": "e031fd2e679bd62424aa5dc5f42c08fb327746fbdc68d66a8c09ef6868b129b7"
+    },
+    {
+      "path": "cad/out/step/soft_pad_top.step",
+      "bytes": 15489,
+      "sha256": "45d7a737db41eb29244e0395764885f39155944bd3782cea251763084065f8b3"
+    },
+    {
+      "path": "cad/out/step/usb_plug_envelope.step",
+      "bytes": 29099,
+      "sha256": "a6c54b65ff9eba792f53d22b911033291fdcb0b3bcd302dcd0a7a2fe85e27a2f"
+    },
+    {
+      "path": "cad/out/step/zed_cradle.step",
+      "bytes": 168716,
+      "sha256": "dad9625da30fd1c2b7140930fb80905b3db1c12b745884cbcd181f8856d71a07"
+    },
+    {
+      "path": "cad/out/step/zed_retention_bar.step",
+      "bytes": 39385,
+      "sha256": "afb2d8183953ca9cd625868d829dd035cca55ee4f9534aeb6c6a6d444b33e6ce"
+    },
+    {
+      "path": "cad/out/stl/angle_block_20deg.stl",
+      "bytes": 78484,
+      "sha256": "64aee688bcd28fe9af483a44433aac3b6c3ba424645fd54f056b1ce4787b5373"
+    },
+    {
+      "path": "cad/out/stl/angle_block_30deg.stl",
+      "bytes": 78484,
+      "sha256": "badaa93dcae27cd377fa13f5d11c9f9b38f250830be8e20c22bc27bec219f44e"
+    },
+    {
+      "path": "cad/out/stl/angle_block_40deg.stl",
+      "bytes": 78484,
+      "sha256": "e386227eb037bb01e53a7d5df49e345306413675af84cb2c07857310acbcdba0"
+    },
+    {
+      "path": "cad/out/stl/angle_block_50deg.stl",
+      "bytes": 78484,
+      "sha256": "cbda84ef7c0df19aeb15ac92478eb8f693aac6d0728b678bc393de916a66a0e9"
+    },
+    {
+      "path": "cad/out/stl/angle_block_65deg.stl",
+      "bytes": 78484,
+      "sha256": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae"
+    },
+    {
+      "path": "cad/out/stl/angle_block_70deg.stl",
+      "bytes": 78484,
+      "sha256": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7"
+    },
+    {
+      "path": "cad/out/stl/angle_block_75deg.stl",
+      "bytes": 81084,
+      "sha256": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9"
+    },
+    {
+      "path": "cad/out/stl/brace_spacer.stl",
+      "bytes": 26084,
+      "sha256": "da9f2d87944c8e6d5580bffe767c67f5f06b3291b5ec9496ccdb115d52d1d8cb"
+    },
+    {
+      "path": "cad/out/stl/brace_xz_L.stl",
+      "bytes": 51484,
+      "sha256": "265d076c90b3663c84e84b654b829e6c55dbc51e68bec2d7924192dd359e5ead"
+    },
+    {
+      "path": "cad/out/stl/brace_xz_R.stl",
+      "bytes": 51484,
+      "sha256": "e9eb1e9d9a6980d47689fd456915e53583c3b6d1f6464027ec47403207cc2fa5"
+    },
+    {
+      "path": "cad/out/stl/brace_yz_front_L.stl",
+      "bytes": 51484,
+      "sha256": "e6c85e1d97d8916ec7612e054341bca74968db50990f95bbbfe9f2a3c172f446"
+    },
+    {
+      "path": "cad/out/stl/brace_yz_front_R.stl",
+      "bytes": 51484,
+      "sha256": "e6c85e1d97d8916ec7612e054341bca74968db50990f95bbbfe9f2a3c172f446"
+    },
+    {
+      "path": "cad/out/stl/brace_yz_rear_L.stl",
+      "bytes": 51484,
+      "sha256": "29adca90d5b9f52623693e151569d422ff747fb227c1e62fb58b8065a3ee7f2a"
+    },
+    {
+      "path": "cad/out/stl/brace_yz_rear_R.stl",
+      "bytes": 51484,
+      "sha256": "29adca90d5b9f52623693e151569d422ff747fb227c1e62fb58b8065a3ee7f2a"
+    },
+    {
+      "path": "cad/out/stl/cable_clip.stl",
+      "bytes": 54684,
+      "sha256": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e"
+    },
+    {
+      "path": "cad/out/stl/camera_envelope_nominal.stl",
+      "bytes": 684,
+      "sha256": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4"
+    },
+    {
+      "path": "cad/out/stl/clamp_wedge.stl",
+      "bytes": 484,
+      "sha256": "9444e94650e669f25bdbb5813aec6e946133e129af6f31a37f1db66f1d7d18f6"
+    },
+    {
+      "path": "cad/out/stl/corner_connector.stl",
+      "bytes": 155484,
+      "sha256": "1274bd3a1aeab1f026c81b7b1f87401232e8197f1ad3b29c123c3b0561ad146b"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.2.stl",
+      "bytes": 3084,
+      "sha256": "49d6013b69c8d141dcf224b87615a608cb76b0babef525fee13328f64d204a97"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.3.stl",
+      "bytes": 3884,
+      "sha256": "bf8772a98aaf1286f7b63443e6dfcfed16f806714facc8e57dad0abdce143817"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.4.stl",
+      "bytes": 4684,
+      "sha256": "97b24024162cbe180e9e0d787ec94af00cbc1ced350de776994a5e9dc6686688"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.5.stl",
+      "bytes": 5484,
+      "sha256": "307dcab8e1b127ec04b38ed63475ab891c12dbe47869d6636de91421f0128282"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_male.stl",
+      "bytes": 1484,
+      "sha256": "374b19b7621ed13ed0de270ba7dfa0140f2a1fe1015414e94f385995a70e4c59"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin.stl",
+      "bytes": 81584,
+      "sha256": "7d3e0b3c3a5811b62265a17e5e2afa14a03d541c07fe072ffc85c71f53219d3d"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.2.stl",
+      "bytes": 27684,
+      "sha256": "c3fa5dbf1a228e6fabddafceac73e726b585f67b468c79b1ff14bd8fcc02ef57"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.3.stl",
+      "bytes": 28484,
+      "sha256": "aebff295c54165bb39782e4fceb05065f68dddb0ad0d8514d3bca7cd79f97124"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.4.stl",
+      "bytes": 29084,
+      "sha256": "ac127ecf3c8b24ee4c18997544b214eac6c19a1f8a50240a2f9b34d165f9d092"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.5.stl",
+      "bytes": 29084,
+      "sha256": "2819107f49012246865993e9ed0531692b3213073be53ff5ff0871acbdbb5565"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.2.stl",
+      "bytes": 3084,
+      "sha256": "9b23d16592efb21dc3dc0e307f4aa33ac26852ec3ee0f722948c0ee1bc1e500a"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.3.stl",
+      "bytes": 3884,
+      "sha256": "333def7db8d79823e3728529b885644e787ef98e16fd1061c8f38fd4bfc7638e"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.4.stl",
+      "bytes": 4684,
+      "sha256": "3ba024fbb0ecf0c1e0db9237e6a15f8cd90296012f61c5608bbf72937763625f"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.5.stl",
+      "bytes": 5484,
+      "sha256": "11c70d4e0057ad79ce633e7ebf99568a99e46e7ad5bf56b67a005d285b3f7a44"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_socket.stl",
+      "bytes": 1484,
+      "sha256": "18f3fc3898246b0c21bd54a838d3afb29c0cdce0ce3cb5863a462aa10a5d9153"
+    },
+    {
+      "path": "cad/out/stl/crossbar_segment_200.stl",
+      "bytes": 281684,
+      "sha256": "3c8e9606f4faf04da96982717a9f1cee301b8fb97515224551fcd472dcc2b602"
+    },
+    {
+      "path": "cad/out/stl/crossbar_segment_260.stl",
+      "bytes": 332484,
+      "sha256": "e9a534171cf7164cecfba00fe5d7fb9b8464c0116aade3cdd2a5700ce25005b1"
+    },
+    {
+      "path": "cad/out/stl/desk_edge_clamp.stl",
+      "bytes": 26884,
+      "sha256": "fd1d4514eebddb450d100955f72477b3a6bc2c0aa8b5c8e132dd462327518aea"
+    },
+    {
+      "path": "cad/out/stl/double_plug.stl",
+      "bytes": 51484,
+      "sha256": "1a74540490eaf9f429a138a400388305531c1fdc960b5fa3a14f0ad703acdd4b"
+    },
+    {
+      "path": "cad/out/stl/foot_L.stl",
+      "bytes": 281684,
+      "sha256": "0abdf9b6a4c0abb48288ae1ff2687ac847ab5ec0993333cbb7e38a8a0d030e87"
+    },
+    {
+      "path": "cad/out/stl/foot_R.stl",
+      "bytes": 281684,
+      "sha256": "a811d7f6a6f6ee2fef7527cb7b04e8fa0f742fd9e168e10ee4b594b468e73de1"
+    },
+    {
+      "path": "cad/out/stl/nexarm_base_link_envelope.stl",
+      "bytes": 25084,
+      "sha256": "9eab67ec705433f473636a38e5f4cbff009386b292453db4c39a74c40b1a9fff"
+    },
+    {
+      "path": "cad/out/stl/nexarm_baseplate_official.stl",
+      "bytes": 432684,
+      "sha256": "f13feb8e2eed30c4a056bd64284484bb03d5e95c8620203285b3c7d203427d64"
+    },
+    {
+      "path": "cad/out/stl/pin_brace_70.stl",
+      "bytes": 81584,
+      "sha256": "cdca8e5ed9ff3588b03a0c653994807ba00ba4fdd948f55c4529ae31222e667a"
+    },
+    {
+      "path": "cad/out/stl/pin_clamp_52.stl",
+      "bytes": 81584,
+      "sha256": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c"
+    },
+    {
+      "path": "cad/out/stl/pin_conn_68.stl",
+      "bytes": 81584,
+      "sha256": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10"
+    },
+    {
+      "path": "cad/out/stl/pin_ear_43.stl",
+      "bytes": 81584,
+      "sha256": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1"
+    },
+    {
+      "path": "cad/out/stl/pin_foot_62.stl",
+      "bytes": 81584,
+      "sha256": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3"
+    },
+    {
+      "path": "cad/out/stl/pin_lock_14.stl",
+      "bytes": 50284,
+      "sha256": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab"
+    },
+    {
+      "path": "cad/out/stl/pin_long_60.stl",
+      "bytes": 81584,
+      "sha256": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2"
+    },
+    {
+      "path": "cad/out/stl/pin_tile_28.stl",
+      "bytes": 50284,
+      "sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a"
+    },
+    {
+      "path": "cad/out/stl/pin_tube_42.stl",
+      "bytes": 81584,
+      "sha256": "76a67c41191ea5f3e717bdd522d74b0edc002bb541f691b32ae02d913f23a16e"
+    },
+    {
+      "path": "cad/out/stl/pin_tube_52.stl",
+      "bytes": 81584,
+      "sha256": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c"
+    },
+    {
+      "path": "cad/out/stl/platform_tile.stl",
+      "bytes": 381484,
+      "sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9"
+    },
+    {
+      "path": "cad/out/stl/platform_tile_anchor_L.stl",
+      "bytes": 483884,
+      "sha256": "6c95b04ab7e00a1b95a1178fa79f0708eeec78645a241a398ae4cbc5560aa8fd"
+    },
+    {
+      "path": "cad/out/stl/platform_tile_anchor_R.stl",
+      "bytes": 483884,
+      "sha256": "73154395b1eed4ecd92370272bab922f1095ab85094a3c2ad387e31a8ec52060"
+    },
+    {
+      "path": "cad/out/stl/platform_tile_brace_anchor_L.stl",
+      "bytes": 418084,
+      "sha256": "3ee3779069737b450f95f7924414931442a3c7d4a1451416ffc21754ccc737a3"
+    },
+    {
+      "path": "cad/out/stl/platform_tile_brace_anchor_R.stl",
+      "bytes": 408484,
+      "sha256": "53a86dab992181ddc0551c546581fca6fdfa20a5a7dbc37d5da11a3c6739765c"
+    },
+    {
+      "path": "cad/out/stl/platform_tile_cutout_L.stl",
+      "bytes": 196484,
+      "sha256": "3f0b04c3f881b5befb827689bf7e07a5f21478fee157e4e3b8b4605b14df61e3"
+    },
+    {
+      "path": "cad/out/stl/platform_tile_cutout_R.stl",
+      "bytes": 254084,
+      "sha256": "5d9fb364205d13ae82611b2cdd934d89f8d6a5bb461d6d61b21afb06d6df9068"
+    },
+    {
+      "path": "cad/out/stl/post_segment.stl",
+      "bytes": 586484,
+      "sha256": "06703d5f24e9261a824f3bc4db5e2a2cc7bfb0050e7f6c42da55f4246f167201"
+    },
+    {
+      "path": "cad/out/stl/soft_pad_floor.stl",
+      "bytes": 684,
+      "sha256": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a"
+    },
+    {
+      "path": "cad/out/stl/soft_pad_rear.stl",
+      "bytes": 684,
+      "sha256": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550"
+    },
+    {
+      "path": "cad/out/stl/soft_pad_top.stl",
+      "bytes": 684,
+      "sha256": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf"
+    },
+    {
+      "path": "cad/out/stl/usb_plug_envelope.stl",
+      "bytes": 1484,
+      "sha256": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8"
+    },
+    {
+      "path": "cad/out/stl/zed_cradle.stl",
+      "bytes": 109684,
+      "sha256": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab"
+    },
+    {
+      "path": "cad/out/stl/zed_retention_bar.stl",
+      "bytes": 52284,
+      "sha256": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    },
+    {
+      "path": "review/claude_handoff.json",
+      "bytes": 15935,
+      "sha256": "262a56d08836672b989821bf31bc366784db14eebcb5fc2b88b5e25635c1b441"
+    },
+    {
+      "path": "review/codex_to_claude_005.md",
+      "bytes": 1889,
+      "sha256": "3147fe3028f1138da8868b1941ac0532db999d4f984278910d5c05c1dba957c7"
+    },
+    {
+      "path": "review/codex_to_claude_006.md",
+      "bytes": 1383,
+      "sha256": "fcb42c17974ef3bc0040f82de45d7faf82a54b49497dd6f23de336155b10b3e5"
+    },
+    {
+      "path": "review/codex_to_claude_007.md",
+      "bytes": 2096,
+      "sha256": "69a5f2b7f63ed2c30cbf24c9e803fcc638b2c04358ac515046658c04f5b52a52"
+    },
+    {
+      "path": "review/codex_to_claude_008.md",
+      "bytes": 2302,
+      "sha256": "9404a69ff2e0b2ad69555f23bbb27138a54812725838f900e47f502d7dacee4c"
+    },
+    {
+      "path": "review/supervisor_formal_round_003.json",
+      "bytes": 24936,
+      "sha256": "9d1ad3ffc15cb956f862a7a6d9f1c41bc78519da91d078267e628f0f4c486081"
+    },
+    {
+      "path": "references/user_measurements/measurements.json",
+      "bytes": 1184,
+      "sha256": "336108254f1c7c2a4ebb46cb7324dc7ab7c903f05399b3a9e150a64b10cb7d9e"
+    },
+    {
+      "path": "references/source_manifest.json",
+      "bytes": 2301,
+      "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d"
+    },
+    {
+      "path": "references/robot_model_research/source_manifest.json",
+      "bytes": 9342,
+      "sha256": "df34ad515513a29fdde599958774fa240cf2e79f8efd514311edbfb5d21ba6aa"
+    },
+    {
+      "path": "references/robot_model_research/official_imitation_learning/cad_reference/NexArm Baseplate.stp",
+      "bytes": 95354,
+      "sha256": "8a6cf3ec3c831d7c093d0157d2736af11dc6d8d9142d69358bb5f141898fbc07"
+    }
+  ],
+  "captured_end_utc": "2026-11-29T05:02:22.931106+00:00"
+}

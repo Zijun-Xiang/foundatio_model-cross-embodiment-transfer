@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "review_id": "supervisor_formal_round_004",
+  "summary": "FR2-01/02/03 的原始缺陷已按冻结代码独立确认修复；187 项测试通过，未修改副本的真实缓存模型独立重放差值为 0。但 FR2-04 只比较 9/13 个产物哈希，遗漏全部 processor 统计文件，真实统计扰动仍假通过。新增 GuardedFollower 在写失败、生命周期异常、同会话旧样本/跨实例样本等路径仍有 P1 缺陷，M2 控制链不能验收为完成；可继续离线整改、CAD 和数据格式工具。",
+  "verdict": {
+    "status": "offline_iteration_allowed_M2_control_chain_not_accepted",
+    "allow_offline_development": true,
+    "m2_control_chain_accepted": false,
+    "physical_enable_or_motion_authorized_by_review": false,
+    "confirmed_findings": 6,
+    "P1": 3,
+    "P2": 3,
+    "scope_boundary": "仅冻结/读取实现、运行纯软件测试/FakeBus 故障注入和两次缓存模型短重放；未安装、下载、连接串口/相机、启用真实力矩、运动、打印或训练；未修改实现、handoff、CAD、simulation 或主实验输出。"
+  },
+  "reviewed_baseline": {
+    "repository": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "bcfa428e7f058b975253ddee44202da289eb1dd4",
+    "captured_head": "15b1a431f7a5ab8d6cb0ae0daa2f8f4c3d4dcef7",
+    "captured_start_utc": "2026-11-29T04:37:14.883042+00:00",
+    "captured_end_utc": "2026-11-29T04:37:15.885578+00:00",
+    "implementation_diff_exit_code": 0,
+    "handoff_sha256_matches": {
+      "src/nexarm_transfer/protocol.py": true,
+      "src/nexarm_transfer/state_validity.py": true,
+      "src/nexarm_transfer/command_guard.py": true,
+      "src/nexarm_transfer/offline_acceptance.py": true,
+      "src/nexarm_transfer/guarded_follower.py": true,
+      "scripts/m0_offline_smolvla_check.py": true,
+      "tests/test_protocol.py": true,
+      "tests/test_state_validity.py": true,
+      "tests/test_contracts.py": true,
+      "tests/test_offline_acceptance.py": true,
+      "tests/test_guarded_follower.py": true
+    },
+    "frozen_files": 40,
+    "copied_files": 39,
+    "large_files_hashed_not_copied": [
+      {
+        "path": "outputs/m0/smolvla_runs/20261128T232502_f5f7fa3a/reload_test/model.safetensors",
+        "bytes": 906712520,
+        "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+        "copied": false
+      }
+    ],
+    "hash_manifest": "review/formal_round_004_evidence/software_round004_snapshot_manifest.json",
+    "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_snapshot",
+    "frozen_handoff": "review/formal_round_004_evidence/baseline/review/claude_handoff.json",
+    "end_check": {
+      "completed_utc": "2026-11-29T04:48:32.706740+00:00",
+      "head": {
+        "exit_code": 0,
+        "stdout": "15b1a431f7a5ab8d6cb0ae0daa2f8f4c3d4dcef7\n",
+        "stderr": ""
+      },
+      "status": {
+        "exit_code": 0,
+        "stdout": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M cad/build_cad.py\n M cad/design_parameters.json\n M cad/detail_parameters.json\n M cad/out/assembly_manifest.json\n D cad/out/drawings/bench_layout_top.svg\n M cad/out/interference_report.json\n M cad/out/mesh_report.json\n M cad/out/parts_manifest.json\n M cad/out/step/angle_block_20deg.step\n M cad/out/step/angle_block_30deg.step\n M cad/out/step/angle_block_40deg.step\n M cad/out/step/angle_block_50deg.step\n M cad/out/step/angle_block_65deg.step\n M cad/out/step/angle_block_70deg.step\n M cad/out/step/angle_block_75deg.step\n M cad/out/step/assembly_bench_full.step\n M cad/out/step/assembly_camera_mount_20deg.step\n M cad/out/step/assembly_camera_mount_30deg.step\n M cad/out/step/assembly_camera_mount_40deg.step\n M cad/out/step/assembly_camera_mount_50deg.step\n M cad/out/step/assembly_camera_mount_65deg.step\n M cad/out/step/assembly_camera_mount_70deg.step\n M cad/out/step/assembly_camera_mount_75deg.step\n D cad/out/step/brace_L.step\n D cad/out/step/brace_R.step\n M cad/out/step/brace_spacer.step\n M cad/out/step/cable_clip.step\n M cad/out/step/camera_envelope_nominal.step\n M cad/out/step/corner_connector.step\n M cad/out/step/coupon_dovetail_female_c0.2.step\n M cad/out/step/coupon_dovetail_female_c0.3.step\n M cad/out/step/coupon_dovetail_female_c0.4.step\n M cad/out/step/coupon_dovetail_female_c0.5.step\n M cad/out/step/coupon_dovetail_male.step\n M cad/out/step/coupon_peg_hole.step\n M cad/out/step/coupon_pin.step\n M cad/out/step/coupon_pin_hole_c0.2.step\n M cad/out/step/coupon_pin_hole_c0.3.step\n M cad/out/step/coupon_pin_hole_c0.4.step\n M cad/out/step/coupon_pin_hole_c0.5.step\n M cad/out/step/coupon_square_plug_c0.2.step\n M cad/out/step/coupon_square_plug_c0.3.step\n M cad/out/step/coupon_square_plug_c0.4.step\n M cad/out/step/coupon_square_plug_c0.5.step\n M cad/out/step/coupon_square_socket.step\n M cad/out/step/crossbar_segment_200.step\n M cad/out/step/crossbar_segment_260.step\n M cad/out/step/double_plug.step\n D cad/out/step/foot.step\n M cad/out/step/nexarm_base_link_envelope.step\n M cad/out/step/nexarm_baseplate_official.step\n M cad/out/step/pin_bar_18.step\n M cad/out/step/pin_brace_70.step\n M cad/out/step/pin_conn_68.step\n M cad/out/step/pin_foot_62.step\n M cad/out/step/pin_lock_14.step\n M cad/out/step/pin_long_60.step\n M cad/out/step/pin_tile_28.step\n M cad/out/step/pin_tube_42.step\n M cad/out/step/pin_tube_52.step\n M cad/out/step/platform_tile.step\n M cad/out/step/platform_tile_cutout_L.step\n M cad/out/step/platform_tile_cutout_R.step\n M cad/out/step/post_segment.step\n M cad/out/step/retaining_peg.step\n M cad/out/step/soft_pad_floor.step\n M cad/out/step/soft_pad_rear.step\n M cad/out/step/soft_pad_top.step\n M cad/out/step/usb_plug_envelope.step\n M cad/out/step/zed_cradle.step\n M cad/out/step/zed_retention_bar.step\n D cad/out/stl/brace_L.stl\n D cad/out/stl/brace_R.stl\n D cad/out/stl/foot.stl\n M cad/out/stl/platform_tile_cutout_L.stl\n M cad/out/stl/platform_tile_cutout_R.stl\n M cad/out/stl/post_segment.stl\n M configs/hardware_inventory.json\n M experiments/NexArm_SmolVLA_Environment_Check.executed.ipynb\n M simulation/VIEWING.txt\n M simulation/build_scene.py\n M simulation/cad_assembly.py\n M simulation/official_robot.py\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/mount_close.png\n M simulation/renders/overview.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/render_with_word.ps1\n?? cad/out/assembly_sequence.json\n?? cad/out/bom.json\n?? cad/out/step/brace_xz_L.step\n?? cad/out/step/brace_xz_R.step\n?? cad/out/step/brace_yz_front_L.step\n?? cad/out/step/brace_yz_front_R.step\n?? cad/out/step/brace_yz_rear_L.step\n?? cad/out/step/brace_yz_rear_R.step\n?? cad/out/step/clamp_wedge.step\n?? cad/out/step/desk_edge_clamp.step\n?? cad/out/step/foot_L.step\n?? cad/out/step/foot_R.step\n?? cad/out/step/platform_tile_anchor_L.step\n?? cad/out/step/platform_tile_anchor_R.step\n?? cad/out/step/platform_tile_brace_anchor_L.step\n?? cad/out/step/platform_tile_brace_anchor_R.step\n?? cad/out/stl/brace_xz_L.stl\n?? cad/out/stl/brace_xz_R.stl\n?? cad/out/stl/brace_yz_front_L.stl\n?? cad/out/stl/brace_yz_front_R.stl\n?? cad/out/stl/brace_yz_rear_L.stl\n?? cad/out/stl/brace_yz_rear_R.stl\n?? cad/out/stl/clamp_wedge.stl\n?? cad/out/stl/desk_edge_clamp.stl\n?? cad/out/stl/foot_L.stl\n?? cad/out/stl/foot_R.stl\n?? cad/out/stl/platform_tile_anchor_L.stl\n?? cad/out/stl/platform_tile_anchor_R.stl\n?? cad/out/stl/platform_tile_brace_anchor_L.stl\n?? cad/out/stl/platform_tile_brace_anchor_R.stl\n?? experiments/restore_synthetic_checkpoint.py\n?? references/user_measurements/\n?? review/codex_progress.json\n?? review/codex_to_claude_006.md\n?? review/codex_to_claude_007.md\n?? review/codex_to_claude_008.md\n?? review/codex_to_claude_009.md\n?? review/formal_round_003_evidence/\n?? review/history/document_v01/\n?? review/supervisor_formal_round_003.json\n?? simulation/inspect_base_axes.py\n?? simulation/platform_support.py\n?? simulation/renders/base_axes_inspection.png\n?? simulation/validation/\n?? tools/update_layout_documents.py\n",
+        "stderr": ""
+      },
+      "captured_files_changed_in_live_repository": [
+        "CLAUDE.md"
+      ],
+      "frozen_copied_files_unchanged": true,
+      "frozen_file_count": 40,
+      "large_model_hash_rechecked": true,
+      "software_diff_from_reviewed_commit": {
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    "note": "40 文件固定，39 文件复制；906 MB 级导出模型记录哈希，模型重放另复制到监督 work。审查中未把并行 CAD/文档工作混入软件结论。"
+  },
+  "findings": [
+    {
+      "id": "FR4-01",
+      "severity": "P1",
+      "classification": "confirmed_command_write_transaction_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/command_guard.py",
+          "line": 209
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 177
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 185
+        }
+      ],
+      "issue": "guard_sample 接受候选时已提交 last_sent，随后 write_positions 抛错既不撤销/失效基准，也不进入停止态。软件把未成功下发的候选当成上次已发命令。",
+      "reproduction": {
+        "evidence": "software_round004_fault_results.json#/write_failure_advances_reference",
+        "steps": [
+          "seed=2000，max_delta_per_tick=100，target=3000。",
+          "第一次写在实际提交前注入 OSError：writes=0、state=armed、last_sent 却变成 2100。",
+          "移除故障重试：首条成功写入变成 2200，已相对最后确认基准跨越 200。"
+        ]
+      },
+      "requested_change": "分开候选计算、总线调用与提交；成功交给 transport 后才提交已发目标。任何写异常进入明确故障/停止态，失效 seed/待发队列，要求新测量重新同步。考虑命令部分送达后才报错的情况，不能简单回滚后继续发。",
+      "closure_conditions": [
+        "写之前失败、部分作用后失败、成功三条路径都测试；失败不计成功写、不留下可继续的已播种 armed 状态。",
+        "故障后旧 sample/重试不能直接发送；明确重同步后首命令遵守新 seed 的限幅。"
+      ]
+    },
+    {
+      "id": "FR4-02",
+      "severity": "P1",
+      "classification": "confirmed_lifecycle_exception_and_torque_accounting_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 94
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 109
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 113
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 117
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 162
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 166
+        }
+      ],
+      "issue": "connect/arm/disconnect 的 I/O 异常可绕过缓存失效、代次推进和停止。arm 在 enable torque 成功前已播种；torque_on 的布尔值无法表达未知结果，connect 还会把保留的 ON 状态直接改记 OFF。",
+      "reproduction": {
+        "evidence": "software_round004_fault_results.json",
+        "cases": [
+          "enable 调用发生作用后报 OSError：state=connected、seeded=true、torque_on=false，但 FakeBus torque=true；后续默认 disconnect 因 flag=false 不发 disable。",
+          "torque_off/exit_bridge/close 分别抛错：仍可留下 state=armed、generation=1、旧 seed/sample；随后 command 仍进入总线写调用。",
+          "enter_bridge 抛错：bus 已 open，state 仍 disconnected；disconnect 提前返回，不能清理该部分连接。",
+          "正常 disconnect(disable_torque=False) 后重连：FakeBus torque=true，wrapper 却无硬件指令而把 torque_on 设 false，并记录 torque stays off。"
+        ]
+      },
+      "requested_change": "进入 teardown/故障时先阻止新命令；无论哪一步 I/O 失败都执行逻辑失效和尽可能的资源清理。力矩采用 known_on/known_off/unknown 或同等状态，只有已确认操作/反馈才改变已知状态。enable 失败时丢弃候选 seed 并保持故障；物理处置遵从后续现场停机策略，不能为设置 flag 而假定已经去使能。",
+      "closure_conditions": [
+        "逐项注入 open、enter、enable、disable、exit、close 在作用前/后失败；任何路径不能留下可发命令的 armed 状态、旧 cache/seed 或误称 OFF。",
+        "失败连接也能幂等清理/恢复；成功重连继续要求新代次和新有效样本。"
+      ],
+      "evidence_boundary": "FakeBus 在部分案例中故意不以 is_open 阻止写，以观测 wrapper 是否仍调用写接口；这不表示真实已关闭串口一定能发出机械命令。"
+    },
+    {
+      "id": "FR4-03",
+      "severity": "P1",
+      "classification": "confirmed_sample_provenance_and_recovery_boundary_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 128
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 143
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 158
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 177
+        },
+        {
+          "file": "src/nexarm_transfer/state_validity.py",
+          "line": 75
+        }
+      ],
+      "issue": "arm/command 只依赖调用者传入 sample 的自带有效性/数字 generation，没有绑定当前 follower、当前观测健康度或停止后的新数据边界。相同 generation 不足以保证样本属于本设备/最新健康状态。",
+      "reproduction": {
+        "evidence": "software_round004_fault_results.json",
+        "cases": [
+          "t=100 的完整有效样本播种后，100.01..100.04 连续四次 timeout；最新 sample 已 rejected:too_many_substitutions、motion_ok=false。command 传回旧 t=100 sample，now=100.05，仍写 2100 并保持 armed。",
+          "stop -> clear_stop(True) 后没有任何新读取，直接用停止前的完整 sample 可再次 arm。",
+          "两个独立 follower 首次 connect 后 generation 都是 1；right 从未读状态，也能用 left 的 sample 成功 arm。",
+          "request_positions 抛 OSError 未进入 validator/停止处理；捕获异常后调用者仍可持旧 sample 发命令。"
+        ]
+      },
+      "requested_change": "样本绑定发行者/设备和会话令牌，加帧序号/时间边界；wrapper 校验当前 generation 及最新观测健康度。stop/clear/reconnect/transport 故障后要求边界之后的完整新读数播种。及时记录读失败，不让调用者换回旧对象绕过连续失败或停止策略。",
+      "closure_conditions": [
+        "上述四条路径全部拒绝且不调用写/enable。",
+        "允许按明示年龄策略复用当前最近样本，但较新的失败或停止边界不能被更旧样本覆盖。",
+        "跨两臂、同代次不同发行者、迟到的旧代次对象均拒绝；reset 清理在正常及异常生命周期都成立。"
+      ]
+    },
+    {
+      "id": "FR4-04",
+      "severity": "P2",
+      "classification": "confirmed_incomplete_artifact_binding",
+      "related_previous": [
+        "FR2-04"
+      ],
+      "location": [
+        {
+          "file": "src/nexarm_transfer/offline_acceptance.py",
+          "line": 20
+        },
+        {
+          "file": "src/nexarm_transfer/offline_acceptance.py",
+          "line": 92
+        },
+        {
+          "file": "src/nexarm_transfer/offline_acceptance.py",
+          "line": 116
+        },
+        {
+          "file": "scripts/m0_offline_smolvla_check.py",
+          "line": 58
+        },
+        {
+          "file": "scripts/m0_offline_smolvla_check.py",
+          "line": 375
+        }
+      ],
+      "issue": "实际清单有 13 个文件，但完整性/一致性只检查 9 个 REQUIRED_ARTEFACT_KEYS，四个 processor 统计 safetensors 全部未被比较。因此“13 文件绑定通过”超出了验收实际范围。",
+      "reproduction": {
+        "pure_report_faults": "删除或改变 replay 中全部四个统计文件哈希，evaluate_primary 仍 passed=true。",
+        "real_cached_model_fault": "仅在监督副本把 target12 pre/post 的 action.mean 各维 +100，两个统计文件 SHA256 由 ec205035... 变为 b3fa2964...，父 manifest 保持原值。新进程实际加载这些变更文件，6 维策略重放和 12 维 state/roundtrip 差值仍均为 0；child exit=0，primary --evaluate-only exit=0。",
+        "why_roundtrip_does_not_catch": "pre/post 同时改变动作均值会改变动作归一化语义，但配对逆变换仍恢复同一输入；不能依靠有限数值样本替代统计文件哈希绑定。",
+        "evidence": [
+          "software_round004_replay_probe_results.json",
+          "software_round004_replay_perturbed_stats.json",
+          "injected_statistics/target12/"
+        ]
+      },
+      "requested_change": "校验完整文件集合和每个哈希，并从 processor 配置的 state_file 引用推导必需统计文件；父子各自对实际读取产物验证，缺失、额外/变化文件按明确策略处理。不要只再硬编码当前两个 target12 文件而遗漏基础模型 processor 统计。",
+      "closure_conditions": [
+        "对四个统计文件分别缺失/修改、两个 target12 action 统计联动修改等负对照都导致最终非零退出。",
+        "完整 13 文件正常本地重放继续通过；输入/参考、run_id、模型及配置绑定不得回退。"
+      ],
+      "evidence_boundary": "原始交付模型和统计文件均重验未变；真实正常重放也成功。本项验证验收器漏洞，不声称原交付统计已损坏。"
+    },
+    {
+      "id": "FR4-05",
+      "severity": "P2",
+      "classification": "confirmed_missing_consumption_time_and_read_deadline_contract",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 139
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 147
+        },
+        {
+          "file": "src/nexarm_transfer/command_guard.py",
+          "line": 227
+        }
+      ],
+      "issue": "消费者时间只与该 sample 比较，未约束连续调用时间；读接口只有裸 bytes，没有请求/采集身份或读期限。返回时打时间戳可把排队或迟到帧看成刚采集。",
+      "reproduction": {
+        "evidence": "software_round004_fault_results.json",
+        "cases": [
+          "同一 sample 先 command(now=100.4)，再 command(now=100.1)，两次都接受；消费者时间回退没有触发停止。",
+          "FakeBus 将预先排队帧延迟 2 秒返回，read_state(now=None) 标为 t=102、motion_ok=true；arm(now=102) 立即成功。"
+        ]
+      },
+      "requested_change": "运行入口使用/校验所属的单调时钟，保存已消费时间边界。定义读请求开始、完成、超时以及缓存清空/回复归属的 transport 契约；超过配置预算或无法确认属于本会话新请求的回复不得当作新 seed。",
+      "closure_conditions": [
+        "回退消费者时间拒绝且不推进命令基准。",
+        "FakeBus 覆盖超时返回、重连后残留帧、乱序/迟到回复；生产 adapter 明确实现期限和清空策略，再进行现场协议确认。"
+      ],
+      "evidence_boundary": "延迟测试证明当前 wrapper 缺少期限/来源门禁，不证明真实固件每个慢回复都是旧测量；实机采样时间仍未验证。"
+    },
+    {
+      "id": "FR4-06",
+      "severity": "P2",
+      "classification": "confirmed_malformed_target_bypasses_rejection_accounting",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/command_guard.py",
+          "line": 214
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 176
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "line": 177
+        }
+      ],
+      "issue": "guard_sample 和非 armed 分支在公共 guard 的受保护转换之前直接 float()/len()；非数字目标会抛出异常，绕过结构化拒绝、日志和连续拒绝计数。",
+      "reproduction": {
+        "evidence": "software_round004_fault_results.json#/malformed_target_raises_before_guard",
+        "result": "连续三次六维 [\"bad\", ...] 调用均 ValueError；state 仍 armed，_consecutive_rejections=0，未发命令。"
+      },
+      "requested_change": "统一无副作用目标解析/维度验证，所有无效目标返回明确拒绝并进入配置的计数/停止策略；拒绝结果构造也不得再次抛同样转换异常。",
+      "closure_conditions": [
+        "None、非数值、维度错误、NaN/Inf 等均不写、不改变 last_sent，按明示策略记录并触发连续拒绝阈值。"
+      ]
+    }
+  ],
+  "second_round_disposition": [
+    {
+      "id": "FR2-01",
+      "status": "closed_in_reviewed_offline_scope",
+      "evidence": "独立检查 short/full/coincident 三种帧经 DiagnosticSession -> StateValidator -> seed/guard 均不能训练、播种或出命令；角色不符在入口拒绝。Strict 保留完整校验碰巧成立的正常帧，这是预期行为。",
+      "boundary": "测试使用合成 capture fixture；不证明交付固件使用哪种校验，也不认证设备身份。"
+    },
+    {
+      "id": "FR2-02",
+      "status": "original_mixed_timestamp_defect_closed",
+      "evidence": "原重现 sample.t=100.1、joint times=[100,100.1]、now=100.05 返回 consumer_clock_before_sample；非有限消费者时间和早于最新测量的检查存在。",
+      "remaining": "wrapper 的跨调用时间、最新状态和恢复边界问题另列 FR4-03/05；不能据窄问题修复宣称完整 M2 时序已验收。"
+    },
+    {
+      "id": "FR2-03",
+      "status": "closed_in_reviewed_offline_scope",
+      "evidence": "缺失键列表为 null 和负绝对误差的独立负对照都失败；冻结 187 测试中的端到端 --evaluate-only 故障用例通过。"
+    },
+    {
+      "id": "FR2-04",
+      "status": "partially_fixed_remains_open",
+      "evidence": "导出模型/config/processor JSON/输入/参考已经绑定并通过正常真实重放，但四个统计文件只记录未比较；见 FR4-04 的真实扰动重放。"
+    }
+  ],
+  "verified_scope": {
+    "pytest": {
+      "passed": 187,
+      "seconds_reported": 6.25,
+      "exit_code": 0,
+      "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_snapshot",
+      "log": "review/formal_round_004_evidence/software_round004_pytest.log"
+    },
+    "independent_fault_scenario_groups": 14,
+    "real_replay_control": {
+      "exit_code": 0,
+      "seconds": 32.33358039999439,
+      "ok": true,
+      "acceptance": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "replay_report_present": true,
+          "replay_run_id_matches": true,
+          "replay_input_sha256_matches": true,
+          "replay_revision_matches": true,
+          "replay_fresh_process": true,
+          "replay_chunk_diff_within_tol": true,
+          "replay_actions_diff_within_tol": true,
+          "replay_shape": true,
+          "target12_independent_reload_state_within_tol": true,
+          "target12_independent_reload_roundtrip_within_tol": true,
+          "replay_hardware_connected_false": true,
+          "replay_artifact_manifest_complete": true,
+          "replay_artifact_manifest_matches_primary": true
+        }
+      },
+      "replay": {
+        "chunk_max_abs_diff_vs_primary": 0.0,
+        "actions_max_abs_diff_vs_primary": 0.0,
+        "shape": [
+          1,
+          50,
+          6
+        ],
+        "process": "fresh python process",
+        "pid": 63788
+      },
+      "target12_reload": {
+        "normalized_state_max_abs_diff": 0.0,
+        "roundtrip_max_abs_diff": 0.0,
+        "process": "fresh python process"
+      },
+      "hash_mismatches_from_parent": {}
+    },
+    "real_replay_statistics_fault": {
+      "exit_code": 0,
+      "seconds": 25.61170689998835,
+      "ok": true,
+      "acceptance": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "replay_report_present": true,
+          "replay_run_id_matches": true,
+          "replay_input_sha256_matches": true,
+          "replay_revision_matches": true,
+          "replay_fresh_process": true,
+          "replay_chunk_diff_within_tol": true,
+          "replay_actions_diff_within_tol": true,
+          "replay_shape": true,
+          "target12_independent_reload_state_within_tol": true,
+          "target12_independent_reload_roundtrip_within_tol": true,
+          "replay_hardware_connected_false": true,
+          "replay_artifact_manifest_complete": true,
+          "replay_artifact_manifest_matches_primary": true
+        }
+      },
+      "replay": {
+        "chunk_max_abs_diff_vs_primary": 0.0,
+        "actions_max_abs_diff_vs_primary": 0.0,
+        "shape": [
+          1,
+          50,
+          6
+        ],
+        "process": "fresh python process",
+        "pid": 65804
+      },
+      "target12_reload": {
+        "normalized_state_max_abs_diff": 0.0,
+        "roundtrip_max_abs_diff": 0.0,
+        "process": "fresh python process"
+      },
+      "hash_mismatches_from_parent": {
+        "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors": {
+          "expected": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+          "actual": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2"
+        },
+        "target12/policy_preprocessor_step_5_normalizer_processor.safetensors": {
+          "expected": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3",
+          "actual": "b3fa29644f8ab70bbc2234842d47a9d3fbc329e542ee2ca196da70349abf7cf2"
+        }
+      }
+    },
+    "original_artifact_integrity": {
+      "model_unchanged": true,
+      "statistics_unchanged": {
+        "target12/policy_preprocessor_step_5_normalizer_processor.safetensors": true,
+        "target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors": true
+      }
+    },
+    "processor_scope": "确认基础策略 [1,50,6] 在独立进程恢复，目标 12 维 processor 亦在新进程加载；正常样本 state/roundtrip 差值 0。没有把基础 6 维策略当作已训练目标 12 维策略，也不把合成处理器重放当成任务成功。",
+    "normal_lifecycle_scope": "正常 connect 不主动调用 enable torque；正常 disconnect/connect 会清 validator/guard 并递增 generation。物理 OFF 不由“未调用 enable”证明；异常路径不满足同等保证。"
+  },
+  "questions_for_reviewer": [
+    {
+      "question": "disconnect 和 connect 各递增一次 generation，重连共两次，是否可接受？",
+      "answer": "可以。generation 应是不可复用的会话/失效令牌，无需每次重连恰好 +1。更重要的是异常清理也失效、样本绑定具体发行者，并在 stop/recovery 后建立新的样本边界。当前正常 +2 不是缺陷；FR4-02/03 的遗漏才是阻止关闭的原因。"
+    },
+    {
+      "question": "数据可信度拒绝立即锁停，非有限目标按连续拒绝阈值锁停，是否可作离线默认？",
+      "answer": "可以作为明确的离线策略候选。必须先保证真实读/写/enable 异常和最新数据不可用能够到达锁停路径，所有非法目标都被计数，旧 sample 不能绕过锁停；恢复要求停止之后的新完整样本。阈值应验证为正整数并记录，不能由这个软件默认推导现场急停/抱持/去力矩行为。物理停止和重力支撑仍需现场决定。"
+    }
+  ],
+  "m2_decision": {
+    "may_continue": "继续离线整改、相机采集管理器的纯软件接口/时序测试、数据 schema 工具以及 CAD。",
+    "not_complete": "GuardedFollower 目前只是可测试的离线控制链初版；FR4-01..03 修复并覆盖异常恢复前不能将 M2 控制链记为验收完成。",
+    "next_gate": "优先补命令事务、异常生命周期、样本归属/恢复边界和统计清单全量绑定，再提交新的冻结 handoff；无须等待硬件才能修复这些代码问题。"
+  },
+  "not_verified": [
+    "真实串口 adapter、请求/回复时间与身份、固件完整/短校验实际行为。",
+    "真实关节限位、力矩/抱持/去使能效果、重力支撑及现场急停/恢复流程。",
+    "相机采集与多相机同步、真实数据训练、迁移泛化和任务成功。",
+    "本次没有重复审查 CAD、新底座照片、Word、Colab、仿真渲染或 M4 checkpoint 恢复脚本。"
+  ],
+  "needs_user_on_site": [
+    "捕获两台实际设备的回复/固件信息并记录对应身份。",
+    "测量限位、确定支撑及停止/恢复策略后，才安排受监督的真实 enable/低速测试。"
+  ],
+  "reproduction": {
+    "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "evidence_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\review\\formal_round_004_evidence",
+    "fault_probe": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_fault_probe.py",
+    "model_probe": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_probe.py",
+    "replay_bundle": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_bundle",
+    "offline_environment": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_DATASETS_OFFLINE": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1"
+    },
+    "commands": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe -m pytest tests (cwd=C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_snapshot)",
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_fault_probe.py",
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round004_replay_probe.py"
+    ],
+    "notes": "模型探针必须使用新的审查目录；禁止覆盖原 handoff/run。注入统计文件和合成协议 capture 均明确标记为测试，不能作真实数据/固件证据。所有会运行的命令已结束，无后台轮询。"
+  },
+  "requested_next_handoff": [
+    "附 FR4-01..06 逐项的实际调用链故障日志，不以新增测试数量代替闭环。",
+    "包括 I/O 作用前/作用后抛错、旧样本/跨臂样本、停止恢复、读超时及非数字目标。",
+    "完整 processor state_file 清单绑定负对照必须让子进程和主验收非零退出，随后做一次正常本地短重放。",
+    "继续区分软件通过、现场待测、真实训练和任务结果。"
+  ]
+}

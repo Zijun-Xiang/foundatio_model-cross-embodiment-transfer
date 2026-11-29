@@ -1,0 +1,98 @@
+{
+  "cad_round003_independent_probe.py": {
+    "sha256": "85a5037d5da9ef67d21504c567e65d126522b3b9da97a36c56942e1f36bd96d3",
+    "bytes": 8805
+  },
+  "cad_round005_capture_probe.log": {
+    "sha256": "f9bc09ae4f1e603b844b005d0d94fa047cbb300110027d40be0338bdd65c9f56",
+    "bytes": 1789
+  },
+  "cad_round005_capture_probe.py": {
+    "sha256": "1620a06ecfb891bd139f58d012f9cfdb475c4359828a0f2e8797bf74fb6c15e9",
+    "bytes": 3856
+  },
+  "cad_round005_capture_results.json": {
+    "sha256": "46597b9b5b9481d0ea67d42cd650053f743a985f35bb2d37d2c350c10aeeeb0d",
+    "bytes": 16040
+  },
+  "cad_round005_checker_probe.log": {
+    "sha256": "7c3be06011202888e00e2201f5c2546d31f7a12f8efb65be5958ed638bdaf789",
+    "bytes": 2200
+  },
+  "cad_round005_checker_probe.py": {
+    "sha256": "a7a370803a675bd36b70f4c9433328f6fc65f0ad373886d79d16f580b09578f9",
+    "bytes": 2055
+  },
+  "cad_round005_checker_results.json": {
+    "sha256": "7f4ea32eb216e3c06f2927645bada6e03fde3f67a5586608eea5102bb13c6444",
+    "bytes": 1294
+  },
+  "cad_round005_geometry_probe.log": {
+    "sha256": "c58e6a6e99621f53b77b7e5fe2f13d439378d2e18725c9e347034b31686f0e0b",
+    "bytes": 91
+  },
+  "cad_round005_geometry_probe.py": {
+    "sha256": "f8b70bf2f82c33a4b630be98b162b7848d150e35581b17458e41b5d88048eb3e",
+    "bytes": 4522
+  },
+  "cad_round005_geometry_results.json": {
+    "sha256": "d89ea6ae235f157cc331d7fb98138bea87325e8b20b3a3f57c21a0327c01b43c",
+    "bytes": 66081
+  },
+  "cad_round005_rebuild.log": {
+    "sha256": "9c8a68a771482e866abc14920129a885dfd927eefecdb478ba515ecfa8503334",
+    "bytes": 1876
+  },
+  "cad_round005_rebuild.py": {
+    "sha256": "54e45d09f834b1f9888ded574259e7624d2a839b5edd68f0eafd1704861e273d",
+    "bytes": 894
+  },
+  "cad_round005_snapshot_manifest.json": {
+    "sha256": "e193d984e452ef2e424b92befa4e32849ef4f5e26ffd9ec24ed08d480cc23cf7",
+    "bytes": 31212
+  },
+  "freeze_cad_round005.py": {
+    "sha256": "2cec16e07580f60da6159032df55f5a3e3d0a63c1d4ce7be5d522b007468577b",
+    "bytes": 2287
+  },
+  "baseline/cad/build_cad.py": {
+    "sha256": "6cbcb89eed19b816693aa5aee89192304ae70a42de253906e4c18db7dc3be760",
+    "bytes": 87458
+  },
+  "baseline/cad/design_parameters.json": {
+    "sha256": "30d7e2b95671c4bcde2ac7716e19465bbb10507e3918d79d75a825bbe06c19e5",
+    "bytes": 4607
+  },
+  "baseline/cad/detail_parameters.json": {
+    "sha256": "121a6b03bdc94a83d16e95c4d128c24d65c031730b0ce8347ca9ed2b5340f8b6",
+    "bytes": 8759
+  },
+  "baseline/review/claude_handoff.json": {
+    "sha256": "262a56d08836672b989821bf31bc366784db14eebcb5fc2b88b5e25635c1b441",
+    "bytes": 15935
+  },
+  "baseline/cad/out/assembly_manifest.json": {
+    "sha256": "9728d2128e873301c399150860415644177a1dfb36baea1fb161a13a5a0d60a1",
+    "bytes": 96382
+  },
+  "baseline/cad/out/assembly_sequence.json": {
+    "sha256": "8c9735a0ba7ed0c2e23f28378fbd80ab9b91fd66bdd355a703f070f5ffaed3c6",
+    "bytes": 7994
+  },
+  "baseline/cad/out/bom.json": {
+    "sha256": "4b559f2301ada55f6b07a3373050f9816aea8caefdc18bd8ec9d37da563a5c6f",
+    "bytes": 25443
+  },
+  "baseline/cad/out/interference_report.json": {
+    "sha256": "9f6e8b1898f485412691fb8748c74ffa4d1b6f117346e58ec4564c342308b864",
+    "bytes": 181330
+  },
+  "baseline/cad/out/mesh_report.json": {
+    "sha256": "8a0233c594885f95b6ddb354ef1b4113e814578ed62e5f65ec9d30381198a57b",
+    "bytes": 27167
+  },
+  "baseline/cad/out/parts_manifest.json": {
+    "sha256": "8dc625410444fac64e55b895d24a10f5b1978fed71f25f3bdeeac0442bb2dd90",
+    "bytes": 32651
+  }
+}

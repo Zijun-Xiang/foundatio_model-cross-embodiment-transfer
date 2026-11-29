@@ -1,0 +1,673 @@
+{
+  "angle_block_65deg": {
+    "group": "gantry",
+    "color": "block",
+    "pitch_deg": 65,
+    "face_centre": [
+      0,
+      -16.111,
+      53.116
+    ],
+    "size": [
+      60,
+      50,
+      69.89
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/camera_stand/out/stl/angle_block_65deg.stl",
+    "step": "cad/camera_stand/out/step/angle_block_65deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      69.89
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 128794.1,
+    "exported": true
+  },
+  "angle_block_70deg": {
+    "group": "gantry",
+    "color": "block",
+    "pitch_deg": 70,
+    "face_centre": [
+      0,
+      -15.137,
+      52.508
+    ],
+    "size": [
+      60,
+      50,
+      69.82
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/camera_stand/out/stl/angle_block_70deg.stl",
+    "step": "cad/camera_stand/out/step/angle_block_70deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      69.82
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 125025.9,
+    "exported": true
+  },
+  "angle_block_75deg": {
+    "group": "gantry",
+    "color": "block",
+    "pitch_deg": 75,
+    "face_centre": [
+      0,
+      -13.406,
+      51.746
+    ],
+    "size": [
+      60,
+      50,
+      69.49
+    ],
+    "pin_z": 15.0,
+    "saddle_depth": 30.3,
+    "stl": "cad/camera_stand/out/stl/angle_block_75deg.stl",
+    "step": "cad/camera_stand/out/step/angle_block_75deg.step",
+    "bbox_mm": [
+      60.0,
+      50.0,
+      69.49
+    ],
+    "bbox_min": [
+      -30.0,
+      -25.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 115679.9,
+    "exported": true
+  },
+  "cable_clip": {
+    "group": "gantry",
+    "color": "clip",
+    "outer_y": 36.6,
+    "note": "full-wrap saddle on the crossbar, pinned at crossbar centre height",
+    "stl": "cad/camera_stand/out/stl/cable_clip.stl",
+    "step": "cad/camera_stand/out/step/cable_clip.step",
+    "bbox_mm": [
+      20.0,
+      36.6,
+      45.29
+    ],
+    "bbox_min": [
+      -10.0,
+      -18.3,
+      -0.0
+    ],
+    "cad_volume_mm3": 7562.2,
+    "exported": true
+  },
+  "camera_envelope_nominal": {
+    "group": "reference",
+    "color": "camera",
+    "printed": false,
+    "note": "Stereolabs nominal 124.5 x 30.5 x 26.5; pending_measurement",
+    "stl": "cad/camera_stand/out/stl/camera_envelope_nominal.stl",
+    "step": "cad/camera_stand/out/step/camera_envelope_nominal.step",
+    "bbox_mm": [
+      124.5,
+      30.5,
+      26.5
+    ],
+    "bbox_min": [
+      -62.25,
+      -15.25,
+      -0.0
+    ],
+    "cad_volume_mm3": 100627.1,
+    "exported": true
+  },
+  "clamp_base": {
+    "group": "stand",
+    "color": "foot",
+    "printed": true,
+    "material": "PETG candidate",
+    "boss_pin_z": 24,
+    "pin_ladder": [
+      [
+        65,
+        -39.0
+      ],
+      [
+        75,
+        -41.0
+      ],
+      [
+        85,
+        -43.0
+      ],
+      [
+        95,
+        -45.0
+      ],
+      [
+        105,
+        -47.0
+      ]
+    ],
+    "arm_face_z_at_web": -27,
+    "arm_slope": 0.2,
+    "desk_range": [
+      19,
+      27
+    ],
+    "face_opening_mm": 4.583,
+    "note": "single desk-edge clamp; carries the post boss; wedge on the inclined bottom arm; desk thickness range 19-27 mm (nominal 25): thinnest = wedge fully in at the web, thickest = wedge 40 mm out; pin ladder [65, 75, 85, 95, 105] behind the heel; pending_measurement: desk thickness/edge profile",
+    "stl": "cad/camera_stand/out/stl/clamp_base.stl",
+    "step": "cad/camera_stand/out/step/clamp_base.step",
+    "bbox_mm": [
+      60.0,
+      130.0,
+      94.0
+    ],
+    "bbox_min": [
+      -30.0,
+      -10.0,
+      -58.0
+    ],
+    "cad_volume_mm3": 274722.6,
+    "exported": true
+  },
+  "clamp_wedge": {
+    "group": "stand",
+    "color": "brace",
+    "printed": true,
+    "material": "PETG candidate",
+    "heel_thickness": 20.0,
+    "thin_end_thickness": 8,
+    "note": "plain wedge: inserted thin-end-first from the arm tip toward the web until it jams; the ladder pin behind its vertical heel blocks backing out; release = pull the pin, slide out toward the tip",
+    "stl": "cad/camera_stand/out/stl/clamp_wedge.stl",
+    "step": "cad/camera_stand/out/step/clamp_wedge.step",
+    "bbox_mm": [
+      58.0,
+      60.0,
+      20.0
+    ],
+    "bbox_min": [
+      -29.0,
+      -0.0,
+      -20.0
+    ],
+    "cad_volume_mm3": 48720.0,
+    "exported": true
+  },
+  "corner_connector": {
+    "group": "gantry",
+    "color": "connector",
+    "size": [
+      60,
+      60,
+      70
+    ],
+    "crossbar_axis_z": 50,
+    "note": "post plug pocket from below; crossbar plug / double plug pockets on both X faces",
+    "stl": "cad/camera_stand/out/stl/corner_connector.stl",
+    "step": "cad/camera_stand/out/step/corner_connector.step",
+    "bbox_mm": [
+      60.0,
+      60.0,
+      70.0
+    ],
+    "bbox_min": [
+      -30.0,
+      -30.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 196848.2,
+    "exported": true
+  },
+  "crossbar_stub_150": {
+    "group": "gantry",
+    "color": "crossbar",
+    "length": 150,
+    "outer": 30,
+    "wall": 3,
+    "inner": 24,
+    "plug": 20,
+    "hole_x_local": [
+      -65.0,
+      -15.0,
+      35.0,
+      65.0,
+      85.0
+    ],
+    "hole_x_local_zrow": [],
+    "note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y (hole_x_local) and, for posts, along local Z = global X when stood up",
+    "stl": "cad/camera_stand/out/stl/crossbar_stub_150.stl",
+    "step": "cad/camera_stand/out/step/crossbar_stub_150.step",
+    "bbox_mm": [
+      170.0,
+      30.0,
+      30.0
+    ],
+    "bbox_min": [
+      -75.0,
+      -15.0,
+      -15.0
+    ],
+    "cad_volume_mm3": 61263.7,
+    "exported": true
+  },
+  "desk_nominal_reference": {
+    "group": "reference",
+    "color": "tile",
+    "printed": false,
+    "note": "nominal desk slab 900 x 600 x 25 (pending_measurement); top at z=0",
+    "stl": "cad/camera_stand/out/stl/desk_nominal_reference.stl",
+    "step": "cad/camera_stand/out/step/desk_nominal_reference.step",
+    "bbox_mm": [
+      900.0,
+      600.0,
+      25.0
+    ],
+    "bbox_min": [
+      -450.0,
+      -300.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 13500000.0,
+    "exported": true
+  },
+  "pin_brace_70": {
+    "group": "gantry",
+    "color": "pin",
+    "shaft": 70,
+    "note": "brace (+spacer) + tube; snap tip",
+    "stl": "cad/camera_stand/out/stl/pin_brace_70.stl",
+    "step": "cad/camera_stand/out/step/pin_brace_70.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      72.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 1409.6,
+    "exported": true
+  },
+  "pin_conn_68": {
+    "group": "gantry",
+    "color": "pin",
+    "shaft": 68,
+    "note": "60 connector; snap tip",
+    "stl": "cad/camera_stand/out/stl/pin_conn_68.stl",
+    "step": "cad/camera_stand/out/step/pin_conn_68.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      70.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 1370.4,
+    "exported": true
+  },
+  "pin_ear_43": {
+    "group": "zed",
+    "color": "pin",
+    "shaft": 43,
+    "note": "ear pin: through bar + ear, snap tip below the ear",
+    "stl": "cad/camera_stand/out/stl/pin_ear_43.stl",
+    "step": "cad/camera_stand/out/step/pin_ear_43.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      45.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 879.5,
+    "exported": true
+  },
+  "pin_foot_62": {
+    "group": "gantry",
+    "color": "pin",
+    "shaft": 62,
+    "note": "54 foot boss + post; snap tip",
+    "stl": "cad/camera_stand/out/stl/pin_foot_62.stl",
+    "step": "cad/camera_stand/out/step/pin_foot_62.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      64.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 1252.5,
+    "exported": true
+  },
+  "pin_lock_14": {
+    "group": "zed",
+    "color": "pin",
+    "shaft": 14,
+    "note": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)",
+    "stl": "cad/camera_stand/out/stl/pin_lock_14.stl",
+    "step": "cad/camera_stand/out/step/pin_lock_14.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      16.0
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 375.4,
+    "exported": true
+  },
+  "pin_long_60": {
+    "group": "gantry",
+    "color": "pin",
+    "shaft": 60,
+    "note": "angle block / cable clip through the crossbar; snap tip",
+    "stl": "cad/camera_stand/out/stl/pin_long_60.stl",
+    "step": "cad/camera_stand/out/step/pin_long_60.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      62.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 1213.3,
+    "exported": true
+  },
+  "pin_tube_52": {
+    "group": "gantry",
+    "color": "pin",
+    "shaft": 52,
+    "note": "40 post joints; snap tip",
+    "stl": "cad/camera_stand/out/stl/pin_tube_52.stl",
+    "step": "cad/camera_stand/out/step/pin_tube_52.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      54.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 1056.2,
+    "exported": true
+  },
+  "post_segment_150": {
+    "group": "gantry",
+    "color": "post",
+    "length": 150,
+    "outer": 40,
+    "wall": 3.5,
+    "inner": 33.0,
+    "plug": 25,
+    "hole_x_local": [
+      -65.0,
+      -15.0,
+      35.0,
+      65.0,
+      85.0
+    ],
+    "hole_x_local_zrow": [
+      -40.0,
+      10.0,
+      60.0
+    ],
+    "note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y (hole_x_local) and, for posts, along local Z = global X when stood up",
+    "stl": "cad/camera_stand/out/stl/post_segment_150.stl",
+    "step": "cad/camera_stand/out/step/post_segment_150.step",
+    "bbox_mm": [
+      175.0,
+      40.0,
+      40.0
+    ],
+    "bbox_min": [
+      -75.0,
+      -20.0,
+      -20.0
+    ],
+    "cad_volume_mm3": 106334.1,
+    "exported": true
+  },
+  "soft_pad_floor": {
+    "group": "zed",
+    "color": "pad",
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+    "free_thickness": 2.0,
+    "installed_thickness": 1.5,
+    "printed": false,
+    "status": "installed_compressed_reference",
+    "manufactured_as": "soft_pad_floor_free",
+    "thickness_axis": "z",
+    "stl": "cad/camera_stand/out/stl/soft_pad_floor.stl",
+    "step": "cad/camera_stand/out/step/soft_pad_floor.step",
+    "bbox_mm": [
+      124.5,
+      31.8,
+      1.5
+    ],
+    "bbox_min": [
+      -62.25,
+      -15.9,
+      -0.0
+    ],
+    "cad_volume_mm3": 5938.6,
+    "exported": true
+  },
+  "soft_pad_floor_free": {
+    "group": "zed",
+    "color": "pad",
+    "printed": true,
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+    "thickness_axis": "z",
+    "free_thickness": 2.0,
+    "installed_thickness": 1.5,
+    "compression_mm": 0.5,
+    "installed_reference_part": "soft_pad_floor",
+    "note": "FREE-state manufacturing part (print this); compressed in the assembly by compression_mm",
+    "stl": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+    "step": "cad/camera_stand/out/step/soft_pad_floor_free.step",
+    "bbox_mm": [
+      124.5,
+      31.8,
+      2.0
+    ],
+    "bbox_min": [
+      -62.25,
+      -15.9,
+      -0.0
+    ],
+    "cad_volume_mm3": 7918.2,
+    "exported": true
+  },
+  "soft_pad_rear": {
+    "group": "zed",
+    "color": "pad",
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+    "free_thickness": 2.5,
+    "installed_thickness": 2.0,
+    "printed": false,
+    "status": "installed_compressed_reference",
+    "manufactured_as": "soft_pad_rear_free",
+    "thickness_axis": "y",
+    "stl": "cad/camera_stand/out/stl/soft_pad_rear.stl",
+    "step": "cad/camera_stand/out/step/soft_pad_rear.step",
+    "bbox_mm": [
+      124.1,
+      2.0,
+      26.5
+    ],
+    "bbox_min": [
+      -62.05,
+      -1.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 6577.3,
+    "exported": true
+  },
+  "soft_pad_rear_free": {
+    "group": "zed",
+    "color": "pad",
+    "printed": true,
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+    "thickness_axis": "y",
+    "free_thickness": 2.5,
+    "installed_thickness": 2.0,
+    "compression_mm": 0.5,
+    "installed_reference_part": "soft_pad_rear",
+    "note": "FREE-state manufacturing part (print this); compressed in the assembly by compression_mm",
+    "stl": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+    "step": "cad/camera_stand/out/step/soft_pad_rear_free.step",
+    "bbox_mm": [
+      124.1,
+      2.5,
+      26.5
+    ],
+    "bbox_min": [
+      -62.05,
+      -1.25,
+      -0.0
+    ],
+    "cad_volume_mm3": 8221.6,
+    "exported": true
+  },
+  "soft_pad_top": {
+    "group": "zed",
+    "color": "pad",
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+    "free_thickness": 2.5,
+    "installed_thickness": 2.0,
+    "printed": false,
+    "status": "installed_compressed_reference",
+    "manufactured_as": "soft_pad_top_free",
+    "thickness_axis": "z",
+    "stl": "cad/camera_stand/out/stl/soft_pad_top.stl",
+    "step": "cad/camera_stand/out/step/soft_pad_top.step",
+    "bbox_mm": [
+      124.1,
+      8.0,
+      2.0
+    ],
+    "bbox_min": [
+      -62.05,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 1985.6,
+    "exported": true
+  },
+  "soft_pad_top_free": {
+    "group": "zed",
+    "color": "pad",
+    "printed": true,
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+    "thickness_axis": "z",
+    "free_thickness": 2.5,
+    "installed_thickness": 2.0,
+    "compression_mm": 0.5,
+    "installed_reference_part": "soft_pad_top",
+    "note": "FREE-state manufacturing part (print this); compressed in the assembly by compression_mm",
+    "stl": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+    "step": "cad/camera_stand/out/step/soft_pad_top_free.step",
+    "bbox_mm": [
+      124.1,
+      8.0,
+      2.5
+    ],
+    "bbox_min": [
+      -62.05,
+      -4.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 2482.0,
+    "exported": true
+  },
+  "usb_plug_envelope": {
+    "group": "reference",
+    "color": "usb",
+    "printed": false,
+    "note": "assumed USB-C plug + straight cable stub; position pending_measurement",
+    "stl": "cad/camera_stand/out/stl/usb_plug_envelope.stl",
+    "step": "cad/camera_stand/out/step/usb_plug_envelope.step",
+    "bbox_mm": [
+      70.0,
+      12.0,
+      7.0
+    ],
+    "bbox_min": [
+      -15.0,
+      -6.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 3160.0,
+    "exported": true
+  },
+  "zed_cradle": {
+    "group": "zed",
+    "color": "cradle",
+    "note": "cavity from NOMINAL envelope + default clearance; pending_measurement",
+    "stl": "cad/camera_stand/out/stl/zed_cradle.stl",
+    "step": "cad/camera_stand/out/step/zed_cradle.step",
+    "bbox_mm": [
+      155.1,
+      39.3,
+      47.1
+    ],
+    "bbox_min": [
+      -77.55,
+      -19.65,
+      -6.0
+    ],
+    "cad_volume_mm3": 58299.7,
+    "exported": true
+  },
+  "zed_retention_bar": {
+    "group": "zed",
+    "color": "bar",
+    "note": "slides along X through the wall slots; snap pins through both ears; top-pad pocket on the underside",
+    "stl": "cad/camera_stand/out/stl/zed_retention_bar.stl",
+    "step": "cad/camera_stand/out/step/zed_retention_bar.step",
+    "bbox_mm": [
+      155.1,
+      10.0,
+      4.0
+    ],
+    "bbox_min": [
+      -77.55,
+      -5.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 5510.6,
+    "exported": true
+  }
+}

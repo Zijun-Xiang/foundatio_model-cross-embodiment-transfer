@@ -1,0 +1,313 @@
+{
+  "review_round": 5,
+  "reviewed_utc": "2026-11-29T05:16:49.088395+00:00",
+  "review_type": "independent_frozen_CAD_offline",
+  "summary": "候选几何可继续离线迭代及明确标注的布局展示；不予整套制造/安装放行。独立重建65个STL逐字节一致，171实例的14535对无排除检查及7个角度均无实体重叠。确认桌夹楔块未被插销保持、打印软垫缺少预压余量、支脚4销接口无正向抗拔保持三项缺陷。29根卡扣销的名义防脱概念成立，弹性插入/释放和力学仍未验证。",
+  "verdict": {
+    "offline_iteration": "allowed",
+    "candidate_visualization": "allowed_with_open_findings",
+    "complete_print_release": false,
+    "assembly_validation_complete": false,
+    "load_capacity_verified": false,
+    "software_round_6": "continue independently; not reviewed in this CAD report"
+  },
+  "baseline": {
+    "implementation_commit": "8e18760b7af9d29ddce52376e82f48f1d30dbafa",
+    "captured_HEAD": "3dfa78b193e661200d1b6a6b1e43c6c850e869ae",
+    "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round005_snapshot",
+    "snapshot_manifest": "review/formal_round_005_evidence/cad_round005_snapshot_manifest.json",
+    "snapshot_files": 165,
+    "handoff_sha256": "262a56d08836672b989821bf31bc366784db14eebcb5fc2b88b5e25635c1b441",
+    "declared_hashes_match": {
+      "cad/build_cad.py": true,
+      "cad/detail_parameters.json": true,
+      "cad/design_parameters.json": true,
+      "cad/out/assembly_manifest.json": true,
+      "cad/out/interference_report.json": true,
+      "cad/out/bom.json": true,
+      "cad/out/assembly_sequence.json": true,
+      "cad/out/mesh_report.json": true,
+      "cad/out/parts_manifest.json": true
+    },
+    "source_sha256": {
+      "cad/build_cad.py": "6cbcb89eed19b816693aa5aee89192304ae70a42de253906e4c18db7dc3be760",
+      "cad/detail_parameters.json": "121a6b03bdc94a83d16e95c4d128c24d65c031730b0ce8347ca9ed2b5340f8b6",
+      "cad/design_parameters.json": "30d7e2b95671c4bcde2ac7716e19465bbb10507e3918d79d75a825bbe06c19e5",
+      "cad/out/assembly_manifest.json": "9728d2128e873301c399150860415644177a1dfb36baea1fb161a13a5a0d60a1",
+      "cad/out/interference_report.json": "9f6e8b1898f485412691fb8748c74ffa4d1b6f117346e58ec4564c342308b864",
+      "cad/out/bom.json": "4b559f2301ada55f6b07a3373050f9816aea8caefdc18bd8ec9d37da563a5c6f",
+      "cad/out/assembly_sequence.json": "8c9735a0ba7ed0c2e23f28378fbd80ab9b91fd66bdd355a703f070f5ffaed3c6",
+      "cad/out/mesh_report.json": "8a0233c594885f95b6ddb354ef1b4113e814578ed62e5f65ec9d30381198a57b",
+      "cad/out/parts_manifest.json": "8dc625410444fac64e55b895d24a10f5b1978fed71f25f3bdeeac0442bb2dd90"
+    },
+    "working_tree_at_capture": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M configs/hardware_inventory.json\n M experiments/NexArm_SmolVLA_Environment_Check.executed.ipynb\n M simulation/VIEWING.txt\n M simulation/build_scene.py\n M simulation/cad_assembly.py\n M simulation/official_robot.py\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/mount_close.png\n M simulation/renders/overview.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/render_with_word.ps1\n?? experiments/restore_synthetic_checkpoint.py\n?? review/history/document_v01/\n?? simulation/inspect_base_axes.py\n?? simulation/platform_support.py\n?? simulation/renders/base_axes_inspection.png\n?? simulation/validation/\n?? tools/update_layout_documents.py\n",
+    "note": "已固定Round5 CAD，后续软件/主对话simulation、Word变化不混入此基线。用户180×120近似测量属于本轮设计输入，非精确实物验收。"
+  },
+  "findings": [
+    {
+      "id": "FR5-01",
+      "severity": "P1",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "lines": "401-422"
+        },
+        {
+          "file": "cad/build_cad.py",
+          "lines": "823-830"
+        },
+        {
+          "file": "cad/build_cad.py",
+          "lines": "970"
+        }
+      ],
+      "issue": "桌夹楔块没有声明的heel notch，横向插销只保持自身，不保持楔块；已公布的从桌前缘推入路径也与夹体腹板冲突。此缺陷在名义25mm桌厚下即可证明，与实测桌厚未提供无关。",
+      "reproduction": {
+        "script": "review/formal_round_005_evidence/cad_round005_capture_probe.py",
+        "result": "review/formal_round_005_evidence/cad_round005_capture_results.json",
+        "raw_wedge_volume_mm3": 11400.0,
+        "exported_volume_mm3": 11400.00000001298,
+        "cutting_tool_distance_mm": 0.35237873341249987,
+        "cutting_tool_removed_volume_mm3": 0.0,
+        "actual_wedge_pin_gap_mm": 0.9523787334076868,
+        "continuous_exit": "将375夹具楔块沿+X平移0至60mm，其连续扫掠与其余170实例及900×600×25桌体均零体积交集；终点楔块X=416..454，夹体X=355..395，已完整离开。",
+        "front_approach": "Y=-10mm时与夹体相交3358.776270mm3；因此当前“夹体就位后从桌边驱入”不能按声明执行。侧向插入存在，不据此声称所有装配方式均不可能。"
+      },
+      "requested_change": "重设楔块、捕获槽和销轴的真实相交关系并提供可执行的插入/释放顺序。若改侧向插入，必须封住退出自由度；不能用销自身卡住夹体代替楔块被保持。",
+      "closure_conditions": [
+        "直接从发布STEP重建，验证捕获槽确实切入楔块且装配无非设计穿透。",
+        "在名义桌体存在、夹体就位的实际阶段检验楔块完整插入路径和所有预期退出方向；保持销装入后楔块退出被几何阻止，明确释放动作。",
+        "对“把销移到楔块下方/移除捕获结构”的负对照必须失败，纳入main验收；桌厚参数范围另明确。"
+      ]
+    },
+    {
+      "id": "FR5-02",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "lines": "265-268"
+        },
+        {
+          "file": "cad/build_cad.py",
+          "lines": "1057-1086"
+        },
+        {
+          "file": "cad/out/bom.json",
+          "locator": "soft_pad_floor / soft_pad_rear / soft_pad_top"
+        }
+      ],
+      "issue": "制造文件与预压政策不一致：三块printed=true的TPU STL导出装配压缩态，BOM仍直接指向这些STL。floor厚1.5mm、rear和top厚2mm，分别等于installed而非声明free的2/2.5/2.5mm。按BOM尺寸打印不存在声明的0.5mm几何压缩余量；接触距离为0不能证明预压。",
+      "reproduction": {
+        "result": "review/formal_round_005_evidence/cad_round005_geometry_results.json",
+        "pad_print_dimensions": {
+          "soft_pad_floor": {
+            "thickness_axis": 2,
+            "exported_stl_mm": 1.5,
+            "declared_free_thickness_mm": 2.0,
+            "declared_installed_thickness_mm": 1.5,
+            "printed": true
+          },
+          "soft_pad_rear": {
+            "thickness_axis": 1,
+            "exported_stl_mm": 2.0,
+            "declared_free_thickness_mm": 2.5,
+            "declared_installed_thickness_mm": 2.0,
+            "printed": true
+          },
+          "soft_pad_top": {
+            "thickness_axis": 2,
+            "exported_stl_mm": 2.0,
+            "declared_free_thickness_mm": 2.5,
+            "declared_installed_thickness_mm": 2.0,
+            "printed": true
+          }
+        }
+      },
+      "requested_change": "分离可制造自由态与装配压缩态：BOM绑定自由态打印STL并记录材料/厚度轴；装配清单明确使用压缩态参考几何及对应变形量。勿仅补free_thickness文字或把自由态直接塞入刚性零干涉装配以混淆验收。",
+      "closure_conditions": [
+        "独立读取BOM实际引用STL，验证三处自由厚度与参数及0.5mm名义压缩量一致。",
+        "装配压缩态的六处接触链仍成立，制造件与装配参考有显式一一映射。",
+        "报告区分名义几何预压量与未经测量的压紧力、TPU蠕变及振动保持。"
+      ]
+    },
+    {
+      "id": "FR5-03",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "lines": "371-375"
+        },
+        {
+          "file": "cad/build_cad.py",
+          "lines": "507-513"
+        },
+        {
+          "file": "cad/build_cad.py",
+          "lines": "659-668"
+        },
+        {
+          "file": "cad/build_cad.py",
+          "lines": "835-839"
+        }
+      ],
+      "issue": "支脚四根竖直锚固销仍是带头光销插盲孔，头只阻止销向下穿过支脚；重力、沉孔和盲孔没有提供向上的正向捕获。retention_engagement对任何非snap销在接触到材料后直接pass=True，不能证明该锚固接口抗拔。codex_008明确要求新增锚固销也有保持/释放结构。",
+      "reproduction": {
+        "result": "review/formal_round_005_evidence/cad_round005_capture_results.json",
+        "geometry": "分别对左右foot与4根pin_anchor整体上移0/.1/1/5/10/18/20/30mm，与各自anchor tile全部零相交；结合直孔/直杆几何，接口可直接拔出。",
+        "scope_limit": "此复现只针对“支脚+四销→该锚固砖”的接口；前YZ斜撑另有闭合连接，未据此声称整套已装斜撑门架可无阻整体上移或已证明承载失效。"
+      },
+      "requested_change": "给锚固接口增加明确可释放的正向抗拔结构并检查保持；或明确改为剪切定位接口，由另一个完整、持续闭合的拉力路径承担抗拔，并在模型/报告中证明该路径。非snap销不能仅凭“碰到材料”统一判为retained。",
+      "closure_conditions": [
+        "发布几何能区分定位销与抗拔连接，保持和释放动作可执行。",
+        "对完整支撑至桌面路径说明拉/压/剪由哪些接口传递；不得把重力称作positive capture。",
+        "移除/错位实际抗拔构件的负对照应使相应保持检查失败。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR3-01",
+      "status": "partial",
+      "basis": "原17根自由横向小销已取消。独立抽取全部29根snap pin：沿各自真实tip→head轴退出至肩部越过出口0.75mm均与出口材料相交，支持名义卡扣防脱概念；耳销亦包含。新增楔块与锚固接口仍有FR5-01/03，故“所有保持闭合”不可接受。"
+    },
+    {
+      "id": "FR3-02",
+      "status": "closed_for_reported_regressions",
+      "basis": "破损输入使pairwise和sweep明确失败并记录错误；实际mesh体积记录×10后volume_matches与ok均false。完整冻结main故障运行退出1；普通完整运行退出0。新检查闭合的是异常/体积验收错误，不证明未建模的保持路径。"
+    },
+    {
+      "id": "FR3-03",
+      "status": "closed_offline",
+      "basis": "发布全精度manifest由独立NumPy旋转矩阵+OCP变换重建171实例，14535对无排除无干涉；与完整装配STEP匹配最大bbox差5.78e-11mm。原舍入穿透已消失。"
+    },
+    {
+      "id": "FR3-04",
+      "status": "closed_for_axis_and_staging; scope_limited",
+      "basis": "接近包络按真实tip→head方向，先装台面销后装支脚的阶段已记录。当前110检查是销头外侧接近走廊，不是完整弹性销/夹具/楔块运动模拟；完整楔块路径另见FR5-01，压缩卡扣和释放工具空间尚需进一步设计/样件。"
+    },
+    {
+      "id": "FR3-05",
+      "status": "partial",
+      "basis": "顶部0.3mm断链已消除，六处接触距离0/穿透0，垫远离不再满足接触条件。但预压制造文件错误见FR5-02。"
+    }
+  ],
+  "verified_scope": {
+    "independent_mesh_and_STEP": {
+      "parts": 65,
+      "pass": 65,
+      "checks": "STEP valid/single solid; STL watertight/consistent winding/single body/positive finite volume/STEP volume error<=1%; printed bbox max<=280mm",
+      "not_a_slicer_check": true
+    },
+    "independent_assembly": {
+      "manifest_instances": 171,
+      "full_STEP_solids": 171,
+      "pairs_each": 14535,
+      "excluded_pairs": 0,
+      "interference_above_0_01_mm3": 0,
+      "boolean_errors": 0,
+      "angle_variants": [
+        20,
+        30,
+        40,
+        50,
+        65,
+        70,
+        75
+      ],
+      "variant_pairs_all_pass": true,
+      "max_manifest_to_STEP_bbox_delta_mm": 5.778844069936895e-11
+    },
+    "clean_rebuild": {
+      "directory": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\cad_round005_rebuilt",
+      "exit_code": 0,
+      "seconds": 32.7,
+      "parts": 65,
+      "stl_count": 65,
+      "stl_byte_differences": [],
+      "instance_pose_lists_identical": true
+    },
+    "failure_controls": {
+      "broken_shape_pairwise_pass": false,
+      "broken_shape_sweep_pass": false,
+      "mesh_bad_volume_pass": false,
+      "full_main_exit_code": 1,
+      "note": "同一次完整故障构建保留预先注入的检查错误，并改变一份导出体积记录；各具体判据结果单独记录。"
+    },
+    "base_opening": "180×120设计包络，两处切口对应侧/后缘与包络最小间隙3mm；开口X宽186mm且前缘开放。此为近似尺寸的设计包络，不是实际底座认证。",
+    "official_plate": {
+      "bbox_mm": [
+        168.0000002000001,
+        120.00000020000027,
+        5.000000200000013
+      ],
+      "symmetric_difference_after_translation_mm3": -5.238689482212067e-10,
+      "unscaled": true
+    },
+    "nominal_desk": "900×600×25名义桌体与2套夹体/楔块/插销零实体穿透；这不等于夹紧预载或楔块保持。",
+    "snap_pins": "29/29刚性退出卡肩碰撞成立；仅支持名义正向防脱设计，不支持材料可弯折、释放空间、疲劳、强度或打印合格。",
+    "BOM_sequence": "BOM44类型、171实例其中165打印实例；装配步骤0..13覆盖全部实例。存在制造态和部分逐件朝向不足，见缺陷与剩余设计。"
+  },
+  "reviewer_answers": [
+    {
+      "question": "Snap-tip pins: is 'positive capture by barbed tines, release by squeezing' accepted as the retention design, with force/fatigue explicitly deferred to coupons?",
+      "answer": "可将双叉卡肩、挤压释放作为名义防脱方案继续离线设计；本次29根实际销的刚性拔出均有出口材料阻挡，优于原直小销。但这不是整机保持闭合：FR5-01楔块和FR5-03锚固销须另修。需记录每根销的压缩后外形、最小插入孔径、工具接近与释放行程；PETG打印方向、弯曲力和疲劳留给coupon，不伪称通过。"
+    },
+    {
+      "question": "Rear YZ brace at 82.6 mm / 141.9 deg: keep as-is (short knee brace to the foot lug) or should the foot plate grow in Y to give a longer rear brace (platform depth permitting)?",
+      "answer": "可暂保留82.62mm/141.88°后膝撑作名义候选，不为视觉长度强行加深底板。其两端ΔY=65mm、ΔZ=51mm，名义孔位对齐/无穿透；前撑213.43mm并非同一功能。当前600mm深桌内支脚已延至Y=600，扩大Y需同步边界与锚固。先闭合FR5-01/03、定义侧向载荷/抗倾覆路径，再据刚度/力学结果决定尺寸；不能用当前零碰撞证明足够刚度。"
+    }
+  ],
+  "remaining_offline_design": [
+    "夹具、卡扣的完整插入/释放包络和材料压缩态仍需明确；作者110个接近走廊不是整套装配运动学证明。",
+    "BOM逐件打印朝向和支撑需落实，现按group给说明，platform包含夹体/楔块/销但共用tile说明；这些可离线完善，不需现在叫用户测量。",
+    "补全名义载荷、抗倾覆/滑移传力路径与连接保持检查；桌厚参数范围及25mm平台凹陷决策可继续设计。",
+    "前缘仅两个从臂、官方底板不缩放的候选布局可继续展示；未评估机器人动态扫掠、腕相机或外部仿真。"
+  ],
+  "needs_user_measurement_later": [
+    "两个底座各自外轮廓、控制面板/接头突出物、原夹具与底板孔位；当前170–180×120只是近似证据。",
+    "桌厚、边缘轮廓/材质、可夹持区域；平台顶面高于原底板25mm是否接受。",
+    "ZED实物包络、光窗下缘、USB插头/出线/弯曲空间及使用FOV模式。",
+    "材料、喷嘴、样件尺寸与卡扣力/释放/疲劳、TPU压缩/蠕变；最后再进行受控装配和承重试验。"
+  ],
+  "not_verified": [
+    "真实装配、切片、打印与支撑可拆性",
+    "材料/层间强度、夹持力、抗倾覆、振动保持、循环疲劳",
+    "实机串口、相机、机器人动作和真实任务",
+    "软件Round6及主对话simulation/experiments/Word内容",
+    "精确实测底座/桌厚/USB适配"
+  ],
+  "commands": [
+    {
+      "script": "cad_round005_geometry_probe.py",
+      "environment": ".venv-cad",
+      "exit_code": 0
+    },
+    {
+      "script": "cad_round005_capture_probe.py",
+      "environment": ".venv-cad",
+      "exit_code": 0
+    },
+    {
+      "script": "cad_round005_rebuild.py",
+      "environment": ".venv-cad",
+      "exit_code": 0
+    },
+    {
+      "script": "cad_round005_checker_probe.py",
+      "environment": ".venv-cad",
+      "exit_code": 1,
+      "expected": "故障注入应非零，结果JSON明确all_negative_controls_rejected=true"
+    }
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_CAD_files_changed_since_freeze": [],
+    "no_implementation_files_modified_by_reviewer": true
+  },
+  "evidence_manifest": "review/formal_round_005_evidence/evidence_manifest.json"
+}

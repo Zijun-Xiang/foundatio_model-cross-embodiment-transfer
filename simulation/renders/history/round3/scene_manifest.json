@@ -1,0 +1,3287 @@
+{
+  "status": "nominal layout in MuJoCo with official robot meshes; not a validated digital twin",
+  "units": "metres / radians at runtime; CAD in mm scaled by .001",
+  "robot_geometry": [
+    {
+      "prefix": "follower_left",
+      "source": "references\\robot_model_research\\official_imitation_learning\\nexarm_description\\urdf\\nexarm.urdf",
+      "source_sha256": "69789c2d962ff406cf8a555f6617fe31e90866574b2077e1398b06a8b69825b7",
+      "source_geometry_units": "m; no rescaling",
+      "fixed_for_layout": [
+        "gripper_base_joint",
+        "right_jaw_joint",
+        "left_jaw_joint"
+      ],
+      "actuator_parameters": "synthetic position servos, gravity compensated; NOT manufacturer drive model",
+      "contact": "mesh visual only; precise collision decomposition pending",
+      "attachment": {
+        "fixed_base_yaw_deg": 90,
+        "initial_joint1_deg": 55,
+        "joint1_axis_source": [
+          0,
+          0,
+          -1
+        ],
+        "control_panel_local_outward_axis": [
+          -1,
+          0,
+          0
+        ],
+        "pose_status": "nominal layout pose, not measured encoder calibration"
+      },
+      "leader": null
+    },
+    {
+      "prefix": "follower_right",
+      "source": "references\\robot_model_research\\official_imitation_learning\\nexarm_description\\urdf\\nexarm.urdf",
+      "source_sha256": "69789c2d962ff406cf8a555f6617fe31e90866574b2077e1398b06a8b69825b7",
+      "source_geometry_units": "m; no rescaling",
+      "fixed_for_layout": [
+        "gripper_base_joint",
+        "right_jaw_joint",
+        "left_jaw_joint"
+      ],
+      "actuator_parameters": "synthetic position servos, gravity compensated; NOT manufacturer drive model",
+      "contact": "mesh visual only; precise collision decomposition pending",
+      "attachment": {
+        "fixed_base_yaw_deg": 90,
+        "initial_joint1_deg": -55,
+        "joint1_axis_source": [
+          0,
+          0,
+          -1
+        ],
+        "control_panel_local_outward_axis": [
+          -1,
+          0,
+          0
+        ],
+        "pose_status": "nominal layout pose, not measured encoder calibration"
+      },
+      "leader": null
+    }
+  ],
+  "source_layout": "simulation/cad_snapshot/dd2b2ac323c85a48/cad/out/assembly_manifest.json",
+  "robot_instances": [
+    "follower_left",
+    "follower_right"
+  ],
+  "cameras": [
+    "zed_left",
+    "zed_right",
+    "follower_left_wrist",
+    "follower_right_wrist"
+  ],
+  "fov": "nominal, uncalibrated; stereo camera pair not a depth sensor simulation",
+  "cad_imports": [
+    {
+      "instance": "tile_0_0_cutout_left",
+      "part": "platform_tile_cutout_R",
+      "pos_m": [
+        0.075,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "1c0e23134f33ca6bca51283ebd98f07c288f0e07368ff403eb1442ca92a7e5a9",
+      "collision": "visual only",
+      "cad_status": "placeholder_pending_measurement",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_0_1",
+      "part": "platform_tile",
+      "pos_m": [
+        0.075,
+        0.225,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_0_2",
+      "part": "platform_tile",
+      "pos_m": [
+        0.075,
+        0.375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_0_3",
+      "part": "platform_tile",
+      "pos_m": [
+        0.075,
+        0.525,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_1_0_cutout_left",
+      "part": "platform_tile_cutout_L",
+      "pos_m": [
+        0.225,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "67b55ecbe6bcc7c1e153a7d58f823b6025e847a738bbc3bcb4039494a7671b61",
+      "collision": "visual only",
+      "cad_status": "placeholder_pending_measurement",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_1_1",
+      "part": "platform_tile",
+      "pos_m": [
+        0.225,
+        0.225,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_1_2",
+      "part": "platform_tile",
+      "pos_m": [
+        0.225,
+        0.375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_1_3",
+      "part": "platform_tile",
+      "pos_m": [
+        0.225,
+        0.525,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_2_0",
+      "part": "platform_tile",
+      "pos_m": [
+        0.375,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_2_1",
+      "part": "platform_tile",
+      "pos_m": [
+        0.375,
+        0.225,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_2_2",
+      "part": "platform_tile",
+      "pos_m": [
+        0.375,
+        0.375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_2_3",
+      "part": "platform_tile",
+      "pos_m": [
+        0.375,
+        0.525,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_3_0",
+      "part": "platform_tile",
+      "pos_m": [
+        0.525,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_3_1",
+      "part": "platform_tile",
+      "pos_m": [
+        0.525,
+        0.225,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_3_2",
+      "part": "platform_tile",
+      "pos_m": [
+        0.525,
+        0.375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_3_3",
+      "part": "platform_tile",
+      "pos_m": [
+        0.525,
+        0.525,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_4_0_cutout_right",
+      "part": "platform_tile_cutout_R",
+      "pos_m": [
+        0.675,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "1c0e23134f33ca6bca51283ebd98f07c288f0e07368ff403eb1442ca92a7e5a9",
+      "collision": "visual only",
+      "cad_status": "placeholder_pending_measurement",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_4_1",
+      "part": "platform_tile",
+      "pos_m": [
+        0.675,
+        0.225,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_4_2",
+      "part": "platform_tile",
+      "pos_m": [
+        0.675,
+        0.375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_4_3",
+      "part": "platform_tile",
+      "pos_m": [
+        0.675,
+        0.525,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_5_0_cutout_right",
+      "part": "platform_tile_cutout_L",
+      "pos_m": [
+        0.8250000000000001,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "67b55ecbe6bcc7c1e153a7d58f823b6025e847a738bbc3bcb4039494a7671b61",
+      "collision": "visual only",
+      "cad_status": "placeholder_pending_measurement",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_5_1",
+      "part": "platform_tile",
+      "pos_m": [
+        0.8250000000000001,
+        0.225,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_5_2",
+      "part": "platform_tile",
+      "pos_m": [
+        0.8250000000000001,
+        0.375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "tile_5_3",
+      "part": "platform_tile",
+      "pos_m": [
+        0.8250000000000001,
+        0.525,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_0_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.0375,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_0_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.1125,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_0_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.153,
+        0.1875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_0_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.0375,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_0_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.153,
+        0.2625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_0_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.1125,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_0_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.153,
+        0.3375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_0_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.0375,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_0_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.153,
+        0.41250000000000003,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_0_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.1125,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_0_3_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.153,
+        0.4875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_0_3_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.153,
+        0.5625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.0375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_1_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.1875,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.1125,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_1_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.2625,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.1875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_1_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.1875,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.2625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_1_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.2625,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.3375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_1_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.1875,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.41250000000000003,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_1_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.2625,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_3_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.4875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_1_3_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.303,
+        0.5625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.0375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_2_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.3375,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.1125,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_2_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.41250000000000003,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.1875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_2_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.3375,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.2625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_2_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.41250000000000003,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.3375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_2_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.3375,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.41250000000000003,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_2_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.41250000000000003,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_3_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.4875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_2_3_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.453,
+        0.5625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.0375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_3_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.4875,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.1125,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_3_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.5625,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.1875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_3_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.4875,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.2625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_3_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.5625,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.3375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_3_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.4875,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.41250000000000003,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_3_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.5625,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_3_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.4875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_3_3_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.603,
+        0.5625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_4_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.6375000000000001,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_4_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.7125,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_4_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.753,
+        0.1875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_4_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.6375000000000001,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_4_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.753,
+        0.2625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_4_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.7125,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_4_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.753,
+        0.3375,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_4_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.6375000000000001,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_4_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.753,
+        0.41250000000000003,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_4_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.7125,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_4_3_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.753,
+        0.4875,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_x_4_3_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.753,
+        0.5625,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_5_0_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.7875,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_5_0_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.8625,
+        0.153,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_5_1_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.7875,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_5_1_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.8625,
+        0.303,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_5_2_m",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.7875,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_tile_y_5_2_p",
+      "part": "pin_tile_28",
+      "pos_m": [
+        0.8625,
+        0.453,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "baseplate_left",
+      "part": "nexarm_baseplate_official",
+      "pos_m": [
+        0.15,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "f13feb8e2eed30c4a056bd64284484bb03d5e95c8620203285b3c7d203427d64",
+      "collision": "visual only",
+      "cad_status": "reference",
+      "is_print_part": false
+    },
+    {
+      "instance": "baseplate_right",
+      "part": "nexarm_baseplate_official",
+      "pos_m": [
+        0.75,
+        0.075,
+        0.0
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "f13feb8e2eed30c4a056bd64284484bb03d5e95c8620203285b3c7d203427d64",
+      "collision": "visual only",
+      "cad_status": "reference",
+      "is_print_part": false
+    },
+    {
+      "instance": "foot_L",
+      "part": "foot",
+      "pos_m": [
+        0.06,
+        0.5,
+        0.03
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "881a3e0ea10b744db1aacd88fa2782587a31881b1c5cd8cd89e90a49655970b2",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "post_L_1",
+      "part": "post_segment",
+      "pos_m": [
+        0.06,
+        0.5,
+        0.17300000000000001
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        -0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "b6e6df78220d95589500b6610aef94a287d6e58220a131aec6bcd219f683dcb7",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "post_L_2",
+      "part": "post_segment",
+      "pos_m": [
+        0.06,
+        0.5,
+        0.423
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        -0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "b6e6df78220d95589500b6610aef94a287d6e58220a131aec6bcd219f683dcb7",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "connector_L",
+      "part": "corner_connector",
+      "pos_m": [
+        0.06,
+        0.5,
+        0.548
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "1274bd3a1aeab1f026c81b7b1f87401232e8197f1ad3b29c123c3b0561ad146b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_foot_L",
+      "part": "pin_foot_62",
+      "pos_m": [
+        0.06,
+        0.465,
+        0.058
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "bd4dceaf7f1410173a2240792ac1e68bc38302c6057bec29a2e36aed66be94d3",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_foot_L",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.054,
+        0.468,
+        0.058
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_post_joint_L",
+      "part": "pin_tube_52",
+      "pos_m": [
+        0.06,
+        0.468,
+        0.308
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "a72158eeb0af4244a1e2c66f0735c46ddfccab394da13d569781b82c2589e5c8",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_post_joint_L",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.054,
+        0.47100000000000003,
+        0.308
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_post_connector_L",
+      "part": "pin_conn_68",
+      "pos_m": [
+        0.06,
+        0.462,
+        0.558
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "a30618ddb628b584acb4169ec121ddf2fdf348939fc7b9a82a31b2a31066d518",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_post_connector_L",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.054,
+        0.465,
+        0.558
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "foot_R",
+      "part": "foot",
+      "pos_m": [
+        0.84,
+        0.5,
+        0.03
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "881a3e0ea10b744db1aacd88fa2782587a31881b1c5cd8cd89e90a49655970b2",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "post_R_1",
+      "part": "post_segment",
+      "pos_m": [
+        0.84,
+        0.5,
+        0.17300000000000001
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        -0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "b6e6df78220d95589500b6610aef94a287d6e58220a131aec6bcd219f683dcb7",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "post_R_2",
+      "part": "post_segment",
+      "pos_m": [
+        0.84,
+        0.5,
+        0.423
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        -0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "b6e6df78220d95589500b6610aef94a287d6e58220a131aec6bcd219f683dcb7",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "connector_R",
+      "part": "corner_connector",
+      "pos_m": [
+        0.84,
+        0.5,
+        0.548
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "1274bd3a1aeab1f026c81b7b1f87401232e8197f1ad3b29c123c3b0561ad146b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_foot_R",
+      "part": "pin_foot_62",
+      "pos_m": [
+        0.84,
+        0.465,
+        0.058
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "bd4dceaf7f1410173a2240792ac1e68bc38302c6057bec29a2e36aed66be94d3",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_foot_R",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.834,
+        0.468,
+        0.058
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_post_joint_R",
+      "part": "pin_tube_52",
+      "pos_m": [
+        0.84,
+        0.468,
+        0.308
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "a72158eeb0af4244a1e2c66f0735c46ddfccab394da13d569781b82c2589e5c8",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_post_joint_R",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.834,
+        0.47100000000000003,
+        0.308
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_post_connector_R",
+      "part": "pin_conn_68",
+      "pos_m": [
+        0.84,
+        0.462,
+        0.558
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "a30618ddb628b584acb4169ec121ddf2fdf348939fc7b9a82a31b2a31066d518",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_post_connector_R",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.834,
+        0.465,
+        0.558
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "double_plug_L",
+      "part": "double_plug",
+      "pos_m": [
+        0.09,
+        0.5,
+        0.598
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "1a74540490eaf9f429a138a400388305531c1fdc960b5fa3a14f0ad703acdd4b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "crossbar_0",
+      "part": "crossbar_segment_260",
+      "pos_m": [
+        0.22,
+        0.5,
+        0.598
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "e9a534171cf7164cecfba00fe5d7fb9b8464c0116aade3cdd2a5700ce25005b1",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "crossbar_1",
+      "part": "crossbar_segment_260",
+      "pos_m": [
+        0.48,
+        0.5,
+        0.598
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "e9a534171cf7164cecfba00fe5d7fb9b8464c0116aade3cdd2a5700ce25005b1",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "crossbar_2",
+      "part": "crossbar_segment_200",
+      "pos_m": [
+        0.71,
+        0.5,
+        0.598
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "3c8e9606f4faf04da96982717a9f1cee301b8fb97515224551fcd472dcc2b602",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_crossbar_joint_0",
+      "part": "pin_tube_42",
+      "pos_m": [
+        0.1,
+        0.47300000000000003,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "046303f1fba03110e9bad7fe05df73c6bd4832908403c64b7eae30c78334142a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_crossbar_joint_0",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.094,
+        0.47600000000000003,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_crossbar_joint_1",
+      "part": "pin_tube_42",
+      "pos_m": [
+        0.36,
+        0.47300000000000003,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "046303f1fba03110e9bad7fe05df73c6bd4832908403c64b7eae30c78334142a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_crossbar_joint_1",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.354,
+        0.47600000000000003,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_crossbar_joint_2",
+      "part": "pin_tube_42",
+      "pos_m": [
+        0.62,
+        0.47300000000000003,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "046303f1fba03110e9bad7fe05df73c6bd4832908403c64b7eae30c78334142a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_crossbar_joint_2",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.614,
+        0.47600000000000003,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_crossbar_right_connector",
+      "part": "pin_conn_68",
+      "pos_m": [
+        0.8200000000000001,
+        0.462,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "a30618ddb628b584acb4169ec121ddf2fdf348939fc7b9a82a31b2a31066d518",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_crossbar_right_connector",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.8140000000000001,
+        0.465,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_crossbar_left_connector",
+      "part": "pin_conn_68",
+      "pos_m": [
+        0.08,
+        0.462,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "a30618ddb628b584acb4169ec121ddf2fdf348939fc7b9a82a31b2a31066d518",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_crossbar_left_connector",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.074,
+        0.465,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_angle_block_70deg",
+      "part": "angle_block_70deg",
+      "pos_m": [
+        0.46,
+        0.5,
+        0.583
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_pin_block_crossbar",
+      "part": "pin_long_60",
+      "pos_m": [
+        0.46,
+        0.465,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "5a24699f7741d529e17d85c0e27a592e63d140c7a63db408390595c1d97078c0",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_peg_block_crossbar",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.454,
+        0.468,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_cradle",
+      "part": "zed_cradle",
+      "pos_m": [
+        0.46,
+        0.484863,
+        0.6355080000000001
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "3ac36eddfa731ffb06d8e8daca8dc9bc7c805a68caf576254be4354f32aa70d6",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_pin_dovetail_lock",
+      "part": "pin_lock_14",
+      "pos_m": [
+        0.46,
+        0.496139,
+        0.631404
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_soft_pad_floor",
+      "part": "soft_pad_floor",
+      "pos_m": [
+        0.46,
+        0.481292,
+        0.637393
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_soft_pad_rear",
+      "part": "soft_pad_rear",
+      "pos_m": [
+        0.46,
+        0.485132,
+        0.6523300000000001
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "80a380d0c892deded847cf73c45d22d1429655d24296b3bdd52db8570d39907c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_camera_envelope_nominal",
+      "part": "camera_envelope_nominal",
+      "pos_m": [
+        0.46,
+        0.47966000000000003,
+        0.637295
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "collision": "visual only",
+      "cad_status": "reference",
+      "is_print_part": false
+    },
+    {
+      "instance": "cam_soft_pad_top",
+      "part": "soft_pad_top",
+      "pos_m": [
+        0.46,
+        0.45792200000000005,
+        0.655051
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "461d2912ad0bc0b99dd0fe2c4d85535dcf27b00e922209c42a70fc6c92994616",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_retention_bar",
+      "part": "zed_retention_bar",
+      "pos_m": [
+        0.46,
+        0.456231,
+        0.6556660000000001
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "c4d3c3d120c494d75e0e63d1f7a376ac332073a2de2e15104df8c893bd370654",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_pin_ear_left",
+      "part": "pin_bar_18",
+      "pos_m": [
+        0.38845,
+        0.469386,
+        0.6508780000000001
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "2f3aecb93d5b6b995fb94959e91c901c96206eb79345aa40105b2b8e4f14352e",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_pin_ear_right",
+      "part": "pin_bar_18",
+      "pos_m": [
+        0.53155,
+        0.469386,
+        0.6508780000000001
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "2f3aecb93d5b6b995fb94959e91c901c96206eb79345aa40105b2b8e4f14352e",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "cam_usb_plug_envelope",
+      "part": "usb_plug_envelope",
+      "pos_m": [
+        0.53725,
+        0.468361,
+        0.634757
+      ],
+      "quat_wxyz": [
+        0.8191520442889918,
+        0.573576436351046,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "collision": "visual only",
+      "cad_status": "reference",
+      "is_print_part": false
+    },
+    {
+      "instance": "cable_clip",
+      "part": "cable_clip",
+      "pos_m": [
+        0.51,
+        0.5,
+        0.583
+      ],
+      "quat_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_cable_clip",
+      "part": "pin_long_60",
+      "pos_m": [
+        0.51,
+        0.45830000000000004,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "5a24699f7741d529e17d85c0e27a592e63d140c7a63db408390595c1d97078c0",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_cable_clip",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.504,
+        0.46130000000000004,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "brace_L",
+      "part": "brace_L",
+      "pos_m": [
+        0.13,
+        0.48,
+        0.528
+      ],
+      "quat_wxyz": [
+        0.6532814824381883,
+        0.6532814824381883,
+        -0.2705980500730985,
+        0.2705980500730985
+      ],
+      "source_sha256": "265d076c90b3663c84e84b654b829e6c55dbc51e68bec2d7924192dd359e5ead",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "brace_spacer_L",
+      "part": "brace_spacer",
+      "pos_m": [
+        0.2,
+        0.485,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "da9f2d87944c8e6d5580bffe767c67f5f06b3291b5ec9496ccdb115d52d1d8cb",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_brace_post_L",
+      "part": "pin_brace_70",
+      "pos_m": [
+        0.06,
+        0.45,
+        0.458
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "afd9c3efcc0528fcded78a703bfe3e0d22e81aac6ca2a3881d6cdfbadf84287b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_brace_post_L",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.054,
+        0.453,
+        0.458
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_brace_crossbar_L",
+      "part": "pin_brace_70",
+      "pos_m": [
+        0.2,
+        0.445,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "afd9c3efcc0528fcded78a703bfe3e0d22e81aac6ca2a3881d6cdfbadf84287b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_brace_crossbar_L",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.194,
+        0.448,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "brace_R",
+      "part": "brace_R",
+      "pos_m": [
+        0.755,
+        0.48,
+        0.528
+      ],
+      "quat_wxyz": [
+        0.2387805804004644,
+        0.2387805804004644,
+        -0.6655703076487243,
+        0.6655703076487243
+      ],
+      "source_sha256": "e9eb1e9d9a6980d47689fd456915e53583c3b6d1f6464027ec47403207cc2fa5",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "brace_spacer_R",
+      "part": "brace_spacer",
+      "pos_m": [
+        0.67,
+        0.485,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "da9f2d87944c8e6d5580bffe767c67f5f06b3291b5ec9496ccdb115d52d1d8cb",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_brace_post_R",
+      "part": "pin_brace_70",
+      "pos_m": [
+        0.84,
+        0.45,
+        0.458
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "afd9c3efcc0528fcded78a703bfe3e0d22e81aac6ca2a3881d6cdfbadf84287b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_brace_post_R",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.834,
+        0.453,
+        0.458
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "pin_brace_crossbar_R",
+      "part": "pin_brace_70",
+      "pos_m": [
+        0.67,
+        0.445,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        -0.7071067811865476,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "afd9c3efcc0528fcded78a703bfe3e0d22e81aac6ca2a3881d6cdfbadf84287b",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    },
+    {
+      "instance": "peg_brace_crossbar_R",
+      "part": "retaining_peg",
+      "pos_m": [
+        0.664,
+        0.448,
+        0.598
+      ],
+      "quat_wxyz": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865476,
+        0.0
+      ],
+      "source_sha256": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "collision": "visual only",
+      "cad_status": "designed",
+      "is_print_part": true
+    }
+  ],
+  "gantry": "162-instance source CAD assembly imported; 2 base-link envelopes replaced by official robot meshes",
+  "zed_mount": "CAD cradle, retention bar, angle block, pins and soft pads; print-fit and strength unverified",
+  "hardware_access": false,
+  "policy_connected": false,
+  "training_environment_validated": false,
+  "collision_scope": "analytic desk, platform and task blocks only; imported robot/CAD meshes visual only; no robot collision or strength validation",
+  "supported_on_existing_desk": true,
+  "cad_snapshot": {
+    "path": "simulation/cad_snapshot/dd2b2ac323c85a48",
+    "files_sha256": {
+      "cad/design_parameters.json": "f9de2fd546765fef753ff64acdcc2b3f1fd54eda7bb0bab8849cd0578f99ac42",
+      "cad/detail_parameters.json": "05156a70c2e7b53761e9cc826f27de292aa266ba00aac1ae9bb0e84e63d6c038",
+      "cad/out/assembly_manifest.json": "dd2b2ac323c85a48335867fc86f56d0e69a997d9d394870b44b8c366fc3b17f2",
+      "cad/out/interference_report.json": "b291b6480ee7c45a68092ab529b112bbc8767e5ab37f6fd77cc94c0787ac1672",
+      "cad/out/mesh_report.json": "aa2aa3d77cef321d9ff855b19505fc10c13940ac8a0e157e2129473dcbccd726",
+      "cad/out/parts_manifest.json": "b462ec6e23f2915fe81764cecc767b94fdf6190f4673d29a6e2ccebc41c18971",
+      "cad/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/out/stl/brace_L.stl": "265d076c90b3663c84e84b654b829e6c55dbc51e68bec2d7924192dd359e5ead",
+      "cad/out/stl/brace_R.stl": "e9eb1e9d9a6980d47689fd456915e53583c3b6d1f6464027ec47403207cc2fa5",
+      "cad/out/stl/brace_spacer.stl": "da9f2d87944c8e6d5580bffe767c67f5f06b3291b5ec9496ccdb115d52d1d8cb",
+      "cad/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/out/stl/corner_connector.stl": "1274bd3a1aeab1f026c81b7b1f87401232e8197f1ad3b29c123c3b0561ad146b",
+      "cad/out/stl/crossbar_segment_200.stl": "3c8e9606f4faf04da96982717a9f1cee301b8fb97515224551fcd472dcc2b602",
+      "cad/out/stl/crossbar_segment_260.stl": "e9a534171cf7164cecfba00fe5d7fb9b8464c0116aade3cdd2a5700ce25005b1",
+      "cad/out/stl/double_plug.stl": "1a74540490eaf9f429a138a400388305531c1fdc960b5fa3a14f0ad703acdd4b",
+      "cad/out/stl/foot.stl": "881a3e0ea10b744db1aacd88fa2782587a31881b1c5cd8cd89e90a49655970b2",
+      "cad/out/stl/nexarm_base_link_envelope.stl": "9eab67ec705433f473636a38e5f4cbff009386b292453db4c39a74c40b1a9fff",
+      "cad/out/stl/nexarm_baseplate_official.stl": "f13feb8e2eed30c4a056bd64284484bb03d5e95c8620203285b3c7d203427d64",
+      "cad/out/stl/pin_bar_18.stl": "2f3aecb93d5b6b995fb94959e91c901c96206eb79345aa40105b2b8e4f14352e",
+      "cad/out/stl/pin_brace_70.stl": "afd9c3efcc0528fcded78a703bfe3e0d22e81aac6ca2a3881d6cdfbadf84287b",
+      "cad/out/stl/pin_conn_68.stl": "a30618ddb628b584acb4169ec121ddf2fdf348939fc7b9a82a31b2a31066d518",
+      "cad/out/stl/pin_foot_62.stl": "bd4dceaf7f1410173a2240792ac1e68bc38302c6057bec29a2e36aed66be94d3",
+      "cad/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/out/stl/pin_long_60.stl": "5a24699f7741d529e17d85c0e27a592e63d140c7a63db408390595c1d97078c0",
+      "cad/out/stl/pin_tile_28.stl": "ee19a9ea0f72fd2cd5c003c412c8f6c39aa935005f90d03693c13453c7021b8a",
+      "cad/out/stl/pin_tube_42.stl": "046303f1fba03110e9bad7fe05df73c6bd4832908403c64b7eae30c78334142a",
+      "cad/out/stl/pin_tube_52.stl": "a72158eeb0af4244a1e2c66f0735c46ddfccab394da13d569781b82c2589e5c8",
+      "cad/out/stl/platform_tile.stl": "73ffbe3409d62e2a7e3c17abaab5e5324fa0607f3d547355600ac8979f63d3e9",
+      "cad/out/stl/platform_tile_cutout_L.stl": "67b55ecbe6bcc7c1e153a7d58f823b6025e847a738bbc3bcb4039494a7671b61",
+      "cad/out/stl/platform_tile_cutout_R.stl": "1c0e23134f33ca6bca51283ebd98f07c288f0e07368ff403eb1442ca92a7e5a9",
+      "cad/out/stl/post_segment.stl": "b6e6df78220d95589500b6610aef94a287d6e58220a131aec6bcd219f683dcb7",
+      "cad/out/stl/retaining_peg.stl": "a7132a2bb1426748e7d0d8c69e8ad5019f688388aae9700b5392289ddffe2d5c",
+      "cad/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/out/stl/soft_pad_rear.stl": "80a380d0c892deded847cf73c45d22d1429655d24296b3bdd52db8570d39907c",
+      "cad/out/stl/soft_pad_top.stl": "461d2912ad0bc0b99dd0fe2c4d85535dcf27b00e922209c42a70fc6c92994616",
+      "cad/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/out/stl/zed_cradle.stl": "3ac36eddfa731ffb06d8e8daca8dc9bc7c805a68caf576254be4354f32aa70d6",
+      "cad/out/stl/zed_retention_bar.stl": "c4d3c3d120c494d75e0e63d1f7a376ac332073a2de2e15104df8c893bd370654"
+    },
+    "generated_at": "2026-11-28T23:10:43-0500",
+    "status": "Frozen CAD geometry; author checks only, independent assembly review pending"
+  },
+  "skipped_cad_instances": [
+    "base_link_envelope_left",
+    "base_link_envelope_right"
+  ],
+  "unresolved_cad_interfaces": [
+    "robot bases: official clamp baseplate (168 x 120 x 5, from STEP) sits on the desk at the front edge; hole pattern, clamp hardware and plate orientation (long side along X assumed) are unverified",
+    "platform top is 30 mm above the desk while the baseplate top is 5 mm: the arm base is recessed 25 mm below the work surface; tile height is a parameter, decision pending",
+    "the retired 150 x 150 printed base adapter conflicted with the 168 mm baseplate width and the front-edge clamp position; replaced by cut-out tiles that do not carry the arm",
+    "braces: flat bars on the -Y faces pinned through existing hole rows with a 5 mm spacer at the crossbar end; stack and peg retention modelled, not fit-tested; no +Y-side counterpart",
+    "lateral (Y) stiffness of the gantry plane frame and desk fixing of the feet are not designed; feet have optional clamp holes only",
+    "wrist cameras and the robot arms are not part of this CAD (simulation/ by the main conversation); only the official baseplate and a base-link envelope are placed as references",
+    "platform edge keys protrude 6 mm beyond x=900 / y=600 (last column/row male keys); outermost female slots are open",
+    "retaining pegs rely on a printed 3 mm peg: fit depends on coupon_peg_hole; an alternative clip is not designed"
+  ],
+  "analytic_support": {
+    "source": "frozen CAD detail/design parameters, not physical measurements",
+    "base_slots_xy_mm": [
+      [
+        63.0,
+        237.0,
+        0.0,
+        138.0
+      ],
+      [
+        663.0,
+        837.0,
+        0.0,
+        138.0
+      ]
+    ],
+    "platform_rectangles_xy_mm": [
+      [
+        0.0,
+        63.0,
+        0.0,
+        138.0
+      ],
+      [
+        237.0,
+        663.0,
+        0.0,
+        138.0
+      ],
+      [
+        837.0,
+        900.0,
+        0.0,
+        138.0
+      ],
+      [
+        0.0,
+        900.0,
+        138.0,
+        600.0
+      ]
+    ],
+    "nominal_desk_thickness_mm": 50.0,
+    "scope": "broad tabletop support for props only; no clamp/CAD/robot collision or load certification"
+  },
+  "matching_cad_reviews": [
+    {
+      "path": "review\\supervisor_formal_round_003.json",
+      "sha256": "9d1ad3ffc15cb956f862a7a6d9f1c41bc78519da91d078267e628f0f4c486081",
+      "verdict": {
+        "status": "allow_offline_iteration_with_open_design_and_verification_findings",
+        "allow_offline_cad_and_round4_software": true,
+        "final_printable_assembly_accepted": false,
+        "hardware_fit_or_load_rating_accepted": false,
+        "severity_definition": {
+          "P1": "\u76f8\u5173\u9501\u6b62\u63a5\u53e3\u5c1a\u4e0d\u80fd\u5ba3\u79f0\u95ed\u5408\uff1b\u4f18\u5148\u8865\u8bbe\u8ba1\uff0c\u4e0d\u963b\u6b62\u79bb\u7ebf\u5de5\u4f5c\u3002",
+          "P2": "\u672c\u8f6e\u4ea4\u4ed8\u7684\u51e0\u4f55\u8868\u793a\u6216\u9a8c\u6536\u7f3a\u9677\uff0c\u4e0b\u4e00\u673a\u68b0\u8f6e\u4fee\u6b63\u540e\u590d\u6838\u3002"
+        },
+        "scope_boundary": "\u672a\u5b89\u88c5\u4f9d\u8d56\u3001\u672a\u4e0b\u8f7d\u6a21\u578b\u3001\u672a\u8fde\u63a5\u4e32\u53e3/\u76f8\u673a\u3001\u672a\u53d1\u8fd0\u52a8/\u6253\u5370\u6307\u4ee4\uff1b\u672a\u6539 cad/\u3001simulation/\u3001Claude \u5b9e\u73b0\u6216 handoff\u3002\u672a\u5ba1\u67e5 Word\u3001Colab\u3001\u4eff\u771f\u6e32\u67d3\u3002"
+      },
+      "finding_ids": [
+        "FR3-01",
+        "FR3-02",
+        "FR3-03",
+        "FR3-04",
+        "FR3-05"
+      ]
+    }
+  ],
+  "user_layout_update": {
+    "reference": "user photo 2026-11-28; two followers at the operator-side front edge",
+    "leaders_in_simulation": false,
+    "base_centers_mm": [
+      [
+        150.0,
+        75.0
+      ],
+      [
+        750.0,
+        75.0
+      ]
+    ],
+    "spacing_mm": 600.0,
+    "dimensions": "provisional; not reconstructed from perspective image",
+    "clamps": "schematic C-clamps, geometry and strength unverified",
+    "zed_optical_pitch_down_deg": 70.0,
+    "measurement_source": "references/user_measurements/measurements.json",
+    "base_outer_length_mm_range": [
+      170,
+      180
+    ],
+    "base_outer_width_mm_approx": 120,
+    "orientation": "baseplate long side parallel to front edge; both fixed control panels toward operator (-Y)",
+    "fixed_base_yaw_deg": 90,
+    "initial_joint1_deg": {
+      "left": 55,
+      "right": -55
+    },
+    "base_mesh_axis_evidence": "simulation/renders/base_axes_inspection.png",
+    "reference_baseplate": "official 168 x 120 x 5 mm STEP retained unscaled; exact physical-part match unconfirmed",
+    "pending_cad_update": "180 x 120 mm provisional keepout plus separately adjustable clearance; current frozen CAD still uses 168 x 120 mm reference"
+  }
+}

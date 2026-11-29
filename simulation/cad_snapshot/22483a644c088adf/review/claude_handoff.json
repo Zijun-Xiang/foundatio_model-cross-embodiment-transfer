@@ -1,0 +1,765 @@
+{
+  "stage": "Round 9 (CAD, symmetric camera stand per review/codex_to_claude_013.md + configs/project_scope.json): centred desk-edge clamp, centred 3-segment column, one symmetric T-head carrying the existing angle block / cradle set on the plane x=450; reused clamp redesigned to close FR7-01 (side flanges), FR7-02 (vertical snap stop pins in enclosed bores) and FR7-03 (continuous desk-thickness coverage, 33 cases incl. both sides of every hole-switch threshold). Round 7 one-sided shape retired (history). Software FR8-01..04 (supervisor_formal_round_008.json) acknowledged and queued as round 10.",
+  "date": "2026-11-29",
+  "round": 9,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json"
+  ],
+  "acknowledged": [
+    "review/codex_to_claude_013.md (user: symmetric shape; centred clamp + column + equal left/right T top; camera centred with a short forward offset; front and side previews first; no long empty beams; USB side may differ locally)",
+    "review/supervisor_formal_round_007.json + supervisor_to_claude_round_007.md (FR7-01 wedge +X exit, FR7-02 open pin trough / wrong opening formula, FR7-03 continuous range gaps e.g. 19.5 mm; FR5-02 file mapping closable; reviewer answers: 2/3 segments stay a parameter, no side-edge variant now)",
+    "review/supervisor_formal_round_008.json + supervisor_to_claude_round_008.md (software FR8-01 cleanup_pending overwritten by later I/O faults, FR8-02 retry loses its channel after close, FR8-03 disconnect during an outstanding enable reports complete, FR8-04 cancel during connect ineffective; reviewer answers: keep 'stopped' for cancelled writes, isolated_request_response stays an offline declaration): QUEUED as round 10, NOT addressed here"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0, trimesh 5.2.2, Pillow 13.0.0)",
+  "git_commit": "959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a",
+  "git_note": "round 9 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_008.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 9 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "cad/camera_stand/stand_parameters.json",
+      "cad/camera_stand/build_camera_stand.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_008.json"
+    ],
+    "regenerated_outputs": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/assembly_sequence.json",
+      "cad/camera_stand/out/bom.json",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/mesh_report.json",
+      "cad/camera_stand/out/parts_manifest.json",
+      "cad/camera_stand/out/step/assembly_camera_stand.step",
+      "cad/camera_stand/out/preview_iso.png",
+      "cad/camera_stand/out/preview_front.png",
+      "cad/camera_stand/out/preview_side.png",
+      "cad/camera_stand/out/stl/*.stl (27)",
+      "cad/camera_stand/out/step/*.step",
+      "cad/camera_stand/out/drawings/*.svg (git-ignored)"
+    ],
+    "retired": [
+      "round 7 parts corner_connector / crossbar_stub_150 / pin_brace_70 and the one-sided layout (history in git 3bc0239)"
+    ],
+    "untouched_by_design": [
+      "cad/build_cad.py",
+      "cad/out/** (history)",
+      "src/",
+      "tests/",
+      "scripts/",
+      "simulation/",
+      "experiments/",
+      "CLAUDE.md",
+      "docx"
+    ]
+  },
+  "file_sha256": {
+    "cad/camera_stand/stand_parameters.json": "f2ae571267b3c13025345b9bfac9d6e1625bb3836f9140ebe448d79148b6aa89",
+    "cad/camera_stand/build_camera_stand.py": "81bfe5435ceadad0d00c4cb4769b901cfa16f1d6861637812f06ec07e78e8f0f",
+    "cad/camera_stand/out/assembly_manifest.json": "22483a644c088adfbd7b7bb2fb66460a360b2d3f366812405c8d92bf028400ce",
+    "cad/camera_stand/out/assembly_sequence.json": "fea205123722546e1a90f92379be20240eaef744fb86e997e187b699f58c91cd",
+    "cad/camera_stand/out/bom.json": "a14703b497f97bbf398cbacf6519dc35f624a1e822a9dd91dd6a23b3e922a88c",
+    "cad/camera_stand/out/interference_report.json": "a3893b4ad1efbd04c475bdf90a8374fcc3de74f82bee49cfd760869d6942371a",
+    "cad/camera_stand/out/mesh_report.json": "f9df490cb7cdabb9ff2c4e5ee25530c34467b80a669ec6466efb76269848e735",
+    "cad/camera_stand/out/parts_manifest.json": "86f533704bcb01e2ad89f42d3e43514ef631d86be1699d83f51e77ad53471983",
+    "cad/camera_stand/out/step/assembly_camera_stand.step": "e64a58327ac662a64ad54d9befdae9a7d7bf383ee8f73b22dbca16764c4b6ccb",
+    "cad/camera_stand/out/preview_iso.png": "06fe33251d77e0efb5401332f057144487df4f72da03be10651202dcd502e8bd",
+    "cad/camera_stand/out/preview_front.png": "e31d4d1fa521de6a8f4e4ea4fb71d95ef95df4a67a3d4dcad4d780d7c7efa6ca",
+    "cad/camera_stand/out/preview_side.png": "ae41f4fd2a60f1e9e84e58427f21dc21b5b6caeefd2f3f98d3fa7cc37ba038fc",
+    "stl": {
+      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
+      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
+      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
+      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
+      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "0d0d5d7138c52a54ea9ba155255d6b558966dfe63d341eb9454c4c8459412d68",
+      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
+      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
+      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
+      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
+      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
+      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
+      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
+      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
+      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
+      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
+      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
+      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
+      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
+      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
+      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "exit_code": 0,
+      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
+      "result": "27 parts (mesh ok 27, 0 over the 200 mm goal); stand scene 27 instances, 345 pairs 0 interference at 65/70/75 deg; 11 staged pin sweeps; 11 retention checks (10 snap, min engagement 1.5 mm); wedge checks 33 thicknesses pass; symmetry pass; negative controls pass; manifest rebuild pass; pad BOM check pass; 21.2 s"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/render_preview.py",
+      "exit_code": 0,
+      "result": "preview_front.png (symmetry line check), preview_side.png (forward offset), preview_iso.png"
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none (no printing, no hardware)",
+  "design_summary": {
+    "concept": "ONE C-clamp on the rear desk edge at x=450 (symmetry plane) with the post boss on its top arm; 3 x 150 mm 40 mm-square post segments; one printed T-head (post pocket from below, two 15 mm rails reaching 60 mm forward, a yoke with prongs at +-75 mm carrying a centred 190 mm 30 mm-square bar); the existing full-wrap angle block (65/70/75 deg options, 75 default), dovetail cradle, free-state TPU pads, retention bar, snap ear pins at the bar centre; cable clip on the +X bar hole (declared local asymmetry, like the camera's USB side)",
+    "achieved": {
+      "symmetry_plane_x": 450,
+      "column_x": 450,
+      "column_y": 530,
+      "camera_x": 450,
+      "bar_y": 470,
+      "bar_axis_z": 519.0,
+      "forward_offset_mm": 60,
+      "achieved_camera_centre_mm": [
+        450,
+        438.457,
+        560.502
+      ],
+      "camera_height_above_desk_mm": 560.5,
+      "desk_edge_y": 600,
+      "pitch_deg": 75,
+      "stop_pins_nominal": {
+        "found": true,
+        "kind": "pair",
+        "hole_y": 97,
+        "xs": [
+          -15,
+          15
+        ],
+        "heel_y": 90.0,
+        "backout_play_mm": 4.2,
+        "stop_height_mm": 10.4,
+        "crest_above_face_at_hole_mm": 11.8
+      }
+    },
+    "view_check_axis_hit_and_visibility": {
+      "65deg": [
+        [
+          450.0,
+          177.1,
+          0.0
+        ],
+        true
+      ],
+      "70deg": [
+        [
+          450.0,
+          234.5,
+          0.0
+        ],
+        true
+      ],
+      "75deg": [
+        [
+          450.0,
+          288.3,
+          0.0
+        ],
+        true
+      ]
+    },
+    "symmetry": {
+      "plane_x": 450,
+      "instances": {
+        "clamp_base": 1.0,
+        "clamp_wedge": 1.0,
+        "post_1": 1.0,
+        "post_2": 1.0,
+        "post_3": 1.0,
+        "t_head": 1.0,
+        "cam_cradle": 0.97068,
+        "cam_retention_bar": 1.0
+      },
+      "centres_on_plane": {
+        "column_x": 450,
+        "camera_x": 450,
+        "symmetry_plane_x": 450,
+        "clamp_base": 450.0,
+        "t_head": 450.0,
+        "cam_angle_block_75deg": 450.0,
+        "cam_cradle": 450.0
+      },
+      "declared_local_asymmetry": [
+        "cable_clip + pin_cable_clip on the +X bar hole",
+        "usb_plug_envelope on the camera's +X side",
+        "zed_cradle USB window on +X (existing validated part)",
+        "pins whose heads sit on one side"
+      ],
+      "note": "the cradle reports 0.97 because of its +X USB window (existing validated part); all other main structure instances 1.0"
+    },
+    "single_column_justification": "the nominal 90 x 60 FOV sees all four corners of the provisional 400 x 300 workspace at 65/70/75 deg from the achieved pose (axis hits y=173/232/288); one centred camera position suffices, so no second clamp or long beam. Column stiffness / vibration and the arms' sweep against the head are NOT verified.",
+    "desk_clamp": {
+      "lateral_capture_FR7_01": "wedge side flanges (4 mm thick, 10 mm deep, 0.3 mm clearance) ride the arm's side faces; +-X sweeps by 2 and 80 mm hit the clamp in every case (min 1020 mm3)",
+      "stop_pins_FR7_02": "vertical snap pins (shaft 24) from below through fully enclosed bores; tip height absolute (z=-34.6); radial +-X/+-Y 2 mm and pull-out (crest+0.5 mm) translations all hit the clamp (min 7.6 mm3); snap shoulder behind the arm top face (retention engagement)",
+      "range_FR7_03": {
+        "desk_thickness_range_mm": [
+          19,
+          27
+        ],
+        "cases": 33,
+        "step": 0.5,
+        "hole_switch_thresholds_mm": [
+          19.8,
+          20.8,
+          21.8,
+          22.8,
+          23.8,
+          24.8,
+          25.8,
+          26.8
+        ],
+        "min_stop_height_mm": 4.4,
+        "max_backout_play_mm": 5.15,
+        "limits": {
+          "min_stop": 3.0,
+          "max_play": 5.3
+        },
+        "backout_blocked_min_mm3": 83.775,
+        "stop_height_formula": "tip_z - arm_face(heel) = const + slope * heel (independent of the selected hole)"
+      },
+      "hole_pattern": {
+        "centre_row_y": [
+          62,
+          72,
+          82,
+          92,
+          102,
+          112
+        ],
+        "pair_row_y": [
+          67,
+          77,
+          87,
+          97,
+          107
+        ],
+        "pair_row_x": 15
+      },
+      "nominal_case": {
+        "found": true,
+        "kind": "pair",
+        "hole_y": 97,
+        "xs": [
+          -15,
+          15
+        ],
+        "heel_y": 90.0,
+        "backout_play_mm": 4.2,
+        "stop_height_mm": 10.4,
+        "crest_above_face_at_hole_mm": 11.8
+      },
+      "release": "squeeze the stop pin tines above the arm face (through the open +-X sides of the gap behind the heel), push the pin(s) down and out, then slide the wedge out toward the arm tip",
+      "negative_controls": {
+        "overlap_detected": {
+          "volume_mm3": 500.0,
+          "pass": true
+        },
+        "broken_shape_reported_as_error": {
+          "nan": true,
+          "error_recorded": true,
+          "pass": true
+        },
+        "lowered_pins_fail_backout_check": {
+          "backout_blocked_mm3": 0.0,
+          "case_pass": false,
+          "pass": true
+        },
+        "removed_pins_fail_backout_check": {
+          "backout_blocked_mm3": 0,
+          "case_pass": false,
+          "pass": true
+        },
+        "flangeless_wedge_fails_lateral_check": {
+          "lateral_sweeps_mm3": {
+            "-X_2mm": 0.0,
+            "-X_80mm": 0.0,
+            "+X_2mm": 0.0,
+            "+X_80mm": 0.0
+          },
+          "pass": true
+        },
+        "opened_bore_lets_pin_escape": {
+          "escape_translation_hits_opened_clamp_mm3": 0.0,
+          "real_clamp_2mm_hit_mm3": 96.772,
+          "pass": true
+        },
+        "retention_detects_insufficient_engagement_pin_stop_0": {
+          "engagement": -2.86,
+          "pass": true
+        },
+        "retention_detects_insufficient_engagement_pin_post_joint_1": {
+          "engagement": -2.0,
+          "pass": true
+        },
+        "blocker_blocks_sweep": {
+          "pass": true
+        },
+        "symmetry_check_detects_offset_body": {
+          "fraction": 0.5,
+          "pass": true
+        }
+      }
+    },
+    "pads_FR5_02": {
+      "checks": [
+        {
+          "print_part": "soft_pad_floor_free",
+          "stl": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+          "axis": "z",
+          "stl_thickness_mm": 2.0,
+          "declared_free_mm": 2.0,
+          "installed_reference_mm": 1.5,
+          "compression_mm": 0.5,
+          "pass": true
+        },
+        {
+          "print_part": "soft_pad_rear_free",
+          "stl": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+          "axis": "y",
+          "stl_thickness_mm": 2.5,
+          "declared_free_mm": 2.5,
+          "installed_reference_mm": 2.0,
+          "compression_mm": 0.5,
+          "pass": true
+        },
+        {
+          "print_part": "soft_pad_top_free",
+          "stl": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+          "axis": "z",
+          "stl_thickness_mm": 2.5,
+          "declared_free_mm": 2.5,
+          "installed_reference_mm": 2.0,
+          "compression_mm": 0.5,
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "n": 3
+    },
+    "bom": {
+      "distinct_printed_parts": 18,
+      "printed_instances": 24,
+      "total_mass_g_solid_estimate_upper_bound": 1592.7,
+      "parts_over_200mm_goal": [],
+      "rows": [
+        {
+          "part": "angle_block_75deg",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            60.0,
+            50.0,
+            69.49
+          ],
+          "max_edge_mm": 69.49,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 115679.9,
+          "mass_g_each_solid_estimate": 146.9,
+          "print_orientation": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
+          "supports": "yes",
+          "assembly_step": [
+            7
+          ]
+        },
+        {
+          "part": "cable_clip",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            20.0,
+            36.6,
+            45.29
+          ],
+          "max_edge_mm": 45.29,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 7562.2,
+          "mass_g_each_solid_estimate": 9.6,
+          "print_orientation": "saddle opening down; cable loop slot up: no supports",
+          "supports": "no",
+          "assembly_step": [
+            10
+          ]
+        },
+        {
+          "part": "clamp_base",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            60.0,
+            130.0,
+            94.6
+          ],
+          "max_edge_mm": 130.0,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 277202.1,
+          "mass_g_each_solid_estimate": 352.0,
+          "print_orientation": "on its -X side face (C profile and inclined arm face in the layer plane; vertical stop-pin bores then lie horizontal: short bridged bores); the boss socket prints as a 40 mm bridge: supports recommended inside the socket",
+          "supports": "yes",
+          "assembly_step": [
+            1
+          ]
+        },
+        {
+          "part": "clamp_wedge",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            68.6,
+            60.0,
+            30.0
+          ],
+          "max_edge_mm": 68.6,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 62424.0,
+          "mass_g_each_solid_estimate": 79.3,
+          "print_orientation": "top (flat) face down; flanges rise as walls, inclined underside faces up: no supports",
+          "supports": "no",
+          "assembly_step": [
+            2
+          ]
+        },
+        {
+          "part": "pin_conn_68",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            70.01
+          ],
+          "max_edge_mm": 70.01,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 1370.4,
+          "mass_g_each_solid_estimate": 1.7,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            6
+          ]
+        },
+        {
+          "part": "pin_ear_43",
+          "qty": 2,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            45.01
+          ],
+          "max_edge_mm": 45.01,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 879.5,
+          "mass_g_each_solid_estimate": 1.1,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            9
+          ]
+        },
+        {
+          "part": "pin_foot_62",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            64.01
+          ],
+          "max_edge_mm": 64.01,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 1252.5,
+          "mass_g_each_solid_estimate": 1.6,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            4
+          ]
+        },
+        {
+          "part": "pin_lock_14",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            16.0
+          ],
+          "max_edge_mm": 16.0,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 375.4,
+          "mass_g_each_solid_estimate": 0.5,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            8
+          ]
+        },
+        {
+          "part": "pin_long_60",
+          "qty": 2,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            62.01
+          ],
+          "max_edge_mm": 62.01,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 1213.3,
+          "mass_g_each_solid_estimate": 1.5,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            7,
+            10
+          ]
+        },
+        {
+          "part": "pin_stop_24",
+          "qty": 2,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            26.01
+          ],
+          "max_edge_mm": 26.01,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 506.4,
+          "mass_g_each_solid_estimate": 0.6,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            3
+          ]
+        },
+        {
+          "part": "pin_tube_52",
+          "qty": 2,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            8.0,
+            8.0,
+            54.01
+          ],
+          "max_edge_mm": 54.01,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 1056.2,
+          "mass_g_each_solid_estimate": 1.3,
+          "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+          "supports": "no",
+          "assembly_step": [
+            5
+          ]
+        },
+        {
+          "part": "post_segment_150",
+          "qty": 3,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            175.0,
+            40.0,
+            40.0
+          ],
+          "max_edge_mm": 175.0,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 106334.1,
+          "mass_g_each_solid_estimate": 135.0,
+          "print_orientation": "standing on the socket end, plug up: no supports",
+          "supports": "no",
+          "assembly_step": [
+            4,
+            5
+          ]
+        },
+        {
+          "part": "soft_pad_floor_free",
+          "qty": 1,
+          "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+          "bbox_mm": [
+            124.5,
+            31.8,
+            2.0
+          ],
+          "max_edge_mm": 124.5,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 7918.2,
+          "mass_g_each_solid_estimate": 9.6,
+          "print_orientation": "flat, TPU: no supports",
+          "supports": "no",
+          "assembly_step": [
+            9
+          ]
+        },
+        {
+          "part": "soft_pad_rear_free",
+          "qty": 1,
+          "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+          "bbox_mm": [
+            124.1,
+            2.5,
+            26.5
+          ],
+          "max_edge_mm": 124.1,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 8221.6,
+          "mass_g_each_solid_estimate": 9.9,
+          "print_orientation": "flat, TPU: no supports",
+          "supports": "no",
+          "assembly_step": [
+            9
+          ]
+        },
+        {
+          "part": "soft_pad_top_free",
+          "qty": 1,
+          "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+          "bbox_mm": [
+            124.1,
+            8.0,
+            2.5
+          ],
+          "max_edge_mm": 124.1,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 2482.0,
+          "mass_g_each_solid_estimate": 3.0,
+          "print_orientation": "flat, TPU: no supports",
+          "supports": "no",
+          "assembly_step": [
+            9
+          ]
+        },
+        {
+          "part": "t_head",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            190.0,
+            105.0,
+            70.0
+          ],
+          "max_edge_mm": 190.0,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 380481.7,
+          "mass_g_each_solid_estimate": 483.2,
+          "print_orientation": "boss bottom (pocket opening) down on the bed; rails, yoke and bar then need supports under the overhangs (rail undersides, yoke, bar outside the prongs)",
+          "supports": "yes",
+          "assembly_step": [
+            6
+          ]
+        },
+        {
+          "part": "zed_cradle",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            155.1,
+            39.3,
+            47.1
+          ],
+          "max_edge_mm": 155.1,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 58299.7,
+          "mass_g_each_solid_estimate": 74.0,
+          "print_orientation": "floor down; the dovetail rail under the floor needs supports (or print rail-down with supports under the body)",
+          "supports": "yes",
+          "assembly_step": [
+            8
+          ]
+        },
+        {
+          "part": "zed_retention_bar",
+          "qty": 1,
+          "material": "PETG candidate",
+          "bbox_mm": [
+            155.1,
+            10.0,
+            4.0
+          ],
+          "max_edge_mm": 155.1,
+          "within_200mm_goal": true,
+          "volume_mm3_each": 5510.6,
+          "mass_g_each_solid_estimate": 7.0,
+          "print_orientation": "flat: no supports",
+          "supports": "no",
+          "assembly_step": [
+            9
+          ]
+        }
+      ]
+    }
+  },
+  "issues_addressed": [
+    {
+      "id": "codex_013 symmetry",
+      "status": "delivered",
+      "evidence": "symmetry check (mirror-intersection volume fractions + centres on x=450) in interference_report.json stand.symmetry; preview_front.png"
+    },
+    {
+      "id": "FR7-01",
+      "status": "closed_offline",
+      "evidence": "cad/camera_stand/out/interference_report.json stand.wedge_checks.cases[*].lateral_sweep_hits_clamp_mm3 (+-X 2/80 mm all > 1000 mm3); negative control flangeless_wedge_fails_lateral_check"
+    },
+    {
+      "id": "FR7-02",
+      "status": "closed_offline",
+      "evidence": "enclosed vertical bores; cases[*].pin_escape_blocked_mm3 (+-X, +-Y, pull-out) all > 7 mm3; retention engagement of pin_stop_* >= 1.5 mm; negative controls opened_bore_lets_pin_escape, lowered_pins_fail_backout_check, removed_pins_fail_backout_check, retention_detects_insufficient_engagement_pin_stop_0"
+    },
+    {
+      "id": "FR7-03",
+      "status": "closed_offline",
+      "evidence": "33 thicknesses (0.5 mm steps + thresholds [19.8, 20.8, 21.8, 22.8, 23.8, 24.8, 25.8, 26.8] +-0.01) all pass; stop height 4.4..13 mm (formula independent of hole), play <= 5.15 mm"
+    },
+    {
+      "id": "FR5-02",
+      "status": "closed (confirmed by the reviewer in round 7; unchanged)",
+      "evidence": "pad_bom_check 3/3"
+    },
+    {
+      "id": "FR5-03",
+      "status": "scope_cancelled_not_fixed",
+      "evidence": "no feet / tiles in scope"
+    }
+  ],
+  "verified_results": [
+    "generator exit 0: 27 parts, 27 instances, 345 pairs 0 interference at all three pitches, 11 staged sweeps, 11 retention checks, 33 wedge cases, symmetry, negative controls, rebuild, pad BOM",
+    "camera centre [450, 438.457, 560.502] mm (560.5 mm above the desk) on x=450; optical axis hits the desk at y=288.3 at 75 deg (default), 234.5 at 70, 177.1 at 65; all workspace corners inside the nominal frustum",
+    "every printed part within the 200 mm goal (largest 190.0 mm, the T-head bar); 18 distinct printed parts, 24 printed instances, solid-volume mass upper bound 1592.7 g"
+  ],
+  "unverified_claims": [
+    "Nothing is print-fit, snap-force, clamp-force or load validated; column stiffness / vibration with the camera 560 mm up on 3 pinned PETG segments and a cantilevered head is unverified; the arms' sweep against the head/bar is not modelled.",
+    "Desk thickness 19-27 mm, 900 x 600 and a free rear edge are assumptions (pending_measurement).",
+    "ZED Mini envelope, optical window edge, USB connector position are nominal; occlusion by the arms is not evaluated; the nominal frustum is not a calibration.",
+    "Support flags in the BOM come from the declared orientations, not from a slicer; the stop-pin release (squeezing tines through the open sides of the gap behind the heel) is a nominal action, not tried.",
+    "TPU pad stiffness/creep and PETG snap-tine stiffness/fatigue: coupon tests.",
+    "Software M2 control chain: FR8-01..04 open (round 10)."
+  ],
+  "needs_user": [
+    "desk thickness and whether the rear edge is free",
+    "filament choice before coupons",
+    "confirm the 60 mm forward offset / 75 deg default once the real arm heights are known"
+  ],
+  "next_step": "Round 10 (software): FR8-01 cleanup isolation across all return/exception/flush paths (cleanup_pending must survive later faults; no revival of 'connected' after a flush on a closed channel), FR8-02 retry channel policy when close succeeded but torque/bridge steps failed (controlled reopen or manual recovery, never normal control permission), FR8-03 disconnect must not report complete while an enable/write/read is outstanding, FR8-04 connect-in-progress state so a disconnect during open/enter_bridge cancels the connect. Then M3 fake-device capture manager + dataset checker.",
+  "questions_for_reviewer": [
+    "T-head: the bar is 190 mm with prongs at +-75 mm so the camera saddle and the cable clip have clearance; is the user's 'no long empty beams' satisfied, or should the bar shrink to ~130 mm with the clip moved onto the post?",
+    "Stop pins: two mirror pins (pair row) or one centre pin depending on desk thickness: acceptable, or should every thickness use the symmetric pair (two rows at +-15 with 5 mm stagger would break mirror symmetry of the bore pattern)?"
+  ]
+}

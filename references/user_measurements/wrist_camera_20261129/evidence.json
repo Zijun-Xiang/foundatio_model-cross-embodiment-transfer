@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "user_statement": "而且wrist cam用的是50w像素的的小相机长这样",
+  "user_reported_nominal_pixel_count": 500000,
+  "user_reported_megapixels": 0.5,
+  "nominal_pixel_count_is_not_verified_stream_dimensions": true,
+  "photos": [
+    {
+      "path": "references/user_measurements/wrist_camera_20261129/01_side_lens_and_bracket.jpg",
+      "sha256": "87be39aa9c9039009e0aef96c3b353868e75bf1001d733c263f7317485260965"
+    },
+    {
+      "path": "references/user_measurements/wrist_camera_20261129/02_front_lens_and_gripper.jpg",
+      "sha256": "6d5e5d9e7e421b41a1c81376dc38fa330b806609afd069c0e0f18893bd3582d9"
+    },
+    {
+      "path": "references/user_measurements/wrist_camera_20261129/03_rear_board_and_bracket.jpg",
+      "sha256": "5b2fc890539109f07b17a24b6cb8984ff4aaff601e5e45f919f84065a10eb37b"
+    },
+    {
+      "path": "references/user_measurements/wrist_camera_20261129/04_board_closeup.jpg",
+      "sha256": "0cfa73233722eb78924f8e29035d9a436369b9eabe4007cc896c880f055f4f88"
+    }
+  ],
+  "visual_observations": [
+    "Small board camera with protruding cylindrical lens",
+    "Existing bent metal bracket holds camera above the gripper; PCB rear and Hiwonder marking visible",
+    "Cable attached at board connector; cable destination and protocol not verified"
+  ],
+  "unknown": [
+    "Exact camera/sensor model",
+    "Actual supported width, height, fps and pixel formats",
+    "FOV, distortion, focus distance and calibrated optical pose",
+    "Measured board, lens and bracket dimensions",
+    "Which follower each photograph shows; independent identity of the two cameras"
+  ],
+  "mounting_decision": "Retain existing wrist mounts; no new wrist-camera print task. Current mechanical design is ZED Mini stand only.",
+  "simulation_policy": "Treat source URDF camera_link shell and optical transform as unverified placeholders for this photographed hardware. Use evidence for later appearance revision, not dimensional or optical calibration.",
+  "hardware_opened": false
+}

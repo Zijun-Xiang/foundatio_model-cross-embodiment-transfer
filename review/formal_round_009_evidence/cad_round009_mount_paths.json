@@ -1,0 +1,42 @@
+{
+  "scope": "Conservative swept boxes of camera subassemblies vs new stand/clamp/post/T-head/clip. Zero intersection proves those parts do not obstruct this nominal straight path. Not a flexible pad/hand/tool-access simulation.",
+  "cam_cradle": {
+    "axis": "part +X == global +X",
+    "travel_mm": 160,
+    "positive": {},
+    "max_intersection_mm3": 0.0,
+    "checked": 13
+  },
+  "cam_retention_bar": {
+    "axis": "part +X == global +X",
+    "travel_mm": 160,
+    "positive": {},
+    "max_intersection_mm3": 0.0,
+    "checked": 13
+  },
+  "cam_usb_plug_envelope": {
+    "axis": "part +X == global +X",
+    "travel_mm": 100,
+    "positive": {},
+    "max_intersection_mm3": 0.0,
+    "checked": 15
+  },
+  "t_head": {
+    "sampled_upward_approach_mm": [
+      0,
+      50
+    ],
+    "step_mm": 0.5,
+    "checked_per_step": 11,
+    "positive": []
+  },
+  "cam_angle_block_75deg": {
+    "sampled_upward_approach_mm": [
+      0,
+      50
+    ],
+    "step_mm": 0.5,
+    "checked_per_step": 13,
+    "positive": []
+  }
+}

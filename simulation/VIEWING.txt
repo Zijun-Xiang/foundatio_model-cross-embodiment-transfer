@@ -1,32 +1,28 @@
-双从臂实验台 — MuJoCo 离线布局
+当前说明 2026-11-29
 
-打开：在项目 PowerShell 中运行 .\simulation\open_scene.ps1
-键盘：1 整体自由视角；2 ZED 左目；3 左腕相机；4 右腕相机；0 恢复初始姿态。
-自由视角下可拖动旋转、滚轮缩放。Joint 面板可检查五个手臂关节的几何姿态。
-当前交互视图只更新运动学；preview.py 的离线检验另执行500步物理推进。
+当前 scene.xml 是第9轮左右对称 ZED Mini 支架候选，已按完整交接冻结导入。相机、分段立柱和桌夹居中，顶部左右等长；USB及线夹按设备结构保留局部偏置。第9轮正式报告已接受有限离线几何结果，FR7-01/02/03在该范围内关闭；非阻挡项FR9-01为检查器漏检角度块，实际零件已独立确认对称。报告见review/supervisor_formal_round_009.json。尚未切片或验证实物适配、材料强度、蠕变、振动保持和动态避碰。
 
-已按用户照片改为两台从臂放在操作者侧前缘，朝桌内的共同工作区伸展。没有主臂。
-600 mm底座间距、900×600 mm打印平台、相机位置和镜头FOV均为暂定设计值。
-夹桌结构是布局示意。实物尺寸不由透视照片反推。
+场景只包含两个从臂，不包括主臂。两从臂沿用原厂底板和示意夹具，摆在既有桌面前缘。大打印平台和机器人打印底座已取消。
+源装配27实例，导入26实例，参考桌面由解析桌体替代。BOM为24个打印件、18类零件，最长190mm。参考实体及负对照STL不是打印清单；软垫必须按BOM采用自由态制造文件。
 
-机械臂使用Hiwonder官方模仿学习版URDF/STL。
-官方原模型夹爪行程、速度参数为0，且URDF与Xacro的mimic描述不一致。
-所以本版保留五个手臂转动轴；夹爪及驱动齿轮固定，不能用来验证抓取或训练夹爪策略。
-相机光学外参/FOV未标定。ZED两目仅渲染RGB，没有模拟真实深度误差。
-机器人网格目前仅用于显示，没有精确碰撞分解；台面和物块可进行基础接触计算。
-惯性沿用官方来源、伺服参数为软件假设；运行稳定不证明真实动力学或承重安全。
+冻结目录 simulation/cad_snapshot/22483a644c088adf
+来源实现 959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a
+场景来源、54项依赖哈希和限制见 simulation/scene_manifest.json。
+制造文件 cad/camera_stand/out/，按bom.json选择零件和数量；审核结论以匹配实现的正式报告为准。
 
-已导入完整 CAD 装配的160个网格实例，包括台面开口、门架、斜撑、插销、ZED托架和软垫；另两个底座圆柱占位由官方机械臂网格替换。
-底座沿桌子前缘，放在原厂底板上；打印台面围绕底座开口，不承担机械臂主要载荷。
-ZED位置由本次CAD装配读取；光轴约向下70度。镜头坐标及视场仍为未标定假设。
-CAD 快照在 simulation/cad_snapshot/，导入时逐文件核对SHA256，后续Claude的修改不会静默改变已展示场景。
-几何自检通过不等于完整机械设计通过：门架前后方向斜撑、支脚与桌子的固定仍待补全，底座与台面的25mm高差仍待确认。
-目前不能把该场景称为完整训练环境、已验证数字孪生或可直接打印装配的最终版。
+查看 simulation/renders/overview.png、support_front.png、support_side.png、clamp_close.png 和 workcell_orbit.mp4。
+打开交互窗口：运行 simulation/open_scene.ps1。旧窗口不会自动刷新。1回到整体视图，2看ZED左眼，3/4看左右腕部；鼠标可旋转缩放。
 
-仅在新CAD交接完成后冻结：.venv-sim\Scripts\python.exe simulation\cad_assembly.py
-生成：.venv-sim\Scripts\python.exe simulation\build_scene.py
-检查/截图：.venv-sim\Scripts\python.exe simulation\preview.py
-环绕视频：.venv-sim\Scripts\python.exe simulation\preview.py --video
-来源：references/robot_model_research/source_manifest.json
-布局/限制：simulation/scene_manifest.json
-运行证据：simulation/renders/validation.json
+布局采用900×600×25mm的名义桌面，底座中心[150,75]/[750,75]mm及600mm间距待测。固定控制箱朝操作者，第一关节±55度仅供摆放。官方168×120×5mm底板未缩放；用户实物外形约170–180×120mm。
+相机当前向下75°，假定光学中心约距桌面540mm；不是实测外参。ZED双目渲染的垂直FOV为60°，960×600检查图对应水平约85.46°。三个任务方块在两眼均可见，移除CAD前后方块可见像素相同；支架仍出现在画面下沿。只验证此静态布局，未验证全工作区、运动范围或真实镜头覆盖。
+腕部使用官方URDF的camera_link网格黑色显示，并非照片中板载相机及金属支架的精确复原。用户报告0.5MP，官方外观参考配置0.3MP；实际视频模式和光学标定待核对。保留已有实物腕部支架。
+
+五个手臂铰链使用假定伺服增益，夹爪固定；机器人和CAD网格仅显示，只有桌体及物块参与基础接触。500步有限数值推进不证明抓取、承重、机器人真实动力学或迁移训练完成。没有串口、相机、力矩或策略接入。
+
+在仓库根目录运行：
+.venv-sim\Scripts\python.exe simulation\build_scene.py
+.venv-sim\Scripts\python.exe simulation\preview.py --video
+.venv-sim\Scripts\python.exe simulation\check_nominal_views.py
+仅在新完整CAD交接后冻结：.venv-sim\Scripts\python.exe simulation\cad_assembly.py --source-root <完整交接目录>
+
+历史场景：simulation/history/round005_before_compact 与 simulation/history/round007_before_symmetric；不作为当前设计。

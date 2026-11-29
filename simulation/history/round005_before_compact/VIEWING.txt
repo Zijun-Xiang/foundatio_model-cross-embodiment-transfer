@@ -1,0 +1,42 @@
+双从臂实验台 — MuJoCo 离线布局
+
+2026-11-29最新范围：用户已取消大面积打印台面和机器人打印底座，改为仅设计紧凑ZED Mini相机支架。当前scene.xml和renders/仍展示第5轮旧平台历史候选，不能当作新方案；相机支架新候选完整交接后再替换。两从臂将继续用原厂底板、夹具固定既有桌面。最新要求见configs/project_scope.json与review/codex_to_claude_011.md。
+
+打开：在项目 PowerShell 中运行 .\simulation\open_scene.ps1
+键盘：1 整体自由视角；2 ZED 左目；3 左腕相机；4 右腕相机；0 恢复初始姿态。
+自由视角下可拖动旋转、滚轮缩放。Joint 面板可检查五个手臂关节的几何姿态。
+当前交互视图只更新运动学；preview.py 的离线检验另执行500步物理推进。
+
+已按用户照片改为两台从臂放在操作者侧前缘，朝桌内的共同工作区伸展。没有主臂。
+底座长边平行于桌前缘，两固定控制箱接口面朝操作者。向内伸展由第一关节姿态体现。
+用户近似尺寸：长170–180 mm、宽约120 mm。官方168×120×5 mm参考底板未缩放；
+当前第5轮CAD候选按180×120 mm设计包络、每侧3 mm试配间隙生成，开口宽186 mm。
+左右第一关节暂设+55°/-55°仅用于布局，不是实机零位或标定结果。
+600 mm底座间距、900×600 mm打印平台、相机位置和镜头FOV均为暂定设计值。
+打印平台桌边夹具按暂定25 mm桌厚建模；机器人原厂夹具仍为布局示意。实物尺寸不由透视照片反推。
+
+机械臂使用Hiwonder官方模仿学习版URDF/STL。
+官方原模型夹爪行程、速度参数为0，且URDF与Xacro的mimic描述不一致。
+所以本版保留五个手臂转动轴；夹爪及驱动齿轮固定，不能用来验证抓取或训练夹爪策略。
+相机光学外参/FOV未标定。ZED两目仅渲染RGB，没有模拟真实深度误差。
+用户2026-11-29确认腕部相机为50万像素小型板载相机，并提供现有金属支架近照；见references/user_measurements/wrist_camera_20261129/evidence.json。当前URDF camera_link外形和假定镜头位置未经实物匹配，不能把它当成照片相机的精确模型。名义像素数不指定实际视频宽高或FPS；腕部现有支架保留。
+机器人网格目前仅用于显示，没有精确碰撞分解；台面和物块可进行基础接触计算。
+惯性沿用官方来源、伺服参数为软件假设；运行稳定不证明真实动力学或承重安全。
+
+已导入第5轮 CAD 候选装配的169个网格实例，包括台面开口、门架、前后斜撑、桌边夹具、插销、ZED托架和软垫；另两个底座圆柱占位由官方机械臂网格替换。
+底座沿桌子前缘，放在原厂底板上；打印台面围绕底座开口，不承担机械臂主要载荷。
+ZED位置由本次CAD装配读取；光轴约向下70度。镜头坐标及视场仍为未标定假设。
+CAD 快照在 simulation/cad_snapshot/，导入时逐文件核对SHA256，后续Claude的修改不会静默改变已展示场景。
+门架前后斜撑、支脚锚固和平台桌边夹具已建模。第5轮正式审查已完成：FR5-01楔块未被插销保持且声明前插路径受阻；FR5-02打印软垫缺少自由厚度余量；FR5-03脚座四销接口无正向抗拔。详见 review/supervisor_formal_round_005.json。
+FR5-03只描述脚座与锚固砖接口，不能据此认定带前YZ撑的整个门架能自由上提。当前候选不作整套制造或安装放行。卡扣保持力、材料强度、桌厚与实物适配尚未验证；底座与台面的25mm高差仍待确认。
+走线仅作示意，未验证线缆弯曲半径、装配间隙或真实USB插头尺寸。
+目前不能把该场景称为完整训练环境、已验证数字孪生或可直接打印装配的最终版。
+
+仅在新CAD交接完成后冻结：.venv-sim\Scripts\python.exe simulation\cad_assembly.py --source-root <完整冻结CAD目录>
+当前冻结来源：第5轮候选，commit 8e18760b7af9d29ddce52376e82f48f1d30dbafa；本地快照 simulation/cad_snapshot/9728d2128e873301。
+生成：.venv-sim\Scripts\python.exe simulation\build_scene.py
+检查/截图：.venv-sim\Scripts\python.exe simulation\preview.py
+环绕视频：.venv-sim\Scripts\python.exe simulation\preview.py --video
+来源：references/robot_model_research/source_manifest.json
+布局/限制：simulation/scene_manifest.json
+运行证据：simulation/renders/validation.json

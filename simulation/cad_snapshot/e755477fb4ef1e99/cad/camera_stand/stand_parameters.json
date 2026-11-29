@@ -1,0 +1,78 @@
+{
+  "status": "camera-stand-only scope (review/codex_to_claude_011.md, 2026-11-29): ZED Mini screw-free cradle + compact single-column stand on one desk-edge clamp; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+  "units": "mm",
+  "frame": "same bench frame as cad/out: origin = desk front-left corner at the desk TOP surface (z=0), X right, Y into the desk (away from the operator), Z up; camera looks toward -Y / down",
+  "desk": {
+    "width_x": 900,
+    "depth_y": 600,
+    "thickness_nominal": 25,
+    "thickness_range_design": [19, 27],
+    "clamp_edge": "rear",
+    "note": "900 x 600 and 25 mm are placeholders (pending_measurement); the clamp hooks the REAR edge (y = depth_y). If the rear edge is against a wall the same clamp fits a side edge, but the camera then needs a longer horizontal stub (not designed here)."
+  },
+  "camera": {
+    "x": 450,
+    "pitch_default_deg": 70,
+    "pitch_options_deg": [65, 70, 75],
+    "look_at_target_mm": [450, 300, 0],
+    "note": "x = centre between the two follower bases (150 / 750, provisional); height follows from the column (reported, not assumed); the 90 x 60 nominal FOV covers the provisional shared workspace from well below 300 mm, so the column height is chosen for clearance above the arms, not for FOV"
+  },
+  "column": {
+    "segment_length": 150,
+    "segments": 3,
+    "side": "-X",
+    "note": "post segments reuse the 40 mm square tube (cad/detail_parameters.json post); 150 + 25 plug = 175 mm per part (goal <= 200); column on the -X side of the camera so the +X USB side stays clear"
+  },
+  "stub": {
+    "length": 150,
+    "camera_hole_local_x": -15,
+    "cable_clip_hole_local_x": -65,
+    "note": "one short 30 mm crossbar segment plugged into the connector's +X pocket (rotated 180 deg so its plug faces the connector); the camera saddle and the cable clip sit on its hole row"
+  },
+  "clamp": {
+    "width_x": 60,
+    "top_arm_depth": 120,
+    "top_arm_thickness": 8,
+    "web_thickness": 10,
+    "bottom_arm_depth": 115,
+    "bottom_arm_thickness": 8,
+    "wedge_slope": 0.2,
+    "wedge_length": 60,
+    "wedge_min_thickness": 8,
+    "wedge_width_margin": 1.0,
+    "pin_ladder_y_start": 65,
+    "pin_ladder_pitch": 10,
+    "pin_ladder_count": 5,
+    "pin_protrusion_above_arm_face": 3.5,
+    "min_stop_height_mm": 1.5,
+    "boss": 54,
+    "boss_height": 28,
+    "socket_depth": 22,
+    "socket_centre_y": 70,
+    "pin_part": "pin_brace_70",
+    "note": "C-clamp over the desk edge: the top arm on the desk top carries the post boss; the bottom arm's top face is inclined (slope = wedge_slope) and lies at -thickness_range_design[1] at the web so it clears the thickest desk; the plain wedge (min thickness = range span) is inserted thin-end-first from the arm tip toward the web and jams for any desk thickness in the range (fully in for the thinnest, span/slope mm out for the thickest). Retention (FR5-01): X-axis snap-pin holes every pin_ladder_pitch behind the heel; the pin in the first hole behind the heel stands pin_protrusion above the arm face (face opening narrower than the pin: captured in Z) and blocks the vertical heel from backing out; play < one pitch; stop height = protrusion - slope x (hole - heel) >= min_stop_height. Release = squeeze the tines on the +X side, pull the pin, slide the wedge out toward the arm tip."
+  },
+  "pads": {
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+    "compression_mm": 0.5,
+    "note": "FR5-02: the BOM points to FREE-state STLs (soft_pad_*_free); the assembly uses INSTALLED-state reference bodies (soft_pad_*) for the contact chain; mapping and thickness axis are in bom.json"
+  },
+  "print": {
+    "max_edge_goal_mm": 200,
+    "material_density_g_cm3": {"PETG candidate": 1.27, "TPU candidate (95A)": 1.21},
+    "mass_note": "mass = CAD solid volume x density: an upper bound for solid prints; real mass depends on walls/infill",
+    "orientation": {
+      "clamp_base": "on its -X side face (C profile and inclined arm face in the layer plane; X-axis pin hole vertical); the boss socket then prints as a 40 mm bridge: supports recommended inside the socket",
+      "clamp_wedge": "top (flat) face down; inclined underside and groove face up: no supports",
+      "post_segment_150": "standing on the socket end, plug up: no supports",
+      "crossbar_stub_150": "standing on the socket end, plug up: no supports",
+      "corner_connector": "post pocket down on the bed; side pockets are 24 mm bridges: no supports",
+      "angle_block": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
+      "zed_cradle": "floor down; the dovetail rail under the floor needs supports (or print rail-down with supports under the body)",
+      "zed_retention_bar": "flat: no supports",
+      "cable_clip": "saddle opening down; cable loop slot up: no supports",
+      "pins": "lying flat with the snap slot horizontal: no supports",
+      "soft_pad_free": "flat, TPU: no supports"
+    }
+  }
+}

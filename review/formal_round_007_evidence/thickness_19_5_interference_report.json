@@ -1,0 +1,1924 @@
+{
+  "tolerance_mm3": 0.01,
+  "camera_mount_variants": {
+    "65deg": {
+      "pitch_deg": 65,
+      "pairwise": {
+        "pairs_checked": 72,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "errors": [],
+        "pass": true
+      },
+      "pad_contact": {
+        "policy": "soft pads PRELOADED: free 2.0 mm compressed to 1.5 mm (0.5 mm) on floor, rear and top; located by pockets (floor/rear in the cradle, top in the bar underside)",
+        "allowed_camera_play_mm": {
+          "x": 0.6,
+          "y_front_lip": 0.3,
+          "z": 0.0
+        },
+        "contacts": {
+          "bar_to_top_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "top_pad_to_camera": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_floor_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "floor_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_rear_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "rear_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          }
+        },
+        "clearances": {
+          "camera_to_cradle_min": {
+            "distance_mm": 0.3,
+            "penetration_mm3": 0.0
+          }
+        },
+        "contact_pass": true,
+        "clearance_pass": true,
+        "note": "distance 0 = touching faces, penetration must be 0; TPU behaviour and vibration retention untested"
+      },
+      "sweeps": {
+        "pin_block_crossbar": {
+          "check": "pin_block_crossbar approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_block_crossbar"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_left": {
+          "check": "pin_ear_left approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_left"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_right": {
+          "check": "pin_ear_right approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_right"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_dovetail_lock_before_camera": {
+          "check": "lock pin from the empty cavity (stage before pads/camera/bar)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "retention_bar_slide_in_from_+X": {
+          "check": "retention bar slides in along +X (before ear pins; top pad travels with the bar)",
+          "excluded": [
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "usb_plug_out_along_side": {
+          "check": "USB plug + cable withdrawn straight out of the side",
+          "excluded": [
+            "camera_envelope_nominal",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "cradle_dovetail_slide_from_+X": {
+          "check": "cradle slides onto the block along +X (before lock pin)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "cradle",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        }
+      },
+      "retention": [
+        {
+          "instance": "pin_block_crossbar",
+          "part": "pin_long_60",
+          "shaft": 60,
+          "exit_face_from_tip": 10.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 6.0,
+          "stack": [
+            {
+              "part": "crossbar",
+              "from_tip": 20.0,
+              "to_tip": 50.0
+            },
+            {
+              "part": "angle_block_65deg",
+              "from_tip": 10.0,
+              "to_tip": 60.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_left",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_right",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_dovetail_lock",
+          "part": "pin_lock_14",
+          "shaft": 14,
+          "exit_face_from_tip": -0.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": -4.0,
+          "stack": [
+            {
+              "part": "angle_block_65deg",
+              "from_tip": -0.0,
+              "to_tip": 5.7
+            },
+            {
+              "part": "cradle",
+              "from_tip": 6.0,
+              "to_tip": 14.0
+            }
+          ],
+          "snap": false,
+          "pass": true,
+          "retention": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)"
+        }
+      ],
+      "camera_centre_mm": [
+        0,
+        -33.147,
+        45.95
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.4226,
+        -0.9063
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "retention_pass": true,
+      "scene_pass": true
+    },
+    "70deg": {
+      "pitch_deg": 70,
+      "pairwise": {
+        "pairs_checked": 72,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "errors": [],
+        "pass": true
+      },
+      "pad_contact": {
+        "policy": "soft pads PRELOADED: free 2.0 mm compressed to 1.5 mm (0.5 mm) on floor, rear and top; located by pockets (floor/rear in the cradle, top in the bar underside)",
+        "allowed_camera_play_mm": {
+          "x": 0.6,
+          "y_front_lip": 0.3,
+          "z": 0.0
+        },
+        "contacts": {
+          "bar_to_top_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "top_pad_to_camera": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_floor_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "floor_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_rear_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "rear_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          }
+        },
+        "clearances": {
+          "camera_to_cradle_min": {
+            "distance_mm": 0.3,
+            "penetration_mm3": 0.0
+          }
+        },
+        "contact_pass": true,
+        "clearance_pass": true,
+        "note": "distance 0 = touching faces, penetration must be 0; TPU behaviour and vibration retention untested"
+      },
+      "sweeps": {
+        "pin_block_crossbar": {
+          "check": "pin_block_crossbar approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_block_crossbar"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_left": {
+          "check": "pin_ear_left approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_left"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_right": {
+          "check": "pin_ear_right approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_right"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_dovetail_lock_before_camera": {
+          "check": "lock pin from the empty cavity (stage before pads/camera/bar)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "retention_bar_slide_in_from_+X": {
+          "check": "retention bar slides in along +X (before ear pins; top pad travels with the bar)",
+          "excluded": [
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "usb_plug_out_along_side": {
+          "check": "USB plug + cable withdrawn straight out of the side",
+          "excluded": [
+            "camera_envelope_nominal",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "cradle_dovetail_slide_from_+X": {
+          "check": "cradle slides onto the block along +X (before lock pin)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "cradle",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        }
+      },
+      "retention": [
+        {
+          "instance": "pin_block_crossbar",
+          "part": "pin_long_60",
+          "shaft": 60,
+          "exit_face_from_tip": 10.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 6.0,
+          "stack": [
+            {
+              "part": "crossbar",
+              "from_tip": 20.0,
+              "to_tip": 50.0
+            },
+            {
+              "part": "angle_block_70deg",
+              "from_tip": 10.0,
+              "to_tip": 60.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_left",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_right",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_dovetail_lock",
+          "part": "pin_lock_14",
+          "shaft": 14,
+          "exit_face_from_tip": -0.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": -4.0,
+          "stack": [
+            {
+              "part": "angle_block_70deg",
+              "from_tip": -0.0,
+              "to_tip": 5.7
+            },
+            {
+              "part": "cradle",
+              "from_tip": 6.0,
+              "to_tip": 14.0
+            }
+          ],
+          "snap": false,
+          "pass": true,
+          "retention": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)"
+        }
+      ],
+      "camera_centre_mm": [
+        0,
+        -32.791,
+        43.827
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.342,
+        -0.9397
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "retention_pass": true,
+      "scene_pass": true
+    },
+    "75deg": {
+      "pitch_deg": 75,
+      "pairwise": {
+        "pairs_checked": 72,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "errors": [],
+        "pass": true
+      },
+      "pad_contact": {
+        "policy": "soft pads PRELOADED: free 2.0 mm compressed to 1.5 mm (0.5 mm) on floor, rear and top; located by pockets (floor/rear in the cradle, top in the bar underside)",
+        "allowed_camera_play_mm": {
+          "x": 0.6,
+          "y_front_lip": 0.3,
+          "z": 0.0
+        },
+        "contacts": {
+          "bar_to_top_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "top_pad_to_camera": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_floor_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "floor_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_rear_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "rear_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          }
+        },
+        "clearances": {
+          "camera_to_cradle_min": {
+            "distance_mm": 0.3,
+            "penetration_mm3": 0.0
+          }
+        },
+        "contact_pass": true,
+        "clearance_pass": true,
+        "note": "distance 0 = touching faces, penetration must be 0; TPU behaviour and vibration retention untested"
+      },
+      "sweeps": {
+        "pin_block_crossbar": {
+          "check": "pin_block_crossbar approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_block_crossbar"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_left": {
+          "check": "pin_ear_left approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_left"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_right": {
+          "check": "pin_ear_right approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_right"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_dovetail_lock_before_camera": {
+          "check": "lock pin from the empty cavity (stage before pads/camera/bar)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "retention_bar_slide_in_from_+X": {
+          "check": "retention bar slides in along +X (before ear pins; top pad travels with the bar)",
+          "excluded": [
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "usb_plug_out_along_side": {
+          "check": "USB plug + cable withdrawn straight out of the side",
+          "excluded": [
+            "camera_envelope_nominal",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "cradle_dovetail_slide_from_+X": {
+          "check": "cradle slides onto the block along +X (before lock pin)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "cradle",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        }
+      },
+      "retention": [
+        {
+          "instance": "pin_block_crossbar",
+          "part": "pin_long_60",
+          "shaft": 60,
+          "exit_face_from_tip": 10.86,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 6.86,
+          "stack": [
+            {
+              "part": "crossbar",
+              "from_tip": 20.0,
+              "to_tip": 50.0
+            },
+            {
+              "part": "angle_block_75deg",
+              "from_tip": 10.86,
+              "to_tip": 60.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_left",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_right",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_dovetail_lock",
+          "part": "pin_lock_14",
+          "shaft": 14,
+          "exit_face_from_tip": -0.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": -4.0,
+          "stack": [
+            {
+              "part": "angle_block_75deg",
+              "from_tip": -0.0,
+              "to_tip": 5.7
+            },
+            {
+              "part": "cradle",
+              "from_tip": 6.0,
+              "to_tip": 14.0
+            }
+          ],
+          "snap": false,
+          "pass": true,
+          "retention": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)"
+        }
+      ],
+      "camera_centre_mm": [
+        0,
+        -31.543,
+        41.502
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.2588,
+        -0.9659
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "retention_pass": true,
+      "scene_pass": true
+    }
+  },
+  "stand": {
+    "column_x": 330.0,
+    "column_y": 530,
+    "camera_x": 450.0,
+    "crossbar_axis_z": 514,
+    "connector_bottom_z": 464,
+    "post_bottoms_z": [
+      14,
+      164,
+      314
+    ],
+    "achieved_camera_centre_mm": [
+      450.0,
+      497.209,
+      557.827
+    ],
+    "camera_height_above_desk_mm": 557.83,
+    "desk_edge_y": 600,
+    "wedge_y_start_local_nominal": 2.5,
+    "wedge_pin_nominal": {
+      "hole_y": 75,
+      "pin_z": -41.0,
+      "heel_y": 62.5,
+      "backout_play_mm": 9.7,
+      "stop_height_mm": 1.0,
+      "found": true
+    },
+    "pitch_deg": 70,
+    "skip_pairs": [
+      [
+        "cam_camera_envelope_nominal",
+        "cam_soft_pad_floor"
+      ],
+      [
+        "cam_camera_envelope_nominal",
+        "cam_soft_pad_rear"
+      ],
+      [
+        "cam_camera_envelope_nominal",
+        "cam_soft_pad_top"
+      ],
+      [
+        "cam_cradle",
+        "cam_soft_pad_floor"
+      ],
+      [
+        "cam_cradle",
+        "cam_soft_pad_rear"
+      ],
+      [
+        "cam_retention_bar",
+        "cam_soft_pad_top"
+      ]
+    ],
+    "skip_pairs_reason": "intended pad contacts are checked by distance/penetration in camera_mount_checks",
+    "pairwise": {
+      "pairs_checked": 372,
+      "tolerance_mm3": 0.01,
+      "interferences": [],
+      "errors": [],
+      "pass": true
+    },
+    "camera_mount_checks": {
+      "pitch_deg": 70,
+      "pairwise": {
+        "pairs_checked": 60,
+        "tolerance_mm3": 0.01,
+        "interferences": [],
+        "errors": [],
+        "pass": true
+      },
+      "pad_contact": {
+        "policy": "soft pads PRELOADED: free 2.0 mm compressed to 1.5 mm (0.5 mm) on floor, rear and top; located by pockets (floor/rear in the cradle, top in the bar underside)",
+        "allowed_camera_play_mm": {
+          "x": 0.6,
+          "y_front_lip": 0.3,
+          "z": 0.0
+        },
+        "contacts": {
+          "bar_to_top_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "top_pad_to_camera": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_floor_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "floor_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "camera_to_rear_pad": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          },
+          "rear_pad_to_cradle": {
+            "distance_mm": 0.0,
+            "penetration_mm3": 0.0
+          }
+        },
+        "clearances": {
+          "camera_to_cradle_min": {
+            "distance_mm": 0.3,
+            "penetration_mm3": 0.0
+          }
+        },
+        "contact_pass": true,
+        "clearance_pass": true,
+        "note": "distance 0 = touching faces, penetration must be 0; TPU behaviour and vibration retention untested"
+      },
+      "sweeps": {
+        "pin_block_crossbar": {
+          "check": "pin_block_crossbar approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_block_crossbar"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_left": {
+          "check": "pin_ear_left approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_left"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_ear_right": {
+          "check": "pin_ear_right approach corridor (head outward, travel = shaft)",
+          "excluded": [
+            "pin_ear_right"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "pin_dovetail_lock_before_camera": {
+          "check": "lock pin from the empty cavity (stage before pads/camera/bar)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "retention_bar_slide_in_from_+X": {
+          "check": "retention bar slides in along +X (before ear pins; top pad travels with the bar)",
+          "excluded": [
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_top"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "usb_plug_out_along_side": {
+          "check": "USB plug + cable withdrawn straight out of the side",
+          "excluded": [
+            "camera_envelope_nominal",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "cradle_dovetail_slide_from_+X": {
+          "check": "cradle slides onto the block along +X (before lock pin)",
+          "excluded": [
+            "camera_envelope_nominal",
+            "cradle",
+            "pin_dovetail_lock",
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_floor",
+            "soft_pad_rear",
+            "soft_pad_top",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        }
+      },
+      "retention": [
+        {
+          "instance": "pin_block_crossbar",
+          "part": "pin_long_60",
+          "shaft": 60,
+          "exit_face_from_tip": 10.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 6.0,
+          "stack": [
+            {
+              "part": "angle_block_70deg",
+              "from_tip": 10.0,
+              "to_tip": 60.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_left",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_ear_right",
+          "part": "pin_ear_43",
+          "shaft": 43,
+          "exit_face_from_tip": 5.5,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": 1.5,
+          "stack": [
+            {
+              "part": "cradle",
+              "from_tip": 5.5,
+              "to_tip": 39.0
+            },
+            {
+              "part": "retention_bar",
+              "from_tip": 39.0,
+              "to_tip": 43.0
+            }
+          ],
+          "snap": true,
+          "pass": true
+        },
+        {
+          "instance": "pin_dovetail_lock",
+          "part": "pin_lock_14",
+          "shaft": 14,
+          "exit_face_from_tip": -0.0,
+          "shoulder_from_tip": 4.0,
+          "engagement_beyond_exit_face": -4.0,
+          "stack": [
+            {
+              "part": "angle_block_70deg",
+              "from_tip": -0.0,
+              "to_tip": 5.7
+            },
+            {
+              "part": "cradle",
+              "from_tip": 6.0,
+              "to_tip": 14.0
+            }
+          ],
+          "snap": false,
+          "pass": true,
+          "retention": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)"
+        }
+      ],
+      "camera_centre_mm": [
+        450.0,
+        497.209,
+        557.827
+      ],
+      "camera_optical_axis_direction": [
+        0,
+        -0.342,
+        -0.9397
+      ],
+      "front_lip_mm": 5.0,
+      "all_sweeps_pass": true,
+      "retention_pass": true,
+      "scene_pass": true
+    },
+    "view_check": {
+      "65deg": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450.0,
+          497.21,
+          557.83
+        ],
+        "pitch_deg": 65,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          237.1,
+          0.0
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -392.2,
+            -299.5,
+            0.0
+          ],
+          "top_right": [
+            1292.2,
+            -299.5,
+            0.0
+          ],
+          "bottom_left": [
+            -34.9,
+            546.0,
+            0.0
+          ],
+          "bottom_right": [
+            934.9,
+            546.0,
+            0.0
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 0.0,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      },
+      "70deg": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450.0,
+          497.21,
+          557.83
+        ],
+        "pitch_deg": 70,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          294.2,
+          0.0
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -301.6,
+            -167.6,
+            0.0
+          ],
+          "top_right": [
+            1201.6,
+            -167.6,
+            0.0
+          ],
+          "bottom_left": [
+            -40.5,
+            595.6,
+            0.0
+          ],
+          "bottom_right": [
+            940.5,
+            595.6,
+            0.0
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 0.0,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      },
+      "75deg": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450.0,
+          497.21,
+          557.83
+        ],
+        "pitch_deg": 75,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          347.7,
+          0.0
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -233.2,
+            -60.6,
+            0.0
+          ],
+          "top_right": [
+            1133.2,
+            -60.6,
+            0.0
+          ],
+          "bottom_left": [
+            -50.1,
+            646.7,
+            0.0
+          ],
+          "bottom_right": [
+            950.1,
+            646.7,
+            0.0
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 0.0,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      }
+    },
+    "view_check_default_pass": true,
+    "assembly_sequence_unassigned": [],
+    "staged_pin_sweeps": {
+      "pin_clamp_wedge": {
+        "check": "pin_clamp_wedge stage 3",
+        "excluded": [
+          "pin_clamp_wedge"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 3,
+        "axis_tip_to_head": [
+          -1.0,
+          0,
+          0.0
+        ]
+      },
+      "pin_boss": {
+        "check": "pin_boss stage 4",
+        "excluded": [
+          "pin_boss"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 4,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      },
+      "pin_post_joint_1": {
+        "check": "pin_post_joint_1 stage 5",
+        "excluded": [
+          "pin_post_joint_1"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 5,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      },
+      "pin_post_joint_2": {
+        "check": "pin_post_joint_2 stage 5",
+        "excluded": [
+          "pin_post_joint_2"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 5,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      },
+      "pin_post_connector": {
+        "check": "pin_post_connector stage 6",
+        "excluded": [
+          "pin_post_connector"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 6,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      },
+      "pin_stub_connector": {
+        "check": "pin_stub_connector stage 7",
+        "excluded": [
+          "pin_stub_connector"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 7,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      },
+      "cam_pin_block_crossbar": {
+        "check": "cam_pin_block_crossbar stage 8",
+        "excluded": [
+          "cam_pin_block_crossbar"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 8,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      },
+      "cam_pin_dovetail_lock": {
+        "check": "cam_pin_dovetail_lock stage 9",
+        "excluded": [
+          "cam_pin_dovetail_lock"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 9,
+        "axis_tip_to_head": [
+          0,
+          -0.9397,
+          0.342
+        ]
+      },
+      "cam_pin_ear_left": {
+        "check": "cam_pin_ear_left stage 10",
+        "excluded": [
+          "cam_pin_ear_left"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 10,
+        "axis_tip_to_head": [
+          0,
+          -0.9397,
+          0.342
+        ]
+      },
+      "cam_pin_ear_right": {
+        "check": "cam_pin_ear_right stage 10",
+        "excluded": [
+          "cam_pin_ear_right"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 10,
+        "axis_tip_to_head": [
+          0,
+          -0.9397,
+          0.342
+        ]
+      },
+      "pin_cable_clip": {
+        "check": "pin_cable_clip stage 11",
+        "excluded": [
+          "pin_cable_clip"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true,
+        "stage": 11,
+        "axis_tip_to_head": [
+          0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    "staged_sweeps_pass": true,
+    "retention": [
+      {
+        "instance": "pin_clamp_wedge",
+        "part": "pin_brace_70",
+        "shaft": 70,
+        "exit_face_from_tip": 10.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 6.0,
+        "stack": [
+          {
+            "part": "clamp_base",
+            "from_tip": 10.0,
+            "to_tip": 70.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "pin_boss",
+        "part": "pin_foot_62",
+        "shaft": 62,
+        "exit_face_from_tip": 8.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 4.0,
+        "stack": [
+          {
+            "part": "clamp_base",
+            "from_tip": 8.0,
+            "to_tip": 62.0
+          },
+          {
+            "part": "post_1",
+            "from_tip": 15.0,
+            "to_tip": 55.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "pin_post_joint_1",
+        "part": "pin_tube_52",
+        "shaft": 52,
+        "exit_face_from_tip": 12.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 8.0,
+        "stack": [
+          {
+            "part": "post_1",
+            "from_tip": 15.8,
+            "to_tip": 48.2
+          },
+          {
+            "part": "post_2",
+            "from_tip": 12.0,
+            "to_tip": 52.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "pin_post_joint_2",
+        "part": "pin_tube_52",
+        "shaft": 52,
+        "exit_face_from_tip": 12.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 8.0,
+        "stack": [
+          {
+            "part": "post_2",
+            "from_tip": 15.8,
+            "to_tip": 48.2
+          },
+          {
+            "part": "post_3",
+            "from_tip": 12.0,
+            "to_tip": 52.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "pin_post_connector",
+        "part": "pin_conn_68",
+        "shaft": 68,
+        "exit_face_from_tip": 8.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 4.0,
+        "stack": [
+          {
+            "part": "post_3",
+            "from_tip": 21.8,
+            "to_tip": 54.2
+          },
+          {
+            "part": "corner_connector",
+            "from_tip": 8.0,
+            "to_tip": 68.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "pin_stub_connector",
+        "part": "pin_conn_68",
+        "shaft": 68,
+        "exit_face_from_tip": 8.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 4.0,
+        "stack": [
+          {
+            "part": "corner_connector",
+            "from_tip": 8.0,
+            "to_tip": 68.0
+          },
+          {
+            "part": "crossbar_stub",
+            "from_tip": 26.3,
+            "to_tip": 49.7
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "cam_pin_block_crossbar",
+        "part": "pin_long_60",
+        "shaft": 60,
+        "exit_face_from_tip": 10.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 6.0,
+        "stack": [
+          {
+            "part": "crossbar_stub",
+            "from_tip": 20.0,
+            "to_tip": 50.0
+          },
+          {
+            "part": "cam_angle_block_70deg",
+            "from_tip": 10.0,
+            "to_tip": 60.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "cam_pin_dovetail_lock",
+        "part": "pin_lock_14",
+        "shaft": 14,
+        "exit_face_from_tip": -0.0,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": -4.0,
+        "stack": [
+          {
+            "part": "cam_angle_block_70deg",
+            "from_tip": -0.0,
+            "to_tip": 5.7
+          },
+          {
+            "part": "cam_cradle",
+            "from_tip": 6.0,
+            "to_tip": 14.0
+          }
+        ],
+        "snap": false,
+        "pass": true,
+        "retention": "dovetail lock pin, plain: captured by the floor pad + camera above its recessed head (no snap)"
+      },
+      {
+        "instance": "cam_pin_ear_left",
+        "part": "pin_ear_43",
+        "shaft": 43,
+        "exit_face_from_tip": 5.5,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 1.5,
+        "stack": [
+          {
+            "part": "cam_cradle",
+            "from_tip": 5.5,
+            "to_tip": 39.0
+          },
+          {
+            "part": "cam_retention_bar",
+            "from_tip": 39.0,
+            "to_tip": 43.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "cam_pin_ear_right",
+        "part": "pin_ear_43",
+        "shaft": 43,
+        "exit_face_from_tip": 5.5,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 1.5,
+        "stack": [
+          {
+            "part": "cam_cradle",
+            "from_tip": 5.5,
+            "to_tip": 39.0
+          },
+          {
+            "part": "cam_retention_bar",
+            "from_tip": 39.0,
+            "to_tip": 43.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      },
+      {
+        "instance": "pin_cable_clip",
+        "part": "pin_long_60",
+        "shaft": 60,
+        "exit_face_from_tip": 23.4,
+        "shoulder_from_tip": 4.0,
+        "engagement_beyond_exit_face": 19.4,
+        "stack": [
+          {
+            "part": "crossbar_stub",
+            "from_tip": 26.7,
+            "to_tip": 56.7
+          },
+          {
+            "part": "cable_clip",
+            "from_tip": 23.4,
+            "to_tip": 60.0
+          }
+        ],
+        "snap": true,
+        "pass": true
+      }
+    ],
+    "retention_pass": true,
+    "wedge_checks": {
+      "desk_thickness_range_mm": [
+        19,
+        27
+      ],
+      "nominal": 19.5,
+      "ladder_holes_y_local": [
+        65,
+        75,
+        85,
+        95,
+        105
+      ],
+      "cases": {
+        "19mm": {
+          "wedge_y_start_local": 0.0,
+          "wedge_on_arm": true,
+          "pin": {
+            "hole_y": 65,
+            "pin_z": -39.0,
+            "heel_y": 60.0,
+            "backout_play_mm": 2.2,
+            "stop_height_mm": 2.5,
+            "found": true
+          },
+          "installed_interference_mm3": {
+            "wedge_pin": 0.0,
+            "wedge_clamp": 0.0,
+            "wedge_desk": 0.0,
+            "pin_clamp": 0.0
+          },
+          "backout_to_exit_blocked_by_pin_mm3": 565.994,
+          "free_play_sweep_hits_pin_mm3": 0.0,
+          "insertion_release_path_without_pin_blocked_by": {},
+          "pass": true
+        },
+        "19.5mm": {
+          "wedge_y_start_local": 2.5,
+          "wedge_on_arm": true,
+          "pin": {
+            "hole_y": 75,
+            "pin_z": -41.0,
+            "heel_y": 62.5,
+            "backout_play_mm": 9.7,
+            "stop_height_mm": 1.0,
+            "found": true
+          },
+          "installed_interference_mm3": {
+            "wedge_pin": 0.0,
+            "wedge_clamp": 0.0,
+            "wedge_desk": 0.0,
+            "pin_clamp": 0.0
+          },
+          "backout_to_exit_blocked_by_pin_mm3": 162.145,
+          "free_play_sweep_hits_pin_mm3": 0.0,
+          "insertion_release_path_without_pin_blocked_by": {},
+          "pass": false
+        },
+        "23.0mm": {
+          "wedge_y_start_local": 20.0,
+          "wedge_on_arm": true,
+          "pin": {
+            "hole_y": 85,
+            "pin_z": -43.0,
+            "heel_y": 80.0,
+            "backout_play_mm": 2.2,
+            "stop_height_mm": 2.5,
+            "found": true
+          },
+          "installed_interference_mm3": {
+            "wedge_pin": 0.0,
+            "wedge_clamp": 0.0,
+            "wedge_desk": 0.0,
+            "pin_clamp": 0.0
+          },
+          "backout_to_exit_blocked_by_pin_mm3": 565.994,
+          "free_play_sweep_hits_pin_mm3": 0.0,
+          "insertion_release_path_without_pin_blocked_by": {},
+          "pass": true
+        },
+        "27mm": {
+          "wedge_y_start_local": 40.0,
+          "wedge_on_arm": true,
+          "pin": {
+            "hole_y": 105,
+            "pin_z": -47.0,
+            "heel_y": 100.0,
+            "backout_play_mm": 2.2,
+            "stop_height_mm": 2.5,
+            "found": true
+          },
+          "installed_interference_mm3": {
+            "wedge_pin": 0.0,
+            "wedge_clamp": 0.0,
+            "wedge_desk": 0.0,
+            "pin_clamp": 0.0
+          },
+          "backout_to_exit_blocked_by_pin_mm3": 565.994,
+          "free_play_sweep_hits_pin_mm3": 0.0,
+          "insertion_release_path_without_pin_blocked_by": {},
+          "pass": true
+        }
+      },
+      "pass": false,
+      "min_stop_height_mm_required": 1.5,
+      "release_action": "squeeze the pin tines on the +X side of the clamp, pull the pin toward -X, slide the wedge out toward the arm tip (away from the web)"
+    },
+    "negative_controls": {
+      "overlap_detected": {
+        "volume_mm3": 500.0,
+        "pass": true
+      },
+      "broken_shape_reported_as_error": {
+        "nan": true,
+        "error_recorded": true,
+        "pass": true
+      },
+      "lowered_pin_fails_retention": {
+        "backout_blocked_mm3": 0.0,
+        "pass": true
+      },
+      "removed_pin_fails_retention": {
+        "backout_blocked_mm3": 0.0,
+        "pass": true,
+        "note": "no pin solid -> blocked volume 0 -> wedge_checks fails by construction"
+      },
+      "pin_under_wedge_detected_as_interference": {
+        "pass": false,
+        "note": "no ladder hole under the wedge at nominal thickness"
+      },
+      "retention_detects_insufficient_engagement": {
+        "engagement": -2.0,
+        "pass": true
+      },
+      "blocker_blocks_sweep": {
+        "pass": true
+      },
+      "all_pass": false
+    },
+    "manifest_rebuild": {
+      "pairs_checked": 372,
+      "tolerance_mm3": 0.01,
+      "interferences": [],
+      "errors": [],
+      "pass": true,
+      "instances_rebuilt": 28,
+      "source": "cad/camera_stand/out/assembly_manifest.json"
+    },
+    "pad_bom_check": {
+      "checks": [
+        {
+          "print_part": "soft_pad_floor_free",
+          "stl": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+          "axis": "z",
+          "stl_thickness_mm": 2.0,
+          "declared_free_mm": 2.0,
+          "installed_reference_mm": 1.5,
+          "compression_mm": 0.5,
+          "pass": true
+        },
+        {
+          "print_part": "soft_pad_rear_free",
+          "stl": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+          "axis": "y",
+          "stl_thickness_mm": 2.5,
+          "declared_free_mm": 2.5,
+          "installed_reference_mm": 2.0,
+          "compression_mm": 0.5,
+          "pass": true
+        },
+        {
+          "print_part": "soft_pad_top_free",
+          "stl": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+          "axis": "z",
+          "stl_thickness_mm": 2.5,
+          "declared_free_mm": 2.5,
+          "installed_reference_mm": 2.0,
+          "compression_mm": 0.5,
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "n": 3
+    }
+  },
+  "summary": {
+    "generated_at": "2026-11-29T01:05:12-0500",
+    "cadquery": "2.8.0",
+    "seconds": 5.0,
+    "scope": "camera-stand-only scope (review/codex_to_claude_011.md, 2026-11-29): ZED Mini screw-free cradle + compact single-column stand on one desk-edge clamp; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+    "parts_exported": 27,
+    "mesh_ok": 27,
+    "mesh_failed": [],
+    "printed_parts_over_200mm_goal": [],
+    "camera_mount_variants_pass": true,
+    "stand_pass": false,
+    "manifest_rebuild_pass": true,
+    "pad_bom_pass": true,
+    "wedge_pass": false,
+    "negative_controls_pass": false,
+    "camera_height_above_desk_mm": 557.83,
+    "instances": 28,
+    "bom": {
+      "distinct_printed_parts": 19,
+      "printed_instances": 25,
+      "total_mass_g_solid_estimate": 1431.0,
+      "parts_over_goal": []
+    },
+    "check_errors": [],
+    "build_errors": {},
+    "not_validated": [
+      "print fit, snap force, clamp force / slip, column stiffness and vibration, TPU pad stiffness/creep, real desk thickness/edge, real ZED Mini envelope/USB position, occlusion by the arms"
+    ]
+  },
+  "size_goal_200mm": {
+    "angle_block_65deg": {
+      "max_edge_mm": 69.89,
+      "within_goal": true
+    },
+    "angle_block_70deg": {
+      "max_edge_mm": 69.82,
+      "within_goal": true
+    },
+    "angle_block_75deg": {
+      "max_edge_mm": 69.49,
+      "within_goal": true
+    },
+    "cable_clip": {
+      "max_edge_mm": 45.29,
+      "within_goal": true
+    },
+    "clamp_base": {
+      "max_edge_mm": 130.0,
+      "within_goal": true
+    },
+    "clamp_wedge": {
+      "max_edge_mm": 60.0,
+      "within_goal": true
+    },
+    "corner_connector": {
+      "max_edge_mm": 70.0,
+      "within_goal": true
+    },
+    "crossbar_stub_150": {
+      "max_edge_mm": 170.0,
+      "within_goal": true
+    },
+    "pin_brace_70": {
+      "max_edge_mm": 72.01,
+      "within_goal": true
+    },
+    "pin_conn_68": {
+      "max_edge_mm": 70.01,
+      "within_goal": true
+    },
+    "pin_ear_43": {
+      "max_edge_mm": 45.01,
+      "within_goal": true
+    },
+    "pin_foot_62": {
+      "max_edge_mm": 64.01,
+      "within_goal": true
+    },
+    "pin_lock_14": {
+      "max_edge_mm": 16.0,
+      "within_goal": true
+    },
+    "pin_long_60": {
+      "max_edge_mm": 62.01,
+      "within_goal": true
+    },
+    "pin_tube_52": {
+      "max_edge_mm": 54.01,
+      "within_goal": true
+    },
+    "post_segment_150": {
+      "max_edge_mm": 175.0,
+      "within_goal": true
+    },
+    "soft_pad_floor_free": {
+      "max_edge_mm": 124.5,
+      "within_goal": true
+    },
+    "soft_pad_rear_free": {
+      "max_edge_mm": 124.1,
+      "within_goal": true
+    },
+    "soft_pad_top_free": {
+      "max_edge_mm": 124.1,
+      "within_goal": true
+    },
+    "zed_cradle": {
+      "max_edge_mm": 155.1,
+      "within_goal": true
+    },
+    "zed_retention_bar": {
+      "max_edge_mm": 155.1,
+      "within_goal": true
+    }
+  }
+}

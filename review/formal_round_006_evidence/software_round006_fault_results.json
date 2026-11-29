@@ -1,0 +1,3642 @@
+{
+  "write_failures": {
+    "before": {
+      "failure": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": "write_io_error:OSError; delivery unknown; reference dropped",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      },
+      "after_failure": {
+        "state": "fault",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "25299be04659:1",
+        "frames_seen": 1,
+        "boundary_seq": 1,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "write_io_error:OSError; delivery unknown; reference dropped",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=25299be04659:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=25299be04659:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "write_io_error:OSError; delivery unknown; reference dropped; physical state unknown; fresh read + re-arm required after clear_stop"
+          }
+        ]
+      },
+      "retry": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_fault",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      },
+      "arm_without_new_read": {
+        "returned": {
+          "accepted": false,
+          "reason": "no_read_after_boundary:none<=1",
+          "seed": null,
+          "session": null
+        }
+      },
+      "fresh_arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "session": "25299be04659:1"
+        }
+      },
+      "first_after_resync": {
+        "returned": {
+          "sent": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "requested": [
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "25299be04659:1",
+        "frames_seen": 2,
+        "boundary_seq": 1,
+        "seeded": true,
+        "last_sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "latest_t": 100.01,
+        "latest_seq": 2,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=25299be04659:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=25299be04659:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "write_io_error:OSError; delivery unknown; reference dropped; physical state unknown; fresh read + re-arm required after clear_stop"
+          },
+          {
+            "t": 100.0,
+            "kind": "command_rejected",
+            "detail": "command_in_state_fault"
+          },
+          {
+            "t": 100.0,
+            "kind": "clear_stop",
+            "detail": "boundary_seq=1; torque=known_on; fresh read + arm required"
+          },
+          {
+            "t": 100.0,
+            "kind": "arm_rejected",
+            "detail": "no_read_after_boundary:none<=1"
+          },
+          {
+            "t": 100.01,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.01,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=25299be04659:1 seq=2"
+          }
+        ]
+      }
+    },
+    "after": {
+      "failure": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": "write_io_error:OSError; delivery unknown; reference dropped",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      },
+      "after_failure": {
+        "state": "fault",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "e6c32980ee33:1",
+        "frames_seen": 1,
+        "boundary_seq": 1,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 0,
+        "written": [
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": "write_io_error:OSError; delivery unknown; reference dropped",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=e6c32980ee33:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=e6c32980ee33:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "write_io_error:OSError; delivery unknown; reference dropped; physical state unknown; fresh read + re-arm required after clear_stop"
+          }
+        ]
+      },
+      "retry": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_fault",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      },
+      "arm_without_new_read": {
+        "returned": {
+          "accepted": false,
+          "reason": "no_read_after_boundary:none<=1",
+          "seed": null,
+          "session": null
+        }
+      },
+      "fresh_arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "session": "e6c32980ee33:1"
+        }
+      },
+      "first_after_resync": {
+        "returned": {
+          "sent": [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          "requested": [
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0,
+            3000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "e6c32980ee33:1",
+        "frames_seen": 2,
+        "boundary_seq": 1,
+        "seeded": true,
+        "last_sent": [
+          2100,
+          2100,
+          2100,
+          2100,
+          2100,
+          2100
+        ],
+        "latest_t": 100.01,
+        "latest_seq": 2,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ],
+          [
+            2100,
+            2100,
+            2100,
+            2100,
+            2100,
+            2100
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=e6c32980ee33:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=e6c32980ee33:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "write_io_error:OSError; delivery unknown; reference dropped; physical state unknown; fresh read + re-arm required after clear_stop"
+          },
+          {
+            "t": 100.0,
+            "kind": "command_rejected",
+            "detail": "command_in_state_fault"
+          },
+          {
+            "t": 100.0,
+            "kind": "clear_stop",
+            "detail": "boundary_seq=1; torque=known_on; fresh read + arm required"
+          },
+          {
+            "t": 100.0,
+            "kind": "arm_rejected",
+            "detail": "no_read_after_boundary:none<=1"
+          },
+          {
+            "t": 100.01,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.01,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=e6c32980ee33:1 seq=2"
+          }
+        ]
+      }
+    }
+  },
+  "enable_failures": {
+    "before": {
+      "result": {
+        "returned": {
+          "accepted": false,
+          "reason": "enable_torque_io_error:OSError",
+          "seed": null,
+          "session": null
+        }
+      },
+      "after_error": {
+        "state": "fault",
+        "torque": "unknown",
+        "device_torque": null,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "fbfef614fed9:1",
+        "frames_seen": 1,
+        "boundary_seq": 1,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "enable_torque_io_error:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=fbfef614fed9:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "enable_torque_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+          }
+        ]
+      },
+      "after_disconnect": {
+        "state": "disconnected",
+        "torque": "known_off",
+        "device_torque": false,
+        "open": false,
+        "bridge": false,
+        "generation": 2,
+        "session": "fbfef614fed9:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=fbfef614fed9:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "enable_torque_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed on disconnect (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect",
+            "detail": "from fault; caches/seed/session cleared; torque=known_off"
+          }
+        ]
+      }
+    },
+    "after": {
+      "result": {
+        "returned": {
+          "accepted": false,
+          "reason": "enable_torque_io_error:OSError",
+          "seed": null,
+          "session": null
+        }
+      },
+      "after_error": {
+        "state": "fault",
+        "torque": "unknown",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "b22276fff8e2:1",
+        "frames_seen": 1,
+        "boundary_seq": 1,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "enable_torque_io_error:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=b22276fff8e2:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "enable_torque_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+          }
+        ]
+      },
+      "after_disconnect": {
+        "state": "disconnected",
+        "torque": "known_off",
+        "device_torque": false,
+        "open": false,
+        "bridge": false,
+        "generation": 2,
+        "session": "b22276fff8e2:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=b22276fff8e2:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "fault",
+            "detail": "enable_torque_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed on disconnect (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect",
+            "detail": "from fault; caches/seed/session cleared; torque=known_off"
+          }
+        ]
+      }
+    }
+  },
+  "single_disconnect_failures": {
+    "torque_off_before": {
+      "after_error": {
+        "state": "disconnected",
+        "torque": "unknown",
+        "device_torque": true,
+        "open": false,
+        "bridge": false,
+        "generation": 2,
+        "session": "40413a95cf84:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "disconnect_io_error:set_torque_off:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=40413a95cf84:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=40413a95cf84:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect_with_errors",
+            "detail": "from armed: ['set_torque_off:OSError']; torque=unknown"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_disconnected",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    },
+    "torque_off_after": {
+      "after_error": {
+        "state": "disconnected",
+        "torque": "unknown",
+        "device_torque": false,
+        "open": false,
+        "bridge": false,
+        "generation": 2,
+        "session": "c39285b4d823:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "disconnect_io_error:set_torque_off:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=c39285b4d823:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=c39285b4d823:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect_with_errors",
+            "detail": "from armed: ['set_torque_off:OSError']; torque=unknown"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_disconnected",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    },
+    "exit_bridge_before": {
+      "after_error": {
+        "state": "disconnected",
+        "torque": "known_off",
+        "device_torque": false,
+        "open": false,
+        "bridge": true,
+        "generation": 2,
+        "session": "b010b8c7a27c:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "disconnect_io_error:exit_bridge:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=b010b8c7a27c:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=b010b8c7a27c:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed on disconnect (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect_with_errors",
+            "detail": "from armed: ['exit_bridge:OSError']; torque=known_off"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_disconnected",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    },
+    "exit_bridge_after": {
+      "after_error": {
+        "state": "disconnected",
+        "torque": "known_off",
+        "device_torque": false,
+        "open": false,
+        "bridge": false,
+        "generation": 2,
+        "session": "d6047e107655:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "disconnect_io_error:exit_bridge:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=d6047e107655:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=d6047e107655:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed on disconnect (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect_with_errors",
+            "detail": "from armed: ['exit_bridge:OSError']; torque=known_off"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_disconnected",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    },
+    "close_before": {
+      "after_error": {
+        "state": "disconnected",
+        "torque": "known_off",
+        "device_torque": false,
+        "open": true,
+        "bridge": false,
+        "generation": 2,
+        "session": "f149e2d3f0bd:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "disconnect_io_error:close:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=f149e2d3f0bd:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=f149e2d3f0bd:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed on disconnect (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect_with_errors",
+            "detail": "from armed: ['close:OSError']; torque=known_off"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_disconnected",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    },
+    "close_after": {
+      "after_error": {
+        "state": "disconnected",
+        "torque": "known_off",
+        "device_torque": false,
+        "open": false,
+        "bridge": false,
+        "generation": 2,
+        "session": "c736d2a4de16:2",
+        "frames_seen": 0,
+        "boundary_seq": 0,
+        "seeded": false,
+        "last_sent": null,
+        "latest_t": null,
+        "latest_seq": null,
+        "writes_confirmed": 0,
+        "written": [],
+        "rejection_count": 0,
+        "fault_reason": "disconnect_io_error:close:OSError",
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=c736d2a4de16:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=c736d2a4de16:1 seq=1"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed on disconnect (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect_with_errors",
+            "detail": "from armed: ['close:OSError']; torque=known_off"
+          }
+        ]
+      },
+      "next_command": {
+        "returned": {
+          "sent": null,
+          "requested": [
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0,
+            2100.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "command_in_state_disconnected",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    }
+  },
+  "combined_teardown_retry": {
+    "after_first": {
+      "state": "disconnected",
+      "torque": "unknown",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 2,
+      "session": "c2e8893bee9d:2",
+      "frames_seen": 0,
+      "boundary_seq": 0,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": null,
+      "latest_seq": null,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": "disconnect_io_error:set_torque_off:OSError,exit_bridge:OSError,close:OSError",
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=c2e8893bee9d:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=c2e8893bee9d:1 seq=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect_with_errors",
+          "detail": "from armed: ['set_torque_off:OSError', 'exit_bridge:OSError', 'close:OSError']; torque=unknown"
+        }
+      ]
+    },
+    "second_disconnect_bus_calls": [],
+    "after_second": {
+      "state": "disconnected",
+      "torque": "unknown",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 2,
+      "session": "c2e8893bee9d:2",
+      "frames_seen": 0,
+      "boundary_seq": 0,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": null,
+      "latest_seq": null,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": "disconnect_io_error:set_torque_off:OSError,exit_bridge:OSError,close:OSError",
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=c2e8893bee9d:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=c2e8893bee9d:1 seq=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect_with_errors",
+          "detail": "from armed: ['set_torque_off:OSError', 'exit_bridge:OSError', 'close:OSError']; torque=unknown"
+        }
+      ]
+    }
+  },
+  "partial_connect_cleanup_retry": {
+    "connect": {
+      "returned": 1
+    },
+    "after_error": {
+      "state": "disconnected",
+      "torque": "unknown",
+      "device_torque": null,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "841ead3f2e71:1",
+      "frames_seen": 0,
+      "boundary_seq": 0,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": null,
+      "latest_seq": null,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": "connect_io_error:OSError",
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "fault",
+          "detail": "connect_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect_cleanup_failed",
+          "detail": "close:OSError"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect_failed",
+          "detail": "connect_io_error:OSError; wrapper back to disconnected; retry with connect()"
+        }
+      ]
+    },
+    "disconnect_calls": [],
+    "after_disconnect": {
+      "state": "disconnected",
+      "torque": "unknown",
+      "device_torque": null,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "841ead3f2e71:1",
+      "frames_seen": 0,
+      "boundary_seq": 0,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": null,
+      "latest_seq": null,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": "connect_io_error:OSError",
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "fault",
+          "detail": "connect_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect_cleanup_failed",
+          "detail": "close:OSError"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect_failed",
+          "detail": "connect_io_error:OSError; wrapper back to disconnected; retry with connect()"
+        }
+      ]
+    }
+  },
+  "flush_residuals": {
+    "success": {
+      "sample": {
+        "t": 100.0,
+        "joints": [
+          {
+            "name": "shoulder_pan",
+            "raw": 2000,
+            "value": 2000,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "shoulder_lift",
+            "raw": 2000,
+            "value": 2000,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "elbow_flex",
+            "raw": 2000,
+            "value": 2000,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_flex",
+            "raw": 2000,
+            "value": 2000,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_roll",
+            "raw": 2000,
+            "value": 2000,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "gripper",
+            "raw": 2000,
+            "value": 2000,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          }
+        ],
+        "all_valid": true,
+        "usable": true,
+        "any_substituted": false,
+        "rejected": [],
+        "integrity": "full",
+        "clock_ok": true,
+        "clock_reason": null,
+        "generation": 1,
+        "issuer": "c744d235ec8c",
+        "session": "c744d235ec8c:1",
+        "seq": 1,
+        "late": false,
+        "late_reason": null
+      },
+      "arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "session": "c744d235ec8c:1"
+        }
+      },
+      "command": {
+        "returned": {
+          "sent": [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ],
+          "requested": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "after": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "c744d235ec8c:1",
+        "frames_seen": 1,
+        "boundary_seq": 0,
+        "seeded": true,
+        "last_sent": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            2000,
+            2000,
+            2000,
+            2000,
+            2000,
+            2000
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=c744d235ec8c:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=c744d235ec8c:1 seq=1"
+          }
+        ]
+      },
+      "calls": [
+        [
+          "open",
+          "before"
+        ],
+        [
+          "open",
+          "after"
+        ],
+        [
+          "enter_bridge",
+          "before"
+        ],
+        [
+          "enter_bridge",
+          "after"
+        ],
+        [
+          "flush",
+          "before"
+        ],
+        [
+          "flush",
+          "after"
+        ],
+        [
+          "flush",
+          "before"
+        ],
+        [
+          "flush",
+          "after"
+        ],
+        [
+          "request_positions",
+          "before"
+        ],
+        [
+          "request_positions",
+          "after"
+        ],
+        [
+          "torque_on",
+          "before"
+        ],
+        [
+          "torque_on",
+          "after"
+        ],
+        [
+          "write_positions",
+          "before"
+        ],
+        [
+          "write_positions",
+          "after"
+        ]
+      ]
+    },
+    "missing": {
+      "sample": {
+        "t": 100.0,
+        "joints": [
+          {
+            "name": "shoulder_pan",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "shoulder_lift",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "elbow_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_roll",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "gripper",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          }
+        ],
+        "all_valid": true,
+        "usable": true,
+        "any_substituted": false,
+        "rejected": [],
+        "integrity": "full",
+        "clock_ok": true,
+        "clock_reason": null,
+        "generation": 1,
+        "issuer": "60847b5cdc45",
+        "session": "60847b5cdc45:1",
+        "seq": 1,
+        "late": false,
+        "late_reason": null
+      },
+      "arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            1234,
+            1234,
+            1234,
+            1234,
+            1234,
+            1234
+          ],
+          "session": "60847b5cdc45:1"
+        }
+      },
+      "command": {
+        "returned": {
+          "sent": [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ],
+          "requested": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "after": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "60847b5cdc45:1",
+        "frames_seen": 1,
+        "boundary_seq": 0,
+        "seeded": true,
+        "last_sent": [
+          1334,
+          1334,
+          1334,
+          1334,
+          1334,
+          1334
+        ],
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=60847b5cdc45:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(1234, 1234, 1234, 1234, 1234, 1234) session=60847b5cdc45:1 seq=1"
+          }
+        ]
+      },
+      "calls": [
+        [
+          "open",
+          "before"
+        ],
+        [
+          "open",
+          "after"
+        ],
+        [
+          "enter_bridge",
+          "before"
+        ],
+        [
+          "enter_bridge",
+          "after"
+        ],
+        [
+          "flush",
+          "before"
+        ],
+        [
+          "flush",
+          "after"
+        ],
+        [
+          "request_positions",
+          "before"
+        ],
+        [
+          "request_positions",
+          "after"
+        ],
+        [
+          "torque_on",
+          "before"
+        ],
+        [
+          "torque_on",
+          "after"
+        ],
+        [
+          "write_positions",
+          "before"
+        ],
+        [
+          "write_positions",
+          "after"
+        ]
+      ]
+    },
+    "raises": {
+      "sample": {
+        "t": 100.0,
+        "joints": [
+          {
+            "name": "shoulder_pan",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "shoulder_lift",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "elbow_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_roll",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "gripper",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.0,
+            "jump": false,
+            "reason": "ok"
+          }
+        ],
+        "all_valid": true,
+        "usable": true,
+        "any_substituted": false,
+        "rejected": [],
+        "integrity": "full",
+        "clock_ok": true,
+        "clock_reason": null,
+        "generation": 1,
+        "issuer": "cc413ad724de",
+        "session": "cc413ad724de:1",
+        "seq": 1,
+        "late": false,
+        "late_reason": null
+      },
+      "arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            1234,
+            1234,
+            1234,
+            1234,
+            1234,
+            1234
+          ],
+          "session": "cc413ad724de:1"
+        }
+      },
+      "command": {
+        "returned": {
+          "sent": [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ],
+          "requested": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "after": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "cc413ad724de:1",
+        "frames_seen": 1,
+        "boundary_seq": 0,
+        "seeded": true,
+        "last_sent": [
+          1334,
+          1334,
+          1334,
+          1334,
+          1334,
+          1334
+        ],
+        "latest_t": 100.0,
+        "latest_seq": 1,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=cc413ad724de:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush_failed",
+            "detail": "before request: OSError"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(1234, 1234, 1234, 1234, 1234, 1234) session=cc413ad724de:1 seq=1"
+          }
+        ]
+      },
+      "calls": [
+        [
+          "open",
+          "before"
+        ],
+        [
+          "open",
+          "after"
+        ],
+        [
+          "enter_bridge",
+          "before"
+        ],
+        [
+          "enter_bridge",
+          "after"
+        ],
+        [
+          "flush",
+          "before"
+        ],
+        [
+          "flush",
+          "after"
+        ],
+        [
+          "flush",
+          "before"
+        ],
+        [
+          "request_positions",
+          "before"
+        ],
+        [
+          "request_positions",
+          "after"
+        ],
+        [
+          "torque_on",
+          "before"
+        ],
+        [
+          "torque_on",
+          "after"
+        ],
+        [
+          "write_positions",
+          "before"
+        ],
+        [
+          "write_positions",
+          "after"
+        ]
+      ]
+    }
+  },
+  "unhealthy_latest_cannot_be_bypassed": {
+    "old_sample_t": 100.0,
+    "latest_motion_ok": false,
+    "command": {
+      "returned": {
+        "sent": null,
+        "requested": [
+          2200.0,
+          2200.0,
+          2200.0,
+          2200.0,
+          2200.0,
+          2200.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "latest_read_unhealthy:unusable",
+        "limits_measured": false,
+        "seeded": false,
+        "committed": false
+      }
+    },
+    "final": {
+      "state": "stopped",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "86aafe62cc4e:1",
+      "frames_seen": 5,
+      "boundary_seq": 5,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.04000000000002,
+      "latest_seq": 5,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 1,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=86aafe62cc4e:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=86aafe62cc4e:1 seq=1"
+        },
+        {
+          "t": 100.01,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.01,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.01,
+          "kind": "flush",
+          "detail": "after timeout"
+        },
+        {
+          "t": 100.02000000000001,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.02000000000001,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.02000000000001,
+          "kind": "flush",
+          "detail": "after timeout"
+        },
+        {
+          "t": 100.03000000000002,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.03000000000002,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.03000000000002,
+          "kind": "flush",
+          "detail": "after timeout"
+        },
+        {
+          "t": 100.04000000000002,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.04000000000002,
+          "kind": "frame_error",
+          "detail": "timeout"
+        },
+        {
+          "t": 100.04000000000002,
+          "kind": "flush",
+          "detail": "after timeout"
+        },
+        {
+          "t": 100.04000000000002,
+          "kind": "command_rejected",
+          "detail": "latest_read_unhealthy:unusable"
+        },
+        {
+          "t": 100.04000000000002,
+          "kind": "stop",
+          "detail": "latest_read_unhealthy:unusable; torque=known_on"
+        }
+      ]
+    }
+  },
+  "sequential_recovery_boundary": {
+    "arm_without_read": {
+      "returned": {
+        "accepted": false,
+        "reason": "no_read_after_boundary:none<=1",
+        "seed": null,
+        "session": null
+      }
+    },
+    "after": {
+      "state": "connected",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "cf81ee2378f4:1",
+      "frames_seen": 1,
+      "boundary_seq": 1,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": null,
+      "latest_seq": null,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=cf81ee2378f4:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=cf81ee2378f4:1 seq=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "stop",
+          "detail": "boundary; torque=known_on"
+        },
+        {
+          "t": 100.0,
+          "kind": "clear_stop",
+          "detail": "boundary_seq=1; torque=known_on; fresh read + arm required"
+        },
+        {
+          "t": 100.0,
+          "kind": "arm_rejected",
+          "detail": "no_read_after_boundary:none<=1"
+        }
+      ]
+    }
+  },
+  "read_io_error": {
+    "read": {
+      "returned": null
+    },
+    "command": {
+      "returned": {
+        "sent": null,
+        "requested": [
+          2200.0,
+          2200.0,
+          2200.0,
+          2200.0,
+          2200.0,
+          2200.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "command_in_state_fault",
+        "limits_measured": false,
+        "seeded": false,
+        "committed": false
+      }
+    },
+    "final": {
+      "state": "fault",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "10e0f731e25c:1",
+      "frames_seen": 1,
+      "boundary_seq": 1,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": "read_io_error:OSError",
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=10e0f731e25c:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=10e0f731e25c:1 seq=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "fault",
+          "detail": "read_io_error:OSError; physical state unknown; fresh read + re-arm required after clear_stop"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "after read error"
+        },
+        {
+          "t": 100.0,
+          "kind": "command_rejected",
+          "detail": "command_in_state_fault"
+        }
+      ]
+    }
+  },
+  "clock_rollback": {
+    "first": {
+      "returned": {
+        "sent": [
+          2050,
+          2050,
+          2050,
+          2050,
+          2050,
+          2050
+        ],
+        "requested": [
+          2050.0,
+          2050.0,
+          2050.0,
+          2050.0,
+          2050.0,
+          2050.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": null,
+        "limits_measured": false,
+        "seeded": true,
+        "committed": true
+      }
+    },
+    "second": {
+      "returned": {
+        "sent": null,
+        "requested": [
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0,
+          2100.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "clock_non_monotonic:100.1<100.4",
+        "limits_measured": false,
+        "seeded": false,
+        "committed": false
+      }
+    },
+    "final": {
+      "state": "fault",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "ca8a511a962b:1",
+      "frames_seen": 1,
+      "boundary_seq": 1,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 1,
+      "written": [
+        [
+          2050,
+          2050,
+          2050,
+          2050,
+          2050,
+          2050
+        ]
+      ],
+      "rejection_count": 0,
+      "fault_reason": "clock_non_monotonic:100.1<100.4",
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=ca8a511a962b:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=ca8a511a962b:1 seq=1"
+        },
+        {
+          "t": 100.1,
+          "kind": "fault",
+          "detail": "clock_non_monotonic:100.1<100.4; physical state unknown; fresh read + re-arm required after clear_stop"
+        }
+      ]
+    }
+  },
+  "late_reply": {
+    "sample": {
+      "t": 100.0,
+      "joints": [
+        {
+          "name": "shoulder_pan",
+          "raw": 2000,
+          "value": null,
+          "valid": false,
+          "substituted": false,
+          "last_valid_time": null,
+          "jump": false,
+          "reason": "rejected:late:read_took_2.000s>0.1s"
+        },
+        {
+          "name": "shoulder_lift",
+          "raw": 2000,
+          "value": null,
+          "valid": false,
+          "substituted": false,
+          "last_valid_time": null,
+          "jump": false,
+          "reason": "rejected:late:read_took_2.000s>0.1s"
+        },
+        {
+          "name": "elbow_flex",
+          "raw": 2000,
+          "value": null,
+          "valid": false,
+          "substituted": false,
+          "last_valid_time": null,
+          "jump": false,
+          "reason": "rejected:late:read_took_2.000s>0.1s"
+        },
+        {
+          "name": "wrist_flex",
+          "raw": 2000,
+          "value": null,
+          "valid": false,
+          "substituted": false,
+          "last_valid_time": null,
+          "jump": false,
+          "reason": "rejected:late:read_took_2.000s>0.1s"
+        },
+        {
+          "name": "wrist_roll",
+          "raw": 2000,
+          "value": null,
+          "valid": false,
+          "substituted": false,
+          "last_valid_time": null,
+          "jump": false,
+          "reason": "rejected:late:read_took_2.000s>0.1s"
+        },
+        {
+          "name": "gripper",
+          "raw": 2000,
+          "value": null,
+          "valid": false,
+          "substituted": false,
+          "last_valid_time": null,
+          "jump": false,
+          "reason": "rejected:late:read_took_2.000s>0.1s"
+        }
+      ],
+      "all_valid": false,
+      "usable": false,
+      "any_substituted": false,
+      "rejected": [
+        "shoulder_pan",
+        "shoulder_lift",
+        "elbow_flex",
+        "wrist_flex",
+        "wrist_roll",
+        "gripper"
+      ],
+      "integrity": "full",
+      "clock_ok": true,
+      "clock_reason": null,
+      "generation": 1,
+      "issuer": "9ce9db4c7fee",
+      "session": "9ce9db4c7fee:1",
+      "seq": 1,
+      "late": true,
+      "late_reason": "read_took_2.000s>0.1s"
+    },
+    "arm": {
+      "returned": {
+        "accepted": false,
+        "reason": "sample_not_fully_valid",
+        "seed": null,
+        "session": null
+      }
+    },
+    "cache_values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "after": {
+      "state": "connected",
+      "torque": "unknown",
+      "device_torque": null,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "9ce9db4c7fee:1",
+      "frames_seen": 1,
+      "boundary_seq": 0,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=9ce9db4c7fee:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 102.0,
+          "kind": "flush",
+          "detail": "after late read"
+        },
+        {
+          "t": 102.0,
+          "kind": "late_read",
+          "detail": "read_took_2.000s>0.1s"
+        },
+        {
+          "t": 102.0,
+          "kind": "arm_rejected",
+          "detail": "sample_not_fully_valid"
+        }
+      ]
+    }
+  },
+  "infinite_read_budget": {
+    "constructor_accepted": true,
+    "sample_late": false,
+    "elapsed": 0.3,
+    "arm": {
+      "returned": {
+        "accepted": true,
+        "reason": null,
+        "seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "session": "ae08ffa3429e:1"
+      }
+    },
+    "after": {
+      "state": "armed",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "ae08ffa3429e:1",
+      "frames_seen": 1,
+      "boundary_seq": 0,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=ae08ffa3429e:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.3,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=ae08ffa3429e:1 seq=1"
+        }
+      ]
+    }
+  },
+  "inflight_read_boundaries": {
+    "stop_clear": {
+      "initial_session": "2dd2f85a2981:1",
+      "times": {
+        "request_start": 100.01,
+        "recovery": 100.02000000000001
+      },
+      "sample": {
+        "t": 100.01,
+        "joints": [
+          {
+            "name": "shoulder_pan",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": true,
+            "reason": "jump"
+          },
+          {
+            "name": "shoulder_lift",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": true,
+            "reason": "jump"
+          },
+          {
+            "name": "elbow_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": true,
+            "reason": "jump"
+          },
+          {
+            "name": "wrist_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": true,
+            "reason": "jump"
+          },
+          {
+            "name": "wrist_roll",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": true,
+            "reason": "jump"
+          },
+          {
+            "name": "gripper",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": true,
+            "reason": "jump"
+          }
+        ],
+        "all_valid": true,
+        "usable": true,
+        "any_substituted": false,
+        "rejected": [],
+        "integrity": "full",
+        "clock_ok": true,
+        "clock_reason": null,
+        "generation": 1,
+        "issuer": "2dd2f85a2981",
+        "session": "2dd2f85a2981:1",
+        "seq": 2,
+        "late": false,
+        "late_reason": null
+      },
+      "arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            1234,
+            1234,
+            1234,
+            1234,
+            1234,
+            1234
+          ],
+          "session": "2dd2f85a2981:1"
+        }
+      },
+      "command": {
+        "returned": {
+          "sent": [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ],
+          "requested": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 1,
+        "session": "2dd2f85a2981:1",
+        "frames_seen": 2,
+        "boundary_seq": 1,
+        "seeded": true,
+        "last_sent": [
+          1334,
+          1334,
+          1334,
+          1334,
+          1334,
+          1334
+        ],
+        "latest_t": 100.01,
+        "latest_seq": 2,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=2dd2f85a2981:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=2dd2f85a2981:1 seq=1"
+          },
+          {
+            "t": 100.01,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.02000000000001,
+            "kind": "stop",
+            "detail": "stop during in-flight read; torque=known_on"
+          },
+          {
+            "t": 100.02000000000001,
+            "kind": "clear_stop",
+            "detail": "boundary_seq=1; torque=known_on; fresh read + arm required"
+          },
+          {
+            "t": 100.03000000000002,
+            "kind": "armed",
+            "detail": "seed=(1234, 1234, 1234, 1234, 1234, 1234) session=2dd2f85a2981:1 seq=2"
+          }
+        ]
+      }
+    },
+    "disconnect_reconnect": {
+      "initial_session": "556c6551da51:1",
+      "times": {
+        "request_start": 100.01,
+        "recovery": 100.02000000000001
+      },
+      "sample": {
+        "t": 100.01,
+        "joints": [
+          {
+            "name": "shoulder_pan",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "shoulder_lift",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "elbow_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_flex",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "wrist_roll",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": false,
+            "reason": "ok"
+          },
+          {
+            "name": "gripper",
+            "raw": 1234,
+            "value": 1234,
+            "valid": true,
+            "substituted": false,
+            "last_valid_time": 100.01,
+            "jump": false,
+            "reason": "ok"
+          }
+        ],
+        "all_valid": true,
+        "usable": true,
+        "any_substituted": false,
+        "rejected": [],
+        "integrity": "full",
+        "clock_ok": true,
+        "clock_reason": null,
+        "generation": 3,
+        "issuer": "556c6551da51",
+        "session": "556c6551da51:3",
+        "seq": 1,
+        "late": false,
+        "late_reason": null
+      },
+      "arm": {
+        "returned": {
+          "accepted": true,
+          "reason": null,
+          "seed": [
+            1234,
+            1234,
+            1234,
+            1234,
+            1234,
+            1234
+          ],
+          "session": "556c6551da51:3"
+        }
+      },
+      "command": {
+        "returned": {
+          "sent": [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ],
+          "requested": [
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0,
+            2000.0
+          ],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "rejected_reason": null,
+          "limits_measured": false,
+          "seeded": true,
+          "committed": true
+        }
+      },
+      "final": {
+        "state": "armed",
+        "torque": "known_on",
+        "device_torque": true,
+        "open": true,
+        "bridge": true,
+        "generation": 3,
+        "session": "556c6551da51:3",
+        "frames_seen": 1,
+        "boundary_seq": 0,
+        "seeded": true,
+        "last_sent": [
+          1334,
+          1334,
+          1334,
+          1334,
+          1334,
+          1334
+        ],
+        "latest_t": 100.01,
+        "latest_seq": 1,
+        "writes_confirmed": 1,
+        "written": [
+          [
+            1334,
+            1334,
+            1334,
+            1334,
+            1334,
+            1334
+          ]
+        ],
+        "rejection_count": 0,
+        "fault_reason": null,
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=556c6551da51:1; torque=unknown (not touched)"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "armed",
+            "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=556c6551da51:1 seq=1"
+          },
+          {
+            "t": 100.01,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.02000000000001,
+            "kind": "disconnect",
+            "detail": "from armed; caches/seed/session cleared; torque=known_on"
+          },
+          {
+            "t": 100.02000000000001,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.02000000000001,
+            "kind": "connect",
+            "detail": "session=556c6551da51:3; torque=known_on (not touched)"
+          },
+          {
+            "t": 100.03000000000002,
+            "kind": "armed",
+            "detail": "seed=(1234, 1234, 1234, 1234, 1234, 1234) session=556c6551da51:3 seq=1"
+          }
+        ]
+      }
+    }
+  },
+  "enable_completion_overrides_stop": {
+    "arm": {
+      "returned": {
+        "accepted": true,
+        "reason": null,
+        "seed": [
+          2000,
+          2000,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "session": "bcf65ca4c9ab:1"
+      }
+    },
+    "after": {
+      "state": "armed",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "bcf65ca4c9ab:1",
+      "frames_seen": 1,
+      "boundary_seq": 1,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=bcf65ca4c9ab:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "stop",
+          "detail": "stop while enable call returns; torque=unknown"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=bcf65ca4c9ab:1 seq=1"
+        }
+      ]
+    },
+    "next_command": {
+      "returned": {
+        "sent": null,
+        "requested": [
+          2050.0,
+          2050.0,
+          2050.0,
+          2050.0,
+          2050.0,
+          2050.0
+        ],
+        "clamped": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate_limited": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "rejected_reason": "latest_read_unhealthy:no_read_after_boundary:1<=1",
+        "limits_measured": false,
+        "seeded": false,
+        "committed": false
+      }
+    }
+  },
+  "write_completion_after_stop": {
+    "command": {
+      "exception": "ValueError",
+      "message": "cannot commit without a seed (guard was invalidated)"
+    },
+    "after": {
+      "state": "stopped",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "e621c4ff058a:1",
+      "frames_seen": 1,
+      "boundary_seq": 1,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [
+        [
+          2050,
+          2050,
+          2050,
+          2050,
+          2050,
+          2050
+        ]
+      ],
+      "rejection_count": 0,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=e621c4ff058a:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=e621c4ff058a:1 seq=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "stop",
+          "detail": "stop while write call returns; torque=known_on"
+        }
+      ]
+    }
+  },
+  "overflow_target": {
+    "attempts": [
+      {
+        "exception": "OverflowError",
+        "message": "int too large to convert to float"
+      },
+      {
+        "exception": "OverflowError",
+        "message": "int too large to convert to float"
+      },
+      {
+        "exception": "OverflowError",
+        "message": "int too large to convert to float"
+      }
+    ],
+    "after": {
+      "state": "armed",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "7de3a8d5d4d5:1",
+      "frames_seen": 1,
+      "boundary_seq": 0,
+      "seeded": true,
+      "last_sent": [
+        2000,
+        2000,
+        2000,
+        2000,
+        2000,
+        2000
+      ],
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 0,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=7de3a8d5d4d5:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=7de3a8d5d4d5:1 seq=1"
+        }
+      ]
+    }
+  },
+  "ordinary_bad_targets": {
+    "attempts": [
+      {
+        "returned": {
+          "sent": null,
+          "requested": [],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "target_not_a_sequence",
+          "limits_measured": false,
+          "seeded": true,
+          "committed": false
+        }
+      },
+      {
+        "returned": {
+          "sent": null,
+          "requested": [],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "target_not_a_sequence",
+          "limits_measured": false,
+          "seeded": true,
+          "committed": false
+        }
+      },
+      {
+        "returned": {
+          "sent": null,
+          "requested": [],
+          "clamped": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rate_limited": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "rejected_reason": "target_not_numeric",
+          "limits_measured": false,
+          "seeded": false,
+          "committed": false
+        }
+      }
+    ],
+    "after": {
+      "state": "stopped",
+      "torque": "known_on",
+      "device_torque": true,
+      "open": true,
+      "bridge": true,
+      "generation": 1,
+      "session": "7a0eb710a4f3:1",
+      "frames_seen": 1,
+      "boundary_seq": 1,
+      "seeded": false,
+      "last_sent": null,
+      "latest_t": 100.0,
+      "latest_seq": 1,
+      "writes_confirmed": 0,
+      "written": [],
+      "rejection_count": 3,
+      "fault_reason": null,
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=7a0eb710a4f3:1; torque=unknown (not touched)"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=7a0eb710a4f3:1 seq=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "command_rejected",
+          "detail": "target_not_a_sequence"
+        },
+        {
+          "t": 100.0,
+          "kind": "command_rejected",
+          "detail": "target_not_a_sequence"
+        },
+        {
+          "t": 100.0,
+          "kind": "command_rejected",
+          "detail": "target_not_numeric"
+        },
+        {
+          "t": 100.0,
+          "kind": "stop",
+          "detail": "target_not_numeric; torque=known_on"
+        }
+      ]
+    }
+  },
+  "scope": "All bus effects are fake. In-flight callback scenarios model lifecycle changes during an outstanding I/O call, as the supplied teardown re-entry test does; no claim of real OS/firmware timings."
+}

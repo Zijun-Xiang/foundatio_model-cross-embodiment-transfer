@@ -1,0 +1,4485 @@
+{
+  "units": "mm",
+  "frame": "bench: origin = front-left-bottom corner of the platform at the desk front edge; X right, Y into the desk, Z up; camera looks toward -Y/down",
+  "pose_convention": "solid = rotate(part, global X, rx) -> rotate(global Y, ry) -> rotate(global Z, rz), rotations about the part origin in degrees (right-hand rule), then translate by translation_mm",
+  "precision": "translation_mm and rotation_deg_xyz are stored at full double precision (no rounding); the published file is re-imported and re-checked, see interference_report.json bench.manifest_rebuild",
+  "part_local_frames": "see cad/out/parts_manifest.json bbox_min; most parts: bottom face on z=0, centred in X/Y; tubes: axis-centred along X; pins: tip at z=0, shaft along +Z, head at z=shaft",
+  "status": "GEOMETRY ONLY; interference, sweep and retention checks are geometric consistency only; nothing is print-fit, strength, snap-force or hardware validated",
+  "layout_revision": "2026-11-28 photo-based correction (review/codex_to_claude_004.md): both FOLLOWER bases clamp the desk FRONT edge and reach into the shared workspace; leader arms are not part of the bench",
+  "generated_at": "2026-11-28T23:58:35-0500",
+  "instances": [
+    {
+      "instance": "tile_0_0_cutout_R",
+      "part": "platform_tile_cutout_R",
+      "stl": "cad/out/stl/platform_tile_cutout_R.stl",
+      "step": "cad/out/step/platform_tile_cutout_R.step",
+      "translation_mm": [
+        75.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement",
+      "serves": "left"
+    },
+    {
+      "instance": "tile_0_1",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        75.0,
+        225.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_0_2_brace_anchor_L",
+      "part": "platform_tile_brace_anchor_L",
+      "stl": "cad/out/stl/platform_tile_brace_anchor_L.stl",
+      "step": "cad/out/step/platform_tile_brace_anchor_L.step",
+      "translation_mm": [
+        75.0,
+        375.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "serves": "brace_yz_front_L"
+    },
+    {
+      "instance": "tile_0_3_anchor_L",
+      "part": "platform_tile_anchor_L",
+      "stl": "cad/out/stl/platform_tile_anchor_L.stl",
+      "step": "cad/out/step/platform_tile_anchor_L.step",
+      "translation_mm": [
+        75.0,
+        525.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "serves": "foot_L"
+    },
+    {
+      "instance": "tile_1_0_cutout_L",
+      "part": "platform_tile_cutout_L",
+      "stl": "cad/out/stl/platform_tile_cutout_L.stl",
+      "step": "cad/out/step/platform_tile_cutout_L.step",
+      "translation_mm": [
+        225.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement",
+      "serves": "left"
+    },
+    {
+      "instance": "tile_1_1",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        225.0,
+        225.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_1_2",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        225.0,
+        375.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_1_3",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        225.0,
+        525.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_2_0",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        375.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_2_1",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        375.0,
+        225.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_2_2",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        375.0,
+        375.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_2_3",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        375.0,
+        525.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_3_0",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        525.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_3_1",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        525.0,
+        225.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_3_2",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        525.0,
+        375.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_3_3",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        525.0,
+        525.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_4_0_cutout_R",
+      "part": "platform_tile_cutout_R",
+      "stl": "cad/out/stl/platform_tile_cutout_R.stl",
+      "step": "cad/out/step/platform_tile_cutout_R.step",
+      "translation_mm": [
+        675.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement",
+      "serves": "right"
+    },
+    {
+      "instance": "tile_4_1",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        675.0,
+        225.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_4_2",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        675.0,
+        375.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_4_3",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        675.0,
+        525.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_5_0_cutout_L",
+      "part": "platform_tile_cutout_L",
+      "stl": "cad/out/stl/platform_tile_cutout_L.stl",
+      "step": "cad/out/step/platform_tile_cutout_L.step",
+      "translation_mm": [
+        825.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement",
+      "serves": "right"
+    },
+    {
+      "instance": "tile_5_1",
+      "part": "platform_tile",
+      "stl": "cad/out/stl/platform_tile.stl",
+      "step": "cad/out/step/platform_tile.step",
+      "translation_mm": [
+        825.0,
+        225.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "tile_5_2_brace_anchor_R",
+      "part": "platform_tile_brace_anchor_R",
+      "stl": "cad/out/stl/platform_tile_brace_anchor_R.stl",
+      "step": "cad/out/step/platform_tile_brace_anchor_R.step",
+      "translation_mm": [
+        825.0,
+        375.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "serves": "brace_yz_front_R"
+    },
+    {
+      "instance": "tile_5_3_anchor_R",
+      "part": "platform_tile_anchor_R",
+      "stl": "cad/out/stl/platform_tile_anchor_R.stl",
+      "step": "cad/out/step/platform_tile_anchor_R.step",
+      "translation_mm": [
+        825.0,
+        525.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.8,
+        0.65,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "serves": "foot_R"
+    },
+    {
+      "instance": "pin_tile_y_0_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        37.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_0_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        112.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_0_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        153.0,
+        187.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_0_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        37.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_0_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        153.0,
+        262.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_0_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        112.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_0_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        153.0,
+        337.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_0_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        37.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_0_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        153.0,
+        412.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_0_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        112.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_0_3_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        153.0,
+        487.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_0_3_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        153.0,
+        562.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        37.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_1_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        187.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        112.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_1_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        262.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        187.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_1_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        187.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        262.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_1_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        262.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        337.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_1_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        187.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        412.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_1_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        262.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_3_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        487.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_1_3_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        303.0,
+        562.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        37.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_2_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        337.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        112.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_2_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        412.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        187.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_2_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        337.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        262.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_2_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        412.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        337.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_2_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        337.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        412.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_2_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        412.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_3_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        487.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_2_3_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        453.0,
+        562.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        37.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_3_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        487.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        112.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_3_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        562.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        187.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_3_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        487.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        262.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_3_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        562.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        337.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_3_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        487.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        412.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_3_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        562.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_3_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        487.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_3_3_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        603.0,
+        562.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_4_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        637.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_4_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        712.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_4_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        753.0,
+        187.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_4_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        637.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_4_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        753.0,
+        262.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_4_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        712.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_4_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        753.0,
+        337.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_4_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        637.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_4_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        753.0,
+        412.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_4_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        712.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_4_3_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        753.0,
+        487.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_x_4_3_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        753.0,
+        562.5,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_5_0_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        787.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_5_0_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        862.5,
+        153.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_5_1_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        787.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_5_1_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        862.5,
+        303.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_5_2_m",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        787.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_tile_y_5_2_p",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        862.5,
+        453.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "baseplate_left",
+      "part": "nexarm_baseplate_official",
+      "stl": "cad/out/stl/nexarm_baseplate_official.stl",
+      "step": "cad/out/step/nexarm_baseplate_official.step",
+      "translation_mm": [
+        150.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.15,
+        0.15,
+        0.15,
+        0.8
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "base_link_envelope_left",
+      "part": "nexarm_base_link_envelope",
+      "stl": "cad/out/stl/nexarm_base_link_envelope.stl",
+      "step": "cad/out/step/nexarm_base_link_envelope.step",
+      "translation_mm": [
+        150.0,
+        75.0,
+        5.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.25,
+        0.25,
+        0.3,
+        0.6
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "baseplate_right",
+      "part": "nexarm_baseplate_official",
+      "stl": "cad/out/stl/nexarm_baseplate_official.stl",
+      "step": "cad/out/step/nexarm_baseplate_official.step",
+      "translation_mm": [
+        750.0,
+        75.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.15,
+        0.15,
+        0.15,
+        0.8
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "base_link_envelope_right",
+      "part": "nexarm_base_link_envelope",
+      "stl": "cad/out/stl/nexarm_base_link_envelope.stl",
+      "step": "cad/out/step/nexarm_base_link_envelope.step",
+      "translation_mm": [
+        750.0,
+        75.0,
+        5.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.25,
+        0.25,
+        0.3,
+        0.6
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "desk_clamp_375",
+      "part": "desk_edge_clamp",
+      "stl": "cad/out/stl/desk_edge_clamp.stl",
+      "step": "cad/out/step/desk_edge_clamp.step",
+      "translation_mm": [
+        375.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.35,
+        0.35,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement"
+    },
+    {
+      "instance": "clamp_wedge_375",
+      "part": "clamp_wedge",
+      "stl": "cad/out/stl/clamp_wedge.stl",
+      "step": "cad/out/step/clamp_wedge.step",
+      "translation_mm": [
+        375.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement"
+    },
+    {
+      "instance": "pin_clamp_375",
+      "part": "pin_clamp_52",
+      "stl": "cad/out/stl/pin_clamp_52.stl",
+      "step": "cad/out/step/pin_clamp_52.step",
+      "translation_mm": [
+        407.0,
+        45.0,
+        -36.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "desk_clamp_525",
+      "part": "desk_edge_clamp",
+      "stl": "cad/out/stl/desk_edge_clamp.stl",
+      "step": "cad/out/step/desk_edge_clamp.step",
+      "translation_mm": [
+        525.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.35,
+        0.35,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement"
+    },
+    {
+      "instance": "clamp_wedge_525",
+      "part": "clamp_wedge",
+      "stl": "cad/out/stl/clamp_wedge.stl",
+      "step": "cad/out/step/clamp_wedge.step",
+      "translation_mm": [
+        525.0,
+        0.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement"
+    },
+    {
+      "instance": "pin_clamp_525",
+      "part": "pin_clamp_52",
+      "stl": "cad/out/stl/pin_clamp_52.stl",
+      "step": "cad/out/step/pin_clamp_52.step",
+      "translation_mm": [
+        557.0,
+        45.0,
+        -36.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "foot_L",
+      "part": "foot_L",
+      "stl": "cad/out/stl/foot_L.stl",
+      "step": "cad/out/step/foot_L.step",
+      "translation_mm": [
+        60.0,
+        525.0,
+        30.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.35,
+        0.35,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_L_mm",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        20.0,
+        485.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_L_mp",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        20.0,
+        565.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_L_pm",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        100.0,
+        485.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_L_pp",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        100.0,
+        565.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_L_1",
+      "part": "post_segment",
+      "stl": "cad/out/stl/post_segment.stl",
+      "step": "cad/out/step/post_segment.step",
+      "translation_mm": [
+        60.0,
+        525.0,
+        173.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_L_2",
+      "part": "post_segment",
+      "stl": "cad/out/stl/post_segment.stl",
+      "step": "cad/out/step/post_segment.step",
+      "translation_mm": [
+        60.0,
+        525.0,
+        423.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "connector_L",
+      "part": "corner_connector",
+      "stl": "cad/out/stl/corner_connector.stl",
+      "step": "cad/out/step/corner_connector.step",
+      "translation_mm": [
+        60.0,
+        525.0,
+        548.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.45,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_foot_L",
+      "part": "pin_foot_62",
+      "stl": "cad/out/stl/pin_foot_62.stl",
+      "step": "cad/out/step/pin_foot_62.step",
+      "translation_mm": [
+        60.0,
+        490.0,
+        58.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_joint_L",
+      "part": "pin_tube_52",
+      "stl": "cad/out/stl/pin_tube_52.stl",
+      "step": "cad/out/step/pin_tube_52.step",
+      "translation_mm": [
+        60.0,
+        493.0,
+        308.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_connector_L",
+      "part": "pin_conn_68",
+      "stl": "cad/out/stl/pin_conn_68.stl",
+      "step": "cad/out/step/pin_conn_68.step",
+      "translation_mm": [
+        60.0,
+        487.0,
+        558.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "foot_R",
+      "part": "foot_R",
+      "stl": "cad/out/stl/foot_R.stl",
+      "step": "cad/out/step/foot_R.step",
+      "translation_mm": [
+        840.0,
+        525.0,
+        30.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.35,
+        0.35,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_R_mm",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        800.0,
+        485.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_R_mp",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        800.0,
+        565.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_R_pm",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        880.0,
+        485.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_anchor_R_pp",
+      "part": "pin_tile_28",
+      "stl": "cad/out/stl/pin_tile_28.stl",
+      "step": "cad/out/step/pin_tile_28.step",
+      "translation_mm": [
+        880.0,
+        565.0,
+        12.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_R_1",
+      "part": "post_segment",
+      "stl": "cad/out/stl/post_segment.stl",
+      "step": "cad/out/step/post_segment.step",
+      "translation_mm": [
+        840.0,
+        525.0,
+        173.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_R_2",
+      "part": "post_segment",
+      "stl": "cad/out/stl/post_segment.stl",
+      "step": "cad/out/step/post_segment.step",
+      "translation_mm": [
+        840.0,
+        525.0,
+        423.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "connector_R",
+      "part": "corner_connector",
+      "stl": "cad/out/stl/corner_connector.stl",
+      "step": "cad/out/step/corner_connector.step",
+      "translation_mm": [
+        840.0,
+        525.0,
+        548.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.45,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_foot_R",
+      "part": "pin_foot_62",
+      "stl": "cad/out/stl/pin_foot_62.stl",
+      "step": "cad/out/step/pin_foot_62.step",
+      "translation_mm": [
+        840.0,
+        490.0,
+        58.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_joint_R",
+      "part": "pin_tube_52",
+      "stl": "cad/out/stl/pin_tube_52.stl",
+      "step": "cad/out/step/pin_tube_52.step",
+      "translation_mm": [
+        840.0,
+        493.0,
+        308.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_connector_R",
+      "part": "pin_conn_68",
+      "stl": "cad/out/stl/pin_conn_68.stl",
+      "step": "cad/out/step/pin_conn_68.step",
+      "translation_mm": [
+        840.0,
+        487.0,
+        558.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "double_plug_L",
+      "part": "double_plug",
+      "stl": "cad/out/stl/double_plug.stl",
+      "step": "cad/out/step/double_plug.step",
+      "translation_mm": [
+        90.0,
+        525.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.4,
+        0.4,
+        0.75,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "crossbar_0",
+      "part": "crossbar_segment_260",
+      "stl": "cad/out/stl/crossbar_segment_260.stl",
+      "step": "cad/out/step/crossbar_segment_260.step",
+      "translation_mm": [
+        220.0,
+        525.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.6,
+        0.6,
+        0.65,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "crossbar_1",
+      "part": "crossbar_segment_260",
+      "stl": "cad/out/stl/crossbar_segment_260.stl",
+      "step": "cad/out/step/crossbar_segment_260.step",
+      "translation_mm": [
+        480.0,
+        525.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.6,
+        0.6,
+        0.65,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "crossbar_2",
+      "part": "crossbar_segment_200",
+      "stl": "cad/out/stl/crossbar_segment_200.stl",
+      "step": "cad/out/step/crossbar_segment_200.step",
+      "translation_mm": [
+        710.0,
+        525.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.6,
+        0.6,
+        0.65,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_crossbar_joint_0",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        100.0,
+        498.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_crossbar_joint_1",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        360.0,
+        498.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_crossbar_joint_2",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        620.0,
+        498.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_crossbar_right_connector",
+      "part": "pin_conn_68",
+      "stl": "cad/out/stl/pin_conn_68.stl",
+      "step": "cad/out/step/pin_conn_68.step",
+      "translation_mm": [
+        820.0,
+        487.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_crossbar_left_connector",
+      "part": "pin_conn_68",
+      "stl": "cad/out/stl/pin_conn_68.stl",
+      "step": "cad/out/step/pin_conn_68.step",
+      "translation_mm": [
+        80.0,
+        487.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_angle_block_70deg",
+      "part": "angle_block_70deg",
+      "stl": "cad/out/stl/angle_block_70deg.stl",
+      "step": "cad/out/step/angle_block_70deg.step",
+      "translation_mm": [
+        460.0,
+        525.0,
+        583.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.2,
+        0.5,
+        0.8,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_block_crossbar",
+      "part": "pin_long_60",
+      "stl": "cad/out/stl/pin_long_60.stl",
+      "step": "cad/out/step/pin_long_60.step",
+      "translation_mm": [
+        460.0,
+        490.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_cradle",
+      "part": "zed_cradle",
+      "stl": "cad/out/stl/zed_cradle.stl",
+      "step": "cad/out/step/zed_cradle.step",
+      "translation_mm": [
+        460.0,
+        509.8626761410301,
+        635.5078777683674
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.9,
+        0.5,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_dovetail_lock",
+      "part": "pin_lock_14",
+      "stl": "cad/out/stl/pin_lock_14.stl",
+      "step": "cad/out/step/pin_lock_14.step",
+      "translation_mm": [
+        460.0,
+        521.1389875904609,
+        631.4036360484594
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_soft_pad_floor",
+      "part": "soft_pad_floor",
+      "stl": "cad/out/stl/soft_pad_floor.stl",
+      "step": "cad/out/step/soft_pad_floor.step",
+      "translation_mm": [
+        460.0,
+        506.29201673671554,
+        637.3927892831023
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_soft_pad_rear",
+      "part": "soft_pad_rear",
+      "stl": "cad/out/stl/soft_pad_rear.stl",
+      "step": "cad/out/step/soft_pad_rear.step",
+      "translation_mm": [
+        460.0,
+        510.2179920414171,
+        652.565024382351
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_camera_envelope_nominal",
+      "part": "camera_envelope_nominal",
+      "stl": "cad/out/stl/camera_envelope_nominal.stl",
+      "step": "cad/out/step/camera_envelope_nominal.step",
+      "translation_mm": [
+        460.0,
+        504.66016471237504,
+        637.29501929458
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.05,
+        0.05,
+        0.05,
+        0.5
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "cam_soft_pad_top",
+      "part": "soft_pad_top",
+      "stl": "cad/out/stl/soft_pad_top.stl",
+      "step": "cad/out/step/soft_pad_top.step",
+      "translation_mm": [
+        460.0,
+        482.9219965873109,
+        655.0507098349799
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_retention_bar",
+      "part": "zed_retention_bar",
+      "stl": "cad/out/stl/zed_retention_bar.stl",
+      "step": "cad/out/step/zed_retention_bar.step",
+      "translation_mm": [
+        460.0,
+        481.512457656132,
+        655.5637400499684
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.7,
+        0.3,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_ear_left",
+      "part": "pin_ear_43",
+      "stl": "cad/out/stl/pin_ear_43.stl",
+      "step": "cad/out/step/pin_ear_43.step",
+      "translation_mm": [
+        388.45,
+        518.1604698667825,
+        642.2249544602673
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_ear_right",
+      "part": "pin_ear_43",
+      "stl": "cad/out/stl/pin_ear_43.stl",
+      "step": "cad/out/step/pin_ear_43.step",
+      "translation_mm": [
+        531.55,
+        518.1604698667825,
+        642.2249544602673
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_usb_plug_envelope",
+      "part": "usb_plug_envelope",
+      "stl": "cad/out/stl/usb_plug_envelope.stl",
+      "step": "cad/out/step/usb_plug_envelope.step",
+      "translation_mm": [
+        537.25,
+        493.360535763927,
+        634.7566368120933
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.9,
+        0.1,
+        0.9,
+        0.5
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "cable_clip",
+      "part": "cable_clip",
+      "stl": "cad/out/stl/cable_clip.stl",
+      "step": "cad/out/step/cable_clip.step",
+      "translation_mm": [
+        510.0,
+        525.0,
+        583.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.7,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_cable_clip",
+      "part": "pin_long_60",
+      "stl": "cad/out/stl/pin_long_60.stl",
+      "step": "cad/out/step/pin_long_60.step",
+      "translation_mm": [
+        510.0,
+        483.29999999999995,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_xz_L",
+      "part": "brace_xz_L",
+      "stl": "cad/out/stl/brace_xz_L.stl",
+      "step": "cad/out/step/brace_xz_L.step",
+      "translation_mm": [
+        130.0,
+        505.0,
+        528.0
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        -45.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_spacer_L",
+      "part": "brace_spacer",
+      "stl": "cad/out/stl/brace_spacer.stl",
+      "step": "cad/out/step/brace_spacer.step",
+      "translation_mm": [
+        200.0,
+        510.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_post_L",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        60.0,
+        475.0,
+        458.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_crossbar_L",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        200.0,
+        470.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_xz_R",
+      "part": "brace_xz_R",
+      "stl": "cad/out/stl/brace_xz_R.stl",
+      "step": "cad/out/step/brace_xz_R.step",
+      "translation_mm": [
+        755.0,
+        505.0,
+        528.0
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        -140.52754015165618,
+        0.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_spacer_R",
+      "part": "brace_spacer",
+      "stl": "cad/out/stl/brace_spacer.stl",
+      "step": "cad/out/step/brace_spacer.step",
+      "translation_mm": [
+        670.0,
+        510.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_post_R",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        840.0,
+        475.0,
+        458.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_crossbar_R",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        670.0,
+        470.0,
+        598.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_yz_front_L",
+      "part": "brace_yz_front_L",
+      "stl": "cad/out/stl/brace_yz_front_L.stl",
+      "step": "cad/out/step/brace_yz_front_L.step",
+      "translation_mm": [
+        30.0,
+        462.5,
+        146.5
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        -54.15025677801488,
+        90.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_front_L_post",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        100.0,
+        525.0,
+        233.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_front_L_lug",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        52.0,
+        400.0,
+        60.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_yz_rear_L",
+      "part": "brace_yz_rear_L",
+      "stl": "cad/out/stl/brace_yz_rear_L.stl",
+      "step": "cad/out/step/brace_yz_rear_L.step",
+      "translation_mm": [
+        30.0,
+        557.5,
+        107.5
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        -141.88172363063694,
+        90.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_rear_L_post",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        100.0,
+        525.0,
+        133.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_rear_L_lug",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        52.0,
+        590.0,
+        82.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_yz_front_R",
+      "part": "brace_yz_front_R",
+      "stl": "cad/out/stl/brace_yz_front_R.stl",
+      "step": "cad/out/step/brace_yz_front_R.step",
+      "translation_mm": [
+        860.0,
+        462.5,
+        146.5
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        -54.15025677801488,
+        90.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_front_R_post",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        800.0,
+        525.0,
+        233.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_front_R_lug",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        848.0,
+        400.0,
+        60.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "brace_yz_rear_R",
+      "part": "brace_yz_rear_R",
+      "stl": "cad/out/stl/brace_yz_rear_R.stl",
+      "step": "cad/out/step/brace_yz_rear_R.step",
+      "translation_mm": [
+        860.0,
+        557.5,
+        107.5
+      ],
+      "rotation_deg_xyz": [
+        90.0,
+        -141.88172363063694,
+        90.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_rear_R_post",
+      "part": "pin_brace_70",
+      "stl": "cad/out/stl/pin_brace_70.stl",
+      "step": "cad/out/step/pin_brace_70.step",
+      "translation_mm": [
+        800.0,
+        525.0,
+        133.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_brace_yz_rear_R_lug",
+      "part": "pin_tube_42",
+      "stl": "cad/out/stl/pin_tube_42.stl",
+      "step": "cad/out/step/pin_tube_42.step",
+      "translation_mm": [
+        848.0,
+        590.0,
+        82.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    }
+  ],
+  "instance_count": 171,
+  "achieved_dimensions": {
+    "crossbar_axis_z": 598,
+    "achieved_camera_centre_mm": [
+      460.0,
+      492.209,
+      641.827
+    ],
+    "camera_height_above_platform_top_mm": 611.83,
+    "nominal_camera_position_mm": [
+      450,
+      500,
+      680
+    ],
+    "look_at_point_mm": [
+      450,
+      300,
+      30
+    ],
+    "camera_mount_hole_x": 460.0,
+    "post_axes_x": [
+      60,
+      840
+    ],
+    "gantry_y": 525,
+    "crossbar_segments": [
+      260,
+      260,
+      200
+    ],
+    "braces": [
+      {
+        "plane": "XZ",
+        "side": "L",
+        "post_hole_z": 458.0,
+        "crossbar_hole_x": 200.0,
+        "pitch_mm": 197.99,
+        "angle_deg": 45.0
+      },
+      {
+        "plane": "XZ",
+        "side": "R",
+        "post_hole_z": 458.0,
+        "crossbar_hole_x": 670.0,
+        "pitch_mm": 220.23,
+        "angle_deg": 140.53
+      },
+      {
+        "plane": "YZ",
+        "side": "L",
+        "which": "front",
+        "post_hole_z": 233.0,
+        "lug_y": 400.0,
+        "lug_z": 60,
+        "pitch_mm": 213.43,
+        "angle_deg_from_+Y": 54.15
+      },
+      {
+        "plane": "YZ",
+        "side": "L",
+        "which": "rear",
+        "post_hole_z": 133.0,
+        "lug_y": 590,
+        "lug_z": 82,
+        "pitch_mm": 82.62,
+        "angle_deg_from_+Y": 141.88
+      },
+      {
+        "plane": "YZ",
+        "side": "R",
+        "which": "front",
+        "post_hole_z": 233.0,
+        "lug_y": 400.0,
+        "lug_z": 60,
+        "pitch_mm": 213.43,
+        "angle_deg_from_+Y": 54.15
+      },
+      {
+        "plane": "YZ",
+        "side": "R",
+        "which": "rear",
+        "post_hole_z": 133.0,
+        "lug_y": 590,
+        "lug_z": 82,
+        "pitch_mm": 82.62,
+        "angle_deg_from_+Y": 141.88
+      }
+    ],
+    "post_stack_z": {
+      "foot_top": 70,
+      "post1_bottom": 48,
+      "post2_bottom": 298,
+      "connector_bottom": 548
+    },
+    "robot_bases_mm": {
+      "left": [
+        150,
+        75
+      ],
+      "right": [
+        750,
+        75
+      ]
+    },
+    "base_keepout_design_xy_mm": [
+      180,
+      120
+    ],
+    "desk_clamp_x": [
+      375,
+      525
+    ]
+  },
+  "view_check": {
+    "fov_deg_hv_nominal": [
+      90,
+      60
+    ],
+    "camera_centre_mm": [
+      460.0,
+      492.21,
+      641.83
+    ],
+    "pitch_deg": 70,
+    "optical_axis_hits_platform_at": [
+      460.0,
+      269.5,
+      30
+    ],
+    "footprint_corners_on_platform_top": {
+      "top_left": [
+        -364.3,
+        -236.9,
+        30
+      ],
+      "top_right": [
+        1284.3,
+        -236.9,
+        30
+      ],
+      "bottom_left": [
+        -78.0,
+        600.1,
+        30
+      ],
+      "bottom_right": [
+        998.0,
+        600.1,
+        30
+      ]
+    },
+    "shared_workspace_mm": {
+      "x": [
+        250,
+        650
+      ],
+      "y": [
+        150,
+        450
+      ],
+      "z_top": 30,
+      "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+    },
+    "workspace_corners_inside_frustum": {
+      "ws_front_left": true,
+      "ws_front_right": true,
+      "ws_back_left": true,
+      "ws_back_right": true
+    },
+    "all_workspace_corners_visible": true,
+    "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+  },
+  "unresolved_interfaces": [
+    "robot bases: official clamp baseplate (168 x 120 x 5, unscaled STEP) as a reference; printed keep-out 180 x 120 + 3 mm per side from the user's approximate 170-180 x 120; hole pattern, clamp hardware, protrusions and the second base are unmeasured",
+    "platform top (30) vs baseplate top (5): the arm base is recessed 25 mm; decision pending (tile height is a parameter)",
+    "desk edge clamps: nominal desk thickness 25 mm, 10 mm wedge travel; clamp force, edge profile and slip are not validated; wedge retained by a snap pin through the bottom arm (heel notch)",
+    "YZ braces: front brace to a lug on the row-2 anchor tile, rear brace (steep) to the foot lug; both on the outer post face through the posts' second hole row",
+    "XZ braces only on the -Y side; lateral stiffness is geometric only, not analysed",
+    "wrist cameras and the arms are not in this CAD (simulation/ by the main conversation)",
+    "platform edge keys protrude 6 mm beyond x=900 / y=600; outermost female slots are open",
+    "snap-tip pins: positive capture by two barbed tines (release = squeeze tines, push back); barb height/tine stiffness are design values to be coupon-tested, not validated"
+  ],
+  "reference_only_instances": [
+    "baseplate_left",
+    "base_link_envelope_left",
+    "baseplate_right",
+    "base_link_envelope_right",
+    "cam_camera_envelope_nominal",
+    "cam_usb_plug_envelope"
+  ]
+}

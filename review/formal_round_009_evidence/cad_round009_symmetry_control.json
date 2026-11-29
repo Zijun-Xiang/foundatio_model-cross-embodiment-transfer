@@ -1,0 +1,28 @@
+{
+  "baseline_pass": true,
+  "baseline_checked_names": [
+    "clamp_base",
+    "clamp_wedge",
+    "post_1",
+    "post_2",
+    "post_3",
+    "t_head",
+    "cam_cradle",
+    "cam_retention_bar"
+  ],
+  "actual_instance": "cam_angle_block_75deg",
+  "configured_name": "cam_angle_block",
+  "mutant_actual_symmetric_fraction": 0.6647234559518898,
+  "mutant_checker_pass": true,
+  "mutant_checked_names": [
+    "clamp_base",
+    "clamp_wedge",
+    "post_1",
+    "post_2",
+    "post_3",
+    "t_head",
+    "cam_cradle",
+    "cam_retention_bar"
+  ],
+  "note": "The shipped angle block is symmetric (independent STEP test passed). This confirms a non-blocking regression-check omission, not an asymmetric delivered part."
+}

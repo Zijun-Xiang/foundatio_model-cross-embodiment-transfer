@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<mujoco model="NexArm experimental workcell - nominal layout">
+<mujoco model="NexArm two followers and compact ZED stand - candidate">
   <compiler angle="degree" meshdir="assets" autolimits="true" />
   <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" />
   <visual>
@@ -16,23 +16,15 @@
     <texture name="floor_tex" type="2d" builtin="checker" rgb1="0.14 0.18 0.23" rgb2="0.18 0.22 0.28" width="512" height="512" />
     <texture type="skybox" builtin="gradient" rgb1="0.16 0.22 0.29" rgb2="0.04 0.07 0.1" width="512" height="3072" />
     <material name="floor" texture="floor_tex" texrepeat="4 4" reflectance="0.1" />
-    <mesh name="cad_platform_tile_cutout_R" file="cad_platform_tile_cutout_R.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_platform_tile" file="cad_platform_tile.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_platform_tile_cutout_L" file="cad_platform_tile_cutout_L.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_pin_tile_28" file="cad_pin_tile_28.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_nexarm_baseplate_official" file="cad_nexarm_baseplate_official.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_foot" file="cad_foot.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_post_segment" file="cad_post_segment.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_corner_connector" file="cad_corner_connector.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_clamp_base" file="cad_clamp_base.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_clamp_wedge" file="cad_clamp_wedge.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_pin_stop_24" file="cad_pin_stop_24.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_post_segment_150" file="cad_post_segment_150.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_pin_foot_62" file="cad_pin_foot_62.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_retaining_peg" file="cad_retaining_peg.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_pin_tube_52" file="cad_pin_tube_52.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_t_head" file="cad_t_head.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_pin_conn_68" file="cad_pin_conn_68.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_double_plug" file="cad_double_plug.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_crossbar_segment_260" file="cad_crossbar_segment_260.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_crossbar_segment_200" file="cad_crossbar_segment_200.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_pin_tube_42" file="cad_pin_tube_42.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_angle_block_70deg" file="cad_angle_block_70deg.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_angle_block_75deg" file="cad_angle_block_75deg.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_pin_long_60" file="cad_pin_long_60.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_zed_cradle" file="cad_zed_cradle.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_pin_lock_14" file="cad_pin_lock_14.stl" scale="0.001 0.001 0.001" />
@@ -41,13 +33,10 @@
     <mesh name="cad_camera_envelope_nominal" file="cad_camera_envelope_nominal.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_soft_pad_top" file="cad_soft_pad_top.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_zed_retention_bar" file="cad_zed_retention_bar.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_pin_bar_18" file="cad_pin_bar_18.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_pin_ear_43" file="cad_pin_ear_43.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_usb_plug_envelope" file="cad_usb_plug_envelope.stl" scale="0.001 0.001 0.001" />
     <mesh name="cad_cable_clip" file="cad_cable_clip.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_brace_L" file="cad_brace_L.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_brace_spacer" file="cad_brace_spacer.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_pin_brace_70" file="cad_pin_brace_70.stl" scale="0.001 0.001 0.001" />
-    <mesh name="cad_brace_R" file="cad_brace_R.stl" scale="0.001 0.001 0.001" />
+    <mesh name="official_baseplate" file="cad_nexarm_baseplate_official.stl" scale="0.001 0.001 0.001" />
     <mesh name="nexarm_base_link" file="nexarm_base_link.stl" />
     <mesh name="nexarm_link1" file="nexarm_link1.stl" />
     <mesh name="nexarm_link2" file="nexarm_link2.stl" />
@@ -64,230 +53,88 @@
     <light pos="-0.5 -0.4 3" dir="0.3 0.2 -1" diffuse="0.6 0.6 0.6" castshadow="true" />
     <light pos="1.5 1 2.2" dir="-0.5 -0.4 -1" diffuse="0.5 0.55 0.65" castshadow="false" />
     <geom name="floor" type="plane" pos="0 0 -0.8" size="3 3 0.1" material="floor" />
-    <geom name="existing_desk" type="box" pos="0.45 0.34 -0.025" size="0.6 0.34 0.025" rgba="0.26 0.31 0.36 1" />
-    <geom type="box" pos="-0.1 0.04 -0.42" size="0.025 0.025 0.38" rgba="0.16 0.19 0.22 1" />
-    <geom type="box" pos="-0.1 0.63 -0.42" size="0.025 0.025 0.38" rgba="0.16 0.19 0.22 1" />
-    <geom type="box" pos="1 0.04 -0.42" size="0.025 0.025 0.38" rgba="0.16 0.19 0.22 1" />
-    <geom type="box" pos="1 0.63 -0.42" size="0.025 0.025 0.38" rgba="0.16 0.19 0.22 1" />
-    <geom name="cad_tile_0_0_cutout_left" type="mesh" mesh="cad_platform_tile_cutout_R" pos="0.075 0.075 0" quat="1 0 0 0" rgba="0.8 0.65 0.4 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_0_1" type="mesh" mesh="cad_platform_tile" pos="0.075 0.225 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_0_2" type="mesh" mesh="cad_platform_tile" pos="0.075 0.375 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_0_3" type="mesh" mesh="cad_platform_tile" pos="0.075 0.525 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_1_0_cutout_left" type="mesh" mesh="cad_platform_tile_cutout_L" pos="0.225 0.075 0" quat="1 0 0 0" rgba="0.8 0.65 0.4 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_1_1" type="mesh" mesh="cad_platform_tile" pos="0.225 0.225 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_1_2" type="mesh" mesh="cad_platform_tile" pos="0.225 0.375 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_1_3" type="mesh" mesh="cad_platform_tile" pos="0.225 0.525 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_2_0" type="mesh" mesh="cad_platform_tile" pos="0.375 0.075 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_2_1" type="mesh" mesh="cad_platform_tile" pos="0.375 0.225 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_2_2" type="mesh" mesh="cad_platform_tile" pos="0.375 0.375 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_2_3" type="mesh" mesh="cad_platform_tile" pos="0.375 0.525 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_3_0" type="mesh" mesh="cad_platform_tile" pos="0.525 0.075 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_3_1" type="mesh" mesh="cad_platform_tile" pos="0.525 0.225 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_3_2" type="mesh" mesh="cad_platform_tile" pos="0.525 0.375 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_3_3" type="mesh" mesh="cad_platform_tile" pos="0.525 0.525 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_4_0_cutout_right" type="mesh" mesh="cad_platform_tile_cutout_R" pos="0.675 0.075 0" quat="1 0 0 0" rgba="0.8 0.65 0.4 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_4_1" type="mesh" mesh="cad_platform_tile" pos="0.675 0.225 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_4_2" type="mesh" mesh="cad_platform_tile" pos="0.675 0.375 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_4_3" type="mesh" mesh="cad_platform_tile" pos="0.675 0.525 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_5_0_cutout_right" type="mesh" mesh="cad_platform_tile_cutout_L" pos="0.825 0.075 0" quat="1 0 0 0" rgba="0.8 0.65 0.4 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_5_1" type="mesh" mesh="cad_platform_tile" pos="0.825 0.225 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_5_2" type="mesh" mesh="cad_platform_tile" pos="0.825 0.375 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_tile_5_3" type="mesh" mesh="cad_platform_tile" pos="0.825 0.525 0" quat="1 0 0 0" rgba="0.72 0.7 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_0_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.0375 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_0_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.1125 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_0_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.153 0.1875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_0_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.0375 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_0_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.153 0.2625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_0_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.1125 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_0_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.153 0.3375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_0_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.0375 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_0_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.153 0.4125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_0_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.1125 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_0_3_m" type="mesh" mesh="cad_pin_tile_28" pos="0.153 0.4875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_0_3_p" type="mesh" mesh="cad_pin_tile_28" pos="0.153 0.5625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.0375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_1_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.1875 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.1125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_1_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.2625 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.1875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_1_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.1875 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.2625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_1_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.2625 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.3375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_1_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.1875 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.4125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_1_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.2625 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_3_m" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.4875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_1_3_p" type="mesh" mesh="cad_pin_tile_28" pos="0.303 0.5625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.0375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_2_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.3375 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.1125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_2_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.4125 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.1875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_2_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.3375 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.2625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_2_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.4125 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.3375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_2_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.3375 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.4125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_2_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.4125 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_3_m" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.4875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_2_3_p" type="mesh" mesh="cad_pin_tile_28" pos="0.453 0.5625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.0375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_3_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.4875 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.1125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_3_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.5625 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.1875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_3_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.4875 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.2625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_3_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.5625 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.3375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_3_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.4875 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.4125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_3_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.5625 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_3_m" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.4875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_3_3_p" type="mesh" mesh="cad_pin_tile_28" pos="0.603 0.5625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_4_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.6375 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_4_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.7125 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_4_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.753 0.1875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_4_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.6375 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_4_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.753 0.2625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_4_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.7125 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_4_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.753 0.3375 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_4_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.6375 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_4_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.753 0.4125 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_4_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.7125 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_4_3_m" type="mesh" mesh="cad_pin_tile_28" pos="0.753 0.4875 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_x_4_3_p" type="mesh" mesh="cad_pin_tile_28" pos="0.753 0.5625 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_5_0_m" type="mesh" mesh="cad_pin_tile_28" pos="0.7875 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_5_0_p" type="mesh" mesh="cad_pin_tile_28" pos="0.8625 0.153 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_5_1_m" type="mesh" mesh="cad_pin_tile_28" pos="0.7875 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_5_1_p" type="mesh" mesh="cad_pin_tile_28" pos="0.8625 0.303 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_5_2_m" type="mesh" mesh="cad_pin_tile_28" pos="0.7875 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_tile_y_5_2_p" type="mesh" mesh="cad_pin_tile_28" pos="0.8625 0.453 0" quat="1 0 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_baseplate_left" type="mesh" mesh="cad_nexarm_baseplate_official" pos="0.15 0.075 0" quat="1 0 0 0" rgba="0.15 0.15 0.15 0.8" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_baseplate_right" type="mesh" mesh="cad_nexarm_baseplate_official" pos="0.75 0.075 0" quat="1 0 0 0" rgba="0.15 0.15 0.15 0.8" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_foot_L" type="mesh" mesh="cad_foot" pos="0.06 0.5 0.03" quat="1 0 0 0" rgba="0.35 0.35 0.4 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_post_L_1" type="mesh" mesh="cad_post_segment" pos="0.06 0.5 0.173" quat="0.70710678 0 -0.70710678 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_post_L_2" type="mesh" mesh="cad_post_segment" pos="0.06 0.5 0.423" quat="0.70710678 0 -0.70710678 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_connector_L" type="mesh" mesh="cad_corner_connector" pos="0.06 0.5 0.548" quat="1 0 0 0" rgba="0.3 0.45 0.7 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_foot_L" type="mesh" mesh="cad_pin_foot_62" pos="0.06 0.465 0.058" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_foot_L" type="mesh" mesh="cad_retaining_peg" pos="0.054 0.468 0.058" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_post_joint_L" type="mesh" mesh="cad_pin_tube_52" pos="0.06 0.468 0.308" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_post_joint_L" type="mesh" mesh="cad_retaining_peg" pos="0.054 0.471 0.308" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_post_connector_L" type="mesh" mesh="cad_pin_conn_68" pos="0.06 0.462 0.558" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_post_connector_L" type="mesh" mesh="cad_retaining_peg" pos="0.054 0.465 0.558" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_foot_R" type="mesh" mesh="cad_foot" pos="0.84 0.5 0.03" quat="1 0 0 0" rgba="0.35 0.35 0.4 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_post_R_1" type="mesh" mesh="cad_post_segment" pos="0.84 0.5 0.173" quat="0.70710678 0 -0.70710678 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_post_R_2" type="mesh" mesh="cad_post_segment" pos="0.84 0.5 0.423" quat="0.70710678 0 -0.70710678 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_connector_R" type="mesh" mesh="cad_corner_connector" pos="0.84 0.5 0.548" quat="1 0 0 0" rgba="0.3 0.45 0.7 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_foot_R" type="mesh" mesh="cad_pin_foot_62" pos="0.84 0.465 0.058" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_foot_R" type="mesh" mesh="cad_retaining_peg" pos="0.834 0.468 0.058" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_post_joint_R" type="mesh" mesh="cad_pin_tube_52" pos="0.84 0.468 0.308" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_post_joint_R" type="mesh" mesh="cad_retaining_peg" pos="0.834 0.471 0.308" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_post_connector_R" type="mesh" mesh="cad_pin_conn_68" pos="0.84 0.462 0.558" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_post_connector_R" type="mesh" mesh="cad_retaining_peg" pos="0.834 0.465 0.558" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_double_plug_L" type="mesh" mesh="cad_double_plug" pos="0.09 0.5 0.598" quat="1 0 0 0" rgba="0.4 0.4 0.75 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_crossbar_0" type="mesh" mesh="cad_crossbar_segment_260" pos="0.22 0.5 0.598" quat="1 0 0 0" rgba="0.6 0.6 0.65 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_crossbar_1" type="mesh" mesh="cad_crossbar_segment_260" pos="0.48 0.5 0.598" quat="1 0 0 0" rgba="0.6 0.6 0.65 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_crossbar_2" type="mesh" mesh="cad_crossbar_segment_200" pos="0.71 0.5 0.598" quat="1 0 0 0" rgba="0.6 0.6 0.65 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_crossbar_joint_0" type="mesh" mesh="cad_pin_tube_42" pos="0.1 0.473 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_crossbar_joint_0" type="mesh" mesh="cad_retaining_peg" pos="0.094 0.476 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_crossbar_joint_1" type="mesh" mesh="cad_pin_tube_42" pos="0.36 0.473 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_crossbar_joint_1" type="mesh" mesh="cad_retaining_peg" pos="0.354 0.476 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_crossbar_joint_2" type="mesh" mesh="cad_pin_tube_42" pos="0.62 0.473 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_crossbar_joint_2" type="mesh" mesh="cad_retaining_peg" pos="0.614 0.476 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_crossbar_right_connector" type="mesh" mesh="cad_pin_conn_68" pos="0.82 0.462 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_crossbar_right_connector" type="mesh" mesh="cad_retaining_peg" pos="0.814 0.465 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_crossbar_left_connector" type="mesh" mesh="cad_pin_conn_68" pos="0.08 0.462 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_crossbar_left_connector" type="mesh" mesh="cad_retaining_peg" pos="0.074 0.465 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_angle_block_70deg" type="mesh" mesh="cad_angle_block_70deg" pos="0.46 0.5 0.583" quat="1 0 0 0" rgba="0.2 0.5 0.8 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_pin_block_crossbar" type="mesh" mesh="cad_pin_long_60" pos="0.46 0.465 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_peg_block_crossbar" type="mesh" mesh="cad_retaining_peg" pos="0.454 0.468 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_cradle" type="mesh" mesh="cad_zed_cradle" pos="0.46 0.484863 0.635508" quat="0.81915204 0.57357644 0 0" rgba="0.9 0.5 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_pin_dovetail_lock" type="mesh" mesh="cad_pin_lock_14" pos="0.46 0.496139 0.631404" quat="0.81915204 0.57357644 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_soft_pad_floor" type="mesh" mesh="cad_soft_pad_floor" pos="0.46 0.481292 0.637393" quat="0.81915204 0.57357644 0 0" rgba="0.1 0.1 0.1 0.9" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_soft_pad_rear" type="mesh" mesh="cad_soft_pad_rear" pos="0.46 0.485132 0.65233" quat="0.81915204 0.57357644 0 0" rgba="0.1 0.1 0.1 0.9" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_camera_envelope_nominal" type="mesh" mesh="cad_camera_envelope_nominal" pos="0.46 0.47966 0.637295" quat="0.81915204 0.57357644 0 0" rgba="0.1 0.13 0.17 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_soft_pad_top" type="mesh" mesh="cad_soft_pad_top" pos="0.46 0.457922 0.655051" quat="0.81915204 0.57357644 0 0" rgba="0.1 0.1 0.1 0.9" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_retention_bar" type="mesh" mesh="cad_zed_retention_bar" pos="0.46 0.456231 0.655666" quat="0.81915204 0.57357644 0 0" rgba="0.3 0.7 0.3 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_pin_ear_left" type="mesh" mesh="cad_pin_bar_18" pos="0.38845 0.469386 0.650878" quat="0.81915204 0.57357644 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_pin_ear_right" type="mesh" mesh="cad_pin_bar_18" pos="0.53155 0.469386 0.650878" quat="0.81915204 0.57357644 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cam_usb_plug_envelope" type="mesh" mesh="cad_usb_plug_envelope" pos="0.53725 0.468361 0.634757" quat="0.81915204 0.57357644 0 0" rgba="0.9 0.1 0.9 0.5" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_cable_clip" type="mesh" mesh="cad_cable_clip" pos="0.51 0.5 0.583" quat="1 0 0 0" rgba="0.7 0.4 0.7 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_cable_clip" type="mesh" mesh="cad_pin_long_60" pos="0.51 0.4583 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_cable_clip" type="mesh" mesh="cad_retaining_peg" pos="0.504 0.4613 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_brace_L" type="mesh" mesh="cad_brace_L" pos="0.13 0.48 0.528" quat="0.65328148 0.65328148 -0.27059805 0.27059805" rgba="0.45 0.6 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_brace_spacer_L" type="mesh" mesh="cad_brace_spacer" pos="0.2 0.485 0.598" quat="0.70710678 0.70710678 0 0" rgba="0.45 0.6 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_brace_post_L" type="mesh" mesh="cad_pin_brace_70" pos="0.06 0.45 0.458" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_brace_post_L" type="mesh" mesh="cad_retaining_peg" pos="0.054 0.453 0.458" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_brace_crossbar_L" type="mesh" mesh="cad_pin_brace_70" pos="0.2 0.445 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_brace_crossbar_L" type="mesh" mesh="cad_retaining_peg" pos="0.194 0.448 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_brace_R" type="mesh" mesh="cad_brace_R" pos="0.755 0.48 0.528" quat="0.23878058 0.23878058 -0.66557031 0.66557031" rgba="0.45 0.6 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_brace_spacer_R" type="mesh" mesh="cad_brace_spacer" pos="0.67 0.485 0.598" quat="0.70710678 0.70710678 0 0" rgba="0.45 0.6 0.45 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_brace_post_R" type="mesh" mesh="cad_pin_brace_70" pos="0.84 0.45 0.458" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_brace_post_R" type="mesh" mesh="cad_retaining_peg" pos="0.834 0.453 0.458" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_pin_brace_crossbar_R" type="mesh" mesh="cad_pin_brace_70" pos="0.67 0.445 0.598" quat="0.70710678 -0.70710678 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="cad_peg_brace_crossbar_R" type="mesh" mesh="cad_retaining_peg" pos="0.664 0.448 0.598" quat="0.70710678 0 0.70710678 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
-    <geom name="platform_collision_back" type="box" pos="0.45 0.369 0.015" size="0.45 0.231 0.015" rgba="0.6 0.7 0.7 0" group="3" />
-    <geom name="platform_collision_front_left" type="box" pos="0.0315 0.069 0.015" size="0.0315 0.069 0.015" rgba="0.6 0.7 0.7 0" group="3" />
-    <geom name="platform_collision_front_center" type="box" pos="0.45 0.069 0.015" size="0.213 0.069 0.015" rgba="0.6 0.7 0.7 0" group="3" />
-    <geom name="platform_collision_front_right" type="box" pos="0.8685 0.069 0.015" size="0.0315 0.069 0.015" rgba="0.6 0.7 0.7 0" group="3" />
-    <geom type="box" pos="0.085 -0.009 -0.024" size="0.008 0.008 0.038" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.085 0.02 -0.057" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.085 0.02 0.007" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="cylinder" pos="0.085 0.036 -0.045" size="0.004 0.018" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.215 -0.009 -0.024" size="0.008 0.008 0.038" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.215 0.02 -0.057" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.215 0.02 0.007" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="cylinder" pos="0.215 0.036 -0.045" size="0.004 0.018" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.685 -0.009 -0.024" size="0.008 0.008 0.038" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.685 0.02 -0.057" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.685 0.02 0.007" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="cylinder" pos="0.685 0.036 -0.045" size="0.004 0.018" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.815 -0.009 -0.024" size="0.008 0.008 0.038" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.815 0.02 -0.057" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.815 0.02 0.007" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
-    <geom type="cylinder" pos="0.815 0.036 -0.045" size="0.004 0.018" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
-    <body name="zed_optics_nominal" pos="0.46 0.47966 0.637295" quat="0.81915204 0.57357644 0 0">
+    <geom name="existing_desk" type="box" pos="0.45 0.3 -0.0125" size="0.45 0.3 0.0125" rgba="0.39 0.25 0.16 1" />
+    <geom type="box" pos="0.05 0.05 -0.4125" size="0.025 0.025 0.3875" rgba="0.16 0.19 0.22 1" />
+    <geom type="box" pos="0.05 0.55 -0.4125" size="0.025 0.025 0.3875" rgba="0.16 0.19 0.22 1" />
+    <geom type="box" pos="0.85 0.05 -0.4125" size="0.025 0.025 0.3875" rgba="0.16 0.19 0.22 1" />
+    <geom type="box" pos="0.85 0.55 -0.4125" size="0.025 0.025 0.3875" rgba="0.16 0.19 0.22 1" />
+    <geom name="cad_clamp_base" type="mesh" mesh="cad_clamp_base" pos="0.45 0.6 0" quat="6.12323399574e-17 0 0 1" rgba="0.35 0.35 0.4 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_clamp_wedge" type="mesh" mesh="cad_clamp_wedge" pos="0.45 0.57 -0.025" quat="6.12323399574e-17 0 0 1" rgba="0.45 0.6 0.45 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_stop_0" type="mesh" mesh="cad_pin_stop_24" pos="0.465 0.503 -0.0346" quat="6.12323399574e-17 1 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_stop_1" type="mesh" mesh="cad_pin_stop_24" pos="0.435 0.503 -0.0346" quat="6.12323399574e-17 1 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_post_1" type="mesh" mesh="cad_post_segment_150" pos="0.45 0.53 0.089" quat="0.707106781187 0 -0.707106781187 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_post_2" type="mesh" mesh="cad_post_segment_150" pos="0.45 0.53 0.239" quat="0.707106781187 0 -0.707106781187 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_post_3" type="mesh" mesh="cad_post_segment_150" pos="0.45 0.53 0.389" quat="0.707106781187 0 -0.707106781187 0" rgba="0.55 0.55 0.6 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_boss" type="mesh" mesh="cad_pin_foot_62" pos="0.45 0.495 0.024" quat="0.707106781187 -0.707106781187 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_post_joint_1" type="mesh" mesh="cad_pin_tube_52" pos="0.45 0.498 0.174" quat="0.707106781187 -0.707106781187 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_post_joint_2" type="mesh" mesh="cad_pin_tube_52" pos="0.45 0.498 0.324" quat="0.707106781187 -0.707106781187 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_t_head" type="mesh" mesh="cad_t_head" pos="0.45 0.53 0.464" quat="1 0 0 0" rgba="0.3 0.45 0.7 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_head_post" type="mesh" mesh="cad_pin_conn_68" pos="0.45 0.492 0.474" quat="0.707106781187 -0.707106781187 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_angle_block_75deg" type="mesh" mesh="cad_angle_block_75deg" pos="0.45 0.47 0.504" quat="1 0 0 0" rgba="0.2 0.5 0.8 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_pin_block_crossbar" type="mesh" mesh="cad_pin_long_60" pos="0.45 0.435 0.519" quat="0.707106781187 -0.707106781187 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_cradle" type="mesh" mesh="cad_zed_cradle" pos="0.45 0.456593988881 0.555745703313" quat="0.793353340291 0.608761429009 0 0" rgba="0.9 0.5 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_pin_dovetail_lock" type="mesh" mesh="cad_pin_lock_14" pos="0.45 0.468185098796 0.552639874772" quat="0.793353340291 0.608761429009 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_soft_pad_floor" type="mesh" mesh="cad_soft_pad_floor" pos="0.45 0.45287263605 0.557312238698" quat="0.793353340291 0.608761429009 0 0" rgba="0.1 0.1 0.1 0.9" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_soft_pad_rear" type="mesh" mesh="cad_soft_pad_rear" pos="0.45 0.455461324415 0.572768910156" quat="0.793353340291 0.608761429009 0 0" rgba="0.1 0.1 0.1 0.9" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_camera_envelope_nominal" type="mesh" mesh="cad_camera_envelope_nominal" pos="0.45 0.451255514932 0.557072615479" quat="0.793353340291 0.608761429009 0 0" rgba="0.1 0.13 0.17 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_soft_pad_top" type="mesh" mesh="cad_soft_pad_top" pos="0.45 0.428052556702 0.572866134067" quat="0.793353340291 0.608761429009 0 0" rgba="0.1 0.1 0.1 0.9" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_retention_bar" type="mesh" mesh="cad_zed_retention_bar" pos="0.45 0.426603667963 0.573254362635" quat="0.793353340291 0.608761429009 0 0" rgba="0.3 0.7 0.3 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_pin_ear_left" type="mesh" mesh="cad_pin_ear_43" pos="0.37845 0.464274775188 0.563160419876" quat="0.793353340291 0.608761429009 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_pin_ear_right" type="mesh" mesh="cad_pin_ear_43" pos="0.52155 0.464274775188 0.563160419876" quat="0.793353340291 0.608761429009 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cam_usb_plug_envelope" type="mesh" mesh="cad_usb_plug_envelope" pos="0.52725 0.440220119093 0.553559064754" quat="0.793353340291 0.608761429009 0 0" rgba="0.9 0.1 0.9 0.5" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_cable_clip" type="mesh" mesh="cad_cable_clip" pos="0.5 0.47 0.504" quat="1 0 0 0" rgba="0.7 0.4 0.7 1" contype="0" conaffinity="0" group="1" />
+    <geom name="cad_pin_cable_clip" type="mesh" mesh="cad_pin_long_60" pos="0.5 0.4283 0.519" quat="0.707106781187 -0.707106781187 0 0" rgba="0.85 0.2 0.2 1" contype="0" conaffinity="0" group="1" />
+    <body name="zed_optics_nominal" pos="0.45 0.451255514932 0.557072615479" quat="0.793353340291 0.608761429009 0 0">
       <geom type="cylinder" pos="-0.0315 -0.017 0.01325" euler="90 0 0" size="0.009 0.002" rgba="0.06 0.32 0.44 1" contype="0" conaffinity="0" />
       <camera name="zed_left" pos="-0.0315 -0.021 0.01325" xyaxes="-1 0 0 0 0 1" fovy="60" />
       <geom type="cylinder" pos="0.0315 -0.017 0.01325" euler="90 0 0" size="0.009 0.002" rgba="0.06 0.32 0.44 1" contype="0" conaffinity="0" />
       <camera name="zed_right" pos="0.0315 -0.021 0.01325" xyaxes="-1 0 0 0 0 1" fovy="60" />
     </body>
-    <geom type="capsule" fromto="0.53 0.48 0.65 0.57 0.51 0.61" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
-    <geom type="capsule" fromto="0.57 0.51 0.61 0.84 0.51 0.61" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
-    <geom type="capsule" fromto="0.84 0.51 0.61 0.87 0.51 0.08" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
-    <body name="follower_left_base_link" pos="0.15 0.075 0.005" euler="0 0 35" gravcomp="1">
+    <geom type="capsule" fromto="0.58225 0.436839378701 0.554464931412 0.60725 0.471839378701 0.579464931412" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
+    <geom type="capsule" fromto="0.60725 0.471839378701 0.579464931412 0.518 0.47 0.54329" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
+    <geom type="capsule" fromto="0.518 0.47 0.54329 0.482 0.47 0.54329" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
+    <geom type="capsule" fromto="0.482 0.47 0.54329 0.48 0.56 0.54329" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
+    <geom type="capsule" fromto="0.48 0.56 0.54329 0.48 0.56 0.04" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
+    <geom type="capsule" fromto="0.48 0.56 0.04 0.48 0.635 0.01" size="0.0025" rgba="0.1 0.11 0.12 1" contype="0" conaffinity="0" />
+    <geom name="official_baseplate_left" type="mesh" mesh="official_baseplate" pos="0.15 0.075 0" rgba="0.1 0.12 0.14 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.085 -0.009 -0.015" size="0.008 0.008 0.032" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.085 0.02 -0.039" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.085 0.02 0.011" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="cylinder" pos="0.085 0.036 -0.032" size="0.004 0.007" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.215 -0.009 -0.015" size="0.008 0.008 0.032" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.215 0.02 -0.039" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.215 0.02 0.011" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="cylinder" pos="0.215 0.036 -0.032" size="0.004 0.007" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
+    <body name="follower_left_base_link" pos="0.15 0.075 0.005" euler="0 0 90" gravcomp="1">
       <inertial pos="0.0038665 2.0154e-06 0.026241" mass="0.11262" fullinertia="0.00011436 9.1966e-05 0.00017896 -2.127e-09 2.2436e-06 3.0965e-09" />
       <geom name="follower_left_base_link_visual" type="mesh" mesh="nexarm_base_link" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
       <body name="follower_left_link1" pos="0.00042383 0 0.071003" quat="1 0 0 0" gravcomp="1">
-        <joint name="follower_left_joint1" type="hinge" axis="0 0 -1" range="-119.74818 119.74818" />
-        <inertial pos="5.6716153e-05 -1.8634417e-05 0.0041872809" mass="0.0920484315594834" fullinertia="4.0559954e-05 3.9026886e-05 6.8031512e-05 1.6518519e-09 2.44704e-08 1.6305559e-08" />
+        <joint name="follower_left_joint1" type="hinge" axis="0 0 -1" range="-119.748179182 119.748179182" />
+        <inertial pos="5.67161528183e-05 -1.86344172289e-05 0.00418728087306" mass="0.0920484315594834" fullinertia="4.05599543417e-05 3.90268860829e-05 6.803151197e-05 1.65185188703e-09 2.44704004347e-08 1.63055586039e-08" />
         <geom name="follower_left_link1_visual" type="mesh" mesh="nexarm_link1" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
         <body name="follower_left_link2" pos="-0.00041844 0.03728 0.039446" quat="1 0 0 0" gravcomp="1">
-          <joint name="follower_left_joint2" type="hinge" axis="0 1 0" range="-119.74818 119.74818" />
-          <inertial pos="0.0010467044 -0.037306091 0.11794034" mass="0.0590642381074413" fullinertia="0.00012636519 0.000122571 1.1394907e-05 -2.0485292e-11 6.4618356e-07 -2.230116e-12" />
+          <joint name="follower_left_joint2" type="hinge" axis="0 1 0" range="-119.748179182 119.748179182" />
+          <inertial pos="0.00104670437093 -0.0373060906217 0.117940336564" mass="0.0590642381074413" fullinertia="0.000126365190349 0.000122570999972 1.13949066314e-05 -2.04852919617e-11 6.46183559144e-07 -2.23011604573e-12" />
           <geom name="follower_left_link2_visual" type="mesh" mesh="nexarm_link2" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
           <body name="follower_left_link3" pos="0.0348 -0.01893 0.22535" quat="1 0 0 0" gravcomp="1">
-            <joint name="follower_left_joint3" type="hinge" axis="0 1 0" range="-119.74818 119.74818" />
-            <inertial pos="0.013751643 -0.019628813 -0.07118164" mass="0.062815962862313" fullinertia="1.4186748e-05 1.5986237e-05 5.7832085e-06 5.5915937e-09 1.6737869e-06 1.0717624e-09" />
+            <joint name="follower_left_joint3" type="hinge" axis="0 1 0" range="-119.748179182 119.748179182" />
+            <inertial pos="0.0137516433678 -0.0196288133011 -0.0711816402502" mass="0.062815962862313" fullinertia="1.41867477535e-05 1.59862374358e-05 5.78320845698e-06 5.59159372225e-09 1.67378686654e-06 1.07176241107e-09" />
             <geom name="follower_left_link3_visual" type="mesh" mesh="nexarm_link3" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
             <body name="follower_left_link4" pos="0.027316 0 -0.14239" quat="1 0 0 0" gravcomp="1">
-              <joint name="follower_left_joint4" type="hinge" axis="0 1 0" range="-119.74818 119.74818" />
+              <joint name="follower_left_joint4" type="hinge" axis="0 1 0" range="-119.748179182 119.748179182" />
               <inertial pos="0.024201 -0.018501 -0.004772" mass="0.014717" fullinertia="4.033e-06 3.1677e-06 4.2652e-06 -4.9295e-09 1.8768e-07 -6.8295e-09" />
               <geom name="follower_left_link4_visual" type="mesh" mesh="nexarm_link4" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
               <body name="follower_left_camera_link" pos="0.064555 -0.019407 0.036497" quat="1 0 0 0" gravcomp="1">
                 <inertial pos="-0.012569 0.00066394 -0.00080194" mass="0.011861" fullinertia="6.7349e-06 8.4701e-07 6.2448e-06 6.6894e-09 -5.2096e-09 3.4214e-10" />
-                <geom name="follower_left_camera_link_visual" type="mesh" mesh="nexarm_camera_link" pos="0 0 0" quat="1 0 0 0" rgba="0.95 0.56 0.19 1" contype="0" conaffinity="0" group="1" />
+                <geom name="follower_left_camera_link_visual" type="mesh" mesh="nexarm_camera_link" pos="0 0 0" quat="1 0 0 0" rgba="0.1 0.12 0.14 1" contype="0" conaffinity="0" group="1" />
                 <camera name="follower_left_wrist" pos="0.015 0 0" xyaxes="0 -1 0 0 0 1" fovy="70" />
               </body>
               <body name="follower_left_link5" pos="0.049832 -0.018351 -0.00031098" quat="1 0 0 0" gravcomp="1">
-                <joint name="follower_left_joint5" type="hinge" axis="0.99998 0 -0.0060546" range="-119.74818 119.74818" />
-                <inertial pos="-0.0019844031 -1.0372401e-08 1.1981449e-05" mass="0.00101780721058781" fullinertia="4.4036736e-08 2.3585903e-08 2.3587446e-08 -6.2225558e-14 -1.2382587e-10 6.5346772e-13" />
+                <joint name="follower_left_joint5" type="hinge" axis="0.99998 0 -0.0060546" range="-119.748179182 119.748179182" />
+                <inertial pos="-0.00198440314474 -1.03724012712e-08 1.1981448873e-05" mass="0.00101780721058781" fullinertia="4.40367355591e-08 2.35859027398e-08 2.35874457791e-08 -6.22255583581e-14 -1.23825869713e-10 6.53467724852e-13" />
                 <geom name="follower_left_link5_visual" type="mesh" mesh="nexarm_link5" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
                 <body name="follower_left_gripper_link" pos="0.035032 0 -0.00022027" quat="1 0 0 0" gravcomp="1">
-                  <inertial pos="-0.0093418045 -3.3424004e-05 -0.0022234157" mass="0.0200924941074607" fullinertia="1.4465448e-05 2.4076616e-06 1.3319669e-05 -4.8574854e-09 3.0860821e-09 -6.9176574e-09" />
+                  <inertial pos="-0.00934180450328 -3.34240037377e-05 -0.00222341566036" mass="0.0200924941074607" fullinertia="1.44654482811e-05 2.40766161157e-06 1.33196687098e-05 -4.85748537655e-09 3.08608213029e-09 -6.91765740765e-09" />
                   <geom name="follower_left_gripper_link_visual" type="mesh" mesh="nexarm_gripper_link" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
                   <body name="follower_left_gripper_base_link" pos="0.0023084 0 -1.4336e-05" quat="1 0 0 0" gravcomp="1">
                     <inertial pos="-0.0019703 9.9566e-10 1.3103e-05" mass="0.0010359" fullinertia="4.7289e-08 2.5339e-08 2.534e-08 3.4822e-15 -1.4599e-10 2.281e-15" />
@@ -308,36 +155,45 @@
         </body>
       </body>
     </body>
-    <body name="follower_right_base_link" pos="0.75 0.075 0.005" euler="0 0 145" gravcomp="1">
+    <geom name="official_baseplate_right" type="mesh" mesh="official_baseplate" pos="0.75 0.075 0" rgba="0.1 0.12 0.14 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.685 -0.009 -0.015" size="0.008 0.008 0.032" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.685 0.02 -0.039" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.685 0.02 0.011" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="cylinder" pos="0.685 0.036 -0.032" size="0.004 0.007" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.815 -0.009 -0.015" size="0.008 0.008 0.032" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.815 0.02 -0.039" size="0.008 0.03 0.008" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.815 0.02 0.011" size="0.008 0.03 0.006" rgba="0.12 0.14 0.17 1" contype="0" conaffinity="0" />
+    <geom type="cylinder" pos="0.815 0.036 -0.032" size="0.004 0.007" rgba="0.6 0.65 0.67 1" contype="0" conaffinity="0" />
+    <body name="follower_right_base_link" pos="0.75 0.075 0.005" euler="0 0 90" gravcomp="1">
       <inertial pos="0.0038665 2.0154e-06 0.026241" mass="0.11262" fullinertia="0.00011436 9.1966e-05 0.00017896 -2.127e-09 2.2436e-06 3.0965e-09" />
       <geom name="follower_right_base_link_visual" type="mesh" mesh="nexarm_base_link" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
       <body name="follower_right_link1" pos="0.00042383 0 0.071003" quat="1 0 0 0" gravcomp="1">
-        <joint name="follower_right_joint1" type="hinge" axis="0 0 -1" range="-119.74818 119.74818" />
-        <inertial pos="5.6716153e-05 -1.8634417e-05 0.0041872809" mass="0.0920484315594834" fullinertia="4.0559954e-05 3.9026886e-05 6.8031512e-05 1.6518519e-09 2.44704e-08 1.6305559e-08" />
+        <joint name="follower_right_joint1" type="hinge" axis="0 0 -1" range="-119.748179182 119.748179182" />
+        <inertial pos="5.67161528183e-05 -1.86344172289e-05 0.00418728087306" mass="0.0920484315594834" fullinertia="4.05599543417e-05 3.90268860829e-05 6.803151197e-05 1.65185188703e-09 2.44704004347e-08 1.63055586039e-08" />
         <geom name="follower_right_link1_visual" type="mesh" mesh="nexarm_link1" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
         <body name="follower_right_link2" pos="-0.00041844 0.03728 0.039446" quat="1 0 0 0" gravcomp="1">
-          <joint name="follower_right_joint2" type="hinge" axis="0 1 0" range="-119.74818 119.74818" />
-          <inertial pos="0.0010467044 -0.037306091 0.11794034" mass="0.0590642381074413" fullinertia="0.00012636519 0.000122571 1.1394907e-05 -2.0485292e-11 6.4618356e-07 -2.230116e-12" />
+          <joint name="follower_right_joint2" type="hinge" axis="0 1 0" range="-119.748179182 119.748179182" />
+          <inertial pos="0.00104670437093 -0.0373060906217 0.117940336564" mass="0.0590642381074413" fullinertia="0.000126365190349 0.000122570999972 1.13949066314e-05 -2.04852919617e-11 6.46183559144e-07 -2.23011604573e-12" />
           <geom name="follower_right_link2_visual" type="mesh" mesh="nexarm_link2" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
           <body name="follower_right_link3" pos="0.0348 -0.01893 0.22535" quat="1 0 0 0" gravcomp="1">
-            <joint name="follower_right_joint3" type="hinge" axis="0 1 0" range="-119.74818 119.74818" />
-            <inertial pos="0.013751643 -0.019628813 -0.07118164" mass="0.062815962862313" fullinertia="1.4186748e-05 1.5986237e-05 5.7832085e-06 5.5915937e-09 1.6737869e-06 1.0717624e-09" />
+            <joint name="follower_right_joint3" type="hinge" axis="0 1 0" range="-119.748179182 119.748179182" />
+            <inertial pos="0.0137516433678 -0.0196288133011 -0.0711816402502" mass="0.062815962862313" fullinertia="1.41867477535e-05 1.59862374358e-05 5.78320845698e-06 5.59159372225e-09 1.67378686654e-06 1.07176241107e-09" />
             <geom name="follower_right_link3_visual" type="mesh" mesh="nexarm_link3" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
             <body name="follower_right_link4" pos="0.027316 0 -0.14239" quat="1 0 0 0" gravcomp="1">
-              <joint name="follower_right_joint4" type="hinge" axis="0 1 0" range="-119.74818 119.74818" />
+              <joint name="follower_right_joint4" type="hinge" axis="0 1 0" range="-119.748179182 119.748179182" />
               <inertial pos="0.024201 -0.018501 -0.004772" mass="0.014717" fullinertia="4.033e-06 3.1677e-06 4.2652e-06 -4.9295e-09 1.8768e-07 -6.8295e-09" />
               <geom name="follower_right_link4_visual" type="mesh" mesh="nexarm_link4" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
               <body name="follower_right_camera_link" pos="0.064555 -0.019407 0.036497" quat="1 0 0 0" gravcomp="1">
                 <inertial pos="-0.012569 0.00066394 -0.00080194" mass="0.011861" fullinertia="6.7349e-06 8.4701e-07 6.2448e-06 6.6894e-09 -5.2096e-09 3.4214e-10" />
-                <geom name="follower_right_camera_link_visual" type="mesh" mesh="nexarm_camera_link" pos="0 0 0" quat="1 0 0 0" rgba="0.95 0.56 0.19 1" contype="0" conaffinity="0" group="1" />
+                <geom name="follower_right_camera_link_visual" type="mesh" mesh="nexarm_camera_link" pos="0 0 0" quat="1 0 0 0" rgba="0.1 0.12 0.14 1" contype="0" conaffinity="0" group="1" />
                 <camera name="follower_right_wrist" pos="0.015 0 0" xyaxes="0 -1 0 0 0 1" fovy="70" />
               </body>
               <body name="follower_right_link5" pos="0.049832 -0.018351 -0.00031098" quat="1 0 0 0" gravcomp="1">
-                <joint name="follower_right_joint5" type="hinge" axis="0.99998 0 -0.0060546" range="-119.74818 119.74818" />
-                <inertial pos="-0.0019844031 -1.0372401e-08 1.1981449e-05" mass="0.00101780721058781" fullinertia="4.4036736e-08 2.3585903e-08 2.3587446e-08 -6.2225558e-14 -1.2382587e-10 6.5346772e-13" />
+                <joint name="follower_right_joint5" type="hinge" axis="0.99998 0 -0.0060546" range="-119.748179182 119.748179182" />
+                <inertial pos="-0.00198440314474 -1.03724012712e-08 1.1981448873e-05" mass="0.00101780721058781" fullinertia="4.40367355591e-08 2.35859027398e-08 2.35874457791e-08 -6.22255583581e-14 -1.23825869713e-10 6.53467724852e-13" />
                 <geom name="follower_right_link5_visual" type="mesh" mesh="nexarm_link5" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
                 <body name="follower_right_gripper_link" pos="0.035032 0 -0.00022027" quat="1 0 0 0" gravcomp="1">
-                  <inertial pos="-0.0093418045 -3.3424004e-05 -0.0022234157" mass="0.0200924941074607" fullinertia="1.4465448e-05 2.4076616e-06 1.3319669e-05 -4.8574854e-09 3.0860821e-09 -6.9176574e-09" />
+                  <inertial pos="-0.00934180450328 -3.34240037377e-05 -0.00222341566036" mass="0.0200924941074607" fullinertia="1.44654482811e-05 2.40766161157e-06 1.33196687098e-05 -4.85748537655e-09 3.08608213029e-09 -6.91765740765e-09" />
                   <geom name="follower_right_gripper_link_visual" type="mesh" mesh="nexarm_gripper_link" pos="0 0 0" quat="1 0 0 0" rgba="0.31 0.37 0.43 1" contype="0" conaffinity="0" group="1" />
                   <body name="follower_right_gripper_base_link" pos="0.0023084 0 -1.4336e-05" quat="1 0 0 0" gravcomp="1">
                     <inertial pos="-0.0019703 9.9566e-10 1.3103e-05" mass="0.0010359" fullinertia="4.7289e-08 2.5339e-08 2.534e-08 3.4822e-15 -1.4599e-10 2.281e-15" />
@@ -358,24 +214,28 @@
         </body>
       </body>
     </body>
-    <body name="block_0" pos="0.39 0.3 0.054">
+    <body name="block_0" pos="0.39 0.3 0.024">
       <freejoint />
       <geom type="box" size="0.021 0.021 0.021" rgba="0.94 0.31 0.23 1" mass="0.04" />
     </body>
-    <body name="block_1" pos="0.48 0.27 0.054">
+    <body name="block_1" pos="0.48 0.27 0.024">
       <freejoint />
       <geom type="box" size="0.021 0.021 0.021" rgba="0.96 0.71 0.22 1" mass="0.04" />
     </body>
-    <body name="block_2" pos="0.56 0.33 0.054">
+    <body name="block_2" pos="0.56 0.33 0.024">
       <freejoint />
       <geom type="box" size="0.021 0.021 0.021" rgba="0.24 0.68 0.48 1" mass="0.04" />
     </body>
-    <geom type="box" pos="0.29 0.39 0.032" size="0.07 0.065 0.002" rgba="0.18 0.26 0.32 1" contype="0" conaffinity="0" />
-    <geom type="box" pos="0.62 0.39 0.032" size="0.07 0.065 0.002" rgba="0.18 0.26 0.32 1" contype="0" conaffinity="0" />
-    <camera name="overview" pos="1.65 -1.6 1.45" xyaxes="0.82472885 0.56552836 -0 -0.27838834 0.40598299 0.87044687" fovy="45" />
-    <camera name="front" pos="0.45 -1.9 1.05" xyaxes="1 0 -0 0 0.33466216 0.94233818" fovy="44" />
-    <camera name="top" pos="0.45 0.25 2.2" xyaxes="1 0 0 0 1 0" fovy="48" />
-    <camera name="mount_close" pos="0.8 -0.05 1" xyaxes="0.83446461 0.55106153 -0 -0.24794803 0.37546416 0.89305567" fovy="38" />
+    <geom type="box" pos="0.29 0.4 0.002" size="0.07 0.065 0.002" rgba="0.18 0.26 0.32 1" contype="0" conaffinity="0" />
+    <geom type="box" pos="0.62 0.4 0.002" size="0.07 0.065 0.002" rgba="0.18 0.26 0.32 1" contype="0" conaffinity="0" />
+    <camera name="overview" pos="1.28 -1.05 1.12" xyaxes="0.850129913243 0.526573005964 -0 -0.252204476773 0.407173492622 0.8778397626" fovy="43" />
+    <camera name="front" pos="0.45 -1.35 0.88" xyaxes="1 0 -0 0 0.346758866315 0.937954310525" fovy="40" />
+    <camera name="top" pos="0.45 0.3 1.4" xyaxes="1 0 0 0 1 0" fovy="46" />
+    <camera name="mount_close" pos="0.71 0.143021797786 0.780217525474" xyaxes="0.744569440646 0.667545015752 -0 -0.350192777761 0.390599636733 0.851350070293" fovy="37" />
+    <camera name="support_close" pos="-0.07 -0.02 0.48" xyaxes="0.700208666892 -0.713938248596 0 0.166691562596 0.163485955623 0.972361180464" fovy="48" />
+    <camera name="support_front" pos="0.45 -0.67 0.305108762737" xyaxes="1 0 -0 0 0 1" fovy="45" />
+    <camera name="support_side" pos="1.5 0.49 0.305108762737" xyaxes="0 1 0 0 0 1" fovy="46" />
+    <camera name="clamp_close" pos="0.22 0.88 0.17" xyaxes="-0.82039816677 -0.571792661688 0 0.228110816196 -0.327289431933 0.91697714436" fovy="35" />
   </worldbody>
   <actuator>
     <position name="follower_left_joint1" joint="follower_left_joint1" kp="80" kv="8" ctrlrange="-2.09 2.09" forcerange="-8 8" />
@@ -390,6 +250,6 @@
     <position name="follower_right_joint5" joint="follower_right_joint5" kp="80" kv="8" ctrlrange="-2.09 2.09" forcerange="-8 8" />
   </actuator>
   <keyframe>
-    <key name="layout" qpos="0 0.35 -0.8 1.1 0 0 0.35 -0.8 1.1 0 0.39 0.3 0.054 1 0 0 0 0.48 0.27 0.054 1 0 0 0 0.56 0.33 0.054 1 0 0 0" />
+    <key name="layout" qpos="0.959931088597 0.35 -0.8 1.1 0 -0.959931088597 0.35 -0.8 1.1 0 0.39 0.3 0.024 1 0 0 0 0.48 0.27 0.024 1 0 0 0 0.56 0.33 0.024 1 0 0 0" />
   </keyframe>
 </mujoco>

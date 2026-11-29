@@ -1,0 +1,2296 @@
+{
+  "started_utc": "2026-11-29T05:07:41.660122+00:00",
+  "exceptions_are_failures": true,
+  "parts": {
+    "coupon_dovetail_male": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 8880.0,
+      "mesh_volume_mm3": 8880.0,
+      "volume_relative_error": 0.0,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        30.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_dovetail_female_c0.2": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 15828.800000000605,
+      "mesh_volume_mm3": 15828.800227355954,
+      "volume_relative_error": 1.4363397675438609e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        36.0,
+        14.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_dovetail_female_c0.3": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 15700.800000000436,
+      "mesh_volume_mm3": 15700.799769592282,
+      "volume_relative_error": 1.4674930805053738e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        36.0,
+        14.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_dovetail_female_c0.4": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 15571.199999999919,
+      "mesh_volume_mm3": 15571.200005340577,
+      "volume_relative_error": 3.429830963699694e-10,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        36.0,
+        14.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_dovetail_female_c0.5": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 15439.999999999776,
+      "mesh_volume_mm3": 15440.0,
+      "volume_relative_error": 1.449065392721137e-14,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        36.0,
+        14.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_pin": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 388.6045599942584,
+      "mesh_volume_mm3": 388.4381377070651,
+      "volume_relative_error": 0.0004282561357380168,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        20.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_pin_hole_c0.2": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 2246.5867373319716,
+      "mesh_volume_mm3": 2246.6436796774283,
+      "volume_relative_error": 2.534615935832635e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        20.0,
+        20.0,
+        6.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_pin_hole_c0.3": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 2228.2194815751277,
+      "mesh_volume_mm3": 2228.2807225568986,
+      "volume_relative_error": 2.7484268168945464e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        20.0,
+        20.0,
+        6.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_pin_hole_c0.4": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 2209.4752346998534,
+      "mesh_volume_mm3": 2209.540925425892,
+      "volume_relative_error": 2.9731370149317088e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        20.0,
+        20.0,
+        6.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_pin_hole_c0.5": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 2198.3539967061456,
+      "mesh_volume_mm3": 2198.424297110202,
+      "volume_relative_error": 3.1978655012731227e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        20.0,
+        20.0,
+        6.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_square_socket": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 13912.000000000004,
+      "mesh_volume_mm3": 13912.0,
+      "volume_relative_error": 2.614993392101576e-16,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        34.0,
+        34.0,
+        22.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_square_plug_c0.2": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 14591.2,
+      "mesh_volume_mm3": 14591.200360107425,
+      "volume_relative_error": 2.4679767535075062e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        34.0,
+        34.0,
+        23.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_square_plug_c0.3": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 14395.199999999999,
+      "mesh_volume_mm3": 14395.199642944339,
+      "volume_relative_error": 2.480379988195533e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        34.0,
+        34.0,
+        23.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_square_plug_c0.4": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 14200.8,
+      "mesh_volume_mm3": 14200.800708007824,
+      "volume_relative_error": 4.985689713742381e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        34.0,
+        34.0,
+        23.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "coupon_square_plug_c0.5": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 14008.000000000004,
+      "mesh_volume_mm3": 14008.0,
+      "volume_relative_error": 2.597072249494369e-16,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        34.0,
+        34.0,
+        23.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "zed_cradle": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 58299.732423359485,
+      "mesh_volume_mm3": 58300.55391095569,
+      "volume_relative_error": 1.4090761004564002e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        155.10000610351562,
+        39.29999923706055,
+        47.099998474121094
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "zed_retention_bar": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 5510.559308766842,
+      "mesh_volume_mm3": 5510.641248118678,
+      "volume_relative_error": 1.4869516367520187e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        155.10000610351562,
+        10.0,
+        4.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_ear_43": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 879.4784121149494,
+      "mesh_volume_mm3": 879.1489222895221,
+      "volume_relative_error": 0.0003746423117252891,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        45.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_lock_14": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 375.42032210397747,
+      "mesh_volume_mm3": 375.2647488541283,
+      "volume_relative_error": 0.00041439751843290283,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        16.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "soft_pad_floor": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 5938.65,
+      "mesh_volume_mm3": 5938.649857521057,
+      "volume_relative_error": 2.3991806640784668e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        124.5,
+        31.799999237060547,
+        1.5
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "soft_pad_rear": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 6577.299999999999,
+      "mesh_volume_mm3": 6577.299919128418,
+      "volume_relative_error": 1.2295559166170655e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        124.0999984741211,
+        2.0,
+        26.5
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "soft_pad_top": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1985.5999999999995,
+      "mesh_volume_mm3": 1985.5999755859375,
+      "volume_relative_error": 1.2295559001965747e-08,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        124.0999984741211,
+        8.0,
+        2.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "camera_envelope_nominal": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 100627.125,
+      "mesh_volume_mm3": 100627.125,
+      "volume_relative_error": 0.0,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        124.5,
+        30.5,
+        26.5
+      ],
+      "printed": false,
+      "pass": true
+    },
+    "usb_plug_envelope": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 3159.9999999999995,
+      "mesh_volume_mm3": 3160.0,
+      "volume_relative_error": 1.4390738952103298e-16,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        70.0,
+        12.0,
+        7.0
+      ],
+      "printed": false,
+      "pass": true
+    },
+    "angle_block_20deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 97878.81080160862,
+      "mesh_volume_mm3": 97879.07167590612,
+      "volume_relative_error": 2.6652785762561672e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        58.8874626159668
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_30deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 106376.60874698123,
+      "mesh_volume_mm3": 106376.86490342875,
+      "volume_relative_error": 2.408014793246739e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        62.984161376953125
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_40deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 114024.46295119224,
+      "mesh_volume_mm3": 114024.72367735398,
+      "volume_relative_error": 2.2865809229840125e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        66.20931243896484
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_50deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 120791.26310662042,
+      "mesh_volume_mm3": 120791.5238195107,
+      "volume_relative_error": 2.1583753954494456e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        68.46491241455078
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_65deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 128794.14346841542,
+      "mesh_volume_mm3": 128794.40587632394,
+      "volume_relative_error": 2.0374211237800583e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.88907623291016
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_70deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 125025.87507586656,
+      "mesh_volume_mm3": 125026.13409961277,
+      "volume_relative_error": 2.0717611139011466e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.82486724853516
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_75deg": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 115679.88502652883,
+      "mesh_volume_mm3": 115680.10839702113,
+      "volume_relative_error": 1.930936326977218e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.49029541015625
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "crossbar_segment_200": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 77315.95338601923,
+      "mesh_volume_mm3": 77316.49797404815,
+      "volume_relative_error": 7.043669580066611e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        220.0,
+        30.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "crossbar_segment_260": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 96608.1728675946,
+      "mesh_volume_mm3": 96608.77887495921,
+      "volume_relative_error": 6.272837448630836e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        280.0,
+        30.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "post_segment": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 156744.468547388,
+      "mesh_volume_mm3": 156745.58769425706,
+      "volume_relative_error": 7.139944901557108e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        275.0,
+        40.0,
+        40.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "corner_connector": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 196848.15720151726,
+      "mesh_volume_mm3": 196849.15193934474,
+      "volume_relative_error": 5.053325576539033e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        60.0,
+        70.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "double_plug": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 20749.711956286093,
+      "mesh_volume_mm3": 20750.188943678866,
+      "volume_relative_error": 2.2987663336120125e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        23.399999618530273,
+        23.399999618530273
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "foot_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 269111.5272726165,
+      "mesh_volume_mm3": 269112.47166615824,
+      "volume_relative_error": 3.5093017058514893e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        120.0,
+        150.0,
+        62.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "foot_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 269111.52727261715,
+      "mesh_volume_mm3": 269112.47166615824,
+      "volume_relative_error": 3.509301703472229e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        120.0,
+        150.0,
+        62.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "brace_spacer": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1876.8495679792757,
+      "mesh_volume_mm3": 1876.9006021307487,
+      "volume_relative_error": 2.7191391544475615e-05,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        20.0,
+        20.0,
+        5.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_long_60": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1213.272631557019,
+      "mesh_volume_mm3": 1212.8322558055931,
+      "volume_relative_error": 0.00036296520664168177,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        62.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_tube_52": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1056.1929988783982,
+      "mesh_volume_mm3": 1055.8048047392067,
+      "volume_relative_error": 0.0003675409130752521,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        54.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_foot_62": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1252.5425397266745,
+      "mesh_volume_mm3": 1252.0891185721894,
+      "volume_relative_error": 0.0003620006028570153,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        64.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_conn_68": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1370.3522642356397,
+      "mesh_volume_mm3": 1369.8597068719791,
+      "volume_relative_error": 0.00035943850097209926,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        70.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_tube_42": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 859.8434580301217,
+      "mesh_volume_mm3": 859.5204909062239,
+      "volume_relative_error": 0.00037561153821848706,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        44.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_brace_70": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1409.6221724052957,
+      "mesh_volume_mm3": 1409.1165696385754,
+      "volume_relative_error": 0.00035867963530796865,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        72.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_clamp_52": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 1056.1929988783982,
+      "mesh_volume_mm3": 1055.8048047392067,
+      "volume_relative_error": 0.0003675409130752521,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        54.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "pin_tile_28": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 650.3096792930808,
+      "mesh_volume_mm3": 650.0401927842357,
+      "volume_relative_error": 0.0004143971978672985,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        8.0,
+        7.997513294219971,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 172520.24997186757,
+      "mesh_volume_mm3": 172521.3263663935,
+      "volume_relative_error": 6.239235835295812e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        156.0,
+        156.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile_cutout_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 78531.94159104435,
+      "mesh_volume_mm3": 78532.61464897315,
+      "volume_relative_error": 8.570499024495574e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        150.0,
+        156.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile_cutout_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 86108.97515653732,
+      "mesh_volume_mm3": 86109.64730390793,
+      "volume_relative_error": 7.805775987823012e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        156.0,
+        156.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile_anchor_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 415237.53357796086,
+      "mesh_volume_mm3": 415239.3631239576,
+      "volume_relative_error": 4.406022694936472e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        156.0,
+        156.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile_anchor_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 415237.53357796004,
+      "mesh_volume_mm3": 415239.3631239576,
+      "volume_relative_error": 4.40602269689899e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        156.0,
+        156.0,
+        30.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile_brace_anchor_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 210934.13258701505,
+      "mesh_volume_mm3": 210935.47065801398,
+      "volume_relative_error": 6.343548967243404e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        156.0,
+        156.0,
+        70.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "platform_tile_brace_anchor_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 211568.12824378474,
+      "mesh_volume_mm3": 211569.40850100355,
+      "volume_relative_error": 6.0512763875908216e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        156.0,
+        156.0,
+        70.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "desk_edge_clamp": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 69894.79654384607,
+      "mesh_volume_mm3": 69895.20483707194,
+      "volume_relative_error": 5.8415396576641035e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        40.0,
+        68.0,
+        79.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "clamp_wedge": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 11400.00000001298,
+      "mesh_volume_mm3": 11400.0,
+      "volume_relative_error": 1.1386235424288115e-12,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        38.0,
+        60.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "cable_clip": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 7562.239481575143,
+      "mesh_volume_mm3": 7562.298895632487,
+      "volume_relative_error": 7.856674929257018e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        20.0,
+        36.599998474121094,
+        45.290000915527344
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "nexarm_baseplate_official": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 99961.63721215741,
+      "mesh_volume_mm3": 99961.8532831224,
+      "volume_relative_error": 2.161538876479813e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        168.0,
+        120.0,
+        4.999999899999999
+      ],
+      "printed": false,
+      "pass": true
+    },
+    "nexarm_base_link_envelope": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 689642.4193160314,
+      "mesh_volume_mm3": 689356.6314281032,
+      "volume_relative_error": 0.0004144001005791221,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        112.0,
+        111.9651870727539,
+        70.0
+      ],
+      "printed": false,
+      "pass": true
+    },
+    "brace_xz_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 43905.37801835911,
+      "mesh_volume_mm3": 43905.58207713234,
+      "volume_relative_error": 4.6476942562304725e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        221.98989868164062,
+        20.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "brace_xz_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 48352.8293630011,
+      "mesh_volume_mm3": 48353.03383916599,
+      "volume_relative_error": 4.22883557343989e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        244.22715759277344,
+        20.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "brace_yz_front_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 46994.16437101111,
+      "mesh_volume_mm3": 46994.37007498424,
+      "volume_relative_error": 4.377223765611804e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        237.433837890625,
+        20.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "brace_yz_rear_L": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 20831.320324505105,
+      "mesh_volume_mm3": 20831.525155211726,
+      "volume_relative_error": 9.832824008789497e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        106.61961364746094,
+        20.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "brace_yz_front_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 46994.16437101111,
+      "mesh_volume_mm3": 46994.37007498424,
+      "volume_relative_error": 4.377223765611804e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        237.433837890625,
+        20.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    },
+    "brace_yz_rear_R": {
+      "valid_step": true,
+      "step_solids": 1,
+      "step_volume_mm3": 20831.320324505105,
+      "mesh_volume_mm3": 20831.525155211726,
+      "volume_relative_error": 9.832824008789497e-06,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        106.61961364746094,
+        20.0,
+        10.0
+      ],
+      "printed": true,
+      "pass": true
+    }
+  },
+  "manifest_pairwise": {
+    "pairs": 14535,
+    "excluded_pairs": 0,
+    "above_0_01_mm3": [],
+    "positive_volumes_above_0_00001_mm3": [],
+    "errors": [],
+    "pass": true
+  },
+  "step_correspondence": {
+    "solids": 171,
+    "unmatched": [],
+    "instances": {
+      "tile_0_0_cutout_R": {
+        "step_solid_index": 0,
+        "centre_delta_mm": 1.371075937450012e-12,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.2660166248679161e-09
+      },
+      "tile_0_1": {
+        "step_solid_index": 1,
+        "centre_delta_mm": 5.981339295975721e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.0186340659856796e-09
+      },
+      "tile_0_2_brace_anchor_L": {
+        "step_solid_index": 2,
+        "centre_delta_mm": 4.790897295738091e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.862645149230957e-09
+      },
+      "tile_0_3_anchor_L": {
+        "step_solid_index": 3,
+        "centre_delta_mm": 1.5439923613894372e-12,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -1.7462298274040222e-08
+      },
+      "tile_1_0_cutout_L": {
+        "step_solid_index": 4,
+        "centre_delta_mm": 7.258673115940231e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 2.1827872842550278e-10
+      },
+      "tile_1_1": {
+        "step_solid_index": 5,
+        "centre_delta_mm": 5.261015991702222e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 9.313225746154785e-10
+      },
+      "tile_1_2": {
+        "step_solid_index": 6,
+        "centre_delta_mm": 4.505087498542752e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 9.313225746154785e-10
+      },
+      "tile_1_3": {
+        "step_solid_index": 7,
+        "centre_delta_mm": 3.1943637841117094e-12,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -1.7171259969472885e-08
+      },
+      "tile_2_0": {
+        "step_solid_index": 8,
+        "centre_delta_mm": 7.202201510301463e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.6880221664905548e-09
+      },
+      "tile_2_1": {
+        "step_solid_index": 9,
+        "centre_delta_mm": 4.878614572151011e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.0186340659856796e-09
+      },
+      "tile_2_2": {
+        "step_solid_index": 10,
+        "centre_delta_mm": 6.691185130303867e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.0477378964424133e-09
+      },
+      "tile_2_3": {
+        "step_solid_index": 11,
+        "centre_delta_mm": 3.3087363013710084e-12,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -1.714215613901615e-08
+      },
+      "tile_3_0": {
+        "step_solid_index": 12,
+        "centre_delta_mm": 3.5503272300458166e-12,
+        "bbox_max_delta_mm": 4.75042227776612e-12,
+        "volume_delta_mm3": -1.3300450518727303e-08
+      },
+      "tile_3_1": {
+        "step_solid_index": 13,
+        "centre_delta_mm": 3.058457315840284e-12,
+        "bbox_max_delta_mm": 4.746425474877469e-12,
+        "volume_delta_mm3": -1.4057150110602379e-08
+      },
+      "tile_3_2": {
+        "step_solid_index": 14,
+        "centre_delta_mm": 3.0599096199158178e-12,
+        "bbox_max_delta_mm": 4.718003765447065e-12,
+        "volume_delta_mm3": -1.4028046280145645e-08
+      },
+      "tile_3_3": {
+        "step_solid_index": 15,
+        "centre_delta_mm": 5.516147181440362e-12,
+        "bbox_max_delta_mm": 4.718003765447065e-12,
+        "volume_delta_mm3": -3.215973265469074e-08
+      },
+      "tile_4_0_cutout_R": {
+        "step_solid_index": 16,
+        "centre_delta_mm": 4.714621054218282e-12,
+        "bbox_max_delta_mm": 4.75042227776612e-12,
+        "volume_delta_mm3": -2.2773747332394123e-08
+      },
+      "tile_4_1": {
+        "step_solid_index": 17,
+        "centre_delta_mm": 2.6953673293824062e-12,
+        "bbox_max_delta_mm": 4.746425474877469e-12,
+        "volume_delta_mm3": -2.9045622795820236e-08
+      },
+      "tile_4_2": {
+        "step_solid_index": 18,
+        "centre_delta_mm": 2.7523077171728874e-12,
+        "bbox_max_delta_mm": 4.718003765447065e-12,
+        "volume_delta_mm3": -2.9016518965363503e-08
+      },
+      "tile_4_3": {
+        "step_solid_index": 19,
+        "centre_delta_mm": 5.531766863132552e-12,
+        "bbox_max_delta_mm": 4.718003765447065e-12,
+        "volume_delta_mm3": -4.7177309170365334e-08
+      },
+      "tile_5_0_cutout_L": {
+        "step_solid_index": 20,
+        "centre_delta_mm": 5.277128953993215e-12,
+        "bbox_max_delta_mm": 4.75042227776612e-12,
+        "volume_delta_mm3": -2.195884007960558e-08
+      },
+      "tile_5_1": {
+        "step_solid_index": 21,
+        "centre_delta_mm": 2.6076264965943583e-12,
+        "bbox_max_delta_mm": 4.746425474877469e-12,
+        "volume_delta_mm3": -2.9045622795820236e-08
+      },
+      "tile_5_2_brace_anchor_R": {
+        "step_solid_index": 22,
+        "centre_delta_mm": 3.951154315285122e-12,
+        "bbox_max_delta_mm": 4.718003765447065e-12,
+        "volume_delta_mm3": -2.9103830456733704e-08
+      },
+      "tile_5_3_anchor_R": {
+        "step_solid_index": 23,
+        "centre_delta_mm": 1.6164534909047681e-12,
+        "bbox_max_delta_mm": 4.718003765447065e-12,
+        "volume_delta_mm3": -4.720641300082207e-08
+      },
+      "pin_tile_y_0_0_m": {
+        "step_solid_index": 24,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_0_0_p": {
+        "step_solid_index": 25,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_0_1_m": {
+        "step_solid_index": 26,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_0_1_m": {
+        "step_solid_index": 27,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_0_1_p": {
+        "step_solid_index": 28,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_0_1_p": {
+        "step_solid_index": 29,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_0_2_m": {
+        "step_solid_index": 30,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_0_2_m": {
+        "step_solid_index": 31,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_0_2_p": {
+        "step_solid_index": 32,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_0_2_p": {
+        "step_solid_index": 33,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_0_3_m": {
+        "step_solid_index": 34,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_0_3_p": {
+        "step_solid_index": 35,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_0_m": {
+        "step_solid_index": 36,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_1_0_m": {
+        "step_solid_index": 37,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_0_p": {
+        "step_solid_index": 38,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_1_0_p": {
+        "step_solid_index": 39,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_1_m": {
+        "step_solid_index": 40,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_1_1_m": {
+        "step_solid_index": 41,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_1_p": {
+        "step_solid_index": 42,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_1_1_p": {
+        "step_solid_index": 43,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_2_m": {
+        "step_solid_index": 44,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_1_2_m": {
+        "step_solid_index": 45,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_2_p": {
+        "step_solid_index": 46,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_1_2_p": {
+        "step_solid_index": 47,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_3_m": {
+        "step_solid_index": 48,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_1_3_p": {
+        "step_solid_index": 49,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_0_m": {
+        "step_solid_index": 50,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_2_0_m": {
+        "step_solid_index": 51,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_0_p": {
+        "step_solid_index": 52,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_2_0_p": {
+        "step_solid_index": 53,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_1_m": {
+        "step_solid_index": 54,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_2_1_m": {
+        "step_solid_index": 55,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_1_p": {
+        "step_solid_index": 56,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_2_1_p": {
+        "step_solid_index": 57,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_2_m": {
+        "step_solid_index": 58,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_2_2_m": {
+        "step_solid_index": 59,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_2_p": {
+        "step_solid_index": 60,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_2_2_p": {
+        "step_solid_index": 61,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_3_m": {
+        "step_solid_index": 62,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_2_3_p": {
+        "step_solid_index": 63,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_0_m": {
+        "step_solid_index": 64,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_3_0_m": {
+        "step_solid_index": 65,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_0_p": {
+        "step_solid_index": 66,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_3_0_p": {
+        "step_solid_index": 67,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_1_m": {
+        "step_solid_index": 68,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_3_1_m": {
+        "step_solid_index": 69,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_1_p": {
+        "step_solid_index": 70,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_3_1_p": {
+        "step_solid_index": 71,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_2_m": {
+        "step_solid_index": 72,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_3_2_m": {
+        "step_solid_index": 73,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_2_p": {
+        "step_solid_index": 74,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_3_2_p": {
+        "step_solid_index": 75,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_3_m": {
+        "step_solid_index": 76,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_3_3_p": {
+        "step_solid_index": 77,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_4_0_m": {
+        "step_solid_index": 78,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_4_0_p": {
+        "step_solid_index": 79,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_4_1_m": {
+        "step_solid_index": 80,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_4_1_m": {
+        "step_solid_index": 81,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_4_1_p": {
+        "step_solid_index": 82,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_4_1_p": {
+        "step_solid_index": 83,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_4_2_m": {
+        "step_solid_index": 84,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_4_2_m": {
+        "step_solid_index": 85,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_4_2_p": {
+        "step_solid_index": 86,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_4_2_p": {
+        "step_solid_index": 87,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_4_3_m": {
+        "step_solid_index": 88,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_x_4_3_p": {
+        "step_solid_index": 89,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_5_0_m": {
+        "step_solid_index": 90,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_5_0_p": {
+        "step_solid_index": 91,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_5_1_m": {
+        "step_solid_index": 92,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_5_1_p": {
+        "step_solid_index": 93,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_5_2_m": {
+        "step_solid_index": 94,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_tile_y_5_2_p": {
+        "step_solid_index": 95,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "baseplate_left": {
+        "step_solid_index": 96,
+        "centre_delta_mm": 6.293118606620369e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.6007106751203537e-10
+      },
+      "base_link_envelope_left": {
+        "step_solid_index": 97,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "baseplate_right": {
+        "step_solid_index": 98,
+        "centre_delta_mm": 2.6148396548446304e-12,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -1.4115357771515846e-09
+      },
+      "base_link_envelope_right": {
+        "step_solid_index": 99,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "desk_clamp_375": {
+        "step_solid_index": 100,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "clamp_wedge_375": {
+        "step_solid_index": 101,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_clamp_375": {
+        "step_solid_index": 102,
+        "centre_delta_mm": 3.6452989145290813e-13,
+        "bbox_max_delta_mm": 3.552713678800501e-15,
+        "volume_delta_mm3": -5.6843418860808015e-12
+      },
+      "desk_clamp_525": {
+        "step_solid_index": 103,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "clamp_wedge_525": {
+        "step_solid_index": 104,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_clamp_525": {
+        "step_solid_index": 105,
+        "centre_delta_mm": 3.695505376966208e-13,
+        "bbox_max_delta_mm": 3.552713678800501e-15,
+        "volume_delta_mm3": -5.9117155615240335e-12
+      },
+      "foot_L": {
+        "step_solid_index": 106,
+        "centre_delta_mm": 1.139086659085919e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -5.820766091346741e-11
+      },
+      "pin_anchor_L_mm": {
+        "step_solid_index": 107,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_L_mp": {
+        "step_solid_index": 108,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_L_pm": {
+        "step_solid_index": 109,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_L_pp": {
+        "step_solid_index": 110,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "post_L_1": {
+        "step_solid_index": 111,
+        "centre_delta_mm": 1.1718571004216928e-13,
+        "bbox_max_delta_mm": 1.4210854715202004e-14,
+        "volume_delta_mm3": 5.820766091346741e-11
+      },
+      "post_L_2": {
+        "step_solid_index": 112,
+        "centre_delta_mm": 3.620283224238675e-13,
+        "bbox_max_delta_mm": 1.4210854715202004e-14,
+        "volume_delta_mm3": -2.9103830456733704e-11
+      },
+      "connector_L": {
+        "step_solid_index": 113,
+        "centre_delta_mm": 1.6077746776921858e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -8.731149137020111e-11
+      },
+      "pin_foot_L": {
+        "step_solid_index": 114,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 7.105427357601002e-15,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_post_joint_L": {
+        "step_solid_index": 115,
+        "centre_delta_mm": 1.6140428288623166e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_post_connector_L": {
+        "step_solid_index": 116,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "foot_R": {
+        "step_solid_index": 117,
+        "centre_delta_mm": 2.2837069025155467e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_R_mm": {
+        "step_solid_index": 118,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_R_mp": {
+        "step_solid_index": 119,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_R_pm": {
+        "step_solid_index": 120,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_anchor_R_pp": {
+        "step_solid_index": 121,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "post_R_1": {
+        "step_solid_index": 122,
+        "centre_delta_mm": 3.606310639398066e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 2.9103830456733704e-11
+      },
+      "post_R_2": {
+        "step_solid_index": 123,
+        "centre_delta_mm": 2.7847474288855413e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "connector_R": {
+        "step_solid_index": 124,
+        "centre_delta_mm": 5.796914039811764e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_foot_R": {
+        "step_solid_index": 125,
+        "centre_delta_mm": 4.836390438425052e-13,
+        "bbox_max_delta_mm": 7.105427357601002e-15,
+        "volume_delta_mm3": 8.86757334228605e-12
+      },
+      "pin_post_joint_R": {
+        "step_solid_index": 126,
+        "centre_delta_mm": 4.823324033076557e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 6.821210263296962e-12
+      },
+      "pin_post_connector_R": {
+        "step_solid_index": 127,
+        "centre_delta_mm": 1.12544227438453e-12,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.0686562745831907e-11
+      },
+      "double_plug_L": {
+        "step_solid_index": 128,
+        "centre_delta_mm": 1.6140428288623166e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -5.820766091346741e-11
+      },
+      "crossbar_0": {
+        "step_solid_index": 129,
+        "centre_delta_mm": 4.3383856571136184e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "crossbar_1": {
+        "step_solid_index": 130,
+        "centre_delta_mm": 1.6077746776921858e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -1.4551915228366852e-11
+      },
+      "crossbar_2": {
+        "step_solid_index": 131,
+        "centre_delta_mm": 2.5421149729252077e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -1.4551915228366852e-11
+      },
+      "pin_crossbar_joint_0": {
+        "step_solid_index": 132,
+        "centre_delta_mm": 9.323013879825752e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 4.172306944383308e-11
+      },
+      "pin_crossbar_joint_1": {
+        "step_solid_index": 133,
+        "centre_delta_mm": 3.595093471822542e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 3.751665644813329e-12
+      },
+      "pin_crossbar_joint_2": {
+        "step_solid_index": 134,
+        "centre_delta_mm": 9.779711566628324e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 4.547473508864641e-12
+      },
+      "pin_crossbar_right_connector": {
+        "step_solid_index": 135,
+        "centre_delta_mm": 8.038873388460929e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.0459189070388675e-11
+      },
+      "pin_crossbar_left_connector": {
+        "step_solid_index": 136,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "cam_angle_block_70deg": {
+        "step_solid_index": 137,
+        "centre_delta_mm": 4.035882739117369e-12,
+        "bbox_max_delta_mm": 8.071765478234738e-12,
+        "volume_delta_mm3": 1.548323780298233e-08
+      },
+      "cam_pin_block_crossbar": {
+        "step_solid_index": 138,
+        "centre_delta_mm": 5.934627159212227e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 7.275957614183426e-12
+      },
+      "cam_cradle": {
+        "step_solid_index": 139,
+        "centre_delta_mm": 2.6981170518196945e-12,
+        "bbox_max_delta_mm": 1.1425527191022411e-11,
+        "volume_delta_mm3": -3.6096025723963976e-08
+      },
+      "cam_pin_dovetail_lock": {
+        "step_solid_index": 140,
+        "centre_delta_mm": 7.411693040501427e-12,
+        "bbox_max_delta_mm": 9.094947017729282e-12,
+        "volume_delta_mm3": -2.0344259610283189e-10
+      },
+      "cam_soft_pad_floor": {
+        "step_solid_index": 141,
+        "centre_delta_mm": 8.64786265084558e-12,
+        "bbox_max_delta_mm": 8.753886504564434e-12,
+        "volume_delta_mm3": -6.447407940868288e-09
+      },
+      "cam_soft_pad_rear": {
+        "step_solid_index": 142,
+        "centre_delta_mm": 5.952295846668361e-12,
+        "bbox_max_delta_mm": 5.115907697472721e-12,
+        "volume_delta_mm3": 6.275513442233205e-09
+      },
+      "cam_camera_envelope_nominal": {
+        "step_solid_index": 143,
+        "centre_delta_mm": 4.842378719319428e-12,
+        "bbox_max_delta_mm": 4.888534022029489e-12,
+        "volume_delta_mm3": 1.603621058166027e-08
+      },
+      "cam_soft_pad_top": {
+        "step_solid_index": 144,
+        "centre_delta_mm": 7.637352805917741e-12,
+        "bbox_max_delta_mm": 6.423306331271306e-12,
+        "volume_delta_mm3": 1.1270913091721013e-09
+      },
+      "cam_retention_bar": {
+        "step_solid_index": 145,
+        "centre_delta_mm": 5.0048039845603715e-12,
+        "bbox_max_delta_mm": 8.86757334228605e-12,
+        "volume_delta_mm3": -1.5279510989785194e-09
+      },
+      "cam_pin_ear_left": {
+        "step_solid_index": 146,
+        "centre_delta_mm": 5.495909119996132e-12,
+        "bbox_max_delta_mm": 7.617018127348274e-12,
+        "volume_delta_mm3": 5.707079253625125e-11
+      },
+      "cam_pin_ear_right": {
+        "step_solid_index": 147,
+        "centre_delta_mm": 4.792409278788453e-12,
+        "bbox_max_delta_mm": 7.617018127348274e-12,
+        "volume_delta_mm3": 5.2523319027386606e-11
+      },
+      "cam_usb_plug_envelope": {
+        "step_solid_index": 148,
+        "centre_delta_mm": 1.3411794820729173e-11,
+        "bbox_max_delta_mm": 7.844391802791506e-12,
+        "volume_delta_mm3": 1.8458194972481579e-09
+      },
+      "cable_clip": {
+        "step_solid_index": 149,
+        "centre_delta_mm": 2.3437142008433856e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -7.275957614183426e-12
+      },
+      "pin_cable_clip": {
+        "step_solid_index": 150,
+        "centre_delta_mm": 3.595093471822542e-13,
+        "bbox_max_delta_mm": 5.684341886080802e-14,
+        "volume_delta_mm3": 9.549694368615746e-12
+      },
+      "brace_xz_L": {
+        "step_solid_index": 151,
+        "centre_delta_mm": 1.0875566277939119e-11,
+        "bbox_max_delta_mm": 1.77351466845721e-11,
+        "volume_delta_mm3": -2.2773747332394123e-09
+      },
+      "brace_spacer_L": {
+        "step_solid_index": 152,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_brace_post_L": {
+        "step_solid_index": 153,
+        "centre_delta_mm": 0.0,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_brace_crossbar_L": {
+        "step_solid_index": 154,
+        "centre_delta_mm": 1.6077746776921858e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 9.322320693172514e-12
+      },
+      "brace_xz_R": {
+        "step_solid_index": 155,
+        "centre_delta_mm": 1.2719215118845683e-11,
+        "bbox_max_delta_mm": 2.2964741219766438e-11,
+        "volume_delta_mm3": -2.000888343900442e-09
+      },
+      "brace_spacer_R": {
+        "step_solid_index": 156,
+        "centre_delta_mm": 1.6077746776921858e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "pin_brace_post_R": {
+        "step_solid_index": 157,
+        "centre_delta_mm": 5.796914039811764e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 9.777068044058979e-12
+      },
+      "pin_brace_crossbar_R": {
+        "step_solid_index": 158,
+        "centre_delta_mm": 7.476584436270687e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 1.0913936421275139e-11
+      },
+      "brace_yz_front_L": {
+        "step_solid_index": 159,
+        "centre_delta_mm": 4.012557822440832e-11,
+        "bbox_max_delta_mm": 5.778844069936895e-11,
+        "volume_delta_mm3": -2.2359017748385668e-08
+      },
+      "pin_brace_yz_front_L_post": {
+        "step_solid_index": 160,
+        "centre_delta_mm": 2.5431077927142497e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 9.549694368615746e-12
+      },
+      "pin_brace_yz_front_L_lug": {
+        "step_solid_index": 161,
+        "centre_delta_mm": 5.870046366090628e-14,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "brace_yz_rear_L": {
+        "step_solid_index": 162,
+        "centre_delta_mm": 4.101524470248687e-12,
+        "bbox_max_delta_mm": 3.26281224261038e-11,
+        "volume_delta_mm3": -2.5793269742280245e-09
+      },
+      "pin_brace_yz_rear_L_post": {
+        "step_solid_index": 163,
+        "centre_delta_mm": 2.481819080425819e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 9.549694368615746e-12
+      },
+      "pin_brace_yz_rear_L_lug": {
+        "step_solid_index": 164,
+        "centre_delta_mm": 2.391691492634157e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 3.410605131648481e-13
+      },
+      "brace_yz_front_R": {
+        "step_solid_index": 165,
+        "centre_delta_mm": 3.994625508407827e-11,
+        "bbox_max_delta_mm": 5.778844069936895e-11,
+        "volume_delta_mm3": -2.2329913917928934e-08
+      },
+      "pin_brace_yz_front_R_post": {
+        "step_solid_index": 166,
+        "centre_delta_mm": 1.7053025658242404e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -9.094947017729282e-12
+      },
+      "pin_brace_yz_front_R_lug": {
+        "step_solid_index": 167,
+        "centre_delta_mm": 1.1368683772161603e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 0.0
+      },
+      "brace_yz_rear_R": {
+        "step_solid_index": 168,
+        "centre_delta_mm": 4.101499851475925e-12,
+        "bbox_max_delta_mm": 3.26281224261038e-11,
+        "volume_delta_mm3": -2.5756889954209328e-09
+      },
+      "pin_brace_yz_rear_R_post": {
+        "step_solid_index": 169,
+        "centre_delta_mm": 2.9123585721775947e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": -8.86757334228605e-12
+      },
+      "pin_brace_yz_rear_R_lug": {
+        "step_solid_index": 170,
+        "centre_delta_mm": 2.5460839292419616e-13,
+        "bbox_max_delta_mm": 0.0,
+        "volume_delta_mm3": 2.2737367544323206e-13
+      }
+    }
+  },
+  "bench_step_pairwise": {
+    "pairs": 14535,
+    "excluded_pairs": 0,
+    "above_0_01_mm3": [],
+    "positive_volumes_above_0_00001_mm3": [],
+    "errors": [],
+    "pass": true
+  },
+  "variant_pairwise": {
+    "20": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "30": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "40": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "50": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "65": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "70": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "75": {
+      "pairs": 78,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    }
+  },
+  "official_baseplate": {
+    "bbox_mm": [
+      168.0000002000001,
+      120.00000020000027,
+      5.000000200000013
+    ],
+    "symmetric_difference_mm3": -5.238689482212067e-10
+  },
+  "keepout_boxes": {
+    "L": {
+      "tile_0_0_cutout_R": {
+        "distance_mm": 3.0,
+        "overlap_mm3": 0.0
+      },
+      "tile_1_0_cutout_L": {
+        "distance_mm": 3.0,
+        "overlap_mm3": 0.0
+      },
+      "tile_4_0_cutout_R": {
+        "distance_mm": 360.0,
+        "overlap_mm3": 0.0
+      },
+      "tile_5_0_cutout_L": {
+        "distance_mm": 510.008823453085,
+        "overlap_mm3": 0.0
+      }
+    },
+    "R": {
+      "tile_0_0_cutout_R": {
+        "distance_mm": 510.008823453085,
+        "overlap_mm3": 0.0
+      },
+      "tile_1_0_cutout_L": {
+        "distance_mm": 354.0,
+        "overlap_mm3": 0.0
+      },
+      "tile_4_0_cutout_R": {
+        "distance_mm": 3.0,
+        "overlap_mm3": 0.0
+      },
+      "tile_5_0_cutout_L": {
+        "distance_mm": 3.0,
+        "overlap_mm3": 0.0
+      }
+    }
+  },
+  "nominal_25mm_desk_interference": {
+    "desk_clamp_375": 0.0,
+    "clamp_wedge_375": 0.0,
+    "pin_clamp_375": 0.0,
+    "desk_clamp_525": 0.0,
+    "clamp_wedge_525": 0.0,
+    "pin_clamp_525": 0.0
+  },
+  "pad_print_dimensions": {
+    "soft_pad_floor": {
+      "thickness_axis": 2,
+      "exported_stl_mm": 1.5,
+      "declared_free_thickness_mm": 2.0,
+      "declared_installed_thickness_mm": 1.5,
+      "printed": true
+    },
+    "soft_pad_rear": {
+      "thickness_axis": 1,
+      "exported_stl_mm": 2.0,
+      "declared_free_thickness_mm": 2.5,
+      "declared_installed_thickness_mm": 2.0,
+      "printed": true
+    },
+    "soft_pad_top": {
+      "thickness_axis": 2,
+      "exported_stl_mm": 2.0,
+      "declared_free_thickness_mm": 2.5,
+      "declared_installed_thickness_mm": 2.0,
+      "printed": true
+    }
+  },
+  "completed_utc": "2026-11-29T05:08:19.271844+00:00",
+  "seconds": 37.612552200007485
+}

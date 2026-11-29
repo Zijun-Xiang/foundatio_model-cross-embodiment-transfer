@@ -2,16 +2,28 @@
 from pathlib import Path
 import hashlib
 import json
-import math
-import shutil
 import numpy as np
 from official_robot import quat
 
 
-def freeze(root):
-    source = root / 'cad/out/assembly_manifest.json'
+def freeze(root, source_root=None, output_dir='cad/camera_stand/out'):
+    source_root = (source_root or root).resolve()
+    source = source_root / output_dir / 'assembly_manifest.json'
     manifest_bytes = source.read_bytes()
     manifest = json.loads(manifest_bytes)
+    handoff_path = source_root/'review/claude_handoff.json'
+    handoff_data = json.loads(handoff_path.read_text(encoding='utf-8'))
+    declared = {}
+    def collect_hashes(entries):
+        for key, value in entries.items():
+            if isinstance(value, dict):
+                collect_hashes(value)
+            elif isinstance(value, str):
+                declared[key] = value
+    collect_hashes(handoff_data.get('file_sha256', {}))
+    manifest_key = output_dir + '/assembly_manifest.json'
+    if declared.get(manifest_key) != hashlib.sha256(manifest_bytes).hexdigest():
+        raise ValueError('Assembly does not match a complete CAD handoff; do not freeze in-progress outputs')
     if manifest['units'] != 'mm':
         raise ValueError('Only explicitly millimetre CAD manifests are supported')
     if not manifest['pose_convention'].startswith('solid = rotate(part, global X, rx)'):
@@ -20,42 +32,65 @@ def freeze(root):
         raise ValueError('Incomplete assembly manifest')
     tag = hashlib.sha256(manifest_bytes).hexdigest()[:16]
     dest = root / 'simulation/cad_snapshot' / tag
-    dest.mkdir(parents=True, exist_ok=True)
     files = {source}
     for entry in manifest['instances']:
-        p = (root / entry['stl']).resolve()
-        if not p.is_relative_to((root/'cad/out').resolve()):
+        p = (source_root / entry['stl']).resolve()
+        if not p.is_relative_to((source_root/output_dir).resolve()):
             raise ValueError(f'Unexpected mesh outside CAD output: {p}')
         files.add(p)
-    files.update(root/p for p in ['cad/design_parameters.json', 'cad/detail_parameters.json',
-                                 'cad/out/parts_manifest.json', 'cad/out/interference_report.json',
-                                 'cad/out/mesh_report.json'])
+    files.update(source_root/p for p in ['cad/design_parameters.json', 'cad/detail_parameters.json'])
+    files.update(source_root/output_dir/p for p in ['parts_manifest.json','interference_report.json','mesh_report.json','bom.json','assembly_sequence.json'])
+    if output_dir == 'cad/camera_stand/out':
+        files.update(source_root/p for p in ['cad/camera_stand/stand_parameters.json','cad/camera_stand/build_camera_stand.py','cad/build_cad.py'])
+    bom=json.loads((source_root/output_dir/'bom.json').read_text(encoding='utf-8'))
+    for part in bom['parts']:
+        for key in ['stl','step']:
+            p=(source_root/part[key]).resolve()
+            if not p.is_relative_to((source_root/output_dir).resolve()):
+                raise ValueError('BOM manufacturing file outside CAD output')
+            files.add(p)
+    files.update(source_root/p for p in ['review/claude_handoff.json'] if (source_root/p).is_file())
     hashes = {}
+    contents = {}
     for p in sorted(files):
         raw = p.read_bytes()
-        relative = p.relative_to(root).as_posix()
+        relative = p.relative_to(source_root).as_posix()
         hashes[relative] = hashlib.sha256(raw).hexdigest()
-        target = dest / relative
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(raw)
+        contents[relative] = raw
+        if relative in declared and hashes[relative] != declared[relative]:
+            raise ValueError(f'CAD dependency does not match handoff: {relative}')
     for relative, expected in hashes.items():
-        if hashlib.sha256((root/relative).read_bytes()).hexdigest() != expected:
+        if hashlib.sha256((source_root/relative).read_bytes()).hexdigest() != expected:
             raise RuntimeError('CAD changed while being snapshotted; retry after handoff')
+    if (dest/'snapshot.json').exists():
+        previous = json.loads((dest/'snapshot.json').read_text(encoding='utf-8'))
+        if previous['files_sha256'] != hashes:
+            raise ValueError('Refusing to overwrite a frozen snapshot with changed dependencies')
+    for relative, raw in contents.items():
+        target = dest / relative
+        if target.exists() and target.read_bytes() != raw:
+            raise ValueError(f'Refusing to overwrite changed frozen file: {relative}')
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if not target.exists(): target.write_bytes(raw)
     record = {'path':str(dest.relative_to(root)).replace('\\','/'),
               'files_sha256':hashes, 'generated_at':manifest['generated_at'],
-              'status':'Frozen CAD geometry; author checks only, independent assembly review pending'}
+              'source_root':str(source_root), 'output_dir':output_dir,
+              'status':'Frozen CAD candidate; independent assembly review pending; not print approved'}
+    record.update(source_round=handoff_data.get('round'),source_commit=handoff_data.get('git_commit'))
     (dest/'snapshot.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
     (dest.parent/'active.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
     return record
 
 
 def load(root):
-    record = json.loads((root/'simulation/cad_snapshot/active.json').read_text())
+    record = json.loads((root/'simulation/cad_snapshot/active.json').read_text(encoding='utf-8'))
     base = root / record['path']
     for relative, expected in record['files_sha256'].items():
         if hashlib.sha256((base/relative).read_bytes()).hexdigest() != expected:
             raise ValueError(f'Frozen CAD hash mismatch: {relative}')
-    return record, base, json.loads((base/'cad/out/assembly_manifest.json').read_text()), json.loads((base/'cad/design_parameters.json').read_text())
+    output_dir=record.get('output_dir','cad/out')
+    config='cad/camera_stand/stand_parameters.json' if output_dir=='cad/camera_stand/out' else 'cad/design_parameters.json'
+    return record, base, json.loads((base/output_dir/'assembly_manifest.json').read_text(encoding='utf-8')), json.loads((base/config).read_text(encoding='utf-8'))
 
 
 def add(el, world, asset, assets, base, manifest):
@@ -63,7 +98,7 @@ def add(el, world, asset, assets, base, manifest):
     skipped = []
     for entry in manifest['instances']:
         name = entry['instance']
-        if name.startswith('base_link_envelope_'):
+        if name.startswith('base_link_envelope_') or name=='desk_nominal_reference':
             skipped.append(name)  # Actual official robot link meshes replace it.
             continue
         file = base / entry['stl']
@@ -89,4 +124,11 @@ def add(el, world, asset, assets, base, manifest):
 
 
 if __name__ == '__main__':
-    print(json.dumps(freeze(Path(__file__).resolve().parents[1]),indent=2))
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--source-root',type=Path,help='Complete frozen review snapshot, or default to live repository after handoff')
+    parser.add_argument('--output-dir',default='cad/camera_stand/out')
+    args=parser.parse_args()
+    record=freeze(Path(__file__).resolve().parents[1],args.source_root,args.output_dir)
+    print(json.dumps({k:v for k,v in record.items() if k!='files_sha256'},indent=2))
+    print(f"Verified {len(record['files_sha256'])} frozen dependencies")

@@ -1,0 +1,254 @@
+{
+  "enable_before_disconnect": {
+    "arm": {
+      "accepted": false,
+      "reason": "boundary_during_enable:state=disconnected;torque=unknown",
+      "seed": null,
+      "session": null
+    },
+    "inner": {
+      "result": true,
+      "after": {
+        "state": "disconnected",
+        "resources": {
+          "open": "closed",
+          "bridge": "off"
+        },
+        "torque": "known_off",
+        "device_torque": false,
+        "cleanup_pending": {},
+        "cleanup_attempts": 1,
+        "is_open": false,
+        "bridge": false,
+        "epoch": 2,
+        "seeded": false,
+        "calls": [
+          [
+            "open"
+          ],
+          [
+            "enter_bridge"
+          ],
+          [
+            "flush",
+            0
+          ],
+          [
+            "flush",
+            0
+          ],
+          [
+            "request_positions"
+          ],
+          [
+            "set_torque:hook_before"
+          ],
+          [
+            "set_torque",
+            false
+          ],
+          [
+            "exit_bridge"
+          ],
+          [
+            "close"
+          ]
+        ],
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "connect"
+          },
+          {
+            "t": 100.0,
+            "kind": "connect",
+            "detail": "session=8f8fb98d8475:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+          },
+          {
+            "t": 100.0,
+            "kind": "flush",
+            "detail": "before request"
+          },
+          {
+            "t": 100.0,
+            "kind": "torque_off",
+            "detail": "confirmed (gravity policy pending on site)"
+          },
+          {
+            "t": 100.0,
+            "kind": "cleanup_complete",
+            "detail": "attempt 1; resources={'open': 'closed', 'bridge': 'off'}; torque=known_off"
+          },
+          {
+            "t": 100.0,
+            "kind": "disconnect",
+            "detail": "from connected; caches/seed/session cleared; torque=known_off"
+          }
+        ]
+      }
+    },
+    "retry": true,
+    "retry_calls": [],
+    "final": {
+      "state": "disconnected",
+      "resources": {
+        "open": "closed",
+        "bridge": "off"
+      },
+      "torque": "unknown",
+      "device_torque": true,
+      "cleanup_pending": {},
+      "cleanup_attempts": 1,
+      "is_open": false,
+      "bridge": false,
+      "epoch": 2,
+      "seeded": false,
+      "calls": [
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ],
+        [
+          "set_torque:hook_before"
+        ],
+        [
+          "set_torque",
+          false
+        ],
+        [
+          "exit_bridge"
+        ],
+        [
+          "close"
+        ],
+        [
+          "set_torque",
+          true
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=8f8fb98d8475:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "torque_off",
+          "detail": "confirmed (gravity policy pending on site)"
+        },
+        {
+          "t": 100.0,
+          "kind": "cleanup_complete",
+          "detail": "attempt 1; resources={'open': 'closed', 'bridge': 'off'}; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "from connected; caches/seed/session cleared; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "enable_completed_after_boundary",
+          "detail": "enable issued in epoch 1 returned in epoch 2; state stays disconnected; torque=unknown"
+        }
+      ]
+    }
+  },
+  "disconnect_during_connect": {
+    "inner": {
+      "result": true,
+      "after": {
+        "state": "disconnected",
+        "resources": {
+          "open": "unknown",
+          "bridge": "off"
+        },
+        "torque": "unknown",
+        "device_torque": null,
+        "cleanup_pending": {},
+        "cleanup_attempts": 0,
+        "is_open": true,
+        "bridge": false,
+        "epoch": 1,
+        "seeded": false,
+        "calls": [
+          [
+            "open"
+          ],
+          [
+            "open:hook_after"
+          ]
+        ],
+        "events": []
+      }
+    },
+    "final": {
+      "state": "connected",
+      "resources": {
+        "open": "open",
+        "bridge": "on"
+      },
+      "torque": "unknown",
+      "device_torque": null,
+      "cleanup_pending": {},
+      "cleanup_attempts": 0,
+      "is_open": true,
+      "bridge": true,
+      "epoch": 1,
+      "seeded": false,
+      "calls": [
+        [
+          "open"
+        ],
+        [
+          "open:hook_after"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=dc6b285c8b05:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+        }
+      ]
+    }
+  },
+  "scope": "All effects are in the submitted FakeFrameBus; this proves wrapper state transitions under its documented before/after hook schedules, not hardware execution ordering."
+}

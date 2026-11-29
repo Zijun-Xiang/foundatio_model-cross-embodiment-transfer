@@ -1,0 +1,43 @@
+built cradle
+built free_pads
+built angle_block_65
+built angle_block_70
+built angle_block_75
+built post
+built stub
+built connector
+built pins
+built cable_clip
+built desk_reference
+built clamp_base
+camera mount 65 deg: scene_pass=True
+camera mount 70 deg: scene_pass=True
+camera mount 75 deg: scene_pass=True
+stand: pairwise=True (372 pairs, 28 inst) sweeps=True retention=True wedge=True neg=True view=True
+manifest rebuild: pass=True (372 pairs, 28 instances); pad BOM check pass=True
+{
+  "generated_at": "2026-11-29T00:51:26-0500",
+  "cadquery": "2.8.0",
+  "seconds": 7.2,
+  "scope": "camera-stand-only scope (review/codex_to_claude_011.md, 2026-11-29): ZED Mini screw-free cradle + compact single-column stand on one desk-edge clamp; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+  "parts_exported": 27,
+  "mesh_ok": 27,
+  "mesh_failed": [],
+  "printed_parts_over_200mm_goal": [],
+  "camera_mount_variants_pass": true,
+  "stand_pass": true,
+  "manifest_rebuild_pass": true,
+  "pad_bom_pass": true,
+  "wedge_pass": true,
+  "negative_controls_pass": true,
+  "camera_height_above_desk_mm": 557.83,
+  "instances": 28,
+  "bom": {
+    "distinct_printed_parts": 19,
+    "printed_instances": 25,
+    "total_mass_g_solid_estimate": 1431.0,
+    "parts_over_goal": []
+  },
+  "check_errors": [],
+  "build_errors": {}
+}

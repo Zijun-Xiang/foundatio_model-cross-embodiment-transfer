@@ -1,0 +1,123 @@
+{
+  "ok": true,
+  "scene_sha256": "ff7faa81a17c6e942a602fc3346a51aad0d571172d52e972b8f18f94c2b9202a",
+  "scope": "Geometry orientation correction only. Fixed control panels face -Y; upper-link rotations preserved. Sub-mm translations follow the source joint1 origin offset; no encoder or hardware calibration.",
+  "details": [
+    {
+      "body": "follower_left_base_link",
+      "control_panel_world_outward_normal": [
+        0.0,
+        -1.0000000000000002,
+        0.0
+      ]
+    },
+    {
+      "body": "follower_left_link1",
+      "translation_change_m": 0.00039140582949480503,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_left_link2",
+      "translation_change_m": 0.00039140580586232267,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_link3",
+      "translation_change_m": 0.00039140568126996855,
+      "rotation_matrix_max_abs_change": 1.1493676010942977e-09
+    },
+    {
+      "body": "follower_left_link4",
+      "translation_change_m": 0.00039140557357463364,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_camera_link",
+      "translation_change_m": 0.00039140549469804115,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_link5",
+      "translation_change_m": 0.0003914055363252079,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_gripper_link",
+      "translation_change_m": 0.0003914055017817306,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_gripper_base_link",
+      "translation_change_m": 0.0003914054995054187,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_right_jaw_link",
+      "translation_change_m": 0.00039140552885718097,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_left_left_jaw_link",
+      "translation_change_m": 0.000391405477903981,
+      "rotation_matrix_max_abs_change": 1.1493674900719952e-09
+    },
+    {
+      "body": "follower_right_base_link",
+      "control_panel_world_outward_normal": [
+        0.0,
+        -1.0000000000000002,
+        0.0
+      ]
+    },
+    {
+      "body": "follower_right_link1",
+      "translation_change_m": 0.00039140582949482965,
+      "rotation_matrix_max_abs_change": 1.1493672680273903e-09
+    },
+    {
+      "body": "follower_right_link2",
+      "translation_change_m": 0.0003914058541688333,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_link3",
+      "translation_change_m": 0.0003914057050474714,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_link4",
+      "translation_change_m": 0.000391405597352174,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_camera_link",
+      "translation_change_m": 0.00039140549332845046,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_link5",
+      "translation_change_m": 0.00039140553632393237,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_gripper_link",
+      "translation_change_m": 0.0003914055017805044,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_gripper_base_link",
+      "translation_change_m": 0.00039140549950419245,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_right_jaw_link",
+      "translation_change_m": 0.00039140547888946004,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    },
+    {
+      "body": "follower_right_left_jaw_link",
+      "translation_change_m": 0.00039140552786926235,
+      "rotation_matrix_max_abs_change": 1.1493673790496928e-09
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "checked_date": "2026-11-29",
+  "component": "Hiwonder NexArm Wrist camera mount",
+  "official_page": "https://wiki.hiwonder.com/projects/NexArm/en/esp32-version/docs/1_Getting_Started_NexArm.html",
+  "official_context": "ESP32-version documentation, section 1.2.4 Ultimate Kit, packing-list item 14 and Imitation Learning Kit Assembly Steps",
+  "local_html": "official_getting_started.html",
+  "local_html_sha256": "631cec721f83c9fe043ceec4cbd2ac7461ba967456e96af3d5bfb0c1d941be0f",
+  "images": {
+    "standalone_bracket": "https://wiki.hiwonder.com/projects/NexArm/en/esp32-version/assets/image95.BJW7nXrL.webp",
+    "installed_assembly": "https://wiki.hiwonder.com/projects/NexArm/en/esp32-version/assets/image111.B2jvJ718.webp"
+  },
+  "visual_verification": {
+    "method": "Both official images viewed in browser and compared with the user's four supplied photographs",
+    "observations": [
+      "Bent black sheet-metal bracket with upper camera mounting face, oblong opening in the connecting plate and lower mounting tabs",
+      "Official installed view places the small board camera above the gripper on this bracket",
+      "User photographs show a consistent overall bracket arrangement, oblong opening, protruding lens and rear board cable"
+    ],
+    "limits": "Appearance correspondence only: exact batch, dimensions, hole spacing, bend angles and optical extrinsics are not established"
+  },
+  "official_assembly_image_hardware": "PM2 x 4 screws x 4 for camera; PM3 x 6 screws x 2 for bracket. Reference for illustrated version only, not measured user hardware.",
+  "resolution_evidence": {
+    "user_reported_megapixels": 0.5,
+    "illustrated_official_configuration_megapixels": 0.3,
+    "interpretation": "Keep both evidence sources distinct; do not overwrite user report or infer the actual stream dimensions, frame rate, camera model or kit revision."
+  },
+  "cad_search": {
+    "exact_bracket_cad_found": false,
+    "forum_url": "https://forum.hiwonder.com/t/nexarm-cad-model/347",
+    "forum_date": "2026-11-16",
+    "finding": "The thread specifically asks for bracket CAD and bend angles. A reply by ovo says CAD/dimension drawings are not currently supplied; another participant reports receiving arm CAD without the bracket. The role of ovo is not independently verified. This is not proof that no CAD exists anywhere."
+  },
+  "project_use": "Appearance reference for subsequent scene correction; retain the physical wrist brackets. New printable mechanical scope remains compact ZED Mini stand only. No new wrist-bracket manufacturing CAD task."
+}

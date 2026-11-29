@@ -1,6 +1,8 @@
+param([string]$QaSubdir = '.artifacts\qa')
 $ErrorActionPreference = 'Stop'
 $taskRoot = Split-Path -Parent $PSScriptRoot
-$qaRoot = Join-Path $taskRoot '.artifacts\qa'
+$qaRoot = Join-Path $taskRoot $QaSubdir
+New-Item -ItemType Directory -Path $qaRoot -Force | Out-Null
 $wordRenderer = New-Object -ComObject Word.Application
 try {
     $wordRenderer.Visible = $false

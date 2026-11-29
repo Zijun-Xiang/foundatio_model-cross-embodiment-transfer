@@ -1,0 +1,495 @@
+{
+  "summary": {
+    "generated_at": "2026-11-29T01:20:13-0500",
+    "cadquery": "2.8.0",
+    "seconds": 21.2,
+    "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+    "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
+    "parts_exported": 27,
+    "mesh_ok": 27,
+    "mesh_failed": [],
+    "printed_parts_over_200mm_goal": [],
+    "pitch_variants_pass": true,
+    "stand_pass": true,
+    "manifest_rebuild_pass": true,
+    "pad_bom_pass": true,
+    "wedge_pass": true,
+    "wedge_thicknesses_checked": 33,
+    "symmetry_pass": true,
+    "negative_controls_pass": true,
+    "camera_height_above_desk_mm": 560.5,
+    "instances": 27,
+    "bom": {
+      "distinct_printed_parts": 18,
+      "printed_instances": 24,
+      "total_mass_g_solid_estimate": 1592.7,
+      "parts_over_goal": []
+    },
+    "check_errors": [],
+    "build_errors": {},
+    "not_validated": [
+      "print fit, snap force, clamp force / slip, column stiffness and vibration, TPU pad stiffness/creep, real desk thickness/edge, real ZED Mini envelope/USB position, occlusion by the arms, arm sweep vs the head"
+    ]
+  },
+  "parts": {
+    "angle_block_65deg": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 128794.4,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.89
+      ],
+      "within_part_limit": true,
+      "faces": 1568,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "angle_block_70deg": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 125026.1,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.82
+      ],
+      "within_part_limit": true,
+      "faces": 1568,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "angle_block_75deg": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 115680.1,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.49
+      ],
+      "within_part_limit": true,
+      "faces": 1620,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "cable_clip": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 7562.3,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        20.0,
+        36.6,
+        45.29
+      ],
+      "within_part_limit": true,
+      "faces": 1092,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "camera_envelope_nominal": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 100627.1,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.5,
+        30.5,
+        26.5
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "clamp_base": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 277203.9,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        60.0,
+        130.0,
+        94.6
+      ],
+      "within_part_limit": true,
+      "faces": 10036,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "clamp_wedge": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 62424.0,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        68.6,
+        60.0,
+        30.0
+      ],
+      "within_part_limit": true,
+      "faces": 28,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "clamp_wedge_NO_FLANGE_negative_control": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 48720.0,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        58.0,
+        60.0,
+        20.0
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "desk_nominal_reference": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 13500000.0,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        900.0,
+        600.0,
+        25.0
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "pin_conn_68": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 1369.9,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        70.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_ear_43": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 879.1,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        45.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_foot_62": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 1252.1,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        64.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_lock_14": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 375.3,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        16.0
+      ],
+      "within_part_limit": true,
+      "faces": 1004,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_long_60": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 1212.8,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        62.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_stop_24": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 506.2,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        26.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_tube_52": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 1055.8,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        54.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "post_segment_150": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 106334.9,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        175.0,
+        40.0,
+        40.0
+      ],
+      "within_part_limit": true,
+      "faces": 7664,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "soft_pad_floor": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 5938.6,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.5,
+        31.8,
+        1.5
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "soft_pad_floor_free": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 7918.2,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.5,
+        31.8,
+        2.0
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "soft_pad_rear": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 6577.3,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.1,
+        2.0,
+        26.5
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "soft_pad_rear_free": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 8221.6,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.1,
+        2.5,
+        26.5
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "soft_pad_top": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 1985.6,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.1,
+        8.0,
+        2.0
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "soft_pad_top_free": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 2482.0,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        124.1,
+        8.0,
+        2.5
+      ],
+      "within_part_limit": true,
+      "faces": 12,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "t_head": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 380482.8,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        190.0,
+        105.0,
+        70.0
+      ],
+      "within_part_limit": true,
+      "faces": 2688,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "usb_plug_envelope": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 3160.0,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        70.0,
+        12.0,
+        7.0
+      ],
+      "within_part_limit": true,
+      "faces": 28,
+      "bodies": 1,
+      "printed": false,
+      "ok": true
+    },
+    "zed_cradle": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 58300.6,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        155.1,
+        39.3,
+        47.1
+      ],
+      "within_part_limit": true,
+      "faces": 2192,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "zed_retention_bar": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 5510.6,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        155.1,
+        10.0,
+        4.0
+      ],
+      "within_part_limit": true,
+      "faces": 1044,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    }
+  }
+}

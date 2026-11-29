@@ -1,34 +1,68 @@
 {
-  "updated_local": "2026-11-28T23:51:08.498630-05:00",
-  "user_update": "Base long side along front desk edge; approximate 170-180 x 120 mm; two followers only in simulation",
+  "updated_local": "2026-11-29T01:35:30.815611-05:00",
+  "user_update": "Compact ZED support must have a left-right symmetric shape; centred T-shaped main support is the preferred interpretation",
   "measurement_record": "references/user_measurements/measurements.json",
   "simulation": {
-    "cad_snapshot": "simulation/cad_snapshot/dd2b2ac323c85a48",
-    "current_scene_sha256": "92a31f3f5476a02de11e5665b9173cc8376781e6a8aea1a986d3fb76a20994b6",
+    "cad_snapshot": "simulation/cad_snapshot/22483a644c088adf",
+    "current_scene_sha256": "c18b857a0d526397aa0b6a39a126bdcdf32bdc6c5c5ef00361084da38d92301a",
     "fixed_base_panels_face_operator": true,
     "upper_arm_pose": "joint1 +55/-55 degrees nominal, not encoder calibration",
-    "current_slots_mm": 174,
-    "next_design_slot_width_mm": 186,
-    "future_slot_width_basis": "180 mm keepout + 3 mm each side, pending CAD handoff and fit",
+    "current_slots_mm": null,
     "latest_validation": "simulation/renders/validation.json",
     "robot_collision_validated": false,
-    "hardware_connected": false
+    "hardware_connected": false,
+    "cad_round": 9,
+    "cad_commit": "959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a",
+    "candidate_status": "Round 9 accepted for limited offline geometry with nonblocking FR9-01; slicing, print fit, load and dynamic clearance remain unverified",
+    "frozen_dependencies_verified": 54,
+    "latest_views": "simulation/renders/",
+    "orbit_video": "simulation/renders/workcell_orbit.mp4",
+    "nominal_view_check": "simulation/renders/nominal_view_check.json"
   },
   "documents": {
     "guide": "01_Claude实施指导.docx",
     "review": "02_交流与审查记录.docx",
-    "visual_qa": ".artifacts/qa_v02_round4/qa_summary.json"
+    "visual_qa": ".artifacts/qa_v06_round9_formal/qa_summary.json",
+    "next_update": "Next formal software review and physical measurement evidence; Round 9 formal review already synchronized",
+    "version": "v0.6",
+    "guide_pages": 12,
+    "review_pages": 13
   },
   "claude": {
-    "verified_in_ui": "Read codex notes 006,007,008 and formal CAD Round 3; working on Round 5 CAD",
-    "software_handoff": "bcfa428e7f058b975253ddee44202da289eb1dd4",
-    "cad_handoff_pending": true
+    "verified_in_ui": "Correct Claude Code conversation visibly read codex_to_claude_013.md and acknowledged Round 9 symmetric T-head with centered column, equal left/right support, side-captured wedge and vertical snap stops.",
+    "software_handoff": "81e283efee63e6808b5d50d264c75d58e7c9d69a",
+    "cad_handoff_pending": false,
+    "cad_handoff": "959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a",
+    "latest_handoff_plan": "Round 10 software delivered and under independent review; M3 fake-device implementation may continue separately",
+    "latest_files_observed": "Complete Round 9 manufacturing handoff; 54 dependencies frozen and verified for scene import",
+    "scope_handoff": "013 acknowledged in live Claude Code UI; Round 9 parameters now reference symmetric scope",
+    "compact_stand_candidate": "Centered T-head and column; 24 printed instances, 18 types, maximum piece 190 mm"
   },
   "supervision": {
     "round3_report": "review/supervisor_formal_round_003.json",
     "round4_independent_review": "complete; FR2-01/02/03 fixed; M2 not accepted, 3 P1 + 3 P2 findings",
     "monitoring": "Existing supervisor chat authorized to continue bounded checks of complete handoffs; no installed Codex background daemon",
-    "round4_report": "review/supervisor_formal_round_004.json"
+    "round4_report": "review/supervisor_formal_round_004.json",
+    "round5_independent_review": "complete; 1 P1 and 2 P2; wedge retention/insertion, printable TPU state, foot anchor anti-pullout interface",
+    "round5_preformal_handoff": "review/codex_to_claude_010.md",
+    "round5_report": "review/supervisor_formal_round_005.json",
+    "round5_report_sha256": "e532edd98142daaca6799984a2bd2570ff10edb4f9b5c1be3776e89f0c34f907",
+    "current_mechanical_scope": "Compact symmetric ZED stand; existing Round 7 review findings retained for reused clamp and cradle interfaces",
+    "retired_scope": "FR5-03 old platform foot interface retired with canceled structure, not marked repaired; reused camera/clamp defects remain relevant",
+    "round6_report": "review/supervisor_formal_round_006.json",
+    "round6_report_sha256": "7b8a732832bb35a472414ff589bd1d812b3009a2adcab03041874c75bb9dade2",
+    "round6_independent_review": "Complete: 266 pytest pass; full 13-file artifact binding counterexample closed. FR6-01/02 P1 and FR6-03/04 P2 remain; M2 not accepted. Compact CAD and M3 fake-device work may continue.",
+    "round6_claude_queue": "review/supervisor_to_claude_round_006.md",
+    "round7_report": "review/supervisor_formal_round_007.json",
+    "round7_report_sha256": "f6fc546dbab4ca69859725073ababae80e3143ca6c3e74234435045be56a9f19",
+    "round7_independent_review": "Historical asymmetric candidate: FR7-01/02 P1, FR7-03 P2; FR5-02 closed, FR5-03 retired with scope; symmetric candidate still pending",
+    "round8_independent_review": "Complete: 287 pytest passed; FR6-02/04 closed, FR6-01/03 partially fixed. FR8-01/03 P1 and FR8-02/04 P2 remain; next software iteration pending.",
+    "round8_report": "review/supervisor_formal_round_008.json",
+    "round8_report_sha256": "e092295055dc3bf4f1b20bc2efb59d79697bec7a65913787d1caa5042917c683",
+    "round9_independent_review": "Complete: accepted for limited offline geometry; FR7-01/02/03 closed in that scope; nonblocking FR9-01 checker finding; no physical release",
+    "round9_report": "review/supervisor_formal_round_009.json",
+    "round9_report_sha256": "4ece3850f28909c5c7f92ee83560f1e267976afbce2c1806c2f016d7df6d61f1",
+    "round10_independent_review": "In progress on implementation 81e283efee63e6808b5d50d264c75d58e7c9d69a; no closure inferred from author tests"
   },
   "training": {
     "local": "5 synthetic optimizer steps; fresh-process resume separately reviewed",
@@ -42,5 +76,14 @@
     "actual base center spacing",
     "precise fit dimensions of both bases and ZED",
     "filament and nozzle"
-  ]
+  ],
+  "scope_record": "configs/project_scope.json",
+  "wrist_camera_update": {
+    "user_reported_mp": 0.5,
+    "evidence": "references/user_measurements/wrist_camera_20261129/evidence.json",
+    "photographs_archived_verified": 4,
+    "stream_modes_verified": false,
+    "existing_brackets_retained": true,
+    "geometry_and_optical_calibration_pending": true
+  }
 }

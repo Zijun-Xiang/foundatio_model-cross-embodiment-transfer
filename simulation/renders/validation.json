@@ -1,75 +1,75 @@
 {
   "mujoco": "4.0.1",
-  "scene_sha256": "2693d57e9f1d477676ba90edc8cbb8de28379f9964ebf82523f8e00b3a9de824",
+  "scene_sha256": "c18b857a0d526397aa0b6a39a126bdcdf32bdc6c5c5ef00361084da38d92301a",
   "nq": 31,
   "nv": 28,
   "actuators": 10,
-  "cameras": 8,
+  "cameras": 12,
   "physics_steps": 500,
   "elapsed_sim_s": 1.0000000000000007,
   "finite": true,
-  "max_hold_error_mixed_rad_m": 3.2179923958922393e-20,
+  "max_hold_error_mixed_rad_m": 3.5228302386854447e-20,
   "initial_contacts": [],
   "settled_contacts": [
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713340909261149e-05
+      "distance_m": -5.71334111751191e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713340912765767e-05
+      "distance_m": -5.713340604584142e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713339756105774e-05
+      "distance_m": -5.713339555356651e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.7133397526011556e-05
+      "distance_m": -5.7133400682844193e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713340908479267e-05
+      "distance_m": -5.7133411177842124e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.7133409098784e-05
+      "distance_m": -5.7133406063135844e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713339756892513e-05
+      "distance_m": -5.713339555070471e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.71333975549338e-05
+      "distance_m": -5.713340066541099e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.7133409144578125e-05
+      "distance_m": -5.7133411144895585e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.7133409145801525e-05
+      "distance_m": -5.713340605387438e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713339750919519e-05
+      "distance_m": -5.7133395583484714e-05
     },
     {
-      "a": "platform_collision_back",
+      "a": "existing_desk",
       "b": null,
-      "distance_m": -5.713339750797179e-05
+      "distance_m": -5.713340067450592e-05
     }
   ],
   "scope": "Engine compilation, rendering and finite stepping only; official link geometry and frozen CAD are visual-only. Uncalibrated masses/actuators do not validate robot dynamics, collisions or structural safety."

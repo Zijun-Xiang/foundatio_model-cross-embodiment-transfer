@@ -1,0 +1,1080 @@
+{
+  "utc": "2026-11-29T06:27:33.012775+00:00",
+  "errors_fail": true,
+  "parts": {
+    "angle_block_65deg": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        60.0,
+        50.0,
+        69.88907623291016
+      ],
+      "STEP_volume_mm3": 128794.14346841542,
+      "STL_volume_mm3": 128794.40587632394,
+      "relative_volume_error": 2.0374211237800583e-06,
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_70deg": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        60.0,
+        50.0,
+        69.82486724853516
+      ],
+      "STEP_volume_mm3": 125025.87507586656,
+      "STL_volume_mm3": 125026.13409961277,
+      "relative_volume_error": 2.0717611139011466e-06,
+      "printed": true,
+      "pass": true
+    },
+    "angle_block_75deg": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        60.0,
+        50.0,
+        69.49029541015625
+      ],
+      "STEP_volume_mm3": 115679.88502652883,
+      "STL_volume_mm3": 115680.10839702113,
+      "relative_volume_error": 1.930936326977218e-06,
+      "printed": true,
+      "pass": true
+    },
+    "cable_clip": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        20.0,
+        36.599998474121094,
+        45.290000915527344
+      ],
+      "STEP_volume_mm3": 7562.239481575143,
+      "STL_volume_mm3": 7562.298895632487,
+      "relative_volume_error": 7.856674929257018e-06,
+      "printed": true,
+      "pass": true
+    },
+    "camera_envelope_nominal": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.5,
+        30.5,
+        26.5
+      ],
+      "STEP_volume_mm3": 100627.125,
+      "STL_volume_mm3": 100627.125,
+      "relative_volume_error": 0.0,
+      "printed": false,
+      "pass": true
+    },
+    "clamp_base": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        60.0,
+        130.0,
+        94.5999984741211
+      ],
+      "STEP_volume_mm3": 277202.08121821145,
+      "STL_volume_mm3": 277203.89585268026,
+      "relative_volume_error": 6.546251243277735e-06,
+      "printed": true,
+      "pass": true
+    },
+    "clamp_wedge": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        68.5999984741211,
+        60.0,
+        30.0
+      ],
+      "STEP_volume_mm3": 62424.000000003,
+      "STL_volume_mm3": 62423.99871826172,
+      "relative_volume_error": 2.0532828382424636e-08,
+      "printed": true,
+      "pass": true
+    },
+    "clamp_wedge_NO_FLANGE_negative_control": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        58.0,
+        60.0,
+        20.0
+      ],
+      "STEP_volume_mm3": 48720.00000001488,
+      "STL_volume_mm3": 48720.0,
+      "relative_volume_error": 3.0540503532431367e-13,
+      "printed": false,
+      "pass": true
+    },
+    "desk_nominal_reference": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        900.0,
+        600.0,
+        25.0
+      ],
+      "STEP_volume_mm3": 13500000.0,
+      "STL_volume_mm3": 13500000.0,
+      "relative_volume_error": 0.0,
+      "printed": false,
+      "pass": true
+    },
+    "pin_conn_68": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        70.0
+      ],
+      "STEP_volume_mm3": 1370.3522642356397,
+      "STL_volume_mm3": 1369.8597068719791,
+      "relative_volume_error": 0.00035943850097209926,
+      "printed": true,
+      "pass": true
+    },
+    "pin_ear_43": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        45.0
+      ],
+      "STEP_volume_mm3": 879.4784121149494,
+      "STL_volume_mm3": 879.1489222895221,
+      "relative_volume_error": 0.0003746423117252891,
+      "printed": true,
+      "pass": true
+    },
+    "pin_foot_62": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        64.0
+      ],
+      "STEP_volume_mm3": 1252.5425397266745,
+      "STL_volume_mm3": 1252.0891185721894,
+      "relative_volume_error": 0.0003620006028570153,
+      "printed": true,
+      "pass": true
+    },
+    "pin_lock_14": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        16.0
+      ],
+      "STEP_volume_mm3": 375.42032210397747,
+      "STL_volume_mm3": 375.2647488541283,
+      "relative_volume_error": 0.00041439751843290283,
+      "printed": true,
+      "pass": true
+    },
+    "pin_long_60": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        62.0
+      ],
+      "STEP_volume_mm3": 1213.272631557019,
+      "STL_volume_mm3": 1212.8322558055931,
+      "relative_volume_error": 0.00036296520664168177,
+      "printed": true,
+      "pass": true
+    },
+    "pin_stop_24": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        26.0
+      ],
+      "STEP_volume_mm3": 506.41428450322394,
+      "STL_volume_mm3": 506.2087260068547,
+      "relative_volume_error": 0.00040590975148120407,
+      "printed": true,
+      "pass": true
+    },
+    "pin_tube_52": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        8.0,
+        7.997513294219971,
+        54.0
+      ],
+      "STEP_volume_mm3": 1056.1929988783982,
+      "STL_volume_mm3": 1055.8048047392067,
+      "relative_volume_error": 0.0003675409130752521,
+      "printed": true,
+      "pass": true
+    },
+    "post_segment_150": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        175.0,
+        40.0,
+        40.0
+      ],
+      "STEP_volume_mm3": 106334.11096670342,
+      "STL_volume_mm3": 106334.94412577485,
+      "relative_volume_error": 7.835294468186745e-06,
+      "printed": true,
+      "pass": true
+    },
+    "soft_pad_floor": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.5,
+        31.799999237060547,
+        1.5
+      ],
+      "STEP_volume_mm3": 5938.65,
+      "STL_volume_mm3": 5938.649857521057,
+      "relative_volume_error": 2.3991806640784668e-08,
+      "printed": false,
+      "pass": true
+    },
+    "soft_pad_floor_free": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.5,
+        31.799999237060547,
+        2.0
+      ],
+      "STEP_volume_mm3": 7918.200000000001,
+      "STL_volume_mm3": 7918.199810028076,
+      "relative_volume_error": 2.399180679393306e-08,
+      "printed": true,
+      "pass": true
+    },
+    "soft_pad_rear": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.0999984741211,
+        2.0,
+        26.5
+      ],
+      "STEP_volume_mm3": 6577.299999999999,
+      "STL_volume_mm3": 6577.299919128418,
+      "relative_volume_error": 1.2295559166170655e-08,
+      "printed": false,
+      "pass": true
+    },
+    "soft_pad_rear_free": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.0999984741211,
+        2.5,
+        26.5
+      ],
+      "STEP_volume_mm3": 8221.625,
+      "STL_volume_mm3": 8221.624898910522,
+      "relative_volume_error": 1.2295559276792908e-08,
+      "printed": true,
+      "pass": true
+    },
+    "soft_pad_top": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.0999984741211,
+        8.0,
+        2.0
+      ],
+      "STEP_volume_mm3": 1985.5999999999995,
+      "STL_volume_mm3": 1985.5999755859375,
+      "relative_volume_error": 1.2295559001965747e-08,
+      "printed": false,
+      "pass": true
+    },
+    "soft_pad_top_free": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        124.0999984741211,
+        8.0,
+        2.5
+      ],
+      "STEP_volume_mm3": 2481.9999999999995,
+      "STL_volume_mm3": 2481.999969482422,
+      "relative_volume_error": 1.22955590935748e-08,
+      "printed": true,
+      "pass": true
+    },
+    "t_head": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        190.0,
+        105.0,
+        70.0
+      ],
+      "STEP_volume_mm3": 380481.6595425576,
+      "STL_volume_mm3": 380482.84916189226,
+      "relative_volume_error": 3.126614134509605e-06,
+      "printed": true,
+      "pass": true
+    },
+    "usb_plug_envelope": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        70.0,
+        12.0,
+        7.0
+      ],
+      "STEP_volume_mm3": 3159.9999999999995,
+      "STL_volume_mm3": 3160.0,
+      "relative_volume_error": 1.4390738952103298e-16,
+      "printed": false,
+      "pass": true
+    },
+    "zed_cradle": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        155.10000610351562,
+        39.29999923706055,
+        47.099998474121094
+      ],
+      "STEP_volume_mm3": 58299.732423359485,
+      "STL_volume_mm3": 58300.55391095569,
+      "relative_volume_error": 1.4090761004564002e-05,
+      "printed": true,
+      "pass": true
+    },
+    "zed_retention_bar": {
+      "valid_STEP": true,
+      "solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "bodies": 1,
+      "extents": [
+        155.10000610351562,
+        10.0,
+        4.0
+      ],
+      "STEP_volume_mm3": 5510.559308766842,
+      "STL_volume_mm3": 5510.641248118678,
+      "relative_volume_error": 1.4869516367520187e-05,
+      "printed": true,
+      "pass": true
+    }
+  },
+  "manifest_pairwise": {
+    "pairs": 351,
+    "excluded_pairs": 0,
+    "above_0_01_mm3": [],
+    "positive_volumes_above_0_00001_mm3": [],
+    "errors": [],
+    "pass": true
+  },
+  "step_pairwise": {
+    "pairs": 351,
+    "excluded_pairs": 0,
+    "above_0_01_mm3": [],
+    "positive_volumes_above_0_00001_mm3": [],
+    "errors": [],
+    "pass": true
+  },
+  "STEP_correspondence": {
+    "desk_nominal_reference": {
+      "centre_delta_mm": 0.0,
+      "bbox_max_delta_mm": 0.0
+    },
+    "clamp_base": {
+      "centre_delta_mm": 1.2730419646209808e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "clamp_wedge": {
+      "centre_delta_mm": 5.728578676879116e-14,
+      "bbox_max_delta_mm": 0.0
+    },
+    "pin_stop_0": {
+      "centre_delta_mm": 2.3533879075442877e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "pin_stop_1": {
+      "centre_delta_mm": 1.1368683772161603e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "post_1": {
+      "centre_delta_mm": 1.2710574864626038e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "post_2": {
+      "centre_delta_mm": 4.721768995590352e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "post_3": {
+      "centre_delta_mm": 2.604892696897332e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "pin_boss": {
+      "centre_delta_mm": 4.547612284625202e-13,
+      "bbox_max_delta_mm": 3.552713678800501e-15
+    },
+    "pin_post_joint_1": {
+      "centre_delta_mm": 3.074277920629802e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "pin_post_joint_2": {
+      "centre_delta_mm": 3.06111178766429e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "t_head": {
+      "centre_delta_mm": 2.5421149729252077e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "pin_head_post": {
+      "centre_delta_mm": 2.3437142008433856e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "cam_angle_block_75deg": {
+      "centre_delta_mm": 1.6910320005812897e-12,
+      "bbox_max_delta_mm": 0.0
+    },
+    "cam_pin_block_crossbar": {
+      "centre_delta_mm": 4.1382633578908315e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "cam_cradle": {
+      "centre_delta_mm": 6.812915554792626e-12,
+      "bbox_max_delta_mm": 2.4840574042173102e-11
+    },
+    "cam_pin_dovetail_lock": {
+      "centre_delta_mm": 5.550898829703193e-12,
+      "bbox_max_delta_mm": 8.412825991399586e-12
+    },
+    "cam_soft_pad_floor": {
+      "centre_delta_mm": 4.679494418500864e-12,
+      "bbox_max_delta_mm": 1.1482370609883219e-11
+    },
+    "cam_soft_pad_rear": {
+      "centre_delta_mm": 1.2299738989820315e-11,
+      "bbox_max_delta_mm": 5.5706550483591855e-12
+    },
+    "cam_camera_envelope_nominal": {
+      "centre_delta_mm": 4.100613477219538e-12,
+      "bbox_max_delta_mm": 1.057287590811029e-11
+    },
+    "cam_soft_pad_top": {
+      "centre_delta_mm": 4.444341154656258e-12,
+      "bbox_max_delta_mm": 7.275957614183426e-12
+    },
+    "cam_retention_bar": {
+      "centre_delta_mm": 6.118263960658472e-12,
+      "bbox_max_delta_mm": 8.01492205937393e-12
+    },
+    "cam_pin_ear_left": {
+      "centre_delta_mm": 2.6197355104620585e-12,
+      "bbox_max_delta_mm": 8.526512829121202e-12
+    },
+    "cam_pin_ear_right": {
+      "centre_delta_mm": 2.336119290252386e-12,
+      "bbox_max_delta_mm": 8.526512829121202e-12
+    },
+    "cam_usb_plug_envelope": {
+      "centre_delta_mm": 5.958535294384391e-12,
+      "bbox_max_delta_mm": 4.718003765447065e-12
+    },
+    "cable_clip": {
+      "centre_delta_mm": 1.9691137908567693e-13,
+      "bbox_max_delta_mm": 0.0
+    },
+    "pin_cable_clip": {
+      "centre_delta_mm": 5.85238816540084e-13,
+      "bbox_max_delta_mm": 0.0
+    }
+  },
+  "pad_manufacturing": {
+    "soft_pad_floor_free": {
+      "BOM_STL": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+      "free_mm": 2.0,
+      "installed_reference_mm": 1.5,
+      "manufactured_part_printed": true,
+      "installed_reference_printed": false,
+      "delta_mm": 0.5
+    },
+    "soft_pad_rear_free": {
+      "BOM_STL": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+      "free_mm": 2.5,
+      "installed_reference_mm": 2.0,
+      "manufactured_part_printed": true,
+      "installed_reference_printed": false,
+      "delta_mm": 0.5
+    },
+    "soft_pad_top_free": {
+      "BOM_STL": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+      "free_mm": 2.5,
+      "installed_reference_mm": 2.0,
+      "manufactured_part_printed": true,
+      "installed_reference_printed": false,
+      "delta_mm": 0.5
+    }
+  },
+  "contact_chain": {
+    "cam_retention_bar|cam_soft_pad_top": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_soft_pad_top|cam_camera_envelope_nominal": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_camera_envelope_nominal|cam_soft_pad_floor": {
+      "distance_mm": 5.684341886080802e-14,
+      "overlap_mm3": 0.0
+    },
+    "cam_soft_pad_floor|cam_cradle": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_camera_envelope_nominal|cam_soft_pad_rear": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_soft_pad_rear|cam_cradle": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    }
+  },
+  "independent_symmetry": {
+    "clamp_base": {
+      "intersection_fraction": 0.9999999999747189,
+      "bbox_mid_x": 450.0
+    },
+    "clamp_wedge": {
+      "intersection_fraction": 1.0,
+      "bbox_mid_x": 450.0
+    },
+    "post_1": {
+      "intersection_fraction": 1.0,
+      "bbox_mid_x": 450.0
+    },
+    "post_2": {
+      "intersection_fraction": 1.0,
+      "bbox_mid_x": 450.0
+    },
+    "post_3": {
+      "intersection_fraction": 1.0,
+      "bbox_mid_x": 450.0
+    },
+    "t_head": {
+      "intersection_fraction": 0.9999999999999997,
+      "bbox_mid_x": 450.0
+    },
+    "cam_angle_block_75deg": {
+      "intersection_fraction": 1.0000000000061438,
+      "bbox_mid_x": 450.0
+    },
+    "cam_cradle": {
+      "intersection_fraction": 0.970681169038861,
+      "bbox_mid_x": 450.0
+    },
+    "cam_retention_bar": {
+      "intersection_fraction": 0.9999999999999996,
+      "bbox_mid_x": 450.0
+    }
+  },
+  "independent_wedge_matches_exported": {
+    "volume": 62423.99999999999,
+    "exported_volume": 62424.000000003
+  },
+  "nominal_wedge_capture": {
+    "X-80.0": 33761.7088990779,
+    "X-2.0": 1020.0000000006178,
+    "X2.0": 1020.0000000006106,
+    "X80.0": 33761.70889907845
+  },
+  "nominal_wedge_backout_hits": {
+    "pin_stop_0": 149.8307519560187,
+    "pin_stop_1": 149.8307519560187
+  },
+  "nominal_wedge_insert_without_stops": {
+    "desk_nominal_reference": 0.0,
+    "clamp_base": 0.0,
+    "post_1": 0.0,
+    "post_2": 0.0,
+    "post_3": 0.0,
+    "pin_boss": 0.0,
+    "pin_post_joint_1": 0.0,
+    "pin_post_joint_2": 0.0,
+    "t_head": 0.0,
+    "pin_head_post": 0.0,
+    "cam_angle_block_75deg": 0.0,
+    "cam_pin_block_crossbar": 0.0,
+    "cam_cradle": 0.0,
+    "cam_pin_dovetail_lock": 0.0,
+    "cam_soft_pad_floor": 0.0,
+    "cam_soft_pad_rear": 0.0,
+    "cam_camera_envelope_nominal": 0.0,
+    "cam_soft_pad_top": 0.0,
+    "cam_retention_bar": 0.0,
+    "cam_pin_ear_left": 0.0,
+    "cam_pin_ear_right": 0.0,
+    "cam_usb_plug_envelope": 0.0,
+    "cable_clip": 0.0,
+    "pin_cable_clip": 0.0
+  },
+  "nominal_stop_pin_capture": {
+    "pin_stop_0": {
+      "X+2": 96.77155366908418,
+      "X-2": 96.77155370690542,
+      "Y+2": 100.22336924672743,
+      "Y-2": 92.15304807340434,
+      "up_head_2": 51.27079210658656,
+      "down_barb_12_3": 7.589644602094183
+    },
+    "pin_stop_1": {
+      "X+2": 96.77155366908424,
+      "X-2": 96.77155370690537,
+      "Y+2": 100.22336924672743,
+      "Y-2": 92.15304807340425,
+      "up_head_2": 51.27079210658656,
+      "down_barb_12_3": 7.589644602094176
+    }
+  },
+  "thickness_range_independent": {
+    "n_samples": 8017,
+    "failures": [],
+    "thresholds": [
+      19.8,
+      20.8,
+      21.8,
+      22.8,
+      23.8,
+      24.8,
+      25.8,
+      26.8
+    ],
+    "min_stop": 4.399999999999999,
+    "max_play_sampled": 5.199999500000004,
+    "min_play_sampled": 0.20000000000000284,
+    "representative19_5": {
+      "td": 19.5,
+      "heel": 62.5,
+      "hole_y": 67,
+      "xs": [
+        -15,
+        15
+      ],
+      "play": 1.7000000000000028,
+      "stop_height": 4.899999999999999
+    },
+    "analytic_bounds": {
+      "stop_min": 4.399999999999999,
+      "stop_max": 12.399999999999999,
+      "play_infimum": 0.2,
+      "play_supremum": 5.2,
+      "explanation": "Effective hole pitch 5 mm. Selection takes the first eligible hole. Bound is margin <= play < margin+5, apart from equality/tolerance at transitions; endpoints have eligible holes."
+    }
+  },
+  "boundary_case_geometries": {
+    "19": {
+      "selection": {
+        "td": 19,
+        "heel": 60.0,
+        "hole_y": 67,
+        "xs": [
+          -15,
+          15
+        ],
+        "play": 4.200000000000003,
+        "stop_height": 4.399999999999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 146.93117127637964,
+      "pass": true
+    },
+    "19.5": {
+      "selection": {
+        "td": 19.5,
+        "heel": 62.5,
+        "hole_y": 67,
+        "xs": [
+          -15,
+          15
+        ],
+        "play": 1.7000000000000028,
+        "stop_height": 4.899999999999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 159.65869899601773,
+      "pass": true
+    },
+    "19.7999999": {
+      "selection": {
+        "td": 19.7999999,
+        "heel": 63.9999995,
+        "hole_y": 67,
+        "xs": [
+          -15,
+          15
+        ],
+        "play": 0.20000050000000158,
+        "stop_height": 5.1999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 167.29521308229513,
+      "pass": true
+    },
+    "19.8": {
+      "selection": {
+        "td": 19.8,
+        "heel": 64.0,
+        "hole_y": 67,
+        "xs": [
+          -15,
+          15
+        ],
+        "play": 0.20000000000000284,
+        "stop_height": 5.199999999999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 167.29521562780053,
+      "pass": true
+    },
+    "19.8000001": {
+      "selection": {
+        "td": 19.8000001,
+        "heel": 64.0000005,
+        "hole_y": 72,
+        "xs": [
+          0.0
+        ],
+        "play": 5.199999500000004,
+        "stop_height": 5.200000099999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 83.64760908665303,
+      "pass": true
+    },
+    "20.8": {
+      "selection": {
+        "td": 20.8,
+        "heel": 69.0,
+        "hole_y": 72,
+        "xs": [
+          0.0
+        ],
+        "play": 0.20000000000000284,
+        "stop_height": 6.199999999999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 96.37513553353834,
+      "pass": true
+    },
+    "25": {
+      "selection": {
+        "td": 25,
+        "heel": 90.0,
+        "hole_y": 97,
+        "xs": [
+          -15,
+          15
+        ],
+        "play": 4.200000000000003,
+        "stop_height": 10.399999999999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 299.6615039120374,
+      "pass": true
+    },
+    "26.8": {
+      "selection": {
+        "td": 26.8,
+        "heel": 99.0,
+        "hole_y": 102,
+        "xs": [
+          0.0
+        ],
+        "play": 0.20000000000000284,
+        "stop_height": 12.2
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 174.19086138807248,
+      "pass": true
+    },
+    "27": {
+      "selection": {
+        "td": 27,
+        "heel": 100.0,
+        "hole_y": 107,
+        "xs": [
+          -15,
+          15
+        ],
+        "play": 4.200000000000003,
+        "stop_height": 12.399999999999999
+      },
+      "wedge_clamp": 0.0,
+      "pins_clamp": 0.0,
+      "wedge_pins": 0.0,
+      "backout_block": 356.23570441010406,
+      "pass": true
+    }
+  },
+  "pin_approaches": {
+    "pin_stop_0": {
+      "stage": 3,
+      "positive": {},
+      "pairs": 4
+    },
+    "pin_stop_1": {
+      "stage": 3,
+      "positive": {},
+      "pairs": 4
+    },
+    "pin_boss": {
+      "stage": 4,
+      "positive": {},
+      "pairs": 6
+    },
+    "pin_post_joint_1": {
+      "stage": 5,
+      "positive": {},
+      "pairs": 10
+    },
+    "pin_post_joint_2": {
+      "stage": 5,
+      "positive": {},
+      "pairs": 10
+    },
+    "pin_head_post": {
+      "stage": 6,
+      "positive": {},
+      "pairs": 12
+    },
+    "cam_pin_block_crossbar": {
+      "stage": 7,
+      "positive": {},
+      "pairs": 14
+    },
+    "cam_pin_dovetail_lock": {
+      "stage": 8,
+      "positive": {},
+      "pairs": 16
+    },
+    "cam_pin_ear_left": {
+      "stage": 9,
+      "positive": {},
+      "pairs": 24
+    },
+    "cam_pin_ear_right": {
+      "stage": 9,
+      "positive": {},
+      "pairs": 24
+    },
+    "pin_cable_clip": {
+      "stage": 10,
+      "positive": {},
+      "pairs": 26
+    }
+  },
+  "pin_rigid_withdrawal": {
+    "pin_stop_0": {
+      "snap": true,
+      "distance_proposal_mm": 10.64,
+      "positive": {
+        "clamp_base": 7.190664006681735
+      }
+    },
+    "pin_stop_1": {
+      "snap": true,
+      "distance_proposal_mm": 10.64,
+      "positive": {
+        "clamp_base": 7.190664006681746
+      }
+    },
+    "pin_boss": {
+      "snap": true,
+      "distance_proposal_mm": 7.5,
+      "positive": {
+        "clamp_base": 7.589644602236514
+      }
+    },
+    "pin_post_joint_1": {
+      "snap": true,
+      "distance_proposal_mm": 11.5,
+      "positive": {
+        "post_2": 7.589644601846477
+      }
+    },
+    "pin_post_joint_2": {
+      "snap": true,
+      "distance_proposal_mm": 11.5,
+      "positive": {
+        "post_3": 7.589644601846648
+      }
+    },
+    "pin_head_post": {
+      "snap": true,
+      "distance_proposal_mm": 7.5,
+      "positive": {
+        "t_head": 7.589644602100182
+      }
+    },
+    "cam_pin_block_crossbar": {
+      "snap": true,
+      "distance_proposal_mm": 10.36,
+      "positive": {
+        "cam_angle_block_75deg": 6.735145551951872
+      }
+    },
+    "cam_pin_dovetail_lock": {
+      "snap": false,
+      "distance_proposal_mm": -0.5,
+      "positive": {
+        "cam_angle_block_75deg": 3.926990816989081,
+        "cam_cradle": 12.817698026645228
+      }
+    },
+    "cam_pin_ear_left": {
+      "snap": true,
+      "distance_proposal_mm": 5.0,
+      "positive": {
+        "cam_cradle": 7.589644601938715
+      }
+    },
+    "cam_pin_ear_right": {
+      "snap": true,
+      "distance_proposal_mm": 5.0,
+      "positive": {
+        "cam_cradle": 7.589644602048257
+      }
+    },
+    "pin_cable_clip": {
+      "snap": true,
+      "distance_proposal_mm": 22.9,
+      "positive": {
+        "t_head": 0.527695685110589,
+        "cable_clip": 6.270405394420412
+      }
+    }
+  },
+  "horizontal_pin_manufacturing_note": {
+    "head_radius": 4,
+    "shaft_radius": 2.5,
+    "shaft_bed_gap_horizontal_head_tangent_mm": 1.5,
+    "scope": "Support=no remains a declared orientation, not a slicer validation. No actual print outcome inferred."
+  },
+  "seconds": 3.3157436000037706
+}
