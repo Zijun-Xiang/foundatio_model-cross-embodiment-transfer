@@ -1,7 +1,7 @@
 {
-  "stage": "Round 29 (software, FR28-01 P3 + FR28-02 P3 from supervisor_formal_round_028.json): reporting and configuration corrections to the mask-chain check, no change to the mask conclusion. FR28-01: the report now records the loaded checkpoint's dtype histogram from the real state_dict (this run: FP32 and BF16 tensors, see below) and states that only the loss reduction is float32; the forward counts come from real call counters on policy.forward and policy.model.forward (6 policy-level, 8 core calls = 6 via the policy + 2 direct per-element recomputations), not from len(variants). The 'CPU fp32 only' wording of round 28 is withdrawn. FR28-02: the visual PolicyFeature shapes are derived from the dataset feature's axis NAMES (height/width/channels -> (C, H, W)); for this non-square 24x32 dataset the three features are now [3, 24, 32] and the loader stage fails if a declared visual shape differs from the tensor tail. The mask-chain CLI was re-run once on CPU (light, ~40 s) only to regenerate the report with the corrected fields; the reviewer's round-28 evidence stands.",
+  "stage": "Round 30 (software; root's decision in codex_to_claude_028/029, supervisor round 29 'can continue'): bounded ONE-step parameter-update diagnostic through the LOCKED vendored training entry. New src/nexarm_transfer/train_step.py + scripts/m3_train_step_check.py (+ src/nexarm_transfer/rehearsal.py, the shared deterministic synthetic rehearsal). The run outputs/m3/train_step_20261129T110614_be5a284e: a fresh verified synthetic segmented dataset is built in place and re-checked (dataset checker + locked reader), LeRobotDataset with the train script's delta timestamps, DataLoader(batch_size=1) with its collate, the first item with both valid and padded positions (index 0, mask [False, False, False, False, False, False, False, False, True, True]), make_pre_post_processors(..., dataset_stats=meta.stats), SmolVLAPolicy from the cached locked checkpoint as a NEW initialisation (not a resume), AdamW + cosine-warmup scheduler from the policy presets exactly as make_optimizer_and_scheduler with num_training_steps=1, Accelerator built as lerobot_train builds it for this config (mixed_precision None -> no autocast, no scaler), accelerator.prepare, then EXACTLY ONE lerobot_train.update_policy call (counted optimizer.step = 1). Loss 2.458585 finite, pre-clip grad norm 30.3252 finite, all 155 trainable gradients finite, 122 of 155 trainable tensors changed (max |delta| 1.221e-04), the 33 unchanged are BF16 layer-norm weights whose update (0.0001) is below BF16 resolution, every FP32 trainable tensor changed, all 345 frozen tensors bitwise unchanged. Checkpoint after the step, optimizer state, raw/processed batch, dataset and reports written with a sha256 manifest. NOT a training claim: synthetic data and action, one step, no convergence or task ability.",
   "date": "2026-11-29",
-  "round": 29,
+  "round": 30,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -30,132 +30,362 @@
     "review/history/claude_handoff_round_025.json",
     "review/history/claude_handoff_round_026.json",
     "review/history/claude_handoff_round_027.json",
-    "review/history/claude_handoff_round_028.json"
+    "review/history/claude_handoff_round_028.json",
+    "review/history/claude_handoff_round_029.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_028.json + supervisor_to_claude_round_028.md (mask propagation and real forward loss usage pass in the limited scope; FR28-01 P3 dtype/forward-count reporting; FR28-02 P3 HWC->CWH visual shape; no gradient check needed this round; train/update_policy/backward/optimizer belong to the bounded training diagnostic decided by root)",
-    "review/codex_to_claude_028.md (fix the two P3 first; then root's decision: a bounded single parameter-update diagnostic through the real update_policy of the locked lerobot_train.py with Accelerator/optimizer, one optimizer.step, batch size 1 with padding, local RTX4060 allowed, record dtypes/autocast/scaler/hyperparameters, finite loss and gradients, trainable updated / frozen unchanged, outputs/m3/train_step_<id>/ with states, inputs, logs and hashes; original caches and reviewed outputs untouched) - this is the NEXT round, not part of this one"
+    "review/supervisor_formal_round_029.json + supervisor_to_claude_round_029.md (FR28-01/02 closed; round 30 one-step update_policy diagnostic may proceed; record batch 1, mask and inputs, finite loss/gradients, trainable changed / frozen unchanged, dtype/autocast/scaler/hyper-parameters and step; no shared-parameter zero-gradient condition)",
+    "review/codex_to_claude_028.md + codex_to_claude_029.md (root's decision: real update_policy with Accelerator/optimizer, exactly one optimizer.step, batch size 1 with padding, RTX 4060 allowed, new output directory, caches and earlier outputs untouched, failures recorded as failures)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1)",
-  "git_commit": "3666e7b32a3cee5409dd007d56cc36e01239fa71",
-  "git_note": "round 29 commit stages only Claude-owned paths (src/nexarm_transfer/mask_chain.py, tests/test_mask_chain.py, review/claude_handoff.json, review/history/claude_handoff_round_028.json, 02_交流与审查记录.md). Round-28 frozen outputs are not rewritten; the regenerated report is a new file state in git-ignored outputs/ with its hash below.",
-  "human_readable_report": "02_交流与审查记录.md (第 29 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1; accelerate 1.16.0)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 30 commit stages only Claude-owned paths (src/nexarm_transfer/train_step.py, rehearsal.py, scripts/m3_train_step_check.py, tests/test_train_step_helpers.py, review/claude_handoff.json, review/history/claude_handoff_round_029.json, 02_交流与审查记录.md). The run directories under outputs/m3 are git-ignored and listed by hash below; original HF caches, outputs/public_demo_smoke and every earlier output are untouched.",
+  "human_readable_report": "02_交流与审查记录.md (第 30 轮 Claude 提交 section)",
   "changed_files": {
-    "modified": [
-      "src/nexarm_transfer/mask_chain.py",
-      "tests/test_mask_chain.py"
-    ],
+    "modified": [],
     "added": [
-      "review/history/claude_handoff_round_028.json"
+      "src/nexarm_transfer/train_step.py",
+      "src/nexarm_transfer/rehearsal.py",
+      "scripts/m3_train_step_check.py",
+      "tests/test_train_step_helpers.py",
+      "review/history/claude_handoff_round_029.json"
     ],
     "untouched_by_design": [
-      "scripts/m3_mask_chain_check.py (CLI unchanged)",
-      "all other sources",
-      "vendor",
+      "mask_chain.py / bundle_recorder.py / reader_load.py / dataset_check.py / stats_record.py",
+      "vendor (locked)",
+      "HF caches",
+      "outputs/public_demo_smoke",
       "cad/**",
       "root paths"
     ]
   },
   "file_sha256": {
-    "src/nexarm_transfer/mask_chain.py": "826a633c0e0ce8d42acc3977c8f3ec7927ffb3932d4a4403a95c845d0134cc4c",
-    "tests/test_mask_chain.py": "a3c8f2660baf7357b0b21620ec85197c8990526e84cfc54be826691a4833abc3",
-    "git_ignored_outputs": {
-      "outputs/m3/rehearsal_round27_mask_chain.json": "8cac33af175bbfb5a6e6934882749e4fc634175f63afe71a9d388e3e5bd0d8cb",
-      "outputs/m0/pytest_round29.txt": "f3ea5d0524a4bce6e37ea77148d9ae074f55cf4e506b0190536d64b4fcf247c7"
+    "src/nexarm_transfer/train_step.py": "45036235b65045bc367847ac29e3023542cb562db37930a6d148069de13b62d9",
+    "src/nexarm_transfer/rehearsal.py": "3a20415213e6c6030538add48455a8304d974ee6179710d07f3c46451e78e2b1",
+    "scripts/m3_train_step_check.py": "1ffd90b50ac2bd1679884b75b26272be81d3371e486edada8cdff0195eb91420",
+    "tests/test_train_step_helpers.py": "e429fdfcb6f0e47bd1d8544276f19f9e84618a72a16d3e6311157f63bcbb3b7a",
+    "run_report": {
+      "outputs/m3/train_step_20261129T110614_be5a284e/report.json": "21565c97dd938c3269419fa7cc1f0e3034ff9e05e6fc7a709715cd32d31298d5",
+      "outputs/m3/train_step_20261129T110614_be5a284e/manifest.json": "b84e662aded96ba6885e6d24e666204d1e0c25145736ee9e079b2265bfb614a1"
+    },
+    "run_manifest_entries": 127,
+    "run_key_files_from_manifest": {
+      "checkpoint_after_step/config.json": "ba4c9dd3045e64262b654ef2d98986181ea0885218c1b43d573afc409cdcaee1",
+      "checkpoint_after_step/model.safetensors": "d2627c908be7c873778c5952a95e9b340b7b998e440278e36871eb92cd0dcd4d",
+      "dataset/meta/nexarm_segments.json": "95b509d57f121f7b03c0fae85a4c0d9197fea693d4066faaff8ab81a618c3e8c",
+      "dataset/meta/nexarm_stats_record.json": "4fb5bb7a3c48b73469c127130f1700d41c85ba90b84dbd9f141364209bc8f39a",
+      "dataset_check.json": "727910914a62c21c015483a205f924929fc201143060276643fae998726ac9be",
+      "optimizer_after_step.pt": "5f8eb3ff40222166f31e663b14ac9b721ca39abc668be85f50daa5494449667d",
+      "processed_batch.pt": "6ea5036d7eaaf83ff84df5980ab29d380cf97725a2a455b22e33f16e6bc75a87",
+      "raw_batch.pt": "ecd283d1f6067832b2613aabb3cc091e143119e6d8296757a5f4f92dd5a43615",
+      "reader_load_check.json": "8ad84d0a6ce0ed1d8e76b2bdbb173e8e11b786cbd9c878d7278a6341532defb2"
+    },
+    "first_run_report": {
+      "outputs/m3/train_step_20261129T110156_d3ac91da/report.json": "e7f64ba9c70f601db009b116defec14a9e07b418f78b58c09d3cf53971b5b8e3"
+    },
+    "pytest_log": {
+      "outputs/m0/pytest_round30.txt": "a6b6e16e05c4415e115e244502b91d0ffc4bf88cbc657f4c7608ca4d2fe9f94b"
     },
     "unchanged": {
-      "scripts/m3_mask_chain_check.py": "61e8c627b14454e5c77e6f5123310a1edbbf443db57a7269f1d2c013160f4a6a",
+      "src/nexarm_transfer/mask_chain.py": "826a633c0e0ce8d42acc3977c8f3ec7927ffb3932d4a4403a95c845d0134cc4c",
       "src/nexarm_transfer/bundle_recorder.py": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
       "src/nexarm_transfer/reader_load.py": "db5309d1e7a43dfb828839a22e0eb7f520218c2823f6c35c6bc0c6d86c0cb1d4",
       "src/nexarm_transfer/dataset_check.py": "df6a647f30f13e0b6a5c5fd2ea9a7ed16425284c1b5367f448d9400c4953399e",
       "src/nexarm_transfer/stats_record.py": "405927361d1b1fe579ff297c3a488a05b773636382d5abb6a5fc72f5a2661c8b",
       "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
       "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+      "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
+      "scripts/m3_reader_load_check.py": "dbbde13cf17f3c191d83f81b4366ecc3d446a807c05124ea923bdf418bb50623",
+      "scripts/m3_mask_chain_check.py": "61e8c627b14454e5c77e6f5123310a1edbbf443db57a7269f1d2c013160f4a6a",
       "tests/test_bundle_recorder.py": "d3c7412d8f1638e5e1c44c72189ce693af3acf16d53e6003f65ba493ace7cc65",
-      "tests/test_reader_load.py": "135f2a606419600d09912979d0913c207dc4a1c82076212e1e8566428021e09e",
+      "tests/test_mask_chain.py": "a3c8f2660baf7357b0b21620ec85197c8990526e84cfc54be826691a4833abc3",
       "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
       "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
     }
   },
   "commands_run": [
     {
-      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
-      "exit_code": 0,
-      "log": "outputs/m0/pytest_round29.txt",
-      "result": "510 passed in one run in the author's environment (the stage-C model test included; the reviewer may skip it with NEXARM_SKIP_MODEL_TESTS=1 as in round 28)"
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_train_step_check.py --out-root outputs/m3 --device cuda --chunk 10  (run 0, aborted)",
+      "exit_code": 1,
+      "out_dir": [
+        "outputs/m3/train_step_20261129T110056_697d73e9"
+      ],
+      "result": "crashed BEFORE any forward/backward/optimizer call while hashing the frozen BF16 parameters (numpy has no bfloat16: 'Got unsupported ScalarType BFloat16'); the directory holds only the in-place dataset and its checks, no report, no model state, no update; kept as an aborted attempt; fixed by hashing parameter bytes as uint8"
     },
     {
-      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_mask_chain_check.py --root outputs/m3/rehearsal_round27 --chunk 10 --batch-size 2 --max-batches 3 --out outputs/m3/rehearsal_round27_mask_chain.json",
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_train_step_check.py --out-root outputs/m3 --device cuda --chunk 10  (run 1)",
+      "exit_code": 1,
+      "out_dir": "outputs/m3/train_step_20261129T110156_d3ac91da",
+      "result": "the update itself succeeded (update_count 1, one optimizer.step, loss 2.458585, 122 trainable changed, frozen unchanged) but the run was marked failed by an over-strict check that also compared STORED vs MODULE dtypes of the checkpoint tensors (the known stored-BF16 -> module-FP32 copies of the vendored loader); kept as-is and reported as a failed run per codex_028 item 5; the check was redefined to names + shapes (dtype differences are recorded) and the lr labels corrected (the first run's 'lr_used' field actually showed the lr AFTER the scheduler step)"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_train_step_check.py --out-root outputs/m3 --device cuda --chunk 10  (run 2, final)",
       "exit_code": 0,
+      "out_dir": "outputs/m3/train_step_20261129T110614_be5a284e",
       "result": {
         "passed": true,
+        "update_count": 1,
+        "optimizer_steps_counted": 1,
         "checks": {
-          "A_mask_present_bool_shaped_and_segment_consistent": true,
-          "A_padding_exercised": true,
-          "B_mask_survives_processor_unchanged": true,
-          "C_loss_is_the_masked_reduction": true,
-          "C_mask_actually_changes_the_loss": true,
-          "C_all_padded_gives_zero_loss": true,
-          "C_valid_action_sensitivity": true
+          "accelerate_importable": true,
+          "cuda_available": true,
+          "gpu_free_memory_sufficient": true,
+          "dataset_checker_passed": true,
+          "reader_load_passed": true,
+          "sample_with_valid_and_padding_found": true,
+          "mask_survives_processor": true,
+          "checkpoint_keys_and_shapes_match_strictly": true,
+          "update_policy_ran": true,
+          "exactly_one_optimizer_step": true,
+          "loss_finite": true,
+          "grad_norm_finite": true,
+          "all_parameter_grads_finite": true,
+          "trainable_parameters_updated": true,
+          "every_fp32_trainable_tensor_updated": true,
+          "unchanged_trainable_tensors_explained_by_dtype_resolution": true,
+          "frozen_parameters_unchanged": true
         },
-        "config": {
-          "input_features": {
-            "observation.state": [
-              12
-            ],
-            "observation.images.zed_left": [
-              3,
-              24,
-              32
-            ],
-            "observation.images.wrist_left": [
-              3,
-              24,
-              32
-            ],
-            "observation.images.wrist_right": [
-              3,
-              24,
-              32
-            ]
-          },
-          "output_features": {
-            "action": [
-              12
-            ]
-          },
-          "chunk_size": 10,
-          "device": "cpu",
-          "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"
-        },
-        "model_dtypes": {
-          "tensors_by_dtype": {
-            "float32": 225,
-            "bfloat16": 275
-          },
-          "numel_by_dtype": {
-            "float32": 148811856,
-            "bfloat16": 301234320
-          }
-        },
-        "forward_counts": {
-          "policy_forward_calls": 6,
-          "core_model_forward_calls_total": 8,
-          "core_model_forward_calls_direct": 2,
-          "note": "every policy.forward calls policy.model.forward once; the direct core calls are the per-element loss recomputations (FR28-01: real counters)",
-          "seconds": 17.8
-        },
-        "loss_reduction_dtype": "float32 (per-element losses are returned as float32; GPU / autocast / gradients untested)"
+        "metrics": {
+          "model_load_seconds": 25.3,
+          "update_seconds": 1.32,
+          "peak_allocated_mib": 1981,
+          "gpu_free_mib_after": 4972,
+          "save_seconds": 1.7
+        }
       }
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round30.txt",
+      "result": "513 passed in one run (the GPU diagnostic is not a pytest; the stage-C mask test loads the model on CPU as before)"
     }
   ],
   "hardware_connected": false,
-  "hardware_actions": "none (CPU only; cached checkpoint; no optimizer)",
-  "fr28_01": {
-    "change": "mask_chain.dtype_histogram(policy) over the real state_dict -> environment.model_dtypes; environment.loss_reduction_dtype states float32 for the loss reduction only; CallCounter wraps policy.forward and policy.model.forward during stage C -> metrics.C.policy_forward_calls / core_model_forward_calls_total / core_model_forward_calls_direct; stage C mode text names the native dtypes; handoff wording corrected (no 'pure FP32')",
-    "evidence": {
-      "model_dtypes_this_run": {
+  "hardware_actions": "GPU compute only (NVIDIA GeForce RTX 4060 Laptop GPU, free 7106 MiB before, per-process memory fraction 0.75, peak allocated 1981 MiB); no serial, camera, robot, upload or download",
+  "one_step_evidence": {
+    "dataset": {
+      "root": "outputs\\m3\\train_step_20261129T110614_be5a284e\\dataset",
+      "built_in_place": true,
+      "scenario": "2 capture episodes (30 + 14 ticks), wrist_right stalled 100.4-100.8 s, train = capture episode 0 -> 3 LeRobot episodes (8 / 14 / 14 rows)",
+      "dataset_checker_failures": [],
+      "reader_checks_all_true": true
+    },
+    "sample": {
+      "dataloader_position": 0,
+      "index": 0,
+      "episode_index": 0,
+      "frame_index": 0,
+      "segment": {
+        "lerobot_episode": 0,
+        "capture_episode": 0,
+        "capture_session": 1,
+        "segment_index": 0,
+        "row_from": 0,
+        "row_to": 8,
+        "n_rows": 8,
+        "capture_rows": [
+          0,
+          8
+        ],
+        "tick_start_s": 100.02,
+        "tick_end_s": 100.36999999999999,
+        "gap_before_s": null,
+        "break_reason": null
+      },
+      "capture_episode": 0,
+      "capture_row": 0,
+      "tick_now_s": 100.02,
+      "action_is_pad": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "valid_positions": 8,
+      "padded_positions": 2,
+      "task": "synthetic rehearsal (no task semantics)",
+      "collate": "torch.default_collate (train script choice: no language columns)",
+      "delta_timestamps": {
+        "observation.state": [
+          0.0
+        ],
+        "action": [
+          0.0,
+          0.05,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45
+        ],
+        "observation.images.zed_left": [
+          0.0
+        ],
+        "observation.images.wrist_left": [
+          0.0
+        ],
+        "observation.images.wrist_right": [
+          0.0
+        ]
+      }
+    },
+    "sample_provenance": {
+      "cameras": {
+        "wrist_left": {
+          "age_s": 0.015999999999991132,
+          "identity": "usb-1.2:wrist",
+          "image_sha256": "a767c032699733f535ffffacbc672e8778174fc5e7e10f206206eb6a5bca8905",
+          "seq": 0
+        },
+        "wrist_right": {
+          "age_s": 0.009000000000000341,
+          "identity": "usb-1.3:wrist",
+          "image_sha256": "a527eb4a57fee05999ce9ce03c281ff593d34976225431bc786180730d249c0a",
+          "seq": 0
+        },
+        "zed_left": {
+          "age_s": 0.01999999999999602,
+          "identity": "ZED-SN-0001-L",
+          "image_sha256": "cdd8ddb9627226f25ca034094c24a2f5229caecbc7d3862246b9b67dfa3d006a",
+          "seq": 0
+        },
+        "zed_right": {
+          "age_s": 0.01999999999999602,
+          "identity": "ZED-SN-0001-R",
+          "seq": 0
+        }
+      },
+      "state": {
+        "left": {
+          "issuer": "560dfe55953d",
+          "seq": 1,
+          "session": "560dfe55953d:1",
+          "t": 100.02
+        },
+        "right": {
+          "issuer": "5595b416a417",
+          "seq": 1,
+          "session": "5595b416a417:1",
+          "t": 100.02
+        }
+      }
+    },
+    "policy_config": {
+      "input_features": {
+        "observation.state": [
+          12
+        ],
+        "observation.images.zed_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_right": [
+          3,
+          24,
+          32
+        ]
+      },
+      "output_features": {
+        "action": [
+          12
+        ]
+      },
+      "chunk_size": 10,
+      "device": "cuda",
+      "train_expert_only": true,
+      "freeze_vision_encoder": true,
+      "train_state_proj": true,
+      "use_amp_field": false,
+      "has_dtype_field": false,
+      "optimizer_preset": {
+        "lr": 0.0001,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "weight_decay": 1e-10,
+        "grad_clip_norm": 10
+      },
+      "scheduler_preset": {
+        "warmup_steps": 1000,
+        "decay_steps": 30000,
+        "decay_lr": 2.5e-06
+      }
+    },
+    "initialisation": {
+      "kind": "new_initialisation_from_base_checkpoint (not a resume; no FP32 training checkpoint exists for this dataset)",
+      "checkpoint_model_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "state_dict_keys": 500,
+      "checkpoint_keys": 500,
+      "missing_in_checkpoint": [],
+      "unexpected_in_checkpoint": [],
+      "shape_mismatch": [],
+      "stored_tensor_dtypes": {
+        "float32": 26,
+        "bfloat16": 474
+      },
+      "stored_vs_module_dtype_differences": {
+        "count": 199,
+        "pairs": {
+          "stored bfloat16 -> module float32": 199
+        },
+        "examples": [
+          "model.vlm_with_expert.vlm.lm_head.weight",
+          "model.vlm_with_expert.vlm.model.connector.modality_projection.proj.weight",
+          "model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.bias",
+          "model.vlm_with_expert.vlm.model.vision_model.embeddings.patch_embedding.weight",
+          "model.vlm_with_expert.vlm.model.vision_model.embeddings.position_embedding.weight",
+          "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.0.layer_norm1.bias",
+          "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.0.layer_norm1.weight",
+          "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.0.layer_norm2.bias",
+          "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.0.layer_norm2.weight",
+          "model.vlm_with_expert.vlm.model.vision_model.encoder.layers.0.mlp.fc1.bias"
+        ]
+      },
+      "note": "safetensors load_model copies each stored tensor into the module parameter's existing dtype (the vendored from_pretrained path); keys and shapes are checked strictly here, dtype differences are the known stored-BF16 -> module-FP32 copies of M0/round 28 and are recorded, not failed. The vendored train entry does no upcast; trainable expert BF16 / projections FP32 as loaded."
+    },
+    "parameters_before": {
+      "trainable": {
+        "tensors": 155,
+        "tensors_by_dtype": {
+          "bfloat16": 129,
+          "float32": 26
+        },
+        "numel_by_dtype": {
+          "bfloat16": 96607440,
+          "float32": 3273552
+        }
+      },
+      "frozen": {
+        "tensors": 345,
+        "tensors_by_dtype": {
+          "float32": 199,
+          "bfloat16": 146
+        },
+        "numel_by_dtype": {
+          "float32": 145538304,
+          "bfloat16": 204626880
+        }
+      },
+      "all": {
         "tensors_by_dtype": {
           "float32": 225,
           "bfloat16": 275
@@ -164,77 +394,420 @@
           "float32": 148811856,
           "bfloat16": 301234320
         }
+      }
+    },
+    "optimizer": {
+      "type": "AdamW",
+      "param_groups": [
+        {
+          "lr": 0.0001,
+          "betas": [
+            0.9,
+            0.95
+          ],
+          "eps": 1e-08,
+          "weight_decay": 1e-10,
+          "amsgrad": false,
+          "maximize": false,
+          "foreach": null,
+          "capturable": false,
+          "differentiable": false,
+          "fused": null,
+          "decoupled_weight_decay": true,
+          "initial_lr": 0.0001,
+          "n_params": 500,
+          "n_params_requires_grad": 155
+        }
+      ],
+      "scheduler": "LambdaLR",
+      "num_training_steps_for_scheduler": 1,
+      "lr_at_step0": 0.0001,
+      "grad_clip_norm": 10
+    },
+    "accelerator": {
+      "mixed_precision_requested": null,
+      "mixed_precision_effective": "no",
+      "autocast_enabled": false,
+      "scaler": null,
+      "device": "cuda",
+      "num_processes": 1,
+      "distributed_type": "DistributedType.NO"
+    },
+    "processor": [
+      "RenameObservationsProcessorStep",
+      "AddBatchDimensionProcessorStep",
+      "NewLineTaskProcessorStep",
+      "TokenizerProcessorStep",
+      "DeviceProcessorStep",
+      "NormalizerProcessorStep"
+    ],
+    "update": {
+      "loss": 2.458585262298584,
+      "grad_norm_pre_clip": 30.3251953125,
+      "lr_used_for_the_step": 0.0001,
+      "lr_after_scheduler_step": 2.5e-06,
+      "lr_note": "scheduler built with num_training_steps=1 as lerobot_train would for a 1-step run: warmup scales to 0 steps, so the step uses the peak lr; after update_policy's lr_scheduler.step() the cosine schedule is fully decayed to decay_lr",
+      "output_dict": {
+        "losses_after_forward": 2.4509968757629395,
+        "losses_after_in_ep_bound": 1.966868281364441,
+        "losses_after_rm_padding": 1.966868281364441,
+        "loss": 2.458585262298584
       },
-      "forward_counts_this_run": {
-        "policy_forward_calls": 6,
-        "core_model_forward_calls_total": 8,
-        "core_model_forward_calls_direct": 2
+      "gradients": {
+        "trainable_with_grad": 155,
+        "trainable_without_grad": 0,
+        "all_grads_finite": true,
+        "post_clip_global_norm": 10.004075016439943,
+        "grad_dtypes": {
+          "bfloat16": 129,
+          "float32": 26
+        }
       },
-      "tests": "tests/test_mask_chain.py::test_call_counter_and_dtype_histogram (counter counts and restores; histogram on a FP32+BF16 toy module) and the stage-C test asserting bfloat16 present and counts 6 / 8 / 2"
-    }
-  },
-  "fr28_02": {
-    "change": "mask_chain.chw_from_feature(feature): maps the dataset image feature's [H, W, C] with names height/width/channels to the PolicyFeature (C, H, W) explicitly by axis name (positional (H, W, C) fallback only without names; non-3-D refused); stage A fails with '<key>:visual_feature_shape_..._differs_from_tensor_tail_...' if a declared visual shape differs from the batch tensor tail; stages.config records the declared shapes and the rule",
-    "evidence": {
-      "declared_visual_shapes_this_run": {
-        "observation.images.zed_left": [
-          3,
-          24,
-          32
-        ],
-        "observation.images.wrist_left": [
-          3,
-          24,
-          32
-        ],
-        "observation.images.wrist_right": [
-          3,
-          24,
-          32
-        ]
+      "update_s": 1.3145594999950845,
+      "gpu_mem_gb_peak_during_update": 1.9344439506530762
+    },
+    "parameters_after": {
+      "trainable": {
+        "tensors": 155,
+        "tensors_by_dtype": {
+          "bfloat16": 129,
+          "float32": 26
+        },
+        "numel_by_dtype": {
+          "bfloat16": 96607440,
+          "float32": 3273552
+        }
       },
-      "actual_tensor_tails": {
-        "observation.images.zed_left": [
-          3,
-          24,
-          32
-        ],
-        "observation.images.wrist_left": [
-          3,
-          24,
-          32
-        ],
-        "observation.images.wrist_right": [
-          3,
-          24,
-          32
-        ],
-        "observation.images.zed_left_is_pad": [
-          2,
-          1
-        ],
-        "observation.images.wrist_left_is_pad": [
-          2,
-          1
-        ],
-        "observation.images.wrist_right_is_pad": [
-          2,
-          1
-        ]
+      "frozen": {
+        "tensors": 345,
+        "tensors_by_dtype": {
+          "float32": 199,
+          "bfloat16": 146
+        },
+        "numel_by_dtype": {
+          "float32": 145538304,
+          "bfloat16": 204626880
+        }
       },
-      "tests": "tests/test_mask_chain.py::test_chw_from_feature_maps_by_axis_name_and_rejects_bad_shapes (24x32 -> (3, 24, 32); plain reversal (3, 32, 24) is the round-28 bug) and the stage A/B test asserting [3, 24, 32] == tensor tails"
-    }
+      "trainable_tensors_changed": 122,
+      "trainable_tensors_unchanged": 33,
+      "changed_by_group": {
+        "model.vlm_with_expert": 112,
+        "model.state_proj": 2,
+        "model.action_in_proj": 2,
+        "model.action_out_proj": 2,
+        "model.action_time_mlp_in": 2,
+        "model.action_time_mlp_out": 2
+      },
+      "changed_by_dtype": {
+        "bfloat16": 96,
+        "float32": 26
+      },
+      "max_abs_change": 0.0001220703125,
+      "unchanged_note": "an AdamW first step moves a weight by about lr; a BF16 weight near 1.0 has a resolution (ulp) of ~7.8e-3, so a 1e-4 update rounds to no change - these are the expert layer-norm weights; this is BF16 resolution of the vendored path as loaded, not a masking effect",
+      "frozen_tensors_changed": 0
+    },
+    "unchanged_trainable_tensors": [
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.0.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.0.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.1.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.1.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.2.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.2.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.3.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.3.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.4.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.4.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.5.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.5.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.6.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.6.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.7.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.7.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.8.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.8.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.9.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.9.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.10.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.10.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.11.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.11.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.12.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.12.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.13.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.13.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.14.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.14.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.15.input_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.layers.15.post_attention_layernorm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      },
+      {
+        "name": "model.vlm_with_expert.lm_expert.norm.weight",
+        "dtype": "bfloat16",
+        "median_abs_value": 1.0,
+        "approx_ulp_at_median": 0.0078125,
+        "lr_used": 0.0001,
+        "update_below_resolution": true
+      }
+    ],
+    "artefacts": {
+      "checkpoint_after_step": "checkpoint_after_step/ (save_pretrained: config.json + model.safetensors)",
+      "optimizer_after_step": "optimizer_after_step.pt",
+      "inputs": [
+        "raw_batch.pt",
+        "processed_batch.pt",
+        "dataset/"
+      ],
+      "checks": [
+        "dataset_check.json",
+        "reader_load_check.json"
+      ],
+      "manifest": "manifest.json (sha256 of every file except itself)"
+    },
+    "boundaries": [
+      "one update on one synthetic batch: no training, no convergence, no task ability, no NexArm target data, no cross-embodiment claim",
+      "the vendored path trains the BF16 expert weights directly (no FP32 master copy, no autocast, no scaler) because SmolVLAConfig carries no dtype field; recorded as-is, not altered; root's earlier public SO100 smoke used an FP32 upcast + autocast instead - the two are different setups",
+      "gradient finiteness and the loss/grad-norm values are from this one real backward; gradient contribution of padded positions is not asserted (per the reviewer: no shared-parameter zero-gradient condition)",
+      "the unchanged BF16 layer-norm weights are explained by dtype resolution at lr 1e-4, not by masking; every FP32 trainable tensor changed"
+    ]
   },
   "verified_results": [
-    "pytest 510 passed, exit 0 (outputs/m0/pytest_round29.txt)",
-    "regenerated mask-chain report: all checks true, declared visual shapes [3, 24, 32] equal the tensor tails, dtype histogram FP32 225 / BF16 275 tensors (matches the reviewer's independent count), forward counts 6 / 8 / 2"
+    "run 2: all 17 checks true, exactly one optimizer.step, finite loss 2.458585 and gradients, 122/155 trainable tensors changed, 345/345 frozen bitwise unchanged, artefacts + sha256 manifest written",
+    "pytest 513 passed, exit 0",
+    "run 1 kept and reported as a failed run (check definition), its update also succeeded"
   ],
   "unverified_claims": [
-    "unchanged from round 28: no backward / optimizer / GPU / autocast / train mode; synthetic data and action; the mask closure is limited to eval-mode forward loss usage"
+    "training beyond one step, convergence, task success, transfer; resume from an FP32 training checkpoint (none exists here); autocast / scaler paths (not active for this config); multi-step scheduler behaviour",
+    "real data, real action source, hardware"
   ],
   "needs_user": [
     "unchanged"
   ],
-  "next_step": "Round 30 (root's decision in codex_to_claude_028): bounded single parameter-update diagnostic through the locked update_policy with a real Accelerator/optimizer, exactly one optimizer.step on one padded batch (batch size 1), GPU allowed, recording dtypes / autocast / scaler / hyperparameters, finite loss and gradients, trainable-updated / frozen-unchanged, written to outputs/m3/train_step_<id>/ with a hash manifest. Not a training claim.",
-  "questions_for_reviewer": []
+  "next_step": "Await the targeted review of the one-step evidence. Any bounded multi-step synthetic diagnostic is root's decision; none planned here.",
+  "questions_for_reviewer": [
+    "For a future bounded diagnostic, should the BF16 expert weights be trained as the vendored path does (as here) or with an FP32 master copy as root's SO100 smoke did? The two differ in precision semantics and the handoff records both as distinct setups."
+  ]
 }
