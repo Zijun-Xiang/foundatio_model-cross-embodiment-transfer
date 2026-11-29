@@ -1,0 +1,140 @@
+{
+  "stage": "Round 16 (layout record per review/codex_to_claude_018.md): user-reported follower base centre spacing 370 mm recorded in cad/design_parameters.json robot_layout (display coordinates [265,75]/[635,75] on the provisional 900 mm width; centreline x=450 unchanged); the 290 mm figure of codex_016 kept as superseded history. The symmetric 45 deg stand of round 14 is NOT changed (part STLs identical; generator re-run only to keep the manifest notes consistent).",
+  "date": "2026-11-29",
+  "round": 16,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json",
+    "review/history/claude_handoff_round_015.json"
+  ],
+  "acknowledged": [
+    "review/codex_to_claude_018.md (370 mm spacing; 45 deg / 800 x 25 / 2 mm clearance / OEM bases / compact symmetric stand all kept; no stand rework required)",
+    "review/codex_to_claude_016.md + 017.md (superseded 290 mm record and the reverted preview)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
+  "git_commit": "3bb2e5d2d5cb9a0e667635cf70881d180000de63",
+  "git_note": "round 16 commit stages only Claude-owned paths (cad/design_parameters.json, cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_015.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 16 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "cad/design_parameters.json",
+      "cad/camera_stand/stand_parameters.json"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_015.json"
+    ],
+    "stl_status_vs_previous_commit": [
+      "(no STL changed)"
+    ],
+    "untouched_by_design": [
+      "all stand part geometry",
+      "cad/build_cad.py",
+      "src/",
+      "tests/",
+      "scripts/"
+    ]
+  },
+  "file_sha256": {
+    "cad/design_parameters.json": "2b48f98500ecf1990e9b24fddaa8011496352b0bcacceec982842a160a46cfa4",
+    "cad/camera_stand/stand_parameters.json": "a1d6954f7ed6c7cac5f3a14e3e4c76c8dfd7fe1be6271b136a3a6436f647d867",
+    "stl": {
+      "cad/camera_stand/out/stl/angle_block_45deg.stl": "a0c16971a7ff5698fbd0981257b608154d3aaa394acbbd587264aa9e50cd3a66",
+      "cad/camera_stand/out/stl/angle_block_60deg.stl": "5e527f58613f9cf2907c09d5939872326e2e33014876e6b753ea02166664af8e",
+      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
+      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
+      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
+      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
+      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "c532377bf387db5b8634caecb8b2489f03eb890b8c11726f91d002df7b3ef813",
+      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
+      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
+      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
+      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
+      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
+      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
+      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
+      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
+      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
+      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
+      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
+      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
+      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
+      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
+      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "exit_code": 0,
+      "result": "unchanged results: 27 instances, 345 pairs 0 interference, stand_pass=True, camera [450, 645.197, 571.125] at 45 deg"
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none",
+  "layout_record": {
+    "layout_revision": "2026-11-29 codex_018: user-reported follower base centre spacing 370 mm (supersedes the 600 mm provisional spacing and the 290 mm record of codex_016); both FOLLOWER bases clamp the desk FRONT edge with the OEM clamps; the camera stand centreline is the midpoint",
+    "left_base_center_from_front_left": [
+      265,
+      75
+    ],
+    "right_base_center_from_front_left": [
+      635,
+      75
+    ],
+    "center_spacing": 370,
+    "base_orientation": "arms reach toward +Y (into the desk); spacing and y position are provisional (photo gives no scale)",
+    "mount": "official clamp baseplate 168 x 120 x 5 mm (references/robot_model_research/.../NexArm Baseplate.stp) clamped to the desk edge; the printed platform is cut out around it and does NOT carry the arm",
+    "previous_assumption_retired": "150 x 150 printed base adapter at (150,375)/(750,375) conflicts with the 168 mm baseplate width and the front-edge clamp position; retired, listed separately",
+    "actual_hole_pattern": null,
+    "base_adapter_outer_size": null,
+    "base_keepout_design_xy_mm": [
+      180,
+      120
+    ],
+    "base_keepout_source": "user approximate 170-180 x 120 mm; official STEP 168 x 120 x 5 unscaled reference; hole pattern and clamp geometry unmeasured",
+    "center_spacing_source": "user statement 2026-11-29 (37 cm); 290 mm (codex_016) superseded; the 75 mm front offset, the 900 mm desk width and the absolute x=450 centreline are DISPLAY assumptions, not measurements",
+    "desk_from_user": {
+      "depth_y_mm": 800,
+      "thickness_mm": 25,
+      "width_x_mm": null,
+      "source": "references/user_measurements/desk_20261129.json"
+    },
+    "history": {
+      "600_mm_provisional": "[150,75]/[750,75] used by the retired bench rounds 3-5 and the camera-stand rounds 7-14 for the view check only",
+      "290_mm_codex_016": "superseded by 370 mm (codex_018)"
+    }
+  },
+  "verified_results": [
+    "layout JSON updated; generator still passes every gate; no part STL changed"
+  ],
+  "unverified_claims": [
+    "370 mm is user-reported; the 75 mm front offset, the 900 mm width and the absolute x=450 centre are display assumptions; the provisional shared workspace (x 250..650) was not re-derived from the new spacing"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "Await reviews of rounds 14/15; no further change planned without review or user input.",
+  "questions_for_reviewer": [
+    "Should the provisional shared workspace (x 250..650, y 150..450) used by the nominal view check be narrowed to match the 370 mm base spacing, or kept until the real reach is measured?"
+  ]
+}

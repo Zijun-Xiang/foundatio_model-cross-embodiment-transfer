@@ -4,7 +4,7 @@
   "parts_over_goal": [],
   "distinct_printed_parts": 18,
   "printed_instances": 24,
-  "total_mass_g_solid_estimate": 1595.1,
+  "total_mass_g_solid_estimate": 1594.6,
   "pad_free_vs_installed": {
     "soft_pad_floor": {
       "manufactured_as": "soft_pad_floor_free",
@@ -504,9 +504,9 @@
       ],
       "max_edge_mm": 155.1,
       "within_200mm_goal": true,
-      "volume_mm3_each": 58299.7,
-      "mass_g_each_solid_estimate": 74.0,
-      "mass_g_total_solid_estimate": 74.0,
+      "volume_mm3_each": 57888.8,
+      "mass_g_each_solid_estimate": 73.5,
+      "mass_g_total_solid_estimate": 73.5,
       "print_orientation": "floor down; the dovetail rail under the floor needs supports (or print rail-down with supports under the body)",
       "supports": "yes",
       "supports_note": "declared from the orientation text; not slicer-verified",

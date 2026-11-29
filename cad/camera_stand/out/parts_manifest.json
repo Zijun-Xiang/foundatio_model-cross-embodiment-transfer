@@ -771,7 +771,9 @@
   "zed_cradle": {
     "group": "zed",
     "color": "cradle",
-    "note": "cavity from NOMINAL envelope + default clearance; pending_measurement",
+    "pad_pass_channel_mm": 1.8,
+    "ear_ledges_y_mm": 2.7,
+    "note": "cavity from NOMINAL envelope + default clearance; wall slots and ear tops pass the bar WITH its top pad (FR14-01); pending_measurement",
     "stl": "cad/camera_stand/out/stl/zed_cradle.stl",
     "step": "cad/camera_stand/out/step/zed_cradle.step",
     "bbox_mm": [
@@ -784,7 +786,27 @@
       -19.65,
       -6.0
     ],
-    "cad_volume_mm3": 58299.7,
+    "cad_volume_mm3": 57888.8,
+    "exported": true
+  },
+  "zed_cradle_NO_PAD_CHANNEL_negative_control": {
+    "group": "negative_control",
+    "color": "cradle",
+    "printed": false,
+    "note": "checker negative control: round-5 bar-only slot; the bar + pad group sweep must hit it",
+    "stl": "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl",
+    "step": "cad/camera_stand/out/step/zed_cradle_NO_PAD_CHANNEL_negative_control.step",
+    "bbox_mm": [
+      155.1,
+      39.3,
+      41.1
+    ],
+    "bbox_min": [
+      -77.55,
+      -19.65,
+      -0.0
+    ],
+    "cad_volume_mm3": 54195.9,
     "exported": true
   },
   "zed_retention_bar": {

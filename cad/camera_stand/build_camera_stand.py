@@ -324,7 +324,7 @@ def assembly_steps(sc):
         {"step": 7, "title": "camera angle block", "instances": pick("cam_angle_block", "cam_pin_block_crossbar"), "note": "full-wrap saddle at the bar centre hole; snap pin from +Y"},
         {"step": 8, "title": "cradle + lock pin", "instances": ["cam_cradle", "cam_pin_dovetail_lock"], "note": "slide the cradle onto the dovetail (+X); lock pin from the EMPTY cavity"},
         {"step": 9, "title": "pads + camera + bar + ear pins", "instances": ["cam_soft_pad_floor", "cam_soft_pad_rear", "cam_camera_envelope_nominal", "cam_soft_pad_top", "cam_retention_bar", "cam_pin_ear_left", "cam_pin_ear_right", "cam_usb_plug_envelope"],
-         "note": "FREE-state pads (soft_pad_*_free) compress 0.5 mm when the bar is slid in; snap the ear pins from above; USB plug on the +X side"},
+         "note": "floor and rear pads, camera; the FREE-state top pad (2.5 mm) is seated in the bar's underside pocket and the bar + pad slide in from +X through the ear notches and wall slots, pre-compressing the pad 0.5 mm over the camera top (FR14-01 channel); then the ear snap pins from above; USB plug on the +X side last"},
         {"step": 10, "title": "cable clip + pin", "instances": ["cable_clip", "pin_cable_clip"], "note": "strain relief on the +X bar hole (declared local asymmetry); snap pin from +Y"},
     ]
     covered = {n for st in seq for n in st["instances"]}
@@ -739,7 +739,7 @@ def main() -> int:
     used = {i["part"] for i in sc.instances} if sc else set()
     used |= {v["manufactured_as"] for v in (pad_map or {}).values()}
     used |= {f"angle_block_{int(p)}deg" for p in S["camera"]["pitch_options_deg"]}
-    used |= {"clamp_wedge_NO_FLANGE_negative_control"} & set(PARTS)
+    used |= {"clamp_wedge_NO_FLANGE_negative_control", "zed_cradle_NO_PAD_CHANNEL_negative_control"} & set(PARTS)
     manifest = export_parts(used)
     mesh = B.mesh_checks(manifest)
     goal = S["print"]["max_edge_goal_mm"]

@@ -1,7 +1,7 @@
 {
-  "stage": "Round 16 (layout record per review/codex_to_claude_018.md): user-reported follower base centre spacing 370 mm recorded in cad/design_parameters.json robot_layout (display coordinates [265,75]/[635,75] on the provisional 900 mm width; centreline x=450 unchanged); the 290 mm figure of codex_016 kept as superseded history. The symmetric 45 deg stand of round 14 is NOT changed (part STLs identical; generator re-run only to keep the manifest notes consistent).",
+  "stage": "Round 17 (CAD, FR14-01 from supervisor_formal_round_014.json): the retention bar's top pad now has a real channel - both cradle wall slots are deepened and both ear tops are notched by the pad protrusion + clearance (1.8 mm), so the bar + pad group slides in from +X through rigid clearance; the checker sweeps the moving GROUP (bar and pad as exact X-prism sweeps) and carries a negative control (the round-5 bar-only slot must block the pad: 133 mm3, matching the reviewer's 136 mm3). Only the cradle part changed; 45 deg, centreline, 27 mm channel, 25 mm tightening, USB and pin retention unchanged.",
   "date": "2026-11-29",
-  "round": 16,
+  "round": 17,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -17,39 +17,58 @@
     "review/history/claude_handoff_round_012.json",
     "review/history/claude_handoff_round_013.json",
     "review/history/claude_handoff_round_014.json",
-    "review/history/claude_handoff_round_015.json"
+    "review/history/claude_handoff_round_015.json",
+    "review/history/claude_handoff_round_016.json"
   ],
   "acknowledged": [
-    "review/codex_to_claude_018.md (370 mm spacing; 45 deg / 800 x 25 / 2 mm clearance / OEM bases / compact symmetric stand all kept; no stand rework required)",
-    "review/codex_to_claude_016.md + 017.md (superseded 290 mm record and the reverted preview)"
+    "review/supervisor_formal_round_014.json + supervisor_to_claude_round_014.md (static 45 deg geometry accepted limited; 27 mm channel accepted nominal; FR14-01 P2 blocking: bar + top pad path; USB answer; 370 mm per codex_018 noted)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
-  "git_commit": "3bb2e5d2d5cb9a0e667635cf70881d180000de63",
-  "git_note": "round 16 commit stages only Claude-owned paths (cad/design_parameters.json, cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_015.json, 02_交流与审查记录.md).",
-  "human_readable_report": "02_交流与审查记录.md (第 16 轮 Claude 提交 section)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 17 commit stages only Claude-owned paths (cad/build_cad.py cradle builder + mount checker, cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_016.json, 02_交流与审查记录.md). cad/out (retired bench outputs) is NOT rebuilt.",
+  "human_readable_report": "02_交流与审查记录.md (第 17 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
-      "cad/design_parameters.json",
-      "cad/camera_stand/stand_parameters.json"
+      "cad/build_cad.py",
+      "cad/camera_stand/build_camera_stand.py"
     ],
     "added": [
-      "review/history/claude_handoff_round_015.json"
+      "review/history/claude_handoff_round_016.json",
+      "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl"
+    ],
+    "regenerated_outputs": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/assembly_sequence.json",
+      "cad/camera_stand/out/bom.json",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/parts_manifest.json",
+      "cad/camera_stand/out/step/assembly_camera_stand.step",
+      "cad/camera_stand/out/stl/zed_cradle.stl",
+      "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl"
     ],
     "stl_status_vs_previous_commit": [
-      "(no STL changed)"
+      "M cad/camera_stand/out/stl/zed_cradle.stl",
+      "?? cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl"
     ],
     "untouched_by_design": [
-      "all stand part geometry",
-      "cad/build_cad.py",
+      "clamp, wedge, stop pins, posts, T-head, angle blocks, bar, pads, pins (STL hashes unchanged)",
       "src/",
       "tests/",
       "scripts/"
     ]
   },
   "file_sha256": {
-    "cad/design_parameters.json": "2b48f98500ecf1990e9b24fddaa8011496352b0bcacceec982842a160a46cfa4",
-    "cad/camera_stand/stand_parameters.json": "a1d6954f7ed6c7cac5f3a14e3e4c76c8dfd7fe1be6271b136a3a6436f647d867",
+    "cad/build_cad.py": "e9ce95148aac17a6db9edcfdcfe6a94a9cb13acb24c36a94e9903b3507ac8a27",
+    "cad/camera_stand/build_camera_stand.py": "c597e9d6d78b06ae61d611e0c6eee2ecd3aaaac19f00bb2e7c90f7278cab2702",
+    "cad/camera_stand/out/assembly_manifest.json": "83be13f84d56305f98a117f4f3d2ced82f1f2dce618d8e22088bdf90a505089a",
+    "cad/camera_stand/out/assembly_sequence.json": "1a394f9373b912117889b4543290a064d89a89f051c28a50e9e93a6747dde341",
+    "cad/camera_stand/out/bom.json": "20a7456c7b3640b34165b9ed20c50a33ed0344280ed605fcfe61df22ec3af435",
+    "cad/camera_stand/out/interference_report.json": "2e963fd14a465f9e813010f72baaafe3e226181f9ca0801b916fa7d4ca259843",
+    "cad/camera_stand/out/parts_manifest.json": "83e668c4e2aeb356b67b9b48d0d83b895a40ac2a6cf005ffd595a55b65319918",
+    "cad/camera_stand/out/step/assembly_camera_stand.step": "2d8394905f80f47f1f99bf8f0b3d355e607364baffcbe1ddeb6749f416f8d9c4",
+    "cad/camera_stand/out/stl/zed_cradle.stl": "9706f0617e8045e2c7f5ce65aff6190e7670c032e45d7786358e2c877d882b1f",
+    "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl": "8f1ced8a40c732346384bca2b59ae9c67aa4b569ed5894865bfd55802a479a85",
     "stl": {
       "cad/camera_stand/out/stl/angle_block_45deg.stl": "a0c16971a7ff5698fbd0981257b608154d3aaa394acbbd587264aa9e50cd3a66",
       "cad/camera_stand/out/stl/angle_block_60deg.stl": "5e527f58613f9cf2907c09d5939872326e2e33014876e6b753ea02166664af8e",
@@ -78,7 +97,8 @@
       "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
       "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
       "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
-      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "9706f0617e8045e2c7f5ce65aff6190e7670c032e45d7786358e2c877d882b1f",
+      "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl": "8f1ced8a40c732346384bca2b59ae9c67aa4b569ed5894865bfd55802a479a85",
       "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
     }
   },
@@ -86,55 +106,60 @@
     {
       "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
       "exit_code": 0,
-      "result": "unchanged results: 27 instances, 345 pairs 0 interference, stand_pass=True, camera [450, 645.197, 571.125] at 45 deg"
+      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
+      "result": "30 parts; stand 27 instances 345 pairs 0 interference at 45/60/65/70/75; mount sweeps True (pad group) / True (bar); pad-channel negative control 133.455 mm3; pad contacts True/True; ear/lock pin retention True; wedge/channel/symmetry/rebuild/BOM pass; 23.9 s"
     }
   ],
   "hardware_connected": false,
   "hardware_actions": "none",
-  "layout_record": {
-    "layout_revision": "2026-11-29 codex_018: user-reported follower base centre spacing 370 mm (supersedes the 600 mm provisional spacing and the 290 mm record of codex_016); both FOLLOWER bases clamp the desk FRONT edge with the OEM clamps; the camera stand centreline is the midpoint",
-    "left_base_center_from_front_left": [
-      265,
-      75
-    ],
-    "right_base_center_from_front_left": [
-      635,
-      75
-    ],
-    "center_spacing": 370,
-    "base_orientation": "arms reach toward +Y (into the desk); spacing and y position are provisional (photo gives no scale)",
-    "mount": "official clamp baseplate 168 x 120 x 5 mm (references/robot_model_research/.../NexArm Baseplate.stp) clamped to the desk edge; the printed platform is cut out around it and does NOT carry the arm",
-    "previous_assumption_retired": "150 x 150 printed base adapter at (150,375)/(750,375) conflicts with the 168 mm baseplate width and the front-edge clamp position; retired, listed separately",
-    "actual_hole_pattern": null,
-    "base_adapter_outer_size": null,
-    "base_keepout_design_xy_mm": [
-      180,
-      120
-    ],
-    "base_keepout_source": "user approximate 170-180 x 120 mm; official STEP 168 x 120 x 5 unscaled reference; hole pattern and clamp geometry unmeasured",
-    "center_spacing_source": "user statement 2026-11-29 (37 cm); 290 mm (codex_016) superseded; the 75 mm front offset, the 900 mm desk width and the absolute x=450 centreline are DISPLAY assumptions, not measurements",
-    "desk_from_user": {
-      "depth_y_mm": 800,
-      "thickness_mm": 25,
-      "width_x_mm": null,
-      "source": "references/user_measurements/desk_20261129.json"
+  "fr14_01": {
+    "geometry_change": {
+      "cradle_wall_slots": "deepened downward by pad_pass = installed pad protrusion below the bar (1.5) + clearance (0.3) = 1.8 mm",
+      "ear_tops": "notched 1.8 mm deep over the pad width (8.6 mm incl. clearance); the bar rests on two 2.7 mm ledges per ear",
+      "cradle_part": {
+        "bbox_mm": [
+          155.1,
+          39.3,
+          47.1
+        ],
+        "pad_pass_channel_mm": 1.8,
+        "ear_ledges_y_mm": 2.7
+      }
     },
-    "history": {
-      "600_mm_provisional": "[150,75]/[750,75] used by the retired bench rounds 3-5 and the camera-stand rounds 7-14 for the view check only",
-      "290_mm_codex_016": "superseded by 370 mm (codex_018)"
+    "checker_change": "camera_mount_scene sweeps the moving GROUP: bar box and pad box (installed thickness, seated in the bar pocket) extended by the travel toward +X (exact for X-prisms), obstacles = every other installed solid except the ear pins and the USB plug (installed afterwards); the camera top is a coplanar sliding contact (0 volume)",
+    "negative_control": {
+      "pad_sweep_hits_round5_cradle_mm3": 133.455,
+      "pass": true,
+      "note": "the round-5 slot (bar only) must block the pad: proves the group sweep sees the pad"
+    },
+    "insertion_policy": {
+      "sequence": "floor pad, rear pad, camera -> top pad seated in the bar underside pocket -> bar + pad slid in from +X through the ear notch and the wall slot -> ear snap pins -> USB plug",
+      "flexible_step": "the top pad is FREE 2.5 mm and installed 2.0 mm: it is pre-compressed 0.5 mm (20 %) by sliding over the camera top; rigid channel clearance 0.3 mm; insertion force, TPU friction and wear are NOT measured",
+      "release": "pull the ear snap pins, slide the bar + pad out toward +X (same channel)"
+    },
+    "sweeps": {
+      "pin_block_crossbar": true,
+      "pin_ear_left": true,
+      "pin_ear_right": true,
+      "pin_dovetail_lock_before_camera": true,
+      "retention_bar_slide_in_from_+X": true,
+      "top_pad_slides_with_bar_from_+X": true,
+      "usb_plug_out_along_side": true,
+      "cradle_dovetail_slide_from_+X": true
     }
   },
   "verified_results": [
-    "layout JSON updated; generator still passes every gate; no part STL changed"
+    "generator exit 0; 27 instances, 345 pairs 0 interference in five pitch scenes; bar + pad group sweep clear; old slot blocks the pad by 133.455 mm3 (detected); only zed_cradle.stl changed"
   ],
   "unverified_claims": [
-    "370 mm is user-reported; the 75 mm front offset, the 900 mm width and the absolute x=450 centre are display assumptions; the provisional shared workspace (x 250..650) was not re-derived from the new spacing"
+    "the pad pre-compression (free 2.5 -> installed 2.0 mm, 20 %) while sliding over the camera top is a declared flexible step: insertion force, TPU friction, wear and the ear-ledge bar support are untested",
+    "no slicing/printing/load/vibration test; desk width/edge unmeasured; real FOV uncalibrated"
   ],
   "needs_user": [
     "unchanged"
   ],
-  "next_step": "Await reviews of rounds 14/15; no further change planned without review or user input.",
+  "next_step": "Await the FR14-01 re-review; software M3 awaits the round 15 review.",
   "questions_for_reviewer": [
-    "Should the provisional shared workspace (x 250..650, y 150..450) used by the nominal view check be narrowed to match the 370 mm base spacing, or kept until the real reach is measured?"
+    "Should the ear-top notch be mirrored into the bar as a matching rib (keying the pad position) or is the pocket registration sufficient for the nominal design?"
   ]
 }

@@ -239,10 +239,17 @@ def build_cradle() -> dict:
     body = body.cut(box(cav_L, lip_t + 2, body_H).translate((0, y_lip_out + lip_t / 2 - 1, z_cam_bot + lip_h)))
     body = body.cut(box(cav_L, y_rear_in - y_lip_in, pad + 0.01).translate((0, (y_lip_in + y_rear_in) / 2, f)))                                          # floor pad pocket from the lip inner face (no ridge under the camera)
     body = body.cut(box(cav_L - 2 * C - 0.4, pk + 0.01, Hc).translate((0, y_rear_in + pk / 2 - 0.005, z_cam_bot)))                                       # rear pad pocket INTO the rear wall
-    body = body.cut(box(body_L + 2, bar["width"] + 2 * C, bar["thickness"] + 2 * C).translate((0, ear_y_c, bar_z0 - C)))                                # bar slot: clearance above and below
+    # FR14-01: the top pad travels WITH the bar (seated in the bar's underside pocket) and protrudes `pad` below the bar bottom,
+    # so the wall slots and the ear tops must pass bar + pad: slot deepened and ears notched by pad_pass (pad protrusion + clearance)
+    pad_pass = pad + C
+    pad_w = bar["width"] - 2
     for sx in (-1, 1):
         body = body.union(box(ear["width_x"], ear["depth_y"], ear_h).translate((sx * ear_x, ear_y_c, 0)))
         body = body.cut(cyl_z(PIN_D + 2 * C, ear_h + 2, x=sx * ear_x, y=ear_y_c, z0=-1))                                                                  # THROUGH hole for the snap tip
+    body_old = body.cut(box(body_L + 2, bar["width"] + 2 * C, bar["thickness"] + 2 * C).translate((0, ear_y_c, bar_z0 - C)))                            # round-5 slot (bar only): kept as the checker's negative control
+    body = body.cut(box(body_L + 2, bar["width"] + 2 * C, bar["thickness"] + 2 * C + pad_pass).translate((0, ear_y_c, bar_z0 - C - pad_pass)))          # bar slot: passes bar + protruding pad
+    for sx in (-1, 1):
+        body = body.cut(box(ear["width_x"] + 2, pad_w + 2 * C, pad_pass + 1).translate((sx * ear_x, ear_y_c, ear_h - pad_pass)))                         # ear-top notch for the pad; the bar rests on the two remaining ledges
     kx = 1 if usb["side"] == "+X" else -1
     usb_y_c = y_cam_front + usb["y_offset_from_camera_front"] + usb["width_y"] / 2
     body = body.cut(box(w + 2, usb["width_y"], body_H).translate((kx * (body_L / 2 - w / 2), usb_y_c, z_cam_bot - 0.01)))
@@ -254,7 +261,9 @@ def build_cradle() -> dict:
                y_cam_front=y_cam_front, y_lip_in=y_lip_in, y_lip_out=y_lip_out, z_cam_bot=z_cam_bot, z_cam_top=z_cam_top, bar_z0=bar_z0,
                ear_y_c=ear_y_c, ear_h=ear_h, ear_x=ear_x, usb_y_c=usb_y_c, usb_side=kx, lip_h=lip_h, bar_len=body_L + 2 * ear["width_x"],
                pad_installed=pad, pad_free=pad_free, pad_preload=round(pad_free - pad, 3), ear_pin=f"pin_ear_{ear_pin_len}", ear_pin_len=ear_pin_len, rear_pocket=pk)
-    add("zed_cradle", body, group="zed", color="cradle", datums=dat, note="cavity from NOMINAL envelope + default clearance; pending_measurement")
+    add("zed_cradle", body, group="zed", color="cradle", datums=dat, pad_pass_channel_mm=pad_pass, ear_ledges_y_mm=round((ear["depth_y"] - pad_w - 2 * C) / 2, 2),
+        note="cavity from NOMINAL envelope + default clearance; wall slots and ear tops pass the bar WITH its top pad (FR14-01); pending_measurement")
+    add("zed_cradle_NO_PAD_CHANNEL_negative_control", body_old, group="negative_control", color="cradle", printed=False, note="checker negative control: round-5 bar-only slot; the bar + pad group sweep must hit it")
     bar_wp = box(dat["bar_len"], bar["width"], bar["thickness"])
     for sx in (-1, 1):
         bar_wp = bar_wp.cut(cyl_z(PIN_D + 2 * C, bar["thickness"] + 2, x=sx * ear_x, z0=-1))
@@ -727,8 +736,21 @@ def camera_mount_scene(pitch, cr, ab, origin=(0, 0, 0), name=None, crossbar_part
     lock_sw = place(cyl_z(PIN_HEAD_D, 60), rot, on_face((0, 0, z["floor"])))
     sweeps["pin_dovetail_lock_before_camera"] = sc.sweep_check("lock pin from the empty cavity (stage before pads/camera/bar)", lock_sw, {"pin_dovetail_lock", "camera_envelope_nominal", "soft_pad_floor", "soft_pad_rear", "soft_pad_top", "retention_bar", "pin_ear_left", "pin_ear_right"})
     bar_len = cr["bar_len"]
+    # FR14-01: the moving group is bar + top pad (seated in the bar pocket, protruding `pad_installed` below the bar); both are X-prisms, so
+    # the exact swept volume of the reverse slide (+X, before ear pins / USB) is the part box extended by the travel
+    group_excl = {"retention_bar", "soft_pad_top", "pin_ear_left", "pin_ear_right", "usb_plug_envelope"}
     bar_sweep = place(box(2 * bar_len, z["retention_bar"]["width"], z["retention_bar"]["thickness"]).translate((bar_len / 2, 0, 0)), rot, on_face((0, cr["ear_y_c"], cr["bar_z0"])))
-    sweeps["retention_bar_slide_in_from_+X"] = sc.sweep_check("retention bar slides in along +X (before ear pins; top pad travels with the bar)", bar_sweep, {"retention_bar", "pin_ear_left", "pin_ear_right", "soft_pad_top"})
+    pad_len, pad_w, pad_h = cr["cav_L"] - 2 * C - 0.4, z["retention_bar"]["width"] - 2, cr["pad_installed"] + cr["rear_pocket"]
+    pad_sweep = place(box(pad_len + 2 * bar_len, pad_w, pad_h).translate((bar_len, 0, 0)), rot, on_face((0, cr["ear_y_c"], cr["z_cam_top"])))
+    sweeps["retention_bar_slide_in_from_+X"] = sc.sweep_check("retention bar slides in along +X (moving group bar + top pad; before ear pins / USB)", bar_sweep, group_excl)
+    sweeps["top_pad_slides_with_bar_from_+X"] = sc.sweep_check("top pad (installed thickness, seated in the bar pocket) slides with the bar through the ear notches and wall slots; sliding contact with the camera top is coplanar (0 volume)", pad_sweep, group_excl)
+    old = place(PARTS["zed_cradle_NO_PAD_CHANNEL_negative_control"][0], rot, face)
+    v_old = intersect_volume(pad_sweep, old, "neg_pad_channel")
+    report["pad_channel_negative_control"] = {"pad_sweep_hits_round5_cradle_mm3": round(v_old, 3), "pass": v_old > 1.0,
+                                              "note": "the round-5 slot (bar only) must block the pad: proves the group sweep sees the pad"}
+    report["bar_pad_insertion_policy"] = {"sequence": "floor pad, rear pad, camera -> top pad seated in the bar underside pocket -> bar + pad slid in from +X through the ear notch and the wall slot -> ear snap pins -> USB plug",
+                                          "flexible_step": f"the top pad is FREE {cr['pad_free'] + cr['rear_pocket']} mm and installed {cr['pad_installed'] + cr['rear_pocket']} mm: it is pre-compressed {cr['pad_preload']} mm ({round(100 * cr['pad_preload'] / (cr['pad_free'] + cr['rear_pocket']))} %) by sliding over the camera top; rigid channel clearance {C} mm; insertion force, TPU friction and wear are NOT measured",
+                                          "release": "pull the ear snap pins, slide the bar + pad out toward +X (same channel)"}
     usb_len = up["length_x"] + up["cable_stub_x"] + 60
     usb_sw = place(box(usb_len, up["width_y"], up["height_z"]).translate((cr["usb_side"] * (usb_len / 2 - up["length_x"] / 2), 0, 0)), rot, on_face(plug_local))
     sweeps["usb_plug_out_along_side"] = sc.sweep_check("USB plug + cable withdrawn straight out of the side", usb_sw, {"usb_plug_envelope", "camera_envelope_nominal"})
@@ -742,7 +764,7 @@ def camera_mount_scene(pitch, cr, ab, origin=(0, 0, 0), name=None, crossbar_part
     report["front_lip_mm"] = cr["lip_h"]
     report["all_sweeps_pass"] = all(v["pass"] for v in sweeps.values())
     report["retention_pass"] = all(r.get("pass") for r in report["retention"])
-    report["scene_pass"] = report["pairwise"]["pass"] and report["all_sweeps_pass"] and report["retention_pass"] and contact_ok and clear_ok
+    report["scene_pass"] = report["pairwise"]["pass"] and report["all_sweeps_pass"] and report["retention_pass"] and contact_ok and clear_ok and report["pad_channel_negative_control"]["pass"]
     return sc, report
 
 

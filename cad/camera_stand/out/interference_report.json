@@ -269,6 +269,16 @@
         "clearance_pass": true,
         "note": "distance 0 = touching faces, penetration must be 0; TPU behaviour and vibration retention untested"
       },
+      "pad_channel_negative_control": {
+        "pad_sweep_hits_round5_cradle_mm3": 133.455,
+        "pass": true,
+        "note": "the round-5 slot (bar only) must block the pad: proves the group sweep sees the pad"
+      },
+      "bar_pad_insertion_policy": {
+        "sequence": "floor pad, rear pad, camera -> top pad seated in the bar underside pocket -> bar + pad slid in from +X through the ear notch and the wall slot -> ear snap pins -> USB plug",
+        "flexible_step": "the top pad is FREE 2.5 mm and installed 2.0 mm: it is pre-compressed 0.5 mm (20 %) by sliding over the camera top; rigid channel clearance 0.3 mm; insertion force, TPU friction and wear are NOT measured",
+        "release": "pull the ear snap pins, slide the bar + pad out toward +X (same channel)"
+      },
       "sweeps": {
         "pin_block_crossbar": {
           "check": "pin_block_crossbar approach corridor (head outward, travel = shaft)",
@@ -314,12 +324,26 @@
           "pass": true
         },
         "retention_bar_slide_in_from_+X": {
-          "check": "retention bar slides in along +X (before ear pins; top pad travels with the bar)",
+          "check": "retention bar slides in along +X (moving group bar + top pad; before ear pins / USB)",
           "excluded": [
             "pin_ear_left",
             "pin_ear_right",
             "retention_bar",
-            "soft_pad_top"
+            "soft_pad_top",
+            "usb_plug_envelope"
+          ],
+          "blocked": [],
+          "errors": [],
+          "pass": true
+        },
+        "top_pad_slides_with_bar_from_+X": {
+          "check": "top pad (installed thickness, seated in the bar pocket) slides with the bar through the ear notches and wall slots; sliding contact with the camera top is coplanar (0 volume)",
+          "excluded": [
+            "pin_ear_left",
+            "pin_ear_right",
+            "retention_bar",
+            "soft_pad_top",
+            "usb_plug_envelope"
           ],
           "blocked": [],
           "errors": [],
@@ -383,7 +407,7 @@
             {
               "part": "cradle",
               "from_tip": 5.5,
-              "to_tip": 39.0
+              "to_tip": 37.2
             },
             {
               "part": "retention_bar",
@@ -405,7 +429,7 @@
             {
               "part": "cradle",
               "from_tip": 5.5,
-              "to_tip": 39.0
+              "to_tip": 37.2
             },
             {
               "part": "retention_bar",
@@ -1101,7 +1125,7 @@
           {
             "part": "cam_cradle",
             "from_tip": 5.5,
-            "to_tip": 39.0
+            "to_tip": 37.2
           },
           {
             "part": "cam_retention_bar",
@@ -1123,7 +1147,7 @@
           {
             "part": "cam_cradle",
             "from_tip": 5.5,
-            "to_tip": 39.0
+            "to_tip": 37.2
           },
           {
             "part": "cam_retention_bar",
@@ -2604,8 +2628,8 @@
         },
         "cam_cradle": {
           "resolved": "cam_cradle",
-          "volume_mm3": 58299.7,
-          "symmetric_fraction": 0.97068,
+          "volume_mm3": 57888.8,
+          "symmetric_fraction": 0.97047,
           "required": false,
           "pass": true
         },
@@ -2766,13 +2790,13 @@
     }
   },
   "summary": {
-    "generated_at": "2026-11-29T02:09:01-0500",
+    "generated_at": "2026-11-29T02:17:52-0500",
     "cadquery": "2.8.0",
-    "seconds": 23.5,
+    "seconds": 23.9,
     "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
     "revision": "round 16: layout record only (370 mm base spacing, codex_018); stand geometry identical to round 14 (45 deg default, 800 x 25 desk, 2 mm install clearance)",
-    "parts_exported": 29,
-    "mesh_ok": 29,
+    "parts_exported": 30,
+    "mesh_ok": 30,
     "mesh_failed": [],
     "printed_parts_over_200mm_goal": [],
     "pitch_variants_pass": true,
@@ -2788,7 +2812,7 @@
     "bom": {
       "distinct_printed_parts": 18,
       "printed_instances": 24,
-      "total_mass_g_solid_estimate": 1595.1,
+      "total_mass_g_solid_estimate": 1594.6,
       "parts_over_goal": []
     },
     "check_errors": [],

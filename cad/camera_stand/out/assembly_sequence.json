@@ -94,7 +94,7 @@
         "cam_pin_ear_right",
         "cam_usb_plug_envelope"
       ],
-      "note": "FREE-state pads (soft_pad_*_free) compress 0.5 mm when the bar is slid in; snap the ear pins from above; USB plug on the +X side"
+      "note": "floor and rear pads, camera; the FREE-state top pad (2.5 mm) is seated in the bar's underside pocket and the bar + pad slide in from +X through the ear notches and wall slots, pre-compressing the pad 0.5 mm over the camera top (FR14-01 channel); then the ear snap pins from above; USB plug on the +X side last"
     },
     {
       "step": 10,

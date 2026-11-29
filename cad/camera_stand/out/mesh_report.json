@@ -1,12 +1,12 @@
 {
   "summary": {
-    "generated_at": "2026-11-29T02:09:01-0500",
+    "generated_at": "2026-11-29T02:17:52-0500",
     "cadquery": "2.8.0",
-    "seconds": 23.5,
+    "seconds": 23.9,
     "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
     "revision": "round 16: layout record only (370 mm base spacing, codex_018); stand geometry identical to round 14 (45 deg default, 800 x 25 desk, 2 mm install clearance)",
-    "parts_exported": 29,
-    "mesh_ok": 29,
+    "parts_exported": 30,
+    "mesh_ok": 30,
     "mesh_failed": [],
     "printed_parts_over_200mm_goal": [],
     "pitch_variants_pass": true,
@@ -22,7 +22,7 @@
     "bom": {
       "distinct_printed_parts": 18,
       "printed_instances": 24,
-      "total_mass_g_solid_estimate": 1595.1,
+      "total_mass_g_solid_estimate": 1594.6,
       "parts_over_goal": []
     },
     "check_errors": [],
@@ -495,7 +495,7 @@
       "watertight": true,
       "winding_consistent": true,
       "volume_positive": true,
-      "volume_mm3": 58300.6,
+      "volume_mm3": 57889.6,
       "volume_matches_cad_within_1pct": true,
       "extents_mm": [
         155.1,
@@ -503,9 +503,26 @@
         47.1
       ],
       "within_part_limit": true,
-      "faces": 2192,
+      "faces": 2232,
       "bodies": 1,
       "printed": true,
+      "ok": true
+    },
+    "zed_cradle_NO_PAD_CHANNEL_negative_control": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 54196.6,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        155.1,
+        39.3,
+        41.1
+      ],
+      "within_part_limit": true,
+      "faces": 1156,
+      "bodies": 1,
+      "printed": false,
       "ok": true
     },
     "zed_retention_bar": {
