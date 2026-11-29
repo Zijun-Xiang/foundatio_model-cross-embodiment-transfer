@@ -32,18 +32,22 @@ def _is_number(x: Any) -> bool:
 
 
 def parse_target(target: Any, n: int) -> tuple[tuple[float, ...] | None, str | None]:
-    """Side-effect-free parse: (values, None) or (None, reason). Never raises (FR4-06)."""
-    if isinstance(target, (str, bytes, dict)) or target is None:
+    """Side-effect-free parse: (values, None) or (None, reason). Never raises (FR4-06 / FR6-04): collection and float
+    conversion failures (e.g. OverflowError for huge ints, generators that raise) become structured reasons."""
+    if isinstance(target, (str, bytes, bytearray, dict)) or target is None:
         return None, "target_not_a_sequence"
     try:
         items = list(target)
-    except TypeError:
-        return None, "target_not_a_sequence"
+    except Exception as e:  # noqa: BLE001
+        return None, f"target_not_a_sequence:{type(e).__name__}"
     if len(items) != n:
         return None, f"dimension:{len(items)}!={n}"
     if not all(_is_number(v) for v in items):
         return None, "target_not_numeric"
-    vals = tuple(float(v) for v in items)
+    try:
+        vals = tuple(float(v) for v in items)
+    except Exception as e:  # noqa: BLE001
+        return None, f"target_not_convertible:{type(e).__name__}"
     if any(not math.isfinite(v) for v in vals):
         return None, "non_finite_target"
     return vals, None

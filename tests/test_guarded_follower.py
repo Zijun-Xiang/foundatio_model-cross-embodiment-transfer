@@ -1,4 +1,4 @@
-"""M2 control chain through the REAL wrapper with FakeFrameBus fault injection (round 6: FR4-01/02/03/05/06).
+"""M2 control chain through the REAL wrapper with FakeFrameBus fault injection (round 6: FR4-01/02/03/05/06; round 8: FR6-01/02/03/04).
 
 Every scenario drives GuardedFollower's public entry points only (connect / read_state / arm / command /
 stop / clear_stop / disconnect); faults are injected in the transport before or after it acted. No serial port.
@@ -16,9 +16,9 @@ from nexarm_transfer.guarded_follower import GuardedFollower
 G2000 = good_frame((2000,) * 6)
 
 
-def make(replies=(), *, pending=(), fail=None, has_flush=True, clock=None, **kw):
+def make(replies=(), *, pending=(), fail=None, has_flush=True, clock=None, hooks=None, attribution=None, **kw):
     clk = clock or FakeClock(100.0)
-    bus = FakeFrameBus(replies, pending=pending, fail=fail, has_flush=has_flush)
+    bus = FakeFrameBus(replies, pending=pending, fail=fail, has_flush=has_flush, hooks=hooks, attribution_guarantee=attribution)
     f = GuardedFollower(bus, JOINT_NAMES, [JointLimits(n) for n in JOINT_NAMES], clock=clk,
                         validator_kwargs={"max_stale_s": 1.0}, guard_kwargs={"max_delta_per_tick": 100, "max_observation_age_s": 0.5}, **kw)
     return f, bus, clk
@@ -189,16 +189,23 @@ def test_fr4_02_disconnect_failures_still_invalidate_everything(method, when):
     f, bus, clk = armed()
     bus.fail = {method: (OSError("tear"), when)}
     clk.advance(0.01)
-    f.disconnect()
-    assert f.state == "disconnected" and not f.guard.seeded and f.latest_sample is None and f.validator.frames_seen == 0
-    assert f.fault_reason is not None and f.fault_reason.startswith("disconnect_io_error:")
-    assert ("close",) in bus.calls or (method == "close" and when == "before")
+    complete = f.disconnect()
+    assert not complete and f.state == "cleanup_pending" and not f.guard.seeded and f.latest_sample is None and f.validator.frames_seen == 0
+    step = {"set_torque": "torque_off", "exit_bridge": "exit_bridge", "close": "close"}[method]
+    assert list(f.cleanup_pending) == [step] and f.fault_reason.startswith("cleanup_pending:")
     if method == "set_torque":
         assert f.torque == "unknown" and (bus.torque is True if when == "before" else bus.torque is False)
     else:
         assert f.torque == "known_off" and bus.torque is False
     clk.advance(0.01)
-    assert f.command([2050] * 6).rejected_reason == "command_in_state_disconnected" and bus.written == []
+    assert f.command([2050] * 6).rejected_reason == "command_in_state_cleanup_pending" and bus.written == []
+    with pytest.raises(RuntimeError):
+        f.connect()                                         # FR6-03: no new connection over a half-closed one
+    with pytest.raises(RuntimeError):
+        f.read_state()
+    n = len(bus.calls)
+    assert f.disconnect() is True and f.state == "disconnected" and f.cleanup_pending == {}
+    assert bus.calls[n:] and f.torque == "known_off" and bus.torque is False and bus.bridge is False and not bus.is_open
     gen = f.connect()                                       # reconnect works and needs a new read + arm
     assert f.state == "connected" and f.session.endswith(f":{gen}")
     assert f.arm(user_present=True).reason == "no_read_in_session"
@@ -331,11 +338,55 @@ def test_fr4_05_residual_frames_are_flushed_on_connect_and_before_each_request()
     assert s2.values() != [1234] * 6 and ("flush", 1) in bus.calls[-3:]   # flushed before the request -> never attributed
 
 
-def test_fr4_05_transport_without_flush_is_still_safe_but_unflushed():
-    f, bus, clk = make([G2000], has_flush=False)
+def test_fr6_02_bus_without_flush_is_refused_unless_it_declares_isolation():
+    with pytest.raises(ValueError):
+        make([G2000], has_flush=False)
+    with pytest.raises(ValueError):
+        make([G2000], transport_contract="isolated_request_response")              # bus does not declare the guarantee
+    f, bus, clk = make([G2000], has_flush=False, attribution="isolated_request_response", transport_contract="isolated_request_response")
     f.connect()
-    assert "flush" not in kinds(f)
+    assert "flush" not in kinds(f) and any("adapter-declared" in e.detail for e in f.events if e.kind == "connect")
     assert f.read_state().training_ok
+
+
+def test_fr6_02_flush_failure_before_the_request_is_a_fault_not_a_seed():
+    stale = good_frame((1234,) * 6)
+    f, bus, clk = make([G2000], pending=[stale])
+    f.connect()                                              # connect flush ok (clears the first residual)
+    bus.pending.append(stale)
+    bus.fail = {"flush": OSError("rx overrun")}
+    clk.advance(0.01)
+    assert f.read_state() is None
+    assert f.state == "fault" and f.fault_reason == "input_flush_failed_before_request" and ("request_positions",) not in bus.calls
+    assert f.arm(user_present=True).reason == "arm_in_state_fault" and bus.written == []
+    f.clear_stop(user_present=True)
+    clk.advance(0.01)
+    s = f.read_state()                                       # flush works again: residual cleared, real answer read
+    assert s.values() == [2000] * 6
+
+
+def test_fr6_02_flush_failure_after_timeout_or_late_reply_is_a_fault():
+    f, bus, clk = make([None, G2000])
+    f.connect()
+    bus.hooks = {("request_positions", "after"): lambda: bus.fail.update({"flush": OSError("after timeout")})}
+    assert f.read_state() is None and f.fault_reason == "input_flush_failed_after_timeout"
+    f2, bus2, clk2 = make()
+    bus2.replies = [delayed(G2000, 2.0, clk2)]
+    f2.connect()
+    bus2.hooks = {("request_positions", "after"): lambda: bus2.fail.update({"flush": OSError("after late")})}
+    assert f2.read_state() is None and f2.fault_reason == "input_flush_failed_after_late_read" and f2.latest_sample is None
+
+
+def test_fr6_02_connect_flush_failure_is_a_failed_connect():
+    f, bus, _ = make(fail={"flush": OSError("boom")})
+    f.connect()
+    assert f.state == "disconnected" and f.fault_reason.startswith("connect_io_error") and bus.bridge is False and not bus.is_open
+
+
+@pytest.mark.parametrize("budget", [float("inf"), float("nan"), 0, -1, True, "0.1"])
+def test_fr6_02_read_budget_must_be_finite_positive(budget):
+    with pytest.raises(ValueError):
+        make(read_budget_s=budget)
 
 
 def test_fr4_05_clock_fault_during_read_is_latched():
@@ -378,6 +429,171 @@ def test_fr4_06_non_armed_branch_does_not_raise_on_garbage_either():
     f.connect()
     assert f.command("garbage").rejected_reason == "command_in_state_connected"
     assert f.command(None).rejected_reason == "command_in_state_connected"
+
+
+# ----------------------------------------------------------------------------- FR6-01 in-flight boundaries (lifecycle calls while a transport call is outstanding)
+def test_fr6_01_stop_and_clear_during_an_outstanding_read_discard_the_reply():
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    seq_before = f.validator.frames_seen
+
+    def crossing():
+        clk.advance(0.01)
+        f.stop("stop during in-flight read")
+        f.clear_stop(user_present=True)
+        clk.advance(0.01)
+
+    bus.hooks = {("request_positions", "after"): crossing}
+    bus.replies = [good_frame((1234,) * 6)]
+    assert f.read_state() is None                            # reply from before the boundary never becomes a sample
+    assert f.validator.frames_seen == seq_before and f.latest_sample is None and "stale_reply_discarded" in kinds(f)
+    assert f.arm(user_present=True).reason.startswith("no_read_after_boundary") and bus.written == []
+    clk.advance(0.01)
+    bus.replies = [G2000]
+    assert f.read_state().training_ok and f.arm(user_present=True).accepted   # a NEW read after the boundary is required
+
+
+def test_fr6_01_disconnect_and_reconnect_during_an_outstanding_read_discard_the_reply():
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    s0 = f.session
+
+    def crossing():
+        clk.advance(0.01)
+        f.disconnect(disable_torque=False)
+        f.connect()
+        clk.advance(0.01)
+
+    bus.hooks = {("request_positions", "after"): crossing}
+    bus.replies = [good_frame((1234,) * 6)]
+    assert f.read_state() is None and f.session != s0 and f.validator.frames_seen == 0 and f.latest_sample is None
+    assert f.arm(user_present=True).reason == "no_read_in_session" and bus.written == []
+
+
+def test_fr6_01_enable_completing_after_a_stop_never_arms():
+    f, bus, clk = make([G2000])
+    f.connect()
+    f.read_state()
+    clk.advance(0.01)
+    bus.hooks = {("set_torque", "after"): lambda: f.stop("stop while the enable call returns")}
+    r = f.arm(user_present=True)
+    assert not r.accepted and r.reason.startswith("boundary_during_enable:state=stopped")
+    assert f.state == "stopped" and not f.guard.seeded
+    assert f.torque == "known_on" and bus.torque is True     # delivered, honestly recorded, but no permission to send
+    clk.advance(0.01)
+    assert f.command([2050] * 6).rejected_reason == "command_in_state_stopped" and bus.written == []
+
+
+def test_fr6_01_enable_completing_after_a_disconnect_leaves_torque_unknown():
+    f, bus, clk = make([G2000])
+    f.connect()
+    f.read_state()
+    clk.advance(0.01)
+    bus.hooks = {("set_torque", "after"): lambda: f.disconnect()}   # the disconnect disables torque inside the outstanding enable
+    r = f.arm(user_present=True)
+    assert not r.accepted and f.state == "disconnected" and f.torque == "unknown"   # two torque ops overlapped: order unknown
+
+
+def test_fr6_01_write_completing_after_a_stop_is_cancelled_not_committed():
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    bus.hooks = {("write_positions", "after"): lambda: f.stop("stop while the write call returns")}
+    r = f.command([2050] * 6)
+    assert bus.written == [[2050] * 6]                         # the bytes left
+    assert r.sent is None and not r.committed and r.rejected_reason.startswith("cancelled_after_write:bytes_sent;state=stopped")
+    assert f.writes == 0 and f.writes_unconfirmed == 1 and f.state == "stopped" and not f.guard.seeded
+    f.clear_stop(user_present=True)
+    assert f.arm(user_present=True).reason.startswith("no_read_after_boundary")   # the moved position must be re-read
+
+
+def test_fr6_01_reentrant_entry_points_are_refused_while_io_is_outstanding():
+    f, bus, clk = armed([G2000])
+    seen = {}
+
+    def reenter():
+        seen["read"] = f.read_state()
+        seen["arm"] = f.arm(user_present=True)
+        seen["cmd"] = f.command([2050] * 6)
+
+    bus.hooks = {("request_positions", "after"): reenter}
+    clk.advance(0.01)
+    s = f.read_state()
+    assert s is not None and s.training_ok                    # the outer read itself completes normally
+    assert seen["read"] is None and seen["arm"].reason == "arm_in_state_armed" and seen["cmd"].rejected_reason == "reentrant_call_refused"
+    assert bus.written == [] and f.writes == 0 and "reentrant_read_refused" in kinds(f)
+
+
+def test_fr6_01_epoch_advances_on_every_boundary():
+    f, bus, clk = make([G2000])
+    e0 = f.epoch
+    f.connect()
+    e1 = f.epoch
+    f.read_state()
+    f.stop("x")
+    e2 = f.epoch
+    f.clear_stop(user_present=True)
+    e3 = f.epoch
+    f.disconnect()
+    assert e0 < e1 < e2 < e3 < f.epoch
+
+
+# ----------------------------------------------------------------------------- FR6-03 cleanup retry
+def test_fr6_03_partial_connect_with_failing_close_stays_cleanup_pending_until_retried():
+    f, bus, _ = make(fail={"enter_bridge": (OSError("bridge"), "after"), "close": OSError("close")})
+    f.connect()
+    assert f.state == "cleanup_pending" and f.cleanup_pending == {"close": "OSError"}
+    assert bus.bridge is False and bus.is_open                 # exit_bridge was retried and worked; the port is still open
+    with pytest.raises(RuntimeError):
+        f.connect()
+    n = len(bus.calls)
+    assert f.disconnect() is True and f.state == "disconnected" and not bus.is_open
+    assert ("close",) in bus.calls[n:] and ("exit_bridge",) not in bus.calls[n:]      # only the pending step (plus the torque-off confirmation) is retried
+    assert f.connect() == f.generation and f.state == "connected"
+
+
+def test_fr6_03_combined_teardown_failures_are_retried_step_by_step():
+    f, bus, clk = armed()
+    bus.fail = {"set_torque": OSError("t"), "exit_bridge": OSError("b"), "close": OSError("c")}
+    assert f.disconnect() is False
+    assert f.state == "cleanup_pending" and set(f.cleanup_pending) == {"torque_off", "exit_bridge", "close"}
+    assert f.torque == "unknown" and bus.torque is True and bus.bridge is True and bus.is_open
+    assert f.command([2050] * 6).rejected_reason == "command_in_state_cleanup_pending"
+    n = len(bus.calls)
+    assert f.disconnect() is True                              # one-shot faults are gone: every pending step completes
+    assert [c for c in bus.calls[n:] if c[0] in ("set_torque", "exit_bridge", "close")] == [("set_torque", False), ("exit_bridge",), ("close",)]
+    assert f.state == "disconnected" and f.torque == "known_off" and bus.torque is False and not bus.bridge and not bus.is_open
+    assert f.cleanup_attempts == 2
+
+
+def test_fr6_03_second_disconnect_retries_only_what_is_pending():
+    f, bus, clk = armed()
+    bus.fail = {"close": OSError("c")}
+    f.disconnect()
+    assert f.cleanup_pending == {"close": "OSError"} and f.torque == "known_off" and bus.bridge is False
+    n = len(bus.calls)
+    f.disconnect()
+    assert bus.calls[n:] == [("close",)] and f.state == "disconnected"
+
+
+# ----------------------------------------------------------------------------- FR6-04 huge integers and raising iterables
+def test_fr6_04_overflowing_integers_are_structured_rejections_that_count():
+    f, bus, clk = armed(max_consecutive_rejections=3)
+    for i in range(3):
+        clk.advance(0.01)
+        r = f.command([10 ** 400] * 6)
+        assert r.sent is None and r.rejected_reason == "target_not_convertible:OverflowError"
+    assert f.state == "stopped" and f._consecutive_rejections == 3 and bus.written == [] and f.guard.last_sent is None
+
+
+def test_fr6_04_raising_iterable_is_a_structured_rejection():
+    def gen():
+        yield 2000
+        raise RuntimeError("sensor died")
+
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    r = f.command(gen())
+    assert r.rejected_reason == "target_not_a_sequence:RuntimeError" and f.state == "armed" and bus.written == []
 
 
 # ----------------------------------------------------------------------------- reconnect lifecycle (FR1-01 item 3 kept)

@@ -9,7 +9,11 @@ call chains are the very ones the tests exercise.
             frames after a reconnect); returned first by request_positions(); cleared by flush()
   fail      {method: exc} or {method: (exc, "before" | "after")}: raise once, before the method
             acts or after it acted (partial effect, e.g. the write reached the wire but the ack raised)
+  hooks     {(method, "before" | "after"): callable}: run ONCE inside the transport call (lifecycle calls made
+            while an I/O call is outstanding, FR6-01); the callable may call the wrapper's public methods
   torque    the PHYSICAL torque state as the fake device sees it (None = never set)
+  attribution_guarantee  set to "isolated_request_response" to model an adapter that isolates request/response
+            itself (used with GuardedFollower(transport_contract="isolated_request_response"))
 """
 from __future__ import annotations
 
@@ -62,10 +66,14 @@ def delayed(frame: bytes | None, seconds: float, clock: FakeClock) -> Callable[[
 
 
 class FakeFrameBus:
-    def __init__(self, replies: Sequence[Any] = (), pending: Sequence[bytes] = (), fail: dict | None = None, has_flush: bool = True):
+    def __init__(self, replies: Sequence[Any] = (), pending: Sequence[bytes] = (), fail: dict | None = None, has_flush: bool = True,
+                 hooks: dict | None = None, attribution_guarantee: str | None = None):
         self.replies = list(replies)
         self.pending = list(pending)
         self.fail = dict(fail or {})
+        self.hooks = dict(hooks or {})
+        if attribution_guarantee is not None:
+            self.attribution_guarantee = attribution_guarantee
         self.calls: list[tuple] = []
         self.written: list[list[int]] = []
         self.torque: bool | None = None
@@ -77,6 +85,10 @@ class FakeFrameBus:
 
     # ------------------------------------------------------------------ fault injection
     def _maybe_fail(self, name: str, when: str) -> None:
+        hook = self.hooks.pop((name, when), None)
+        if hook is not None:
+            self.calls.append((f"{name}:hook_{when}",))
+            hook()
         spec = self.fail.get(name)
         if spec is None:
             return
@@ -117,9 +129,11 @@ class FakeFrameBus:
         self._maybe_fail("exit_bridge", "after")
 
     def flush(self) -> None:
+        self._maybe_fail("flush", "before")
         self.flushes += 1
         self.calls.append(("flush", len(self.pending)))
         self.pending.clear()
+        self._maybe_fail("flush", "after")
 
     def request_positions(self) -> bytes | None:
         self._maybe_fail("request_positions", "before")

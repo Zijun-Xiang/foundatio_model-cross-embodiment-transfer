@@ -1,11 +1,11 @@
-"""Round 6 evidence: FR4-01..06 fault injection through the REAL GuardedFollower call chain, logged (no serial port).
+"""Round 6/8 evidence: FR4-01..06 and FR6-01..04 fault injection through the REAL GuardedFollower call chain, logged (no serial port).
 
 Each scenario drives the wrapper's public entry points only (connect / read_state / arm / command / stop /
 clear_stop / disconnect) against FakeFrameBus with a fault injected BEFORE or AFTER the transport acted, and
 records: the wrapper's event log, every transport call, the physical torque state the fake device holds, the
 wrapper's state / torque accounting / guard reference, and the assertion the scenario is meant to prove.
 
-Out: outputs/m2/fault_injection_round6.json  (exit 1 if any scenario's expectation fails)
+Out: outputs/m2/fault_injection_round8.json  (exit 1 if any scenario's expectation fails)
 
 Scope: software only. The physical stop policy (hold / torque off / gravity support) is NOT decided here.
 """
@@ -21,11 +21,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nexarm_transfer.command_guard import JointLimits  # noqa: E402
+from nexarm_transfer.fake_bus import FakeFrameBus as _FB  # noqa: E402,F401
 from nexarm_transfer.contracts import JOINT_NAMES  # noqa: E402
 from nexarm_transfer.fake_bus import FakeClock, FakeFrameBus, delayed, good_frame  # noqa: E402
 from nexarm_transfer.guarded_follower import GuardedFollower  # noqa: E402
 
-OUT = ROOT / "outputs" / "m2" / "fault_injection_round6.json"
+OUT = ROOT / "outputs" / "m2" / "fault_injection_round8.json"
 G2000 = good_frame((2000,) * 6)
 
 
@@ -126,14 +127,18 @@ def main() -> int:
             f, bus, clk = armed()
             bus.fail = {method: (OSError("tear"), when)}
             clk.advance(0.01)
-            f.disconnect()
-            steps = [f"armed; disconnect with {method} raising {when} -> state {f.state}, torque {f.torque}, physical {bus.torque}, fault {f.fault_reason}"]
+            d1 = f.disconnect()
+            st1, pend1, tq1 = f.state, dict(f.cleanup_pending), f.torque
+            steps = [f"armed; disconnect with {method} raising {when} -> complete={d1}, state {st1}, pending {pend1}, torque {tq1}, physical {bus.torque}"]
             clk.advance(0.01)
             steps.append(f"command -> {f.command([2050] * 6).rejected_reason}")
-            ok = f.state == "disconnected" and not f.guard.seeded and f.validator.frames_seen == 0 and bus.written == []
-            ok = ok and (f.torque == "unknown" if method == "set_torque" else f.torque == "known_off")
-            results.append(record(f"FR4-02 disconnect {method} raises {when}", "FR4-02", steps, f, bus,
-                                  "everything invalidated regardless of where teardown failed; torque unknown when the disable was not confirmed", ok))
+            ok = not d1 and st1 == "cleanup_pending" and not f.guard.seeded and f.validator.frames_seen == 0 and bus.written == []
+            ok = ok and (tq1 == "unknown" if method == "set_torque" else tq1 == "known_off")
+            d2 = f.disconnect()
+            steps.append(f"second disconnect -> complete={d2}, state {f.state}, torque {f.torque}, physical {bus.torque}, bridge {bus.bridge}, open {bus.is_open}")
+            ok = ok and d2 and f.state == "disconnected" and f.torque == "known_off" and not bus.is_open and not bus.bridge
+            results.append(record(f"FR4-02 disconnect {method} raises {when}", "FR4-02/FR6-03", steps, f, bus,
+                                  "send permission withdrawn and everything invalidated; the failed step stays pending (torque unknown when the disable was not confirmed) until a further disconnect() confirms it", ok))
     f, bus, clk = armed()
     f.disconnect(disable_torque=False)
     results.append(record("FR4-02 disconnect without disable", "FR4-02", [f"torque accounting {f.torque}, physical {bus.torque}"], f, bus,
@@ -221,6 +226,106 @@ def main() -> int:
         steps.append(f"command {target!r} -> {r.rejected_reason}; rejections {f._consecutive_rejections}; state {f.state}")
     results.append(record("FR4-06 malformed targets", "FR4-06", steps, f, bus, "no exception, structured rejections counted, stop after the threshold, reference untouched",
                           f.state == "stopped" and bus.written == [] and f.guard.last_sent is None))
+
+    # ------------------------------------------------------------------ FR6-01 in-flight boundaries
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    seq0 = f.validator.frames_seen
+
+    def crossing():
+        clk.advance(0.01)
+        f.stop("stop during in-flight read")
+        f.clear_stop(user_present=True)
+        clk.advance(0.01)
+
+    bus.hooks = {("request_positions", "after"): crossing}
+    bus.replies = [good_frame((1234,) * 6)]
+    s = f.read_state()
+    r = f.arm(user_present=True)
+    results.append(record("FR6-01 stop+clear during an outstanding read", "FR6-01", [f"read returned {s}; frames_seen {seq0}->{f.validator.frames_seen}", f"arm -> {r.reason}"], f, bus,
+                          "the pre-boundary reply (1234) never enters the cache; arm needs a new read", s is None and f.validator.frames_seen == seq0 and not r.accepted and bus.written == []))
+
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    s0 = f.session
+
+    def reconnect():
+        clk.advance(0.01)
+        f.disconnect(disable_torque=False)
+        f.connect()
+        clk.advance(0.01)
+
+    bus.hooks = {("request_positions", "after"): reconnect}
+    bus.replies = [good_frame((1234,) * 6)]
+    s = f.read_state()
+    r = f.arm(user_present=True)
+    results.append(record("FR6-01 disconnect+reconnect during an outstanding read", "FR6-01", [f"session {s0} -> {f.session}; read returned {s}", f"arm -> {r.reason}"], f, bus,
+                          "the old request's reply is discarded; new session has no read", s is None and f.validator.frames_seen == 0 and not r.accepted))
+
+    f, bus, clk = make([G2000])
+    f.connect()
+    f.read_state()
+    clk.advance(0.01)
+    bus.hooks = {("set_torque", "after"): lambda: f.stop("stop while the enable returns")}
+    r = f.arm(user_present=True)
+    clk.advance(0.01)
+    results.append(record("FR6-01 enable completes after a stop", "FR6-01", [f"arm -> {r.reason}; state {f.state}; torque {f.torque}", f"command -> {f.command([2050] * 6).rejected_reason}"], f, bus,
+                          "never armed; torque honestly known_on; no write", not r.accepted and f.state == "stopped" and f.torque == "known_on" and bus.written == []))
+
+    f, bus, clk = armed()
+    clk.advance(0.01)
+    bus.hooks = {("write_positions", "after"): lambda: f.stop("stop while the write returns")}
+    r = f.command([2050] * 6)
+    results.append(record("FR6-01 write completes after a stop", "FR6-01", [f"command -> {r.rejected_reason}; bytes written {bus.written}; confirmed {f.writes}; unconfirmed {f.writes_unconfirmed}"], f, bus,
+                          "structured cancelled_after_write with bytes_sent; not committed; stays stopped", r.sent is None and f.writes == 0 and f.writes_unconfirmed == 1 and f.state == "stopped" and not f.guard.seeded))
+
+    # ------------------------------------------------------------------ FR6-02 flush contract
+    try:
+        GuardedFollower(FakeFrameBus(has_flush=False), JOINT_NAMES, [JointLimits(n) for n in JOINT_NAMES])
+        refused = False
+    except ValueError:
+        refused = True
+    stale = good_frame((1234,) * 6)
+    f, bus, clk = make([G2000], pending=[stale])
+    f.connect()
+    bus.pending.append(stale)
+    bus.fail = {"flush": OSError("rx overrun")}
+    clk.advance(0.01)
+    s = f.read_state()
+    r = f.arm(user_present=True)
+    results.append(record("FR6-02 flush raises before the request (residual frame present)", "FR6-02", [f"bus without flush refused at construction: {refused}", f"read -> {s}; fault {f.fault_reason}", f"arm -> {r.reason}"], f, bus,
+                          "no request issued, fault, nothing seeded; a flush-less bus is refused unless it declares isolation", refused and s is None and f.state == "fault" and ("request_positions",) not in bus.calls and bus.written == []))
+
+    # ------------------------------------------------------------------ FR6-03 cleanup retry
+    f, bus, clk = make(fail={"enter_bridge": (OSError("bridge"), "after"), "close": OSError("close")})
+    f.connect()
+    st1, pend1 = f.state, dict(f.cleanup_pending)
+    try:
+        f.connect()
+        reconnect_refused = False
+    except RuntimeError:
+        reconnect_refused = True
+    done = f.disconnect()
+    results.append(record("FR6-03 partial connect, close fails, retry", "FR6-03", [f"after connect: state {st1}, pending {pend1}, port open {bus.is_open}", f"connect() refused while pending: {reconnect_refused}", f"second disconnect -> complete={done}, state {f.state}, port open {bus.is_open}"], f, bus,
+                          "half-open connection is cleanup_pending, not 'disconnected'; the retry closes it", st1 == "cleanup_pending" and reconnect_refused and done and not bus.is_open))
+
+    f, bus, clk = armed()
+    bus.fail = {"set_torque": OSError("t"), "exit_bridge": OSError("b"), "close": OSError("c")}
+    d1 = f.disconnect()
+    st1, pend1, tq1 = f.state, dict(f.cleanup_pending), f.torque
+    d2 = f.disconnect()
+    results.append(record("FR6-03 combined teardown failures, retry", "FR6-03", [f"first disconnect -> complete={d1}, state {st1}, pending {pend1}, torque {tq1}, device torque {bus.torque}", f"second disconnect -> complete={d2}, state {f.state}, torque {f.torque}, device torque {bus.torque}, bridge {bus.bridge}, open {bus.is_open}"], f, bus,
+                          "all three steps pending after the first call, all retried and confirmed by the second", not d1 and st1 == "cleanup_pending" and d2 and f.torque == "known_off" and not bus.is_open))
+
+    # ------------------------------------------------------------------ FR6-04 overflow targets
+    f, bus, clk = armed(max_consecutive_rejections=3)
+    steps = []
+    for _ in range(3):
+        clk.advance(0.01)
+        r = f.command([10 ** 400] * 6)
+        steps.append(f"command [10**400]*6 -> {r.rejected_reason}; rejections {f._consecutive_rejections}; state {f.state}")
+    results.append(record("FR6-04 overflowing integer targets", "FR6-04", steps, f, bus, "structured target_not_convertible, counted, stop at the threshold, no write",
+                          f.state == "stopped" and bus.written == [] and f._consecutive_rejections == 3))
 
     ok = all(r["ok"] for r in results)
     OUT.parent.mkdir(parents=True, exist_ok=True)
