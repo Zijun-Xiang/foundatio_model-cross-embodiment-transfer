@@ -7,7 +7,7 @@
   "status": "GEOMETRY ONLY; nothing print-fit, strength, snap-force, clamp-force, stiffness or hardware validated; desk size/thickness pending_measurement",
   "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
   "revision": "round 16: layout record only (370 mm base spacing, codex_018); stand geometry identical to round 14 (45 deg default, 800 x 25 desk, 2 mm install clearance)",
-  "generated_at": "2026-11-29T02:17:52-0500",
+  "generated_at": "2026-11-29T02:35:52-0500",
   "instances": [
     {
       "instance": "desk_nominal_reference",

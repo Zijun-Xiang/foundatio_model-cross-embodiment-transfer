@@ -27,7 +27,7 @@ def test_clean_synthetic_dataset_passes(tmp_path):
     assert r.metrics["episodes"]["n"] == 4 and r.metrics["timestamp_step_violations"] == 0
     assert len(r.metrics["state"]["saturation_ratio_at_raw_limits"]) == 12 and r.metrics["session_split_leaks"] == {}
     assert r.metrics["stats_vs_recomputed"]["observation.state"]["train_only_max_abs_diff"] < 1e-6
-    assert r.metrics["stats_provenance"] == "train_only_confirmed" and r.checks["episode_rows_bound_to_metadata_ranges"]
+    assert r.metrics["stats_provenance"] == "train_only_numeric_match_contamination_not_detected" and r.checks["episode_rows_bound_to_metadata_ranges"]
 
 
 def _ts_jump(ctx):
@@ -138,7 +138,7 @@ def test_injected_faults_are_detected(tmp_path, mutate, expected_failure):
 def test_stats_computed_from_all_episodes_are_rejected(tmp_path):
     build(tmp_path / "ds", stats_from="all")
     r = check_dataset(tmp_path / "ds", ExpectedSchema(fps=20))
-    assert "stats_numeric_match_train_only" in r.failures and "stats_not_from_all_episodes" in r.failures
+    assert "stats_numeric_match_train_only" in r.failures and "stats_all_episode_contamination_not_detected" in r.failures
     assert r.metrics["stats_vs_recomputed"]["observation.state"]["all_episodes_max_abs_diff"] < 1e-6 and r.metrics["stats_provenance"] == "all_episodes_detected"
 
 

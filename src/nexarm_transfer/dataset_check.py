@@ -317,7 +317,7 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
         #   undetermined          = train-only and all-episode statistics coincide (identical values cannot prove the generation process)
         #   all_episodes_detected = matches all-episode statistics but NOT train-only (contamination) -> fails
         if numeric and not all_match:
-            m["stats_provenance"] = "train_only_confirmed"
+            m["stats_provenance"] = "train_only_numeric_match_contamination_not_detected"
         elif numeric and all_match:
             m["stats_provenance"] = "undetermined_identical_statistics" if val_eps else "undetermined_no_validation_split"
             r.notes.append("train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats generation record bound to the split would be needed")
@@ -325,10 +325,11 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
             m["stats_provenance"] = "all_episodes_detected"
         else:
             m["stats_provenance"] = "matches_neither"
-        c["stats_not_from_all_episodes"] = m["stats_provenance"] != "all_episodes_detected"
+        c["stats_all_episode_contamination_not_detected"] = m["stats_provenance"] != "all_episodes_detected"
+        m["stats_provenance_note"] = "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown"
     else:
         c["stats_numeric_match_train_only"] = False
-        c["stats_not_from_all_episodes"] = False
+        c["stats_all_episode_contamination_not_detected"] = False
     r.notes.append("videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test")
     r.failures = [k for k, v in c.items() if not v]
     r.passed = not r.failures

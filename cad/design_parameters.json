@@ -22,7 +22,7 @@
       75
     ],
     "center_spacing": 370,
-    "base_orientation": "arms reach toward +Y (into the desk); spacing and y position are provisional (photo gives no scale)",
+    "base_orientation": "arms reach toward +Y (into the desk); centre spacing 370 mm is user-reported (codex_018, FR16-01 wording fix); the 75 mm y position and the absolute x placement remain display assumptions (photo gives no scale)",
     "mount": "official clamp baseplate 168 x 120 x 5 mm (references/robot_model_research/.../NexArm Baseplate.stp) clamped to the desk edge; the printed platform is cut out around it and does NOT carry the arm",
     "previous_assumption_retired": "150 x 150 printed base adapter at (150,375)/(750,375) conflicts with the 168 mm baseplate width and the front-edge clamp position; retired, listed separately",
     "actual_hole_pattern": null,

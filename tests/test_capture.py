@@ -183,7 +183,7 @@ def test_invalid_driver_stamp_rejects_the_frame_instead_of_restamping_it(bad):
 
 def test_missing_driver_stamp_is_poll_attributed_and_labelled():
     clk = FakeClock(100.0)
-    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(99.95, 0, None, host_stamp=None)], clk)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, host_stamp=None)], clk)
     cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
     cm.open_all(prefer(640))
     cm.poll()
@@ -242,7 +242,7 @@ def test_partial_open_failure_rolls_back_and_reports_unclosed():
     cm = CaptureManager([left, right], {"wrist_left": ["wrist_left"], "wrist_right": ["wrist_right"]}, clock=clk)
     with pytest.raises(RuntimeError):
         cm.open_all(prefer(640))
-    assert not cm.opened and not left.is_open and left.calls == ["enumerate", "open", "close"] and right.calls == ["enumerate", "open", "close"]
+    assert not cm.opened and not left.is_open and left.calls == ["enumerate", "open", "flush", "close"] and right.calls == ["enumerate", "open", "close"]
     assert cm.unclosed == {}
     cm.open_all(prefer(640))                                   # the one-shot failure is gone: a clean retry works
     assert cm.opened and left.is_open and right.is_open
@@ -269,3 +269,116 @@ def test_enumeration_or_selection_failure_opens_nothing():
     with pytest.raises(ValueError):
         cm.open_all(prefer(640))
     assert left.calls == ["enumerate"] and not left.is_open and not cm.opened
+
+
+# ----------------------------------------------------------------------------- FR15-01: owned-clock high-water mark covers polls
+def test_clock_rollback_between_poll_and_first_selection_is_refused():
+    clk = FakeClock(98.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(99.0, 0, None)], clk)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    clk.t = 100.0
+    cm.poll()                                                   # stamp 99 received at 100: already 1 s old
+    clk.t = 99.01
+    with pytest.raises(RuntimeError):
+        cm.select_for_tick(99.01, 0.05, max_skew_s=0.05)        # rollback below the poll's clock reading: refused, not 'fresh'
+    assert cm.latest["wrist_left"].host_monotonic_s == 99.0 and cm.latest["wrist_left"].session_id == 1   # the refused call changed nothing
+    clk.t = 100.0
+    t = cm.select_for_tick(None, 0.05)
+    assert not t["complete"] and t["sources"]["wrist_left"]["reason"].startswith("stale")   # control: at the real time the frame is stale
+    src.extend([ScheduledFrame(100.01, 1, None)])
+    clk.t = 100.02
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    assert t["complete"] and t["sources"]["wrist_left"]["seq"] == 1 and abs(t["sources"]["wrist_left"]["age_s"] - 0.01) < 1e-9   # forward progress recovers
+
+
+def test_clock_rollback_between_two_selections_seen_only_by_a_poll_is_refused():
+    clk = FakeClock(100.0)
+    cm = rig(clk)
+    cm.open_all(prefer(1280))
+    cm.poll()
+    cm.select_for_tick(None, 0.05)
+    clk.t = 100.4
+    cm.poll()                                                   # the poll advances the high-water mark
+    clk.t = 100.2
+    with pytest.raises(RuntimeError):
+        cm.select_for_tick(None, 0.05)
+    with pytest.raises(RuntimeError):
+        cm.poll()                                               # a poll below the mark is refused as well
+
+
+# ----------------------------------------------------------------------------- FR15-02: session attribution boundary
+def test_frame_queued_in_the_old_session_is_not_relabelled_after_reopen():
+    clk = FakeClock(100.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, payload="queued-in-old-session"), ScheduledFrame(100.02, 0, None, payload="new")], clk, has_flush=False)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    cm.close_all()                                              # the old frame is still in the driver queue
+    clk.t = 100.01
+    cm.open_all(prefer(640))
+    clk.t = 100.03
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    assert t["sources"]["wrist_left"]["frame"].payload == "new" and t["complete"]
+    assert cm.report()["sources"]["wrist_left"]["pre_session_stamp_rejected"] == 1
+
+
+def test_source_with_flush_drops_the_old_queue_at_open():
+    clk = FakeClock(100.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 5, None, host_stamp=None, payload="old")], clk)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    cm.close_all()
+    clk.t = 100.01
+    cm.open_all(prefer(640))
+    assert "flush" in src.calls
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    assert t["sources"]["wrist_left"]["frame"] is None             # the queued old frame was discarded by the flush, nothing published
+
+
+def test_unstamped_frames_without_a_flush_contract_never_complete_a_selection():
+    clk = FakeClock(100.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, host_stamp=None)], clk, has_flush=False)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+    cm.poll()
+    t = cm.select_for_tick(None, 0.05)
+    e = t["sources"]["wrist_left"]
+    assert e["frame"] is not None and e["queue_isolation"] == "unverified" and not t["complete"] and "unverified_queue_attribution" in e["reason"]
+    assert cm.report()["sources"]["wrist_left"]["unverified_queue_frames"] == 1 and any(ev["kind"] == "queue_isolation_unverified" for ev in cm.report()["events"])
+
+
+def test_in_flight_read_across_close_and_reopen_is_discarded():
+    clk = FakeClock(100.0)
+    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, payload="old-read")], clk)
+    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+    cm.open_all(prefer(640))
+
+    def boundary():
+        cm.close_all()
+        clk.t = 100.01
+        cm.open_all(prefer(640))
+
+    src.read_hook = boundary
+    out = cm.poll()                                             # this poll's read started in session 1 and returned in session 2
+    assert out["wrist_left"] is None and cm.latest["wrist_left"] is None
+    assert cm.report()["sources"]["wrist_left"]["cross_session_read_discarded"] == 1
+    t = cm.select_for_tick(None, 0.05)
+    assert not t["complete"] and t["session_id"] == 2
+    src.extend([ScheduledFrame(100.02, 0, None, payload="new")])
+    clk.t = 100.03
+    cm.poll()
+    assert cm.select_for_tick(None, 0.05)["sources"]["wrist_left"]["frame"].payload == "new"   # the new session recovers
+
+
+def test_close_only_mid_stream_in_a_multi_source_rig_discards_the_outstanding_read():
+    clk = FakeClock(100.0)
+    cm = rig(clk)
+    cm.open_all(prefer(1280))
+    cm.sources["zed_right"].read_hook = lambda: cm.close_all()
+    out = cm.poll()
+    assert out["zed_right"] is None and not cm.opened
+    with pytest.raises(RuntimeError):
+        cm.select_for_tick(None, 0.05)

@@ -24,6 +24,13 @@ Contract (pure software; nothing here opens a real camera):
   * select_for_tick() validates its inputs first (owned clock finite and non-decreasing, max_age finite positive, an
     explicitly supplied state time finite, an explicitly supplied max_skew finite positive) and raises on an invalid one
     instead of returning a complete bundle; it requires an open session. Stale/missing sources are None with a reason.
+  * Owned-clock high-water mark (FR15-01): EVERY owned-clock read used for attribution (open, every ingest, every selection)
+    must be finite and not below the highest value seen so far; a rollback raises and nothing is re-labelled fresh.
+  * Session attribution boundary (FR15-02): the session (generation) is captured BEFORE each src.read() and re-checked after
+    it returns: a read that started in an earlier session, or returned after a close/reopen, is discarded. A driver stamp
+    earlier than the session's open time is rejected (frame from before this session). Frames WITHOUT a driver stamp are
+    attributable to the session only when the source declares queue isolation (a flush() that was called at open); otherwise
+    they are ingested as `queue_isolation="unverified"` and can never make a selection complete.
 """
 from __future__ import annotations
 
@@ -55,6 +62,7 @@ class ReceivedFrame:
     host_monotonic_s: float
     host_wall_s: float
     time_provenance: str           # "driver" | "poll"
+    queue_isolation: str = "verified"   # "verified" (driver stamp after session open, or flushed queue) | "unverified" (no stamp, no flush contract)
     payload: Any = field(repr=False, default=None)
 
 
@@ -66,6 +74,7 @@ class FrameSource(Protocol):
     def open(self, mode: Mapping[str, Any]) -> None: ...
     def close(self) -> None: ...
     def read(self) -> Frame | None: ...   # non-blocking: OLDEST unread frame (driver queue), or None; poll() drains the queue
+    # optional flush(): discards every frame already queued by the driver (called right after open(): queue isolation contract)
 
 
 def _num(x: Any) -> bool:
@@ -109,6 +118,9 @@ class SourceStats:
     drops: int = 0
     duplicates_or_out_of_order: int = 0
     invalid_driver_stamp_rejected: int = 0
+    pre_session_stamp_rejected: int = 0
+    cross_session_read_discarded: int = 0
+    unverified_queue_frames: int = 0
     poll_attributed_frames: int = 0
     device_time_non_monotonic: int = 0
     first_host_time: float | None = None
@@ -137,7 +149,8 @@ class SourceStats:
         return {
             "identity": self.identity, "role": self.role, "sync_group": self.sync_group, "frames": self.frames, "drops": self.drops,
             "duplicates_or_out_of_order_rejected": self.duplicates_or_out_of_order, "invalid_driver_stamp_rejected": self.invalid_driver_stamp_rejected,
-            "poll_attributed_frames": self.poll_attributed_frames, "device_time_non_monotonic": self.device_time_non_monotonic,
+            "pre_session_stamp_rejected": self.pre_session_stamp_rejected, "cross_session_read_discarded": self.cross_session_read_discarded,
+            "unverified_queue_frames": self.unverified_queue_frames, "poll_attributed_frames": self.poll_attributed_frames, "device_time_non_monotonic": self.device_time_non_monotonic,
             "effective_fps": self.effective_fps(), "age_p50_s": _pct(self.ages, 50), "age_p95_s": _pct(self.ages, 95), "age_max_s": max(self.ages) if self.ages else None,
             "image_state_skew_p50_s": _pct([abs(v) for v in self.skews], 50), "image_state_skew_p95_s": _pct([abs(v) for v in self.skews], 95),
             "device_to_host_offset_estimate_s": statistics.median(self.offsets) if self.offsets else None,
@@ -179,6 +192,9 @@ class CaptureManager:
         self._open_roles: set[str] = set()       # devices we believe hold a resource
         self.unclosed: dict[str, str] = {}        # role -> last close error (retry with close_all)
         self._last_tick_t: float | None = None
+        self._hwm: float | None = None            # owned-clock high-water mark over every attribution read (FR15-01)
+        self._session_open_t: float | None = None
+        self._flushed: set[str] = set()           # roles whose queue isolation was verified at open (flush() called)
         self._active = False
 
     @property
@@ -187,11 +203,13 @@ class CaptureManager:
 
     # ------------------------------------------------------------------ helpers
     def _now(self) -> float:
+        """Owned clock read for attribution: finite and never below the high-water mark of every earlier attribution read."""
         t = self.clock()
         if not _num(t):
             raise RuntimeError(f"owned clock returned a non-finite value: {t!r}")
-        if self._last_tick_t is not None and t < self._last_tick_t:
-            raise RuntimeError(f"owned clock went backwards: {t} < {self._last_tick_t}")
+        if self._hwm is not None and t < self._hwm:
+            raise RuntimeError(f"owned clock went backwards: {t} < high-water mark {self._hwm}")
+        self._hwm = float(t)
         return float(t)
 
     def _log(self, kind: str, **kw) -> None:
@@ -222,6 +240,8 @@ class CaptureManager:
                 raise ValueError(f"{role} ({src.identity}): selected mode {chosen} is not one of the enumerated modes (never hard-code a mode)")
             plan[role] = {"identity": src.identity, "enumerated": [dict(m) for m in modes], "selected": {k: chosen[k] for k in REQUIRED_MODE_KEYS}}
         self.session_id += 1
+        self._session_open_t = self._now()                  # attribution boundary: driver stamps before this instant belong to no session of ours
+        self._flushed = set()
         for st in self.stats.values():
             st.reset_session_baselines()
         self.latest = {r: None for r in self.sources}
@@ -231,6 +251,13 @@ class CaptureManager:
                 self._open_roles.add(role)                 # assume the resource may be held from the moment we call open()
                 src.open(plan[role]["selected"])
                 opened_now.append(role)
+                fl = getattr(src, "flush", None)
+                if callable(fl):
+                    fl()                                   # queue isolation: everything the driver queued before now is discarded
+                    self._flushed.add(role)
+                    self._log("queue_flushed_on_open", role=role, session_id=self.session_id)
+                else:
+                    self._log("queue_isolation_unverified", role=role, session_id=self.session_id, note="source offers no flush(): unstamped frames stay unverified")
                 self._log("opened", role=role, identity=src.identity, mode=plan[role]["selected"], session_id=self.session_id)
             except Exception as e:  # noqa: BLE001
                 self._log("open_failed", role=role, identity=src.identity, error=type(e).__name__)
@@ -272,27 +299,40 @@ class CaptureManager:
         frame; rejected frames never replace `latest`. Returns the last ACCEPTED frame per source in this poll."""
         if not self._active:
             raise RuntimeError("poll before open_all / after close_all")
+        self._now()                                             # FR15-01: every poll checks the owned clock against the high-water mark, frames or not
         out: dict[str, ReceivedFrame | None] = {role: None for role in self.sources}
         for role, src in self.sources.items():
             for _ in range(max_frames_per_source):
+                gen0 = self.session_id                      # FR15-02: the read belongs to the session it STARTED in
                 fr = src.read()
                 if fr is None:
                     break
-                rec = self._ingest(role, src, fr)
+                if self.session_id != gen0 or not self._active:
+                    self.stats[role].cross_session_read_discarded += 1
+                    self._log("cross_session_read_discarded", role=role, started_in_session=gen0, now_session=self.session_id, active=self._active)
+                    return out                               # the session ended under this poll: publish nothing more from it (the next poll serves the new session)
+                rec = self._ingest(role, src, fr, gen0)
                 if rec is not None:
                     out[role] = rec
         return out
 
-    def _ingest(self, role: str, src: Any, fr: Frame) -> ReceivedFrame | None:
+    def _ingest(self, role: str, src: Any, fr: Frame, gen0: int) -> ReceivedFrame | None:
         st = self.stats[role]
         now = self._now()
         t_wall = float(self.wall_clock())
+        isolation = "verified"
         if fr.host_time_s is None:
             t_host, provenance = now, "poll"
+            if role not in self._flushed:
+                isolation = "unverified"                   # no stamp and no flush contract: cannot prove the frame belongs to this session
         elif not _num(fr.host_time_s) or fr.host_time_s > now + 1e-9 or (st.last_host_time is not None and fr.host_time_s < st.last_host_time):
             st.invalid_driver_stamp_rejected += 1
             self._log("invalid_driver_stamp_rejected", role=role, seq=repr(fr.seq), value=repr(fr.host_time_s), now=now, last_host_time=st.last_host_time)
             return None                                   # FR12-01: an explicitly invalid stamp is never re-stamped as fresh
+        elif self._session_open_t is not None and fr.host_time_s < self._session_open_t:
+            st.pre_session_stamp_rejected += 1
+            self._log("pre_session_stamp_rejected", role=role, seq=repr(fr.seq), stamp=fr.host_time_s, session_open_t=self._session_open_t)
+            return None                                   # FR15-02: stamped before this session opened -> an old-session frame
         else:
             t_host, provenance = float(fr.host_time_s), "driver"
         if not isinstance(fr.seq, int) or isinstance(fr.seq, bool):
@@ -320,10 +360,12 @@ class CaptureManager:
             st.offsets.append(t_host - fr.device_time_s)
             if len(st.offsets) > self.offset_window:
                 del st.offsets[0]
-        rec = ReceivedFrame(role, src.identity, self.session_id, fr.seq, fr.device_time_s, t_host, t_wall, provenance, fr.payload)
+        rec = ReceivedFrame(role, src.identity, gen0, fr.seq, fr.device_time_s, t_host, t_wall, provenance, isolation, fr.payload)
         st.frames += 1
         if provenance == "poll":
             st.poll_attributed_frames += 1
+        if isolation == "unverified":
+            st.unverified_queue_frames += 1
         st.last_seq = fr.seq
         st.first_host_time = t_host if st.first_host_time is None else st.first_host_time
         st.last_host_time = t_host
@@ -364,8 +406,11 @@ class CaptureManager:
                 complete = False
                 continue
             st.ages.append(age)
-            entry = {"frame": rec, "age_s": age, "seq": rec.seq, "sync_group": st.sync_group, "time_provenance": rec.time_provenance,
+            entry = {"frame": rec, "age_s": age, "seq": rec.seq, "sync_group": st.sync_group, "time_provenance": rec.time_provenance, "queue_isolation": rec.queue_isolation,
                      "age_basis": "driver arrival stamp (host monotonic)" if rec.time_provenance == "driver" else "poll time: queue latency unknown, NOT exposure freshness"}
+            if rec.queue_isolation == "unverified":
+                entry["reason"] = "unverified_queue_attribution: no driver stamp and the source declared no flush(); frame may predate this session"
+                complete = False
             if state_sample_time_s is not None:
                 skew = rec.host_monotonic_s - state_sample_time_s
                 st.skews.append(skew)
@@ -379,7 +424,7 @@ class CaptureManager:
             ts = [chosen[m]["frame"].host_monotonic_s for m in members if m in chosen and chosen[m].get("frame") is not None]
             groups[g] = {"members": members, "receive_spread_s": (max(ts) - min(ts)) if len(ts) > 1 else 0.0}
         cross = [v["frame"].host_monotonic_s for v in chosen.values() if v.get("frame") is not None]
-        return {"now_s": now, "session_id": self.session_id, "complete": complete, "sources": chosen, "sync_groups": groups,
+        return {"now_s": now, "session_id": self.session_id, "session_open_t": self._session_open_t, "complete": complete, "sources": chosen, "sync_groups": groups,
                 "cross_group_receive_spread_s": (max(cross) - min(cross)) if len(cross) > 1 else 0.0,
                 "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"}
 
@@ -413,8 +458,11 @@ class FakeFrameSource:
     is_fake = True
 
     def __init__(self, identity: str, role: str, modes: Sequence[Mapping[str, Any]], schedule: Sequence[ScheduledFrame], clock: Callable[[], float],
-                 fail_open: Exception | None = None, fail_close: Exception | None = None):
+                 fail_open: Exception | None = None, fail_close: Exception | None = None, has_flush: bool = True, read_hook: Callable[[], None] | None = None):
         self.identity, self.role = identity, role
+        self.read_hook = read_hook                 # one-shot callback run INSIDE read() before it returns (in-flight boundary tests)
+        if not has_flush:
+            self.flush = None  # type: ignore[assignment]
         self._modes = [dict(m) for m in modes]
         self._schedule = sorted(schedule, key=lambda f: f.available_at_s)
         self._clock = clock
@@ -443,6 +491,13 @@ class FakeFrameSource:
             raise e
         self.is_open = False
 
+    def flush(self) -> None:
+        """Discard every frame the driver has queued up to now (queue isolation at open)."""
+        self.calls.append("flush")
+        now = self._clock()
+        while self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s < now:   # queued strictly BEFORE this instant
+            self._cursor += 1
+
     def extend(self, schedule: Sequence[ScheduledFrame]) -> None:
         """Append frames (e.g. a new session starting again at seq 0)."""
         self._schedule = self._schedule[: self._cursor] + sorted(list(self._schedule[self._cursor:]) + list(schedule), key=lambda f: f.available_at_s)
@@ -455,6 +510,9 @@ class FakeFrameSource:
             f = self._schedule[self._cursor]
             self._cursor += 1
             stamp = f.available_at_s if f.host_stamp == "auto" else f.host_stamp
+            if self.read_hook is not None:
+                hook, self.read_hook = self.read_hook, None
+                hook()                                     # e.g. close_all()/open_all() while this read is outstanding
             return Frame(f.seq, f.payload, f.device_time_s, host_time_s=stamp)
         return None
 

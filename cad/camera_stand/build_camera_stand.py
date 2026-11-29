@@ -324,7 +324,7 @@ def assembly_steps(sc):
         {"step": 7, "title": "camera angle block", "instances": pick("cam_angle_block", "cam_pin_block_crossbar"), "note": "full-wrap saddle at the bar centre hole; snap pin from +Y"},
         {"step": 8, "title": "cradle + lock pin", "instances": ["cam_cradle", "cam_pin_dovetail_lock"], "note": "slide the cradle onto the dovetail (+X); lock pin from the EMPTY cavity"},
         {"step": 9, "title": "pads + camera + bar + ear pins", "instances": ["cam_soft_pad_floor", "cam_soft_pad_rear", "cam_camera_envelope_nominal", "cam_soft_pad_top", "cam_retention_bar", "cam_pin_ear_left", "cam_pin_ear_right", "cam_usb_plug_envelope"],
-         "note": "floor and rear pads, camera; the FREE-state top pad (2.5 mm) is seated in the bar's underside pocket and the bar + pad slide in from +X through the ear notches and wall slots, pre-compressing the pad 0.5 mm over the camera top (FR14-01 channel); then the ear snap pins from above; USB plug on the +X side last"},
+         "note": "floor and rear pads, camera; the FREE-state top pad (2.5 mm) is seated in the bar's underside pocket and the bar + pad slide in from +X through the ear notches and wall slots, pre-compressing the pad from the moment it enters the ear notch (~0.2 mm) to the full 0.5 mm over the camera top (FR14-01 channel; force/friction untested); then the ear snap pins from above; USB plug on the +X side last"},
         {"step": 10, "title": "cable clip + pin", "instances": ["cable_clip", "pin_cable_clip"], "note": "strain relief on the +X bar hole (declared local asymmetry); snap pin from +Y"},
     ]
     covered = {n for st in seq for n in st["instances"]}
