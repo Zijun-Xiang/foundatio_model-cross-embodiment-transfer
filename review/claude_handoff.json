@@ -31,7 +31,7 @@
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
-  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_commit": "2a3102a6b908d61c5bb3f3ea4bc6fd900034e3b2",
   "git_note": "round 23 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, dataset_check.py, tests/test_bundle_recorder.py, review/claude_handoff.json, review/history/claude_handoff_round_022.json, 02_交流与审查记录.md). capture.py, stats_record.py, synthetic_dataset.py, M2/M0 core, CLI, cad/** untouched (geometry unchanged).",
   "human_readable_report": "02_交流与审查记录.md (第 23 轮 Claude 提交 section)",
   "changed_files": {
