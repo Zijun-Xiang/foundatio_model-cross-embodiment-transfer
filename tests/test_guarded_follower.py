@@ -800,6 +800,48 @@ def test_fr8_04_connect_and_clear_stop_are_refused_while_io_is_outstanding():
     assert seen == {"connect": "refused", "clear": False} and f.state == "stopped"
 
 
+# ----------------------------------------------------------------------------- FR10-01 torque commit ordering across a reconnect
+@pytest.mark.parametrize("strict", [False, True])
+@pytest.mark.parametrize("prior", ["known_off_after_reconnect", "unknown_fresh", "known_on_then_stop"])
+@pytest.mark.parametrize("when", ["before", "after"])
+@pytest.mark.parametrize("raises", [False, True])
+def test_fr10_01_enable_cannot_leave_the_device_on_behind_a_stale_known_off(strict, prior, when, raises):
+    f, bus, clk = make([G2000, G2000, G2000], strict=strict)
+    f.connect()
+    if prior == "known_off_after_reconnect":
+        f.read_state()
+        clk.advance(0.01)
+        assert f.arm(user_present=True).accepted
+        assert f.disconnect() is True and f.torque == "known_off" and bus.torque is False
+        f.connect()
+    elif prior == "known_on_then_stop":
+        f.read_state()
+        clk.advance(0.01)
+        assert f.arm(user_present=True).accepted
+        f.stop("x")
+        assert f.clear_stop(user_present=True) is True and f.torque == "known_on"
+    clk.advance(0.01)
+    f.read_state()
+    clk.advance(0.01)
+    inner = {}
+
+    def hook():
+        inner["result"] = f.disconnect()
+        inner["torque_seen_by_cleanup_request"] = f.torque
+        if raises:
+            raise OSError("enable failed after the disconnect request")
+
+    bus.hooks = {("set_torque", when): hook}
+    r = f.arm(user_present=True)
+    assert not r.accepted and inner["result"] is False and inner["torque_seen_by_cleanup_request"] == "unknown"   # the old known_off was withdrawn
+    assert f.state == "disconnected" and f.torque == "known_off" and bus.torque is False                        # the deferred cleanup DID send torque-off
+    assert f.cleanup_pending == {} and f.guard.seeded is False
+    n = len(bus.calls)
+    assert f.disconnect() is True and bus.calls[n:] == []
+    assert [c for c in bus.calls if c[0] == "set_torque"][-1] == ("set_torque", False)
+    assert f.arm(user_present=True).reason == "arm_in_state_disconnected" and f.command([2050] * 6).rejected_reason == "command_in_state_disconnected"
+
+
 # ----------------------------------------------------------------------------- reconnect lifecycle (FR1-01 item 3 kept)
 def test_reconnect_clears_caches_seed_and_session():
     f, bus, clk = armed([good_frame((0,) * 6)])

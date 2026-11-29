@@ -34,6 +34,7 @@ class Frame:
     seq: int                       # driver / device sequence number (monotonic per source when nothing is lost)
     payload: Any                   # image buffer (opaque here)
     device_time_s: float | None    # device/driver timestamp in the device's clock domain, None if the driver has none
+    host_time_s: float | None = None   # driver-provided arrival time in the HOST monotonic domain (if the driver stamps frames); else the poll time is used
 
 
 @dataclass(frozen=True)
@@ -54,7 +55,7 @@ class FrameSource(Protocol):
     def enumerate_modes(self) -> Sequence[Mapping[str, Any]]: ...
     def open(self, mode: Mapping[str, Any]) -> None: ...
     def close(self) -> None: ...
-    def read(self) -> Frame | None: ...   # non-blocking: newest unread frame, or None
+    def read(self) -> Frame | None: ...   # non-blocking: OLDEST unread frame (driver queue), or None; poll() drains the queue
 
 
 def _num(x: Any) -> bool:
@@ -188,30 +189,42 @@ class CaptureManager:
         self.opened = False
 
     # ------------------------------------------------------------------ polling
-    def poll(self) -> dict[str, ReceivedFrame | None]:
-        """Read every source once (non-blocking). Accounts drops / duplicates; rejected frames never replace `latest`."""
+    def poll(self, max_frames_per_source: int = 64) -> dict[str, ReceivedFrame | None]:
+        """Drain every source's driver queue (non-blocking, oldest first). Accounts drops / duplicates per frame; rejected
+        frames never replace `latest`. Returns the last ACCEPTED frame per source in this poll (None if none)."""
         if not self.opened:
             raise RuntimeError("poll before open_all")
-        out: dict[str, ReceivedFrame | None] = {}
+        out: dict[str, ReceivedFrame | None] = {role: None for role in self.sources}
         for role, src in self.sources.items():
-            st = self.stats[role]
-            fr = src.read()
-            if fr is None:
-                out[role] = None
-                continue
-            t_host = float(self.clock())
+            for _ in range(max_frames_per_source):
+                fr = src.read()
+                if fr is None:
+                    break
+                rec = self._ingest(role, src, fr)
+                if rec is not None:
+                    out[role] = rec
+        return out
+
+    def _ingest(self, role: str, src: Any, fr: Frame) -> ReceivedFrame | None:
+        st = self.stats[role]
+        if True:
+            now = float(self.clock())
             t_wall = float(self.wall_clock())
+            t_host = now
+            if fr.host_time_s is not None:
+                if not _num(fr.host_time_s) or fr.host_time_s > now + 1e-9 or (st.last_host_time is not None and fr.host_time_s < st.last_host_time):
+                    self.events.append({"t": now, "kind": "driver_host_time_rejected", "role": role, "value": repr(fr.host_time_s), "now": now})
+                else:
+                    t_host = float(fr.host_time_s)      # driver stamped the arrival in the host monotonic domain
             if not isinstance(fr.seq, int) or isinstance(fr.seq, bool):
                 self.events.append({"t": t_host, "kind": "bad_seq", "role": role, "seq": repr(fr.seq)})
                 st.duplicates_or_out_of_order += 1
-                out[role] = None
-                continue
+                return None
             if st.last_seq is not None:
                 if fr.seq <= st.last_seq:
                     st.duplicates_or_out_of_order += 1
                     self.events.append({"t": t_host, "kind": "duplicate_or_out_of_order_rejected", "role": role, "seq": fr.seq, "last_seq": st.last_seq})
-                    out[role] = None
-                    continue
+                    return None
                 gap = fr.seq - st.last_seq - 1
                 if gap > 0:
                     st.drops += gap
@@ -220,8 +233,7 @@ class CaptureManager:
                 if not _num(fr.device_time_s):
                     self.events.append({"t": t_host, "kind": "device_time_invalid", "role": role, "value": repr(fr.device_time_s)})
                     st.duplicates_or_out_of_order += 1
-                    out[role] = None
-                    continue
+                    return None
                 if st.last_device_time is not None and fr.device_time_s <= st.last_device_time:
                     st.device_time_non_monotonic += 1
                     self.events.append({"t": t_host, "kind": "device_time_non_monotonic", "role": role, "device_time": fr.device_time_s, "last": st.last_device_time})
@@ -235,8 +247,7 @@ class CaptureManager:
             st.first_host_time = t_host if st.first_host_time is None else st.first_host_time
             st.last_host_time = t_host
             self.latest[role] = rec
-            out[role] = rec
-        return out
+            return rec
 
     # ------------------------------------------------------------------ selection for a control tick
     def select_for_tick(self, state_sample_time_s: float | None, max_age_s: float, max_skew_s: float | None = None) -> dict:
@@ -332,16 +343,15 @@ class FakeFrameSource:
         self.closed = True
 
     def read(self) -> Frame | None:
+        """Driver queue semantics: the OLDEST frame that has become available, stamped with its arrival time (host domain)."""
         if self.opened_mode is None:
             raise RuntimeError("read before open")
         now = self._clock()
-        newest = None
-        while self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s <= now:
-            newest = self._schedule[self._cursor]
+        if self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s <= now:
+            f = self._schedule[self._cursor]
             self._cursor += 1
-        if newest is None:
-            return None
-        return Frame(newest.seq, newest.payload, newest.device_time_s)
+            return Frame(f.seq, f.payload, f.device_time_s, host_time_s=f.available_at_s)
+        return None
 
 
 def regular_schedule(start_s: float, fps: float, n: int, device_offset_s: float = 0.0, drop_seqs: Sequence[int] = (), duplicate_seqs: Sequence[int] = (), jitter: Callable[[int], float] | None = None) -> list[ScheduledFrame]:

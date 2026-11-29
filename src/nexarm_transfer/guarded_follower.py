@@ -114,6 +114,7 @@ class GuardedFollower:
     _res: dict = field(default_factory=lambda: {"open": "closed", "bridge": "off"}, init=False)
     _cleanup_wants_torque_off: bool = field(default=False, init=False)
     _torque_touched: bool = field(default=False, init=False)
+    _torque_confirm_seq: int = field(default=0, init=False)
     _manual_note: str | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
@@ -262,6 +263,7 @@ class GuardedFollower:
                         self._torque_ops += 1
                         self._call("torque_off", lambda: self.bus.set_torque(False))
                         self.torque = "known_off"
+                        self._torque_confirm_seq += 1
                         torque_ok = True
                         self._log("torque_off", "confirmed (gravity policy pending on site)")
                     except Exception as e:  # noqa: BLE001
@@ -551,17 +553,25 @@ class GuardedFollower:
             self._log("arm_rejected", res.reason or "")
             return res
         epoch0 = self.epoch
+        # FR10-01: the enable is ABOUT to change the torque, so the old confirmation (e.g. known_off from the previous disconnect)
+        # is withdrawn before the I/O starts; any cleanup that runs during the call therefore sees a pending, not a confirmed, state
+        self.torque = "unknown"
+        self._torque_touched = True
+        confirm0 = self._torque_confirm_seq
 
         def enable():
             self._torque_ops += 1
-            self._torque_touched = True
             self.bus.set_torque(True)
             self.torque = "known_on"                       # the enable returned: delivered (a deferred cleanup may turn it off right after)
+            self._torque_confirm_seq += 1
 
         try:
             self._call("enable", enable)
         except Exception as e:  # noqa: BLE001
-            self.torque = "unknown"                       # the enable may or may not have reached the servos
+            if self._torque_confirm_seq == confirm0:
+                self.torque = "unknown"                   # no later confirmation happened: the enable may or may not have reached the servos
+            else:
+                self._log("torque_confirmation_kept", f"enable raised {type(e).__name__} but a later torque confirmation ({self.torque}) stands")
             if self.epoch == epoch0 and self.state == "connected":
                 self._fault(f"enable_torque_io_error:{type(e).__name__}")
             else:

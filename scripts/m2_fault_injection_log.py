@@ -1,11 +1,11 @@
-"""Round 6/8/10 evidence: FR4-01..06, FR6-01..04 and FR8-01..04 fault injection through the REAL GuardedFollower call chain, logged (no serial port).
+"""Round 6/8/10/12 evidence: FR4-01..06, FR6-01..04, FR8-01..04 and FR10-01 fault injection through the REAL GuardedFollower call chain, logged (no serial port).
 
 Each scenario drives the wrapper's public entry points only (connect / read_state / arm / command / stop /
 clear_stop / disconnect) against FakeFrameBus with a fault injected BEFORE or AFTER the transport acted, and
 records: the wrapper's event log, every transport call, the physical torque state the fake device holds, the
 wrapper's state / torque accounting / guard reference, and the assertion the scenario is meant to prove.
 
-Out: outputs/m2/fault_injection_round10.json  (exit 1 if any scenario's expectation fails)
+Out: outputs/m2/fault_injection_round12.json  (exit 1 if any scenario's expectation fails)
 
 Scope: software only. The physical stop policy (hold / torque off / gravity support) is NOT decided here.
 """
@@ -26,7 +26,7 @@ from nexarm_transfer.contracts import JOINT_NAMES  # noqa: E402
 from nexarm_transfer.fake_bus import FakeClock, FakeFrameBus, delayed, good_frame  # noqa: E402
 from nexarm_transfer.guarded_follower import GuardedFollower  # noqa: E402
 
-OUT = ROOT / "outputs" / "m2" / "fault_injection_round10.json"
+OUT = ROOT / "outputs" / "m2" / "fault_injection_round12.json"
 G2000 = good_frame((2000,) * 6)
 
 
@@ -420,6 +420,37 @@ def main() -> int:
         f.connect()
         results.append(record(f"FR8-04 disconnect during connect ({hook[0]} {hook[1]})", "FR8-04", [f"inner disconnect -> {inner['result']} (state {inner['state']}); connect ended {st}; port open {bus.is_open if st != 'connected' else 'n/a'}", f"reconnect -> {f.state}"], f, bus,
                               "a cancelled connect never ends 'connected'; resources released; a later connect works", inner["result"] is False and st == "disconnected" and f.state == "connected"))
+
+    # ------------------------------------------------------------------ FR10-01 stale known_off across a reconnect
+    for when in ("before", "after"):
+        for raises in (False, True):
+            f, bus, clk = make([G2000, G2000], strict=True)
+            f.connect()
+            f.read_state()
+            clk.advance(0.01)
+            f.arm(user_present=True)
+            f.disconnect()
+            tq_before = f.torque
+            f.connect()
+            clk.advance(0.01)
+            f.read_state()
+            clk.advance(0.01)
+            inner = {}
+
+            def hook():
+                inner["result"] = f.disconnect()
+                inner["torque_at_request"] = f.torque
+                if raises:
+                    raise OSError("enable raised after the disconnect request")
+
+            bus.hooks = {("set_torque", when): hook}
+            r = f.arm(user_present=True)
+            n = len(bus.calls)
+            again = f.disconnect()
+            results.append(record(f"FR10-01 reconnect after known_off, enable {when}-effect disconnect, raises={raises}", "FR10-01",
+                                  [f"torque before reconnect {tq_before}; at the disconnect request inside the enable: {inner['torque_at_request']} (old confirmation withdrawn)", f"arm -> {r.reason}; final torque {f.torque}; device {bus.torque}; state {f.state}; pending {f.cleanup_pending}", f"second disconnect -> {again}, extra calls {bus.calls[n:]}"], f, bus,
+                                  "the deferred cleanup sends torque-off although the previous session confirmed off; the device ends OFF; the enable's exception does not override the later off confirmation",
+                                  not r.accepted and f.torque == "known_off" and bus.torque is False and f.state == "disconnected" and again and bus.calls[n:] == []))
 
     ok = all(r["ok"] for r in results)
     OUT.parent.mkdir(parents=True, exist_ok=True)

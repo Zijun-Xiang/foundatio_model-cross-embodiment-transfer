@@ -1,7 +1,7 @@
 {
-  "stage": "Round 11 (CAD checker fix, non-blocking FR9-01): symmetry_check resolves configured names to the actual variant instances (cam_angle_block -> cam_angle_block_75deg etc.), fails on a configured-but-missing instance, runs for all three pitch variants, and has two real-function negative controls (angle block shaved 15 mm on one side -> fraction 0.664 -> checker fails; instance removed -> checker fails). Geometry unchanged (27 STL byte-identical to round 9 except nothing: no part touched). Stop-height note corrected (0.2 x heel - 7.6). Software round 10 (FR8-01..04) was delivered in commit 81e283e.",
+  "stage": "Round 12 (software, offline): M3 tooling delivered - capture manager with fake camera devices (stable identity, device-enumerated modes, three clocks, drop/duplicate accounting, freshness selection, P50/P95 age and image-state skew, declared sync groups) and a LeRobot v3 dataset schema / timing / episode-split / train-only-stats checker with a CLI and a synthetic fault-injection harness - plus FR10-01 (supervisor_formal_round_010.json) closed: the enable withdraws the previous torque confirmation before its I/O, the deferred cleanup therefore sends torque-off, and an enable exception never overrides a later off confirmation.",
   "date": "2026-11-29",
-  "round": 11,
+  "round": 12,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -12,104 +12,135 @@
     "review/history/claude_handoff_round_007.json",
     "review/history/claude_handoff_round_008.json",
     "review/history/claude_handoff_round_009.json",
-    "review/history/claude_handoff_round_010.json"
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_009.json + supervisor_to_claude_round_009.md (round 9 accepted for limited offline geometry; FR9-01 P3 non-blocking; reviewer answers: 190 mm T-head may stay, single/pair stop pins both acceptable; per-variant axis hits 173.4/232.4/288.3 are the real numbers)"
+    "review/supervisor_formal_round_010.json + supervisor_to_claude_round_010.md (FR8-01/02/04 closed, FR8-03 partial; FR10-01 P1 torque commit timing; reviewer answers: controlled bridge re-entry and synchronous deferred completion acceptable)",
+    "review/supervisor_formal_round_009.json FR9-01 was closed in round 11 (bee4639)",
+    "guide sections 采集程序的实施要求 / 数据质量检查的交付 and codex_to_claude_012.md (0.5 MP wrist cameras: modes must be enumerated, never hard-coded)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
-  "git_commit": "bee463947a140460a1795eda1c3af597bd5d7f25",
-  "git_note": "round 11 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_010.json, 02_交流与审查记录.md).",
-  "human_readable_report": "02_交流与审查记录.md (第 11 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2, pyarrow 26.0.1, numpy)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 12 commit stages only Claude-owned paths (src/, tests/, scripts/, review/claude_handoff.json, review/history/claude_handoff_round_011.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 12 轮 Claude 提交 section)",
   "changed_files": {
-    "modified": [
-      "cad/camera_stand/stand_parameters.json",
-      "cad/camera_stand/build_camera_stand.py"
-    ],
     "added": [
-      "review/history/claude_handoff_round_010.json"
+      "src/nexarm_transfer/capture.py",
+      "src/nexarm_transfer/dataset_check.py",
+      "scripts/m3_dataset_check.py",
+      "tests/test_capture.py",
+      "tests/test_dataset_check.py",
+      "review/history/claude_handoff_round_011.json"
     ],
-    "regenerated_outputs": [
-      "cad/camera_stand/out/assembly_manifest.json",
-      "cad/camera_stand/out/bom.json",
-      "cad/camera_stand/out/interference_report.json",
-      "cad/camera_stand/out/mesh_report.json",
-      "cad/camera_stand/out/parts_manifest.json",
-      "cad/camera_stand/out/step/assembly_camera_stand.step"
+    "modified": [
+      "src/nexarm_transfer/guarded_follower.py",
+      "tests/test_guarded_follower.py",
+      "scripts/m2_fault_injection_log.py"
     ],
     "untouched_by_design": [
-      "all part geometry (same STL hashes as round 9)",
-      "src/",
-      "tests/",
-      "scripts/"
+      "cad/",
+      "simulation/",
+      "experiments/",
+      "CLAUDE.md",
+      "docx",
+      "vendor/"
     ]
   },
   "file_sha256": {
-    "cad/camera_stand/stand_parameters.json": "df7d1a2fc094a4bc7580a7466f8b0d481c3148a759b9913070469c613b66ea8b",
-    "cad/camera_stand/build_camera_stand.py": "1cb015344ebed16f7fd272439540a0b32273ebc648707577ae263419ee607f14",
-    "cad/camera_stand/out/assembly_manifest.json": "d5dd2abb49bada2d253c62f95712831352b9ebb548ecbc44eb2ca39b613d79a5",
-    "cad/camera_stand/out/bom.json": "a14703b497f97bbf398cbacf6519dc35f624a1e822a9dd91dd6a23b3e922a88c",
-    "cad/camera_stand/out/interference_report.json": "851eab341a7b5e77b985710ad1b121babb7bcad083b013913a6ad1ef5f2aa8ee",
-    "cad/camera_stand/out/mesh_report.json": "df67883809a87863a48a53f5e4f54b4ce7ac054dac71156830a433a7d3aed349",
-    "cad/camera_stand/out/parts_manifest.json": "86f533704bcb01e2ad89f42d3e43514ef631d86be1699d83f51e77ad53471983",
-    "cad/camera_stand/out/step/assembly_camera_stand.step": "842c35c772ff82199045852d44dcd3906376c9c07f781f161ed1aa578c0b7f87",
-    "stl": {
-      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
-      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
-      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
-      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
-      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
-      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
-      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
-      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
-      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "0d0d5d7138c52a54ea9ba155255d6b558966dfe63d341eb9454c4c8459412d68",
-      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
-      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
-      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
-      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
-      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
-      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
-      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
-      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
-      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
-      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
-      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
-      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
-      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
-      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
-      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
-      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
-      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
-      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
-    }
+    "src/nexarm_transfer/capture.py": "52d3d2a2fb7721b02b42afcd26f21cc233209fce7d175555c6c8b3a45bbe704d",
+    "src/nexarm_transfer/dataset_check.py": "d3f694140466bf3e71e930aba568e3eeb6015c133701c4c7ea92bb78b68b7d16",
+    "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
+    "tests/test_capture.py": "f45e615920af6b9bbb730198bee0b8af1dd63386291affb0604258583c2528a9",
+    "tests/test_dataset_check.py": "0e96e8268f1059af4ba028df6f32b70cfcfc116aaa0f0d4c91356d6e579fc6a3",
+    "review/history/claude_handoff_round_011.json": "74d092fca062fdfe5be9d714a6a7c24a39acd218eb611384fbdba22dba9ef858",
+    "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+    "tests/test_guarded_follower.py": "41f2f78e97891bc3723c3311fb9be6071ae5a73fcbb98cc4bfecd04f229b5821",
+    "scripts/m2_fault_injection_log.py": "3b5b48fc1d0dd6cf6531a6ab13398f450be54546c0c839584e34040af0c4eb12"
   },
   "commands_run": [
     {
-      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
       "exit_code": 0,
-      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
-      "result": "stand pass; symmetry pass for the default scene (cam_angle_block_75deg fraction 1.0) and for the 65/70/75 variants ([('65deg', True), ('70deg', True), ('75deg', True)]); negative controls: mutated angle block fraction 0.66442 -> checker False; missing instance -> checker False; 23.6 s"
+      "result": "370 passed, 0 failed (round 10: 313; +capture, +dataset_check, +FR10-01 matrix)",
+      "log": "outputs/m0/pytest_round12.txt"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m2_fault_injection_log.py",
+      "exit_code": 0,
+      "result": "48 scenarios, all_ok=True (incl. 4 FR10-01 reconnect/enable scenarios on the strict bus)",
+      "log": "outputs/m2/fault_injection_round12.json"
     }
   ],
+  "evidence_files": {
+    "outputs/m0/pytest_round12.txt": "84964c4c12c67cbc1d2c658110fe3c72f788560af4e0bed9ca0c3e87e2e82c5d",
+    "outputs/m2/fault_injection_round12.json": "20788ee1d707960c3d79619fd2368d616cbf6b7fc1184b6137d829aa869d5ccd"
+  },
   "hardware_connected": false,
-  "hardware_actions": "none",
+  "hardware_actions": "none (fake camera devices and synthetic parquet datasets only; no camera opened, no real dataset read)",
+  "m3_deliverables": {
+    "capture_manager": {
+      "module": "src/nexarm_transfer/capture.py",
+      "contract": [
+        "unique non-empty identity + unique role per source; every role in a declared sync group (ZED left/right one group; each wrist camera its own: no hardware trigger between groups)",
+        "modes enumerated from the device object and recorded; the selected mode must be one of them (hard-coded modes refused) - nothing derived from the 0.5 MP nominal pixel count",
+        "per frame: driver sequence, device time (if any), host monotonic receive time (driver-stamped host time accepted only if <= now and monotonic), host wall time",
+        "device->host offset = median(receive - device time), labelled an ESTIMATE (never proof of exposure sync)",
+        "sequence gaps = drops; repeated/backwards sequence = duplicate/out-of-order, counted and REJECTED (never re-stamped); non-monotonic device time flagged",
+        "select_for_tick(): newest frame per source with age <= max_age; stale/missing -> None with reason; image-state skew recorded; owned clock must not go backwards",
+        "report(): per source frames, drops, duplicates, effective fps, age P50/P95/max, skew P50/P95, offset estimate, stale/missing selections; sync statement"
+      ],
+      "fake_devices": "FakeFrameSource with a scheduled driver queue (regular_schedule: drops, duplicates, stalls, jitter); tests run a 10 s 4-camera 20 Hz session and compare the report with the injected faults"
+    },
+    "dataset_checker": {
+      "module": "src/nexarm_transfer/dataset_check.py",
+      "cli": "scripts/m3_dataset_check.py --root <dir> --fps 20 [--out report.json] (exit 0 iff all checks pass)",
+      "reads": "meta/info.json, meta/tasks.parquet, meta/episodes/**.parquet, data/**.parquet, meta/stats.json, meta/nexarm_splits.json (optional session map) with pyarrow+numpy; no lerobot import, no video decoding",
+      "checks": [
+        "codebase v3, fps, observation.state/action shape 12 + joint names, camera feature keys",
+        "tasks non-empty, task_index contiguous",
+        "episode_index contiguous from 0, lengths > 0, dataset_from/to consistent, totals match",
+        "required data columns, frame_index 0..n-1 per episode, timestamps start at 0 / strictly increasing / step 1/fps within tolerance, global index contiguous, task_index known",
+        "state/action finite and 12-dim; per-joint min/max/mean/std and saturation ratio at the raw limits (warn threshold)",
+        "splits are EPISODE ranges (frame ranges in disguise and overlaps fail) covering all episodes; sessions file: every episode in one session, no session spans two splits",
+        "stats.json present; mean/std recomputed from the TRAIN episodes must match; all-episode stats must not be what was stored (ambiguity reported when indistinguishable)"
+      ],
+      "tests": "synthetic v3-style datasets written with pyarrow; 19 injected faults + all-episode stats + missing session file + missing dataset + CLI exit codes"
+    }
+  },
   "issues_addressed": [
     {
-      "id": "FR9-01",
+      "id": "FR10-01",
       "status": "closed_offline",
-      "evidence": "cad/camera_stand/out/interference_report.json stand.symmetry.instances[*].resolved, stand.negative_controls.symmetry_check_detects_mutated_angle_block / symmetry_check_fails_on_missing_instance, pitch_variants[*].symmetry_pass"
+      "change": "arm() sets torque='unknown' and marks it touched BEFORE issuing set_torque(True); confirmations are counted (_torque_confirm_seq) so the except branch only falls back to 'unknown' when no later confirmation (e.g. the deferred cleanup's torque-off) happened; the deferred cleanup therefore sees a pending state and sends torque-off even when the previous session had confirmed off.",
+      "evidence": "fault_injection_round12.json 'FR10-01 reconnect after known_off, enable before/after-effect disconnect, raises False/True' (strict bus: device OFF, wrapper known_off, second disconnect no-op); tests test_fr10_01_* (prior known_off-after-reconnect / unknown / known_on x before/after x raises x strict: 24 cases)"
+    },
+    {
+      "id": "M3 capture + dataset tooling",
+      "status": "delivered_offline",
+      "evidence": "tests/test_capture.py, tests/test_dataset_check.py; no real camera or dataset touched"
     }
   ],
   "verified_results": [
-    "generator exit 0 with the same 27 parts; symmetry checked on the real variant instances in all three pitch scenes; both new negative controls detected"
+    "370 tests pass",
+    "48 fault-injection scenarios pass",
+    "synthetic dataset checker detects 19 injected schema/timing/split faults and all-episode statistics; clean synthetic dataset passes; CLI exit codes 0/1"
   ],
   "unverified_claims": [
-    "unchanged from round 9: nothing printed, sliced or load-tested; snap/clamp/vibration/arm-sweep untested"
+    "No real camera was enumerated or opened: the real wrist cameras' modes, FPS, formats, FOV and the ZED SDK timestamps are unknown; the fake devices only exercise the manager's contract.",
+    "The dataset checker was run on synthetic parquet files only; a real LeRobot export must still be loaded by the LeRobot loader (videos are not decoded here).",
+    "Train-only statistics provenance is inferred by recomputation; when train-only and all-episode statistics coincide the checker reports ambiguity rather than a pass.",
+    "FR8-03 remains 'partially closed' per the reviewer; FR10-01 fixes the torque commit ordering but real adapter semantics are untested; M2 not accepted."
   ],
   "needs_user": [
-    "unchanged"
+    "camera identities (serials / USB paths) and the real enumerated modes of the wrist cameras and the ZED Mini",
+    "5-10 trial episodes to run the checker and the LeRobot loader on real data",
+    "unchanged items (device replies, joint limits, stop policy, desk measurements)"
   ],
-  "next_step": "M3 offline tooling (fake-device capture manager + LeRobot dataset schema / episode-split checker), then whatever the round 10 software review returns.",
-  "questions_for_reviewer": []
+  "next_step": "Await the round 10/11/12 reviews; prepare the Colab training/resume flow notes only in offline form (no browser); optional: trajectory visualisation helper for the checker output.",
+  "questions_for_reviewer": [
+    "Capture: the manager drains the driver queue per poll and trusts a driver-provided host arrival stamp only if it is <= now and monotonic; otherwise the poll time is used. Is that an acceptable attribution rule for the real adapters, or should driver stamps be ignored entirely until measured?",
+    "Dataset: should the checker also require info.splits to be absent in favour of meta/nexarm_splits.json (one source of truth), or keep both consistent as now?"
+  ]
 }
