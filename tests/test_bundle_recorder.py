@@ -814,3 +814,130 @@ def test_image_struct_bytes_tamper_is_detected_separately_from_the_file(tmp_path
     r = check_dataset(ds, ExpectedSchema(fps=FPS))
     assert "capture_trace_images_bound" in r.failures and any(p.startswith("row2:zed_left:data_column_bytes_sha256_mismatch") for p in r.metrics["capture_trace_image_problems"])
     assert not any("sha256_mismatch:images/" in p for p in r.metrics["capture_trace_image_problems"])   # the file itself is untouched
+
+
+# ----------------------------------------------------------------------------- FR26-01 / FR26-02 (supervisor round 26)
+from nexarm_transfer.bundle_recorder import derive_segments, validate_segmentation_policy  # noqa: E402
+
+
+@pytest.mark.parametrize("kw", [
+    {"segment_gap_tol_s": float("nan")}, {"tick_jitter_tol_s": float("nan")}, {"segment_gap_tol_s": float("inf")}, {"tick_jitter_tol_s": -0.01},
+    {"segment_gap_tol_s": 0.05}, {"tick_jitter_tol_s": 0.025}, {"segment_gap_tol_s": -1e-9},
+], ids=["gap_nan", "jitter_nan", "gap_inf", "jitter_negative", "gap_eq_period", "jitter_eq_half_period", "gap_negative"])
+def test_invalid_segmentation_tolerances_are_refused_at_construction(tmp_path, kw):
+    with pytest.raises(ValueError, match="invalid segmentation policy"):
+        EpisodeRecorder(tmp_path / "ds", FPS, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE, **kw)
+    for bad_fps in (0, -20, 20.0, True):
+        with pytest.raises(ValueError):
+            EpisodeRecorder(tmp_path / "ds", bad_fps, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE)
+    with pytest.raises(ValueError):
+        EpisodeRecorder(tmp_path / "ds", FPS, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE, task="   ")
+    EpisodeRecorder(tmp_path / "ok", FPS, CAM_KEYS, ROLES, 0.06, image_shape=SHAPE, segment_gap_tol_s=0.0, tick_jitter_tol_s=0.0)      # finite, in range: accepted
+    assert validate_segmentation_policy(FPS, 0.05, 0.025, 0.0125) == [] and validate_segmentation_policy(FPS, 0.04, 0.025, 0.0125) == ["period_mismatch:0.04!=1/20"]
+
+
+def test_derive_segments_never_lets_a_non_finite_tolerance_hide_a_break():
+    ticks = [100.02, 100.07, 100.42, 100.47, 100.47 + 0.05, 100.57, 100.62]      # the reviewer's 0.35 s break after two ticks
+    assert [(a, b) for a, b, _ in derive_segments(ticks, 0.05, 0.025, 0.0125)] == [(0, 2), (2, 7)]
+    segs = derive_segments(ticks, 0.05, float("nan"), 0.0125)                     # defensive: an unvalidated NaN splits at every step rather than hiding the break ...
+    assert all(b - a == 1 for a, b, _ in segs)
+    assert [(a, b) for a, b, _ in derive_segments(ticks, 0.05, float("inf"), 0.0125)] == [(0, 2), (2, 7)]   # +inf gap tolerance alone: the jitter rule still splits ...
+    assert [(a, b) for a, b, _ in derive_segments(ticks, 0.05, float("inf"), float("inf"))] == [(0, 7)]      # ... both +inf WOULD hide the break: that is why the policy is validated everywhere
+    assert validate_segmentation_policy(FPS, 0.05, float("inf"), 0.0125) == ["segment_gap_tol_s_not_finite:inf"] and validate_segmentation_policy(FPS, 0.05, float("nan"), 0.0125) == ["segment_gap_tol_s_not_finite:nan"]
+
+
+def test_non_finite_policy_on_disk_fails_the_checker_even_after_rebinding(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    ip = ds / "meta" / "info.json"
+    info = json.loads(ip.read_text(encoding="utf-8"))
+    info["nexarm_rehearsal"]["segmentation"]["segment_gap_tol_s"] = float("nan")   # json emits NaN (Python extension) - what an unvalidated writer would have produced
+    info["nexarm_rehearsal"]["segmentation"]["tick_jitter_tol_s"] = float("nan")
+    ip.write_text(json.dumps(info), encoding="utf-8")
+    from nexarm_transfer.stats_record import write_stats_record
+    write_stats_record(ds, [0, 1], "train", "test_rebind", None, {})
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert not r.passed and {"capture_trace_declared_in_info", "capture_trace_segments_consistent"} <= set(r.failures)
+    assert any(p.startswith("segmentation_policy_invalid:segment_gap_tol_s_not_finite") for p in r.metrics["capture_trace_segment_problems"])
+    code, out = _cli(ds)
+    assert code == 1 and "capture_trace_segments_consistent" in out["failures"]
+
+
+def test_segments_definition_that_hides_a_break_is_not_reproducible_from_the_policy(tmp_path):
+    """The reviewer's NaN artefact: a segments definition (and episodes metadata) that merges two real segments across a 0.35 s break."""
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    sp = ds / "meta" / "nexarm_segments.json"
+    doc = json.loads(sp.read_text(encoding="utf-8"))
+    s0, s1 = doc["segments"][0], doc["segments"][1]
+    merged = dict(s0, row_to=s1["row_to"], n_rows=s0["n_rows"] + s1["n_rows"], capture_rows=[s0["capture_rows"][0], s1["capture_rows"][1]], tick_end_s=s1["tick_end_s"])
+    doc["segments"] = [merged]
+    doc["capture_episodes"][0]["lerobot_episodes"] = [0]
+    sp.write_text(json.dumps(doc), encoding="utf-8")
+    ep_path = ds / "meta" / "episodes" / "chunk-000" / "file-000.parquet"
+    em = pq.read_table(ep_path).to_pydict()
+    for k in em:
+        em[k] = em[k][:1]
+    em["dataset_to_index"][0], em["length"][0] = merged["row_to"], merged["n_rows"]
+    pq.write_table(pa.table(em), ep_path)
+    _rewrite_trace(ds, lambda d: (d["episode_index"].__setitem__(slice(None), [0] * len(d["episode_index"])), d["segment_index"].__setitem__(slice(None), [0] * len(d["segment_index"])),
+                                  d["frame_index"].__setitem__(slice(None), list(range(len(d["frame_index"]))))))
+    f0 = ds / "data" / "chunk-000" / "file-000.parquet"
+    d = pq.read_table(f0).to_pydict()
+    d["episode_index"] = [0] * len(d["index"])
+    d["frame_index"] = list(range(len(d["index"])))
+    d["timestamp"] = [i / FPS for i in range(len(d["index"]))]
+    pq.write_table(pa.table(d, schema=pq.read_schema(f0)), f0)
+    info_p = ds / "meta" / "info.json"
+    info = json.loads(info_p.read_text(encoding="utf-8"))
+    info["total_episodes"] = 1
+    info["splits"] = {"train": "0:1"}
+    info_p.write_text(json.dumps(info), encoding="utf-8")
+    sess_p = ds / "meta" / "nexarm_splits.json"
+    sess = json.loads(sess_p.read_text(encoding="utf-8"))
+    sess["sessions"] = {"0": sess["sessions"]["0"]}
+    sess_p.write_text(json.dumps(sess), encoding="utf-8")
+    from nexarm_transfer.stats_record import write_stats_record
+    write_stats_record(ds, [0], "train", "test_rebind", None, {})
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert "capture_trace_segments_consistent" in r.failures
+    probs = r.metrics["capture_trace_segment_problems"]
+    assert any("segments_not_reproducible_from_policy" in p for p in probs) and any("unsplit_gap_inside_segment" in p or "row_timestamp_unfaithful_to_owned_clock" in p for p in probs)
+
+
+def test_task_table_text_disagreeing_with_declaration_fails(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 8),))
+    import pandas as pd
+    pd.DataFrame({"task_index": [0]}, index=pd.Index(["DIFFERENT synthetic task B"], name="task")).to_parquet(ds / "meta" / "tasks.parquet")   # info + episodes still declare task A
+    from nexarm_transfer.stats_record import write_stats_record
+    write_stats_record(ds, [0], "train", "test_rebind", None, {})
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert {"capture_trace_task_consistent", "episode_tasks_in_task_table"} <= set(r.failures)
+    assert any(p.startswith("task_table_disagrees_with_declaration") for p in r.metrics["capture_trace_task_problems"]) and r.metrics["episode_tasks_unknown"] == ["synthetic rehearsal (no task semantics)"]
+    code, out = _cli(ds)
+    assert code == 1 and "capture_trace_task_consistent" in out["failures"]
+    # episodes list disagreeing while the table is right
+    run_rehearsal(ds, episodes=((100.0, 8),))
+    ep_path = ds / "meta" / "episodes" / "chunk-000" / "file-000.parquet"
+    em = pq.read_table(ep_path).to_pydict()
+    em["tasks"] = [["another task"] for _ in em["tasks"]]
+    pq.write_table(pa.table(em), ep_path)
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert "capture_trace_task_consistent" in r.failures and any("tasks_disagree_with_declaration" in p for p in r.metrics["capture_trace_task_problems"]) and "episode_tasks_in_task_table" in r.failures
+    # a row's task_index pointing nowhere
+    run_rehearsal(ds, episodes=((100.0, 8),))
+    f0 = ds / "data" / "chunk-000" / "file-000.parquet"
+    d = pq.read_table(f0).to_pydict()
+    d["task_index"][3] = 7
+    pq.write_table(pa.table(d, schema=pq.read_schema(f0)), f0)
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert "capture_trace_task_consistent" in r.failures and any("rows_task_index_unresolved_or_not_declared_task:[7]" in p for p in r.metrics["capture_trace_task_problems"]) and "task_index_values_known" in r.failures
+    # declaration removed
+    run_rehearsal(ds, episodes=((100.0, 8),))
+    ip = ds / "meta" / "info.json"
+    info = json.loads(ip.read_text(encoding="utf-8"))
+    del info["nexarm_rehearsal"]["task"]
+    ip.write_text(json.dumps(info), encoding="utf-8")
+    r = check_dataset(ds, ExpectedSchema(fps=FPS))
+    assert {"capture_trace_task_consistent", "capture_trace_declared_in_info"} <= set(r.failures) and "declared_task_missing_or_empty" in r.metrics["capture_trace_task_problems"]

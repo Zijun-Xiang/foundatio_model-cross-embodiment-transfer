@@ -95,3 +95,42 @@ def test_tampered_image_bytes_are_seen_by_the_reader(tmp_path):
     pq.write_table(pa.table(d, schema=schema), f0)
     rep = reader_load_check(ds, chunk=CHUNK)
     assert not rep["passed"] and any("item1:observation.images.wrist_left:pixels_differ_from_trace_png" in p for p in rep["problems"]["images_decoded_pixel_exact"])
+
+
+# ----------------------------------------------------------------------------- FR26-01 / FR26-02 at the reader stage
+def test_reader_stage_refuses_an_invalid_segment_policy_and_a_segments_definition_that_hides_a_break(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    rep0 = reader_load_check(ds, chunk=CHUNK)
+    assert rep0["passed"] and rep0["checks"]["segment_policy_valid"] and rep0["checks"]["segments_match_policy"] and rep0["checks"]["task_declaration_consistent"]
+    ip = ds / "meta" / "info.json"
+    info = json.loads(ip.read_text(encoding="utf-8"))
+    info["nexarm_rehearsal"]["segmentation"]["segment_gap_tol_s"] = float("nan")
+    ip.write_text(json.dumps(info), encoding="utf-8")
+    rep = reader_load_check(ds, chunk=CHUNK)
+    assert not rep["passed"] and not rep["checks"]["segment_policy_valid"] and not rep["checks"]["segments_match_policy"] and any("segment_gap_tol_s_not_finite" in p for p in rep["problems"]["segment_policy_valid"])
+    # valid policy but a segments definition that merges the two real segments across the 0.35 s break
+    run_rehearsal(ds, episodes=((100.0, 30),), stall={"wrist_left": (100.4, 100.8)})
+    sp = ds / "meta" / "nexarm_segments.json"
+    doc = json.loads(sp.read_text(encoding="utf-8"))
+    s0, s1 = doc["segments"][0], doc["segments"][1]
+    doc["segments"] = [dict(s0, row_to=s1["row_to"], n_rows=s0["n_rows"] + s1["n_rows"], capture_rows=[s0["capture_rows"][0], s1["capture_rows"][1]], tick_end_s=s1["tick_end_s"])]
+    sp.write_text(json.dumps(doc), encoding="utf-8")
+    rep = reader_load_check(ds, chunk=CHUNK)
+    assert not rep["passed"] and not rep["checks"]["segments_match_policy"] and any("capture_episode0:derived=" in p for p in rep["problems"]["segments_match_policy"])
+    assert not rep["checks"]["episodes_match_segments"]
+
+
+def test_reader_stage_fails_when_the_task_table_text_disagrees_with_the_declaration(tmp_path):
+    ds = tmp_path / "ds"
+    run_rehearsal(ds, episodes=((100.0, 8),))
+    import pandas as pd
+    pd.DataFrame({"task_index": [0]}, index=pd.Index(["DIFFERENT synthetic task B"], name="task")).to_parquet(ds / "meta" / "tasks.parquet")
+    from nexarm_transfer.stats_record import write_stats_record
+    write_stats_record(ds, [0], "train", "test_rebind", None, {})
+    rep = reader_load_check(ds, chunk=CHUNK)
+    assert not rep["passed"] and not rep["checks"]["task_declaration_consistent"] and not rep["checks"]["task_string"]
+    assert any("task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'" in p for p in rep["problems"]["task_string"])
+    out = tmp_path / "rep.json"
+    r = subprocess.run([sys.executable, str(SCRIPT), "--root", str(ds), "--chunk", str(CHUNK), "--out", str(out)], capture_output=True, text=True, encoding="utf-8", timeout=600)
+    assert r.returncode == 1 and json.loads(out.read_text(encoding="utf-8"))["checks"]["task_string"] is False

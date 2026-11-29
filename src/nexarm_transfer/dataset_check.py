@@ -150,6 +150,7 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
     c["tasks_present_nonempty"] = len(tasks) > 0 and all(isinstance(s, str) and s.strip() for s in tasks)
     c["task_index_contiguous"] = sorted(task_idx) == list(range(len(task_idx))) and len(task_idx) == len(tasks)
     m["tasks"] = tasks
+    task_set = set(tasks)
 
     # ------------------------------------------------------------------ episodes
     ep_tbl, ep_files = _read_parquets(root, "meta/episodes")
@@ -157,7 +158,11 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
     ep_len = _col(ep_tbl, "length") or []
     ep_from = _col(ep_tbl, "dataset_from_index") or []
     ep_to = _col(ep_tbl, "dataset_to_index") or []
+    ep_tasks = _col(ep_tbl, "tasks") or []
     n_ep = len(ep_idx)
+    # FR26-02: every episode's task list must be non-empty strings that exist in the task table (text, not only indices)
+    c["episode_tasks_in_task_table"] = n_ep > 0 and len(ep_tasks) == n_ep and all(isinstance(ts, (list, tuple)) and len(ts) > 0 and all(isinstance(s, str) and s in task_set for s in ts) for ts in ep_tasks)
+    m["episode_tasks_unknown"] = sorted({s for ts in ep_tasks if isinstance(ts, (list, tuple)) for s in ts if not isinstance(s, str) or s not in task_set})[:10]
     c["episodes_table_present"] = ep_tbl is not None and n_ep > 0
     c["episode_index_contiguous_from_zero"] = sorted(ep_idx) == list(range(n_ep)) and n_ep > 0
     c["episode_lengths_positive"] = len(ep_len) == n_ep and all(isinstance(v, int) and v > 0 for v in ep_len)

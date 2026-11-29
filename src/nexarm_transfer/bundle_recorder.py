@@ -68,6 +68,50 @@ ARMS = ("left", "right")
 AGE_TOL_S = 1e-6              # tolerance when comparing a declared age with tick_now_s - host_monotonic_s (float64 arithmetic)
 
 
+def validate_segmentation_policy(fps: Any, period_s: Any, segment_gap_tol_s: Any, tick_jitter_tol_s: Any) -> list[str]:
+    """FR26-01: a segmentation policy is valid only when fps is a positive int, period == 1/fps, and both tolerances are finite,
+    non-negative and bounded so that a break can never be hidden: 0 <= gap tol < period (one dropped tick = a 2-period gap must
+    split), 0 <= jitter tol < period / 2 (a tick cannot be attributed to the wrong row). Returns the list of problems (empty = valid)."""
+    problems: list[str] = []
+    if not isinstance(fps, int) or isinstance(fps, bool) or fps <= 0:
+        problems.append(f"fps_invalid:{fps!r}")
+        return problems
+    nominal = 1.0 / fps
+    for name, v in (("period_s", period_s), ("segment_gap_tol_s", segment_gap_tol_s), ("tick_jitter_tol_s", tick_jitter_tol_s)):
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not math.isfinite(v):
+            problems.append(f"{name}_not_finite:{v!r}")
+    if problems:
+        return problems
+    if abs(period_s - nominal) > 1e-9:
+        problems.append(f"period_mismatch:{period_s}!=1/{fps}")
+    if segment_gap_tol_s < 0 or segment_gap_tol_s >= nominal:
+        problems.append(f"segment_gap_tol_out_of_range:{segment_gap_tol_s} (valid 0 <= tol < {nominal})")
+    if tick_jitter_tol_s < 0 or tick_jitter_tol_s >= nominal / 2:
+        problems.append(f"tick_jitter_tol_out_of_range:{tick_jitter_tol_s} (valid 0 <= tol < {nominal / 2})")
+    return problems
+
+
+def derive_segments(ticks: list[float], period_s: float, segment_gap_tol_s: float, tick_jitter_tol_s: float) -> list[tuple[int, int, str | None]]:
+    """Split a capture episode's accepted tick times into contiguous segments [(start, end, break_reason_of_this_segment)].
+    Shared by the writer, the dataset checker and the reader stage so a wrong segments definition is always detectable."""
+    segs: list[tuple[int, int, str | None]] = []
+    start = 0
+    reason: str | None = None
+    for i in range(1, len(ticks) + 1):
+        if i == len(ticks):
+            segs.append((start, i, reason))
+            break
+        gap = ticks[i] - ticks[i - 1]
+        jitter = abs((ticks[i] - ticks[start]) - (i - start) * period_s)
+        if not (gap <= period_s + segment_gap_tol_s):          # written so that a non-finite value can never disable the comparison
+            segs.append((start, i, reason))
+            start, reason = i, f"gap:{gap:.6f}s>{period_s + segment_gap_tol_s:.6f}s"
+        elif not (jitter <= tick_jitter_tol_s):
+            segs.append((start, i, reason))
+            start, reason = i, f"jitter:{jitter:.6f}s>{tick_jitter_tol_s:.6f}s"
+    return segs
+
+
 def _image_struct_type():
     return pa.struct([("bytes", pa.binary()), ("path", pa.string())])
 
@@ -195,10 +239,18 @@ class EpisodeRecorder:
         if pa is None:  # pragma: no cover
             raise RuntimeError("pyarrow is required")
         self.root = Path(root)
-        self.fps = int(fps)
+        if not isinstance(fps, int) or isinstance(fps, bool) or fps <= 0:
+            raise ValueError(f"fps must be a positive int, got {fps!r}")
+        self.fps = fps
         self.period_s = 1.0 / self.fps
-        self.segment_gap_tol_s = float(segment_gap_tol_s) if segment_gap_tol_s is not None else 0.5 * self.period_s   # gap > period + tol -> new segment
-        self.tick_jitter_tol_s = float(tick_jitter_tol_s) if tick_jitter_tol_s is not None else 0.25 * self.period_s   # |(tick - t0) - k/fps| <= tol inside a segment
+        self.segment_gap_tol_s = segment_gap_tol_s if segment_gap_tol_s is not None else 0.5 * self.period_s   # gap > period + tol -> new segment
+        self.tick_jitter_tol_s = tick_jitter_tol_s if tick_jitter_tol_s is not None else 0.25 * self.period_s   # |(tick - t0) - k/fps| <= tol inside a segment
+        bad = validate_segmentation_policy(self.fps, self.period_s, self.segment_gap_tol_s, self.tick_jitter_tol_s)
+        if bad:
+            raise ValueError("invalid segmentation policy (FR26-01): " + "; ".join(bad))
+        self.segment_gap_tol_s, self.tick_jitter_tol_s = float(self.segment_gap_tol_s), float(self.tick_jitter_tol_s)
+        if not isinstance(task, str) or not task.strip():
+            raise ValueError("task must be a non-empty string")
         self.camera_keys = dict(camera_keys)          # role -> feature key: these roles' payloads are stored
         self.traced_roles = tuple(traced_roles)       # every role that must be present and complete in an accepted bundle
         if any(r not in self.traced_roles for r in self.camera_keys):
@@ -382,24 +434,8 @@ class EpisodeRecorder:
         return True, []
 
     def _segment(self, buffer: list[dict]) -> list[tuple[int, int, str | None]]:
-        """Split the accepted rows of a capture episode into contiguous segments [(start, end, break_reason_of_this_segment)]."""
-        segs: list[tuple[int, int, str | None]] = []
-        start = 0
-        reason: str | None = None
-        for i in range(1, len(buffer) + 1):
-            if i == len(buffer):
-                segs.append((start, i, reason))
-                break
-            gap = buffer[i]["tick"] - buffer[i - 1]["tick"]
-            expected = (i - start) * self.period_s
-            jitter = abs((buffer[i]["tick"] - buffer[start]["tick"]) - expected)
-            if gap > self.period_s + self.segment_gap_tol_s:
-                segs.append((start, i, reason))
-                start, reason = i, f"gap:{gap:.6f}s>{self.period_s + self.segment_gap_tol_s:.6f}s"
-            elif jitter > self.tick_jitter_tol_s:
-                segs.append((start, i, reason))
-                start, reason = i, f"jitter:{jitter:.6f}s>{self.tick_jitter_tol_s:.6f}s"
-        return segs
+        """Split the accepted rows of a capture episode into contiguous segments (shared derive_segments, FR26-01)."""
+        return derive_segments([row["tick"] for row in buffer], self.period_s, self.segment_gap_tol_s, self.tick_jitter_tol_s)
 
     def end_episode(self) -> dict:
         if self._ep is None:
@@ -556,9 +592,12 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
     state_source = reh.get("state_source")
     seg_policy = reh.get("segmentation") if isinstance(reh.get("segmentation"), dict) else {}
     fps = info.get("fps")
+    policy_problems = validate_segmentation_policy(fps, seg_policy.get("period_s"), seg_policy.get("segment_gap_tol_s"), seg_policy.get("tick_jitter_tol_s"))   # FR26-01
+    metrics["capture_trace_segment_policy_problems"] = policy_problems
+    declared_task = reh.get("task")
     checks["capture_trace_declared_in_info"] = bool(roles) and max_age is not None and isinstance(images_stored, bool) and state_source in ("guarded_follower_samples", "synthetic_vector") \
         and (not images_stored or (bool(role_to_key) and image_shape is not None and reh.get("image_storage") == IMAGE_STORAGE_HF_STRUCT and all(k in feats and feats[k].get("dtype") == "image" for k in role_to_key.values()))) \
-        and isinstance(fps, int) and fps > 0 and all(isinstance(seg_policy.get(k), (int, float)) for k in ("period_s", "segment_gap_tol_s", "tick_jitter_tol_s"))
+        and not policy_problems and isinstance(declared_task, str) and bool(declared_task.strip())
     # data rows (incl. image struct columns)
     files = sorted((root / "data").rglob("*.parquet"))
     data: dict[tuple[int, int, int], dict] = {}
@@ -762,9 +801,9 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
                 ep_meta[int(em["episode_index"][j])] = {"from": int(em["dataset_from_index"][j]), "to": int(em["dataset_to_index"][j]), "length": int(em["length"][j])}
     except Exception:  # noqa: BLE001
         seg_problems.append("episodes_metadata_unreadable")
-    period = seg_policy.get("period_s") if isinstance(seg_policy.get("period_s"), (int, float)) else (1.0 / fps if isinstance(fps, int) and fps > 0 else None)
-    gap_tol = seg_policy.get("segment_gap_tol_s") if isinstance(seg_policy.get("segment_gap_tol_s"), (int, float)) else None
-    jit_tol = seg_policy.get("tick_jitter_tol_s") if isinstance(seg_policy.get("tick_jitter_tol_s"), (int, float)) else None
+    period, gap_tol, jit_tol = (seg_policy.get("period_s"), seg_policy.get("segment_gap_tol_s"), seg_policy.get("tick_jitter_tol_s")) if not policy_problems else (None, None, None)
+    if policy_problems:
+        seg_problems.append("segmentation_policy_invalid:" + ";".join(policy_problems))     # FR26-01: an invalid or non-finite policy can never pass
     if segs_doc is not None and period is not None and gap_tol is not None and jit_tol is not None:
         segs = segs_doc["segments"]
         by_le: dict[int, dict] = {}
@@ -827,6 +866,20 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
                 if sgm.get("segment_index") != prev.get("segment_index", -1) + 1:
                     seg_problems.append(f"episode{le}:segment_index_not_consecutive")
             prev_by_cap[sgm.get("capture_episode")] = sgm
+        # FR26-01: the declared segments must be exactly what the declared policy derives from the trace's own tick times
+        by_cap_rows: dict[int, list[tuple[int, float]]] = {}
+        for i, k in enumerate(tkeys):
+            by_cap_rows.setdefault(int(tr["capture_episode_index"][i]), []).append((int(tr["capture_row_index"][i]), tr["tick_now_s"][i]))
+        for ce_idx, rows_ in sorted(by_cap_rows.items()):
+            rows_.sort()
+            ticks_ce = [t_ for _, t_ in rows_]
+            if any(t_ is None or not math.isfinite(t_) for t_ in ticks_ce):
+                seg_problems.append(f"capture_episode{ce_idx}:non_finite_tick")
+                continue
+            derived = [[rows_[a][0], rows_[b - 1][0] + 1] for a, b, _ in derive_segments(ticks_ce, period, gap_tol, jit_tol)]
+            declared_rows = [list(s_.get("capture_rows", [])) for s_ in order if s_.get("capture_episode") == ce_idx]
+            if derived != declared_rows:
+                seg_problems.append(f"capture_episode{ce_idx}:segments_not_reproducible_from_policy:derived={derived},declared={declared_rows}")
         caps = segs_doc.get("capture_episodes") if isinstance(segs_doc.get("capture_episodes"), list) else []
         for ce in caps:
             if not isinstance(ce, dict) or sorted(ce.get("lerobot_episodes", [])) != sorted(s_["lerobot_episode"] for s_ in by_le.values() if s_.get("capture_episode") == ce.get("capture_episode")):
@@ -839,6 +892,45 @@ def verify_capture_trace(root: Path, required_roles: tuple[str, ...] | None = No
     metrics["capture_trace_segment_problems"] = seg_problems[:10]
     metrics["capture_trace_segments"] = {"lerobot_episodes": len(segs_doc["segments"]) if segs_doc else None, "capture_episodes": len(segs_doc.get("capture_episodes", [])) if segs_doc else None,
                                          "breaks": sum(1 for s_ in (segs_doc["segments"] if segs_doc else []) if isinstance(s_, dict) and s_.get("break_reason"))}
+    # ---- task consistency (FR26-02): the single declared rehearsal task must be the task table, every episode's task list and every row's task_index
+    task_problems: list[str] = []
+    if not isinstance(declared_task, str) or not declared_task.strip():
+        task_problems.append("declared_task_missing_or_empty")
+    else:
+        table: dict[int, str] = {}
+        try:
+            tt = pq.read_table(root / "meta" / "tasks.parquet")
+            names_col = "task" if "task" in tt.column_names else ("__index_level_0__" if "__index_level_0__" in tt.column_names else None)
+            idx_col = tt.column("task_index").to_pylist() if "task_index" in tt.column_names else list(range(tt.num_rows))
+            if names_col is None:
+                task_problems.append("task_table_has_no_task_column")
+            else:
+                for ti_, name_ in zip(idx_col, tt.column(names_col).to_pylist()):
+                    table[int(ti_)] = name_
+        except Exception as e:  # noqa: BLE001
+            task_problems.append(f"task_table_unreadable:{type(e).__name__}")
+        if table and (list(table.values()) != [declared_task] or set(table) != {0}):
+            task_problems.append(f"task_table_disagrees_with_declaration:{list(table.values())!r}!={[declared_task]!r}")
+        try:
+            for f in sorted((root / "meta" / "episodes").rglob("*.parquet")):
+                em = pq.read_table(f).to_pydict()
+                for j in range(len(em["episode_index"])):
+                    if list(em.get("tasks", [[]])[j] or []) != [declared_task]:
+                        task_problems.append(f"episode{em['episode_index'][j]}:tasks_disagree_with_declaration:{em.get('tasks', [[]])[j]!r}")
+                        break
+        except Exception as e:  # noqa: BLE001
+            task_problems.append(f"episodes_tasks_unreadable:{type(e).__name__}")
+        try:
+            for f in files:
+                ti_col = pq.read_table(f, columns=["task_index"]).column("task_index").to_pylist()
+                bad_ti = sorted({int(x) for x in ti_col if int(x) not in table or table[int(x)] != declared_task})
+                if bad_ti:
+                    task_problems.append(f"rows_task_index_unresolved_or_not_declared_task:{bad_ti}")
+        except Exception as e:  # noqa: BLE001
+            task_problems.append(f"data_task_index_unreadable:{type(e).__name__}")
+    checks["capture_trace_task_consistent"] = not task_problems
+    metrics["capture_trace_task_problems"] = task_problems[:10]
+    metrics["capture_trace_task"] = declared_task
     # rejection ledger (per CAPTURE episode)
     try:
         led = json.loads(lp.read_text(encoding="utf-8"))

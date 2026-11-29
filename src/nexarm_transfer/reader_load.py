@@ -70,7 +70,7 @@ def reader_load_check(root: str | Path, chunk: int = 10, repo_id: str = "local/n
     """Run the locked reader over the dataset at `root` and cross-check every item. Returns a JSON-serialisable report."""
     import pyarrow.parquet as pq
 
-    from .bundle_recorder import SEGMENTS_REL_PATH, TRACE_REL_PATH, load_png
+    from .bundle_recorder import SEGMENTS_REL_PATH, TRACE_REL_PATH, derive_segments, load_png, validate_segmentation_policy
 
     root = Path(root)
     rep: dict[str, Any] = {"root": str(root), "chunk": chunk, "repo_id": repo_id, "checks": {}, "metrics": {}, "problems": {}, "environment": environment(), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
@@ -84,6 +84,41 @@ def reader_load_check(root: str | Path, chunk: int = 10, repo_id: str = "local/n
     tr = pq.read_table(root / TRACE_REL_PATH).to_pydict()
     segs = json.loads((root / SEGMENTS_REL_PATH).read_text(encoding="utf-8"))["segments"]
     seg_by_ep = {s["lerobot_episode"]: s for s in segs}
+    # FR26-01: the reader stage never trusts the segments definition on its own - the declared policy must be valid and the
+    # segments must be exactly what that policy derives from the trace's own tick times
+    pol = reh.get("segmentation") or {}
+    policy_problems = validate_segmentation_policy(fps, pol.get("period_s"), pol.get("segment_gap_tol_s"), pol.get("tick_jitter_tol_s"))
+    checks["segment_policy_valid"] = not policy_problems
+    if policy_problems:
+        problems["segment_policy_valid"] = policy_problems
+    seg_match_problems: list[str] = []
+    if not policy_problems:
+        by_cap: dict[int, list[tuple[int, float]]] = {}
+        for i in range(len(tr["index"])):
+            by_cap.setdefault(int(tr["capture_episode_index"][i]), []).append((int(tr["capture_row_index"][i]), float(tr["tick_now_s"][i])))
+        for ce, rows_ in sorted(by_cap.items()):
+            rows_.sort()
+            derived = [[rows_[a][0], rows_[b - 1][0] + 1] for a, b, _ in derive_segments([t_ for _, t_ in rows_], pol["period_s"], pol["segment_gap_tol_s"], pol["tick_jitter_tol_s"])]
+            declared = [list(s_.get("capture_rows", [])) for s_ in sorted(segs, key=lambda s_: (s_.get("capture_episode", -1), s_.get("segment_index", -1))) if s_.get("capture_episode") == ce]
+            if derived != declared:
+                seg_match_problems.append(f"capture_episode{ce}:derived={derived},declared={declared}")
+    checks["segments_match_policy"] = not policy_problems and not seg_match_problems
+    if seg_match_problems:
+        problems["segments_match_policy"] = seg_match_problems[:10]
+    # FR26-02: resolve the expected task text per row from meta/tasks.parquet and the single declared rehearsal task
+    declared_task = reh.get("task")
+    task_table: dict[int, str] = {}
+    try:
+        tt = pq.read_table(root / "meta" / "tasks.parquet")
+        names_col = "task" if "task" in tt.column_names else ("__index_level_0__" if "__index_level_0__" in tt.column_names else None)
+        idx_col = tt.column("task_index").to_pylist() if "task_index" in tt.column_names else list(range(tt.num_rows))
+        if names_col is not None:
+            task_table = {int(ti_): name_ for ti_, name_ in zip(idx_col, tt.column(names_col).to_pylist())}
+    except Exception as e:  # noqa: BLE001
+        problems["task_table"] = f"{type(e).__name__}: {e}"
+    checks["task_declaration_consistent"] = isinstance(declared_task, str) and bool(declared_task.strip()) and list(task_table.values()) == [declared_task]
+    if not checks["task_declaration_consistent"]:
+        problems["task_declaration_consistent"] = f"declared={declared_task!r}, table={task_table!r}"
     data = {}
     for f in sorted((root / "data").rglob("*.parquet")):
         d = pq.read_table(f).to_pydict()
@@ -184,8 +219,17 @@ def reader_load_check(root: str | Path, chunk: int = 10, repo_id: str = "local/n
                         ac_problems.append(f"item{i}:source_row_outside_segment")
                     chunks_checked += 1
                     padded_positions += sum(expected_pad)
-        if item.get("task") != info.get("nexarm_rehearsal", {}).get("task", item.get("task")) and not isinstance(item.get("task"), str):
-            task_problems.append(f"item{i}:task_not_a_string")
+        got_task = item.get("task")
+        ti_row = int(item["task_index"].item()) if "task_index" in item else None
+        expected_task = task_table.get(ti_row)
+        if not isinstance(got_task, str) or not got_task.strip():
+            task_problems.append(f"item{i}:task_not_a_nonempty_string:{got_task!r}")
+        elif expected_task is None:
+            task_problems.append(f"item{i}:task_index_unresolved:{ti_row!r}")
+        elif got_task != expected_task:
+            task_problems.append(f"item{i}:task_text_disagrees_with_task_table:{got_task!r}!={expected_task!r}")
+        elif isinstance(declared_task, str) and got_task != declared_task:
+            task_problems.append(f"item{i}:task_text_disagrees_with_declaration:{got_task!r}!={declared_task!r}")
         if sample is None:
             sample = {"index": abs_idx, "episode_index": ep, "frame_index": frame, "timestamp": ts, "state_first3": [round(float(x), 3) for x in st[:3].tolist()],
                       "action_chunk_shape": list(item["action"].shape), "action_is_pad": [bool(x) for x in item["action_is_pad"].tolist()],
@@ -200,7 +244,7 @@ def reader_load_check(root: str | Path, chunk: int = 10, repo_id: str = "local/n
     checks["images_decoded_pixel_exact"] = not img_problems and images_checked == limit * len(image_keys) and limit > 0
     checks["state_matches"] = not st_problems and limit > 0
     checks["action_chunks_within_segment"] = not ac_problems and chunks_checked == limit and limit > 0
-    checks["task_string"] = not task_problems
+    checks["task_string"] = not task_problems and limit > 0
     # at least one chunk must have been clamped at a segment end (otherwise the boundary behaviour was not exercised)
     checks["segment_boundary_exercised"] = padded_positions > 0
     for k, v in (("indices_and_timestamps", idx_problems), ("images_decoded_pixel_exact", img_problems), ("state_matches", st_problems), ("action_chunks_within_segment", ac_problems), ("task_string", task_problems)):
