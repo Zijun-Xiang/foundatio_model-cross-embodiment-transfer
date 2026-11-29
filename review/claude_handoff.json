@@ -1,7 +1,7 @@
 {
-  "stage": "Round 23 (software, next_offline_scope of supervisor_formal_round_022.json): SYNTHETIC rehearsal of the capture -> dataset chain. New module src/nexarm_transfer/bundle_recorder.py: EpisodeRecorder accepts CaptureManager.select_for_tick() bundles plus the tick's state/action ONLY when bundle.complete is True, every traced camera role carries an unflagged verified frame within max_age, the session is the episode's single session, the owned-clock tick time advances and the vectors are finite n-dim; everything else is rejected with reasons into meta/nexarm_capture_rejections.json and never becomes a row. Each written row has a trace row (meta/nexarm_capture_trace.parquet): episode/frame/global index, session_id, tick_now_s, state_sample_time_s, complete, sha256 of the exact state/action lists written, and per camera role identity/seq/host stamp/device time/provenance/queue_isolation/age. finalize() writes the LeRobot-v3 layout (train-only stats via compute_statistics, nexarm_splits = capture_session_<id> per episode, stats record last). verify_capture_trace() (wired into dataset_check / CLI) checks the chain fail-closed. FAKE SOURCES, NO IMAGES STORED (info.nexarm_rehearsal.images_stored = False; camera features declared for schema only; no video files; checker decodes none). This is not a real exporter.",
+  "stage": "Round 24 (software; codex_to_claude_022 + CLAUDE.md 'next step': the SAME capture bundle's images, state, action, session, seq and time must map to the exported row). The round-23 rehearsal is extended so that (1) every camera role with a feature key must carry an image payload (HxWx3 uint8) which is written as a PNG per row and camera, referenced by relative path in the row's image column and bound in the trace by sha256 + shape; the rehearsal images are synthetic patterns encoding (identity, seq) so the checker can verify image <-> frame identity; (2) the robot state comes from two GuardedFollower.read_state() samples (left/right arms on FakeFrameBus) and the trace keeps issuer / session / seq / generation / t / integrity per arm plus a hash of the state values written; the gate requires usable, all_valid, not late, clock_ok samples from one issuer/session per arm per episode with increasing seq, sampled within max_state_age_s before the tick; a plain-vector state path remains for tests but a stream cannot mix sources. verify_capture_trace() adds capture_trace_images_bound and capture_trace_state_provenance, fail-closed. Still a SYNTHETIC rehearsal: fake cameras, fake buses, PNG files instead of LeRobot mp4, synthetic action (no leader arm), no hardware. ALSO fixes the two round-23 findings: FR23-01 (a dataset whose info.json declares the rehearsal trace must have the trace AND the ledger readable; deleting the declared trace now fails and CLI exits 1; a legacy dataset that never declared a trace is still 'absent') and FR23-02 (camera age is recomputed as tick_now_s - host_monotonic_s and must be finite, >= 0, <= max_age and equal to the declared age within 1e-6 s; a given state_sample_time_s must be finite and not after the tick; None stays legal). The trace and the ledger are additionally bound by sha256 in the stats record's metadata list.",
   "date": "2026-11-29",
-  "round": 23,
+  "round": 24,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -24,40 +24,45 @@
     "review/history/claude_handoff_round_019.json",
     "review/history/claude_handoff_round_020.json",
     "review/history/claude_handoff_round_021.json",
-    "review/history/claude_handoff_round_022.json"
+    "review/history/claude_handoff_round_022.json",
+    "review/history/claude_handoff_round_023.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_022.json + supervisor_to_claude_round_022.md (FR21-01 closed; stats record accepted within limited offline scope; proceed with the synthetic CaptureManager bundle -> dataset rehearsal: accepted bundles' session/seq/time/state/action must be traceable to the rows actually written, complete=False must not be stored, a random writer does not count; be explicit about fake sources, image/video storage and checker scope; do not claim a real exporter)"
+    "review/codex_to_claude_022.md + CLAUDE.md (reorganised; current instruction: finish the synthetic camera + fake robot capture -> dataset integration with images/state/action/session/seq/time bound to the exported row; incomplete, stale or cross-session selections must not land; verify episode boundaries, image correspondence, trajectories and train-only statistics; no unrelated random writer; full handoff then targeted review)",
+    "review/supervisor_formal_round_023.json + supervisor_to_claude_round_023.md (intermediate chain partly verified: 24 rows bound to bundles, 6 incomplete ticks not stored; FR23-01 P2 declared-trace deletion bypass; FR23-02 P2 age/host-stamp and state-time consistency; timestamp answer: keep real sample times, do not compress a 0.35 s gap into 0.05 s for training, segment or resample explicitly, no action chunk across an unprocessed break; the current gap-in-trace is diagnostic only, not training-ready)",
+    "review/codex_to_claude_023.md (fix FR23-01/02 first with the formal counterexamples; the locked LeRobot writer/reader derive timestamps from frame_index/fps and action chunks by row offset, so real time must be preserved by segmentation or an explicit resampling policy; then store synthetic images bound to the same bundle, then add M2 fake-bus issuer/session/seq state/action; finally load with the locked LeRobot reader)",
+    "review/supervisor_formal_round_022.json (FR21-01 closed; round 23 handoff submitted before note 022 arrived and is superseded in scope by this round: round 23 stored no images)",
+    "review/public_demo_smoke_review_001.json (root's SO100 smoke test; not relied upon here)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
-  "git_commit": "2a3102a6b908d61c5bb3f3ea4bc6fd900034e3b2",
-  "git_note": "round 23 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, dataset_check.py, tests/test_bundle_recorder.py, review/claude_handoff.json, review/history/claude_handoff_round_022.json, 02_交流与审查记录.md). capture.py, stats_record.py, synthetic_dataset.py, M2/M0 core, CLI, cad/** untouched (geometry unchanged).",
-  "human_readable_report": "02_交流与审查记录.md (第 23 轮 Claude 提交 section)",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12, Pillow 12.3.0 for PNG)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 24 commit stages only Claude-owned paths (src/nexarm_transfer/bundle_recorder.py, tests/test_bundle_recorder.py, review/claude_handoff.json, review/history/claude_handoff_round_023.json, 02_交流与审查记录.md). dataset_check.py (round 23 wiring), capture.py, guarded_follower.py, stats_record.py, synthetic_dataset.py, CLI, cad/** untouched (geometry unchanged).",
+  "human_readable_report": "02_交流与审查记录.md (第 24 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
-      "src/nexarm_transfer/dataset_check.py"
+      "src/nexarm_transfer/bundle_recorder.py",
+      "tests/test_bundle_recorder.py"
     ],
     "added": [
-      "src/nexarm_transfer/bundle_recorder.py",
-      "tests/test_bundle_recorder.py",
-      "review/history/claude_handoff_round_022.json"
+      "review/history/claude_handoff_round_023.json"
     ],
     "untouched_by_design": [
-      "capture.py (round 19 state)",
-      "stats_record.py (round 22 state)",
-      "synthetic_dataset.py",
-      "scripts/m3_dataset_check.py (CLI unchanged; capture_trace_* checks ride on check_dataset)",
+      "dataset_check.py",
+      "capture.py",
+      "guarded_follower.py / state_validity.py / fake_bus.py (M2 chain used as-is: connect + read_state only, no arm, no command)",
+      "stats_record.py",
+      "scripts",
       "cad/**",
       "root paths"
     ]
   },
   "file_sha256": {
-    "src/nexarm_transfer/dataset_check.py": "fe91b81a63da1d16f6236dc1112c492b51677fad5b3039cf955c9e2b8e6b0816",
-    "src/nexarm_transfer/bundle_recorder.py": "7d9f0070bac064f9b5230484d8702b8ab49b1221257400356ad3d85ee90c277b",
-    "tests/test_bundle_recorder.py": "170bc301a34c48d6b7abc0cb77bee47ff564c4171158fb0ae8c5602059355496",
+    "src/nexarm_transfer/bundle_recorder.py": "b08d7a2b70462358d6542102319b48c454dcdf6bb45b6a075272ac9990d3fc01",
+    "tests/test_bundle_recorder.py": "f572a77c1f0a50758eb9d2677620deab62d8a185ff3894eeb553d6004642f322",
     "unchanged": {
-      "src/nexarm_transfer/stats_record.py": "40cbe1cb12601adf4ff3a411ebb9d96d89b9f5aa8ba7c008c4dccb345e143cce",
+      "src/nexarm_transfer/dataset_check.py": "fe91b81a63da1d16f6236dc1112c492b51677fad5b3039cf955c9e2b8e6b0816",
+      "src/nexarm_transfer/stats_record.py": "3757e9513c616394155a76e6d663f99a5552e2375aaaa0472b94f74552a752ef",
       "src/nexarm_transfer/synthetic_dataset.py": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
       "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
       "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
@@ -68,6 +73,7 @@
       "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
       "tests/test_capture.py": "4f4ab6d7fe43130a1c01e6723d799d53d9c3c89bc59f2b8d3459c08ae82207d0",
       "tests/test_dataset_check.py": "daed99bd0ac1f8ba6ef0131a649a0ba36d15f1aa17e171f2fda9c2a7265f8111",
+      "tests/test_guarded_follower.py": "41f2f78e97891bc3723c3311fb9be6071ae5a73fcbb98cc4bfecd04f229b5821",
       "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
       "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
     }
@@ -76,71 +82,60 @@
     {
       "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
       "exit_code": 0,
-      "log": "outputs/m0/pytest_round23.txt",
-      "result": "463 passed, 0 failed (12 new rehearsal tests; every earlier capture / dataset / record / M2 / M0 test unchanged)"
+      "log": "outputs/m0/pytest_round24.txt",
+      "result": "472 passed, 0 failed (15 rehearsal tests, 3 new vs round 23; every earlier test unchanged)"
     }
   ],
   "hardware_connected": false,
-  "hardware_actions": "none (fake cameras only; no serial, no camera, no model, no training)",
-  "rehearsal": {
-    "what_is_fake": "all four cameras are FakeFrameSource schedules (20 fps, driver-stamped, flush contract); state/action vectors are random-walk numbers with no robot semantics; the owned clock is a FakeClock",
-    "images": "NOT stored. Fake frames carry no pixels. info.json declares the three camera features (zed_left, wrist_left, wrist_right) for the schema and info['nexarm_rehearsal'] says images_stored=False / video_files none; no videos/ directory exists; the checker refuses a rehearsal that claims images_stored=True (capture_trace_declared_in_info)",
-    "acceptance_gate": [
-      "bundle.complete is True",
-      "every traced role (zed_left, zed_right, wrist_left, wrist_right) has frame != None, no reason flag (stale / unverified / skew), finite 0 <= age_s <= max_age",
-      "bundle.session_id is an int and equals the episode's session (first accepted tick fixes it); a change mid-episode is rejected",
-      "bundle.now_s finite and strictly greater than the last accepted tick",
-      "state/action finite, exactly 12 values (float32-rounded before hashing and writing)",
-      "state_sample_time_s finite when given"
-    ],
-    "traceability": {
-      "row <-> trace": "one trace row per data row keyed by (episode_index, frame_index, index)",
-      "values": "row_sha256 = sha256 of the exact state/action lists written",
-      "time": "tick_now_s (owned clock of the selection) and state_sample_time_s per row; data timestamp stays frame_index/fps (LeRobot contract), so a stall appears as an owned-clock gap in the trace, never as stretched row timestamps",
-      "session": "trace.session_id per row; one session per episode; nexarm_splits.json = capture_session_<id>",
-      "cameras": "identity, seq, host_monotonic_s, device_time_s, time_provenance, queue_isolation, age_s, sync_group for every traced role per row",
-      "rejections": "meta/nexarm_capture_rejections.json per episode: offered, accepted, rejected [{tick_now_s, session_id, reasons}]"
-    },
-    "checker": {
-      "capture_trace_readable": "parquet with the nine trace columns",
-      "capture_trace_declared_in_info": "nexarm_rehearsal block with traced roles, max_age_s and images_stored=False",
-      "capture_trace_rows_one_to_one": "trace keys == data keys, no duplicates, > 0 rows",
-      "capture_trace_row_hash_matches": "sha256 recomputed from each data row == trace",
-      "capture_trace_all_complete": "every trace row complete == True",
-      "capture_trace_session_per_episode_matches_splits": "exactly one session per episode and nexarm_splits agrees",
-      "capture_trace_tick_times_increasing": "owned-clock time strictly increasing within an episode",
-      "capture_trace_cameras_recorded": "every traced role present per row with identity/int seq/finite stamp, queue_isolation verified, 0 <= age <= max_age",
-      "capture_trace_rejections_accounted": "ledger present, per episode offered == accepted + len(rejected), accepted == rows, every rejection has reasons",
-      "layering": "no trace file -> no capture_trace checks (the synthetic writer datasets are unchanged); the stats record checks (round 22) run on the rehearsal dataset too"
-    },
-    "tests": [
-      "clean rehearsal: 2 episodes (30 + 25 ticks) from ONE manager with close/reopen -> sessions 1 and 2, 55 rows, every dataset / record / trace check passes, trace camera fields verified, row hash spot-checked",
-      "stalled wrist camera (0.4 s): 6-9 incomplete ticks rejected with bundle_incomplete + the role, ledger offered 40 == accepted + rejected, dataset still passes, stall visible as a > 0.3 s owned-clock gap in the trace",
-      "direct gate tests: incomplete bundle, non-dict bundle, NaN / wrong-dim state, inf state time, same bundle twice (clock not advancing), forged session change -> all rejected with exact reasons; an episode with zero accepted rows is not written",
-      "negative controls on the written artefacts: tampered data row (hash + stats record both fail, CLI 1), trace row removed / phantom trace row / phantom data row (one-to-one fails), trace marked incomplete, stale camera age, unverified queue, missing role, splits session mismatch, two sessions in one episode, tick-time rollback, ledger hiding rejections / inflating offered / missing, images_stored=True claim",
-      "layering control: a synthetic-writer dataset without trace is unchanged"
-    ],
-    "known_limits": [
-      "session ids are unique only within one CaptureManager; the rehearsal must drive all episodes from the same manager (documented); the recorder cannot detect two managers both at session 1",
-      "the rejection ledger is the recorder's own account; a ledger rewritten to claim no rejections is arithmetically consistent and cannot be refuted from the dataset alone",
-      "no images, no video, no real SDK, no real robot state; the state/action vectors are not read from any GuardedFollower"
-    ]
+  "hardware_actions": "none (fake cameras, fake buses; GuardedFollower only connect + read_state on FakeFrameBus; no torque, no motion, no serial)",
+  "binding_per_row": {
+    "images": "for each of observation.images.zed_left / wrist_left / wrist_right: PNG at images/<key>/episode_XXXXXX/frame_XXXXXX.png written from the bundle frame's payload; the data row's image column holds that relative path; trace cameras_json[role] holds image_path, image_sha256 (of the PNG bytes), image_shape; info.nexarm_rehearsal: images_stored=True, image_storage, image_shape, image_content=synthetic_identity_seq_pattern_v1 (row 0 of the image encodes seq and sha256(identity)[:8]). zed_right is traced (identity/seq/stamps) but has no feature key and no stored image, as declared",
+    "state": "12 values = left arm 6 joint values + right arm 6 joint values from GuardedFollower.read_state() StateSamples; trace state_json = {source: guarded_follower_samples, values_sha256 (of the state list written), arms: {left/right: issuer, session, seq, generation, t, integrity, n_joints}}; state_sample_time_s = min(arm t)",
+    "action": "synthetic 12-vector (no leader arm modelled) - declared in info.nexarm_rehearsal.action_source; bound only through row_sha256",
+    "session_seq_time": "unchanged from round 23: capture session_id per row (one per episode == nexarm_splits), per-camera seq / host / device stamps / provenance / queue_isolation / age, tick_now_s increasing, row_sha256 of state+action"
   },
+  "acceptance_gate_additions": [
+    "image_payload_invalid:<role> when a camera-key role's frame payload is not an HxWx3 uint8 array of the declared shape",
+    "state_samples_must_be_left_and_right / state_sample_not_usable:<arm> (usable, all_valid, not late, clock_ok) / state_sample_provenance_missing / state_session_changed_mid_episode:<arm> / state_seq_not_advancing:<arm> / state_sample_time_out_of_range:<arm> (t > now or now - t > max_state_age_s) / state_sample_joints_invalid / state_samples_dim_*",
+    "state_source_mixed:* when an episode stream switches between follower samples and plain vectors"
+  ],
+  "fr23_01": {
+    "change": "verify_capture_trace() reads meta/info.json FIRST: when nexarm_rehearsal is declared, the declared trace and rejections paths are REQUIRED (check capture_trace_declared_files_present; metrics capture_trace = declared_but_missing); a missing or unreadable declared trace fails capture_trace_readable and the dataset; a missing declared ledger fails declared_files_present and rejections_accounted. A dataset with no declaration and no trace is still 'absent' (legacy control). The stats record's metadata list now also binds meta/nexarm_capture_trace.parquet and meta/nexarm_capture_rejections.json by sha256 when present.",
+    "closure_evidence": "tests/test_bundle_recorder.py::test_declared_trace_or_ledger_missing_or_unreadable_fails_but_legacy_without_declaration_passes (reviewer's case: info untouched, trace deleted -> failures name capture_trace_declared_files_present + capture_trace_readable, CLI exit 1; garbage trace -> readable fails with the error recorded; ledger deleted -> declared_files_present + rejections_accounted fail; synthetic-writer dataset without declaration still passes) and ::test_trace_files_are_bound_by_the_stats_record (re-encoded trace -> stats_record_metadata_files_bound fails)"
+  },
+  "fr23_02": {
+    "change": "per row and camera role: age_from_times = tick_now_s - host_monotonic_s must be >= -1e-6, <= max_age + 1e-6 and within 1e-6 s of the declared age_s (problems age_from_times_out_of_range / age_inconsistent); state_sample_time_s: None legal, otherwise finite and <= tick_now_s (+1e-6) and not older than max_state_age_s (check capture_trace_state_sample_times_valid, metrics capture_trace_state_time_problems). The declared age alone is no longer trusted.",
+    "closure_evidence": "tests/test_bundle_recorder.py::test_camera_host_stamp_inconsistent_with_declared_age_fails (reviewer's case tick 100.02 / host 1.0 / declared age ~0.02 -> age_from_times_out_of_range:99.02 + age_inconsistent, CLI exit 1; host stamp after the tick -> negative age fails; declared age shifted by 1 ms within max_age -> age_inconsistent) and ::test_state_sample_time_non_finite_fails_and_none_or_finite_pass[nan|inf|-inf] (non-finite fails + CLI 1; None passes; a state time after the tick fails); the earlier stale / unverified / missing-role / future-time gates unchanged"
+  },
+  "timestamp_policy_status": "unchanged in this round and NOT training-ready: rows keep contiguous frame_index / fps timestamps and the real owned-clock gap lives only in the trace. Per the reviewer and codex_023 the next step is a segmentation (or explicit resampling with missing/interpolation flags) policy: split an episode at rejected-tick breaks into contiguous segments that map to the original capture session, keep segments of one session in one split, never let an action chunk cross an unprocessed break, never fabricate actions; then load with the locked LeRobot reader. Not started here.",
+  "checker_additions": {
+    "capture_trace_declared_in_info": "now also requires images_stored (bool), state_source in {guarded_follower_samples, synthetic_vector}, and when images are stored a role->feature map, an image_shape and 'image' dtype features",
+    "capture_trace_images_bound": "per row and stored role: trace image_path present and under images/, data column == trace path, file exists, sha256(file) == trace, PNG decodes to the declared shape, and (synthetic content) decoded (seq, identity digest) == trace seq / identity; images_stored=False with image columns present fails; images_stored=True without a feature map fails",
+    "capture_trace_state_provenance": "per row: state_json.source == info state_source, values_sha256 == sha of the row's state; for follower samples: both arms present with issuer/session/seq, t finite and <= tick_now_s and within max_state_age_s, seq strictly increasing per arm per episode, exactly one (issuer, session) per arm per episode"
+  },
+  "tests": [
+    "clean rehearsal (55 rows, 2 capture sessions, 165 PNGs): every dataset / record / trace check passes, CLI exit 0; image path/column/file/code and state issuer/seq/t spot-checked against the trace",
+    "synthetic-vector state path still passes",
+    "stalled wrist camera: 6-9 ticks rejected, ledger balanced, no PNG written for a rejected tick, stall visible as owned-clock gap",
+    "gate: non-image payload rejected; incomplete / non-dict bundle, NaN / wrong-dim state or action, inf state time, repeated bundle, forged session, mixed state source -> exact reasons; sample faults: missing arm, unusable sample, repeated samples (seq), stale samples (0.25 s > 0.1 s), follower reconnect mid-episode (new session) -> exact reasons",
+    "artefact negative controls (all CLI 1 where exercised): tampered state row (row hash + state hash + stats record), tampered PNG pixel (sha), swapped PNGs (sha + code mismatch seq=6 vs 5), missing PNG, swapped data column paths, images_stored=False with columns, trace image_path dropped, trace seq edited (code mismatch), trace rows removed/added, phantom data row, incomplete / stale / unverified / missing role, state_json arm missing / other session / seq backwards / sample too old or in the future / source relabelled / values hash, splits session mismatch, two sessions in an episode, tick rollback, ledger hiding / inflating / missing",
+    "layering: synthetic-writer dataset without trace unchanged; synthetic image code round-trip"
+  ],
   "verified_results": [
-    "pytest 463 passed, exit 0 (outputs/m0/pytest_round23.txt)",
-    "accepted bundles are traceable row by row (session, seq, stamps, age, state/action hash) and incomplete bundles never become rows, with the ledger accounting for every offered tick",
-    "the rehearsal dataset passes the full m3 checker including the round 22 stats record checks; every negative control fails closed with CLI exit 1 where exercised"
+    "pytest 472 passed, exit 0 (outputs/m0/pytest_round24.txt)",
+    "each exported row is bound to its images (file + hash + encoded identity/seq), its two follower state samples (issuer/session/seq/t + values hash), its capture session and camera seq/stamps, and its tick time; incomplete, stale, cross-session, unusable-state and non-image ticks never land",
+    "every tamper of a row, an image, a column path, the trace or the ledger fails closed"
   ],
   "unverified_claims": [
-    "this is a synthetic rehearsal of the acceptance gate and the provenance chain, NOT a real exporter: no images/videos, no real camera SDK, no real robot state, no LeRobot loader",
-    "the data timestamp contract (frame_index / fps) is kept; whether dropped ticks should instead stretch timestamps for a real policy is a design question left open",
-    "no training, no hardware"
+    "synthetic rehearsal only: fake cameras with generated pixels (not real exposures), PNG files (not LeRobot mp4 video), fake buses (no serial), synthetic action (no leader), no training; the identity/seq image code exists only in the rehearsal and would not exist in real images",
+    "the state/action timestamp policy for dropped ticks (contiguous frame_index/fps rows, gap only in the trace) is unchanged and still an open design question",
+    "no real exporter; no hardware; root's SO100 results not used"
   ],
   "needs_user": [
     "unchanged"
   ],
-  "next_step": "Await the round 23 review. Possible next offline item: feed GuardedFollower.read_state() results (fake bus) into the same recorder so the state/action side also carries issuer/session/seq provenance (M2 x M3 join), still without hardware.",
+  "next_step": "Await the targeted review of rounds 23/24 (FR23-01/02 fixes + image/state binding). Planned next offline item after review: the segmentation policy for rejected-tick breaks (segments -> original session mapping, split-leak guard, action-chunk boundary guard) and a load test with the locked LeRobot reader. No further offline step is planned without review or root input; candidates if asked: replace PNG-per-frame with a LeRobot-style video writer when an offline encoder is approved, or a leader-arm fake for the action side.",
   "questions_for_reviewer": [
-    "For a real capture, should a rejected tick leave a gap in the LeRobot timestamps (frame_index advancing, timestamp = tick time) instead of the current contiguous frame_index / fps rows with the gap only in the trace? The checker's timestamp-step rule would then need a declared tolerance for dropped ticks."
+    "Is PNG-per-frame with the relative path in the image column acceptable as the rehearsal's image storage, or should the rehearsal already produce LeRobot v3 mp4 videos (needs an encoder dependency not in the locked environment)?"
   ]
 }
