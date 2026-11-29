@@ -11,10 +11,14 @@ Typed checks (each id is True/False; metrics are reported separately):
                     global index contiguous, episode_index / task_index consistent, state/action finite and 12-dim
   stats             meta/stats.json present for state/action; mean/std recomputed from the TRAIN episodes only must match
                     (train-only normalisation); when a validation split exists, all-episode stats must NOT be what was stored
-  stats_record      meta/nexarm_stats_record.json (optional): when present, EVERY binding is recomputed fail-closed - split
-                    episodes == info train split, every data file present with its sha256 and none unlisted, stats.json sha256,
-                    key order/dims/names == info.features and stats.json order, generator + conventions declared, statistics
-                    recomputed over the record's episodes from the listed files == stats.json; absent record -> provenance unknown
+  stats_record      meta/nexarm_stats_record.json (optional): when present, every binding is verified fail-closed on the files
+                    present now - declared split episodes == info train split, every data and metadata file present with its
+                    sha256 and none unlisted, per-file inventory fields (rows / episodes_present / rows_contributing /
+                    contributes) == actual inventory, stats.json sha256, key order/dims/names == info.features and stats.json
+                    order, generator declared (module hash verified only when locally resolvable), conventions declared,
+                    mean/std/min/max recomputed over the DECLARED episodes == stats.json and count present == contributing
+                    rows. This establishes consistency with the declared subset, NOT the historical generation process
+                    (another input set with identical statistics cannot be excluded); absent record -> provenance unknown
   splits            info.splits are episode ranges (never frame ranges), non-overlapping; nexarm_splits.json (optional)
                     assigns every episode to exactly one split and no capture session spans two splits
 Metrics: per-joint min/max/mean/std, saturation ratio at the declared raw limits, timestamp step violations, frame counts.
@@ -325,13 +329,13 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
             m["stats_provenance"] = "train_only_numeric_match_contamination_not_detected"
         elif numeric and all_match:
             m["stats_provenance"] = "undetermined_identical_statistics" if val_eps else "undetermined_no_validation_split"
-            r.notes.append("train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats generation record bound to the split would be needed")
+            r.notes.append("train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats record would make the declared subset explicit but still not prove the history")
         elif all_match:
             m["stats_provenance"] = "all_episodes_detected"
         else:
             m["stats_provenance"] = "matches_neither"
         c["stats_all_episode_contamination_not_detected"] = m["stats_provenance"] != "all_episodes_detected"
-        m["stats_provenance_note"] = "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown"
+        m["stats_provenance_note"] = "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) verified by the checker narrows this to consistency with a declared subset of the bound files; it cannot establish the historical generation process; absent record -> unknown"
     else:
         c["stats_numeric_match_train_only"] = False
         c["stats_all_episode_contamination_not_detected"] = False
@@ -342,8 +346,12 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
     m.update(rec_metrics)
     if rec_metrics.get("stats_record") == "present":
         if all(rec_checks.values()):
-            m["stats_provenance"] = "train_only_bound_record_recomputed"
-            m["stats_provenance_note"] = "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures."
+            m["stats_provenance"] = "declared_train_subset_recomputed_consistent_history_self_declared"
+            m["stats_provenance_note"] = ("meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, "
+                                         "the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. "
+                                         "This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced "
+                                         "(an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. "
+                                         "Not evidence of real-data origin.")
         else:
             failed = [k for k, v in rec_checks.items() if not v]
             m["stats_provenance"] = "record_binding_failed:" + ",".join(failed)

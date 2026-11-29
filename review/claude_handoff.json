@@ -1,7 +1,7 @@
 {
-  "stage": "Round 20 (software, next offline item per supervisor_formal_round_019.json next_offline_work): statistics generation record. New module src/nexarm_transfer/stats_record.py writes meta/nexarm_stats_record.json binding meta/stats.json to the canonical split episodes, every data file (path + sha256 + rows + episodes + contributes), the stats.json sha256, the feature keys in order with dims/names/dtype, the numeric conventions (population std ddof=0, float64, no non-finite) and the generator (name, module sha256, best-effort git commit, parameters). dataset_check.py verifies EVERY binding fail-closed and RECOMPUTES the statistics over the record's episodes from the listed files; only then is provenance 'train_only_bound_record_recomputed'. A missing record keeps the numeric-only labels (unknown); a record that does not describe the dataset fails the check and labels provenance 'record_binding_failed:<checks>'. The synthetic writer emits the record HONESTLY (stats_from='all' records the all-episode split, which the checker then rejects). No real data; the record is not evidence of real-data origin.",
+  "stage": "Round 21 (software, FR20-01 P2 + FR20-02 P3 from supervisor_formal_round_020.json): the stats record checker now compares every per-file inventory field (rows, episodes_present, rows_contributing, contributes) with the actual inventory for the DECLARED subset and fails on missing / invalid / mismatched / internally inconsistent values; stats.count is REQUIRED when a record exists and must be a one-element int list equal to the actual contributing rows (missing, malformed and wrong counts all fail, CLI exit 1). Wording narrowed everywhere: a validated record establishes consistency of the present files with a self-declared subset, not the historical generation process; provenance label renamed, generation history reported as self_declared, the generator block split into declared vs verified (format checks always; module hash verified only when the declared nexarm_transfer module resolves locally). Reviewer's integrity suggestion applied: the record (version 2) also binds meta/info.json, meta/tasks.parquet, meta/nexarm_splits.json and every meta/episodes/**.parquet by sha256. No CAD, capture or M2 change.",
   "date": "2026-11-29",
-  "round": 20,
+  "round": 21,
   "previous_round_snapshots": [
     "review/history/claude_handoff_round_001.json",
     "review/history/claude_handoff_round_002.json",
@@ -21,38 +21,42 @@
     "review/history/claude_handoff_round_016.json",
     "review/history/claude_handoff_round_017.json",
     "review/history/claude_handoff_round_018.json",
-    "review/history/claude_handoff_round_019.json"
+    "review/history/claude_handoff_round_019.json",
+    "review/history/claude_handoff_round_020.json"
   ],
   "acknowledged": [
-    "review/supervisor_formal_round_019.json + supervisor_to_claude_round_019.md (FR18-01 closed, FR15-02 closed within the single-owner sequential scope; no blocking item; proceed with the stats generation record: bind train episode set, data + stats SHA, key order/dims, generator version + parameters; checker recomputes and fails on mismatch; missing record stays unknown; the record is not proof of real-data origin; thread safety not claimed)"
+    "review/supervisor_formal_round_020.json + supervisor_to_claude_round_020.md (FR20-01 P2 blocking: inventory fields and count not validated; FR20-02 P3: provenance wording exceeds evidence, generator self-declared; answer: FR12-04 row/range binding already covers range swaps, binding info.json / episodes parquet / nexarm_splits.json recommended as integrity enhancement, not as history proof)",
+    "review/codex_to_claude_021.md (round 19 accepted; continue the stats record work; root's public SO100 20-step smoke test is root's own handoff codex_public_demo_handoff_001.json - not touched, not mixed in)"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
-  "git_commit": "00e3c4eb877d817a9d68f89deaef04010306398e",
-  "git_note": "round 20 commit stages only Claude-owned paths (src/nexarm_transfer/stats_record.py, dataset_check.py, synthetic_dataset.py, tests/test_dataset_check.py, review/claude_handoff.json, review/history/claude_handoff_round_019.json, 02_交流与审查记录.md). capture.py, M2/M0 core, scripts and cad/** untouched (geometry unchanged).",
-  "human_readable_report": "02_交流与审查记录.md (第 20 轮 Claude 提交 section)",
+  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_note": "round 21 commit stages only Claude-owned paths (src/nexarm_transfer/stats_record.py, dataset_check.py, tests/test_dataset_check.py, review/claude_handoff.json, review/history/claude_handoff_round_020.json, 02_交流与审查记录.md). synthetic_dataset.py unchanged (its record call is unchanged; the record format change is in stats_record.py). cad/** untouched, geometry unchanged.",
+  "human_readable_report": "02_交流与审查记录.md (第 21 轮 Claude 提交 section)",
   "changed_files": {
     "modified": [
+      "src/nexarm_transfer/stats_record.py",
       "src/nexarm_transfer/dataset_check.py",
-      "src/nexarm_transfer/synthetic_dataset.py",
       "tests/test_dataset_check.py"
     ],
     "added": [
-      "src/nexarm_transfer/stats_record.py",
-      "review/history/claude_handoff_round_019.json"
+      "review/history/claude_handoff_round_020.json"
     ],
     "untouched_by_design": [
-      "src/nexarm_transfer/capture.py (round 19 state)",
-      "scripts/m3_dataset_check.py (CLI unchanged: exit 1 on any failed check, record checks included)",
-      "cad/**"
+      "synthetic_dataset.py",
+      "capture.py",
+      "M2/M0 core",
+      "scripts (CLI unchanged: exit 1 on any failed check)",
+      "cad/**",
+      "root paths (experiments/, outputs/public_demo_smoke/, Word, simulation/)"
     ]
   },
   "file_sha256": {
-    "src/nexarm_transfer/dataset_check.py": "5847f8ea15444aed223b89bc004f624abb5cedfc8add0aa03d9b8cbaf2e71d93",
-    "src/nexarm_transfer/synthetic_dataset.py": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
-    "tests/test_dataset_check.py": "5dddd5f41996457dbaef62b39482e71b14e2bef4a833d0f226c7141d5fca8289",
-    "src/nexarm_transfer/stats_record.py": "37542cb3c0b18dc6f562c4d2f0eb0b1c32e1c192d42d71bda427d52881e8ce58",
+    "src/nexarm_transfer/stats_record.py": "56ba62278366f3a41009dc23a6ef7955d9b960bc5125be2bb7183a9604be85b9",
+    "src/nexarm_transfer/dataset_check.py": "12a0a910dc51185b6b3eecbc7137fbb89ad103f5c78b4d29d6837846cc68a4de",
+    "tests/test_dataset_check.py": "eb994ab872e33528325d3b5e184befa78ef9a1587e2fe6a03a08a460aa6c5a7d",
     "unchanged": {
+      "src/nexarm_transfer/synthetic_dataset.py": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
       "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
       "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
       "src/nexarm_transfer/command_guard.py": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498",
@@ -69,63 +73,58 @@
     {
       "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
       "exit_code": 0,
-      "log": "outputs/m0/pytest_round20.txt",
-      "result": "424 passed, 0 failed (new: record contents, absent record, honest 'all' record, dishonest train claim, tampered data file + CLI exit 1, tampered stats.json, 10 record mutations, unreadable record, stats.json key order, two-file re-binding)"
+      "log": "outputs/m0/pytest_round21.txt",
+      "result": "446 passed, 0 failed (new: 8 inventory mutations incl. combined + CLI, count missing + CLI, 4 count malformations with the count=30 positive control, reviewer's identical-history control, 3 generator format/hash cases, unresolvable generator declared-only, 3 metadata re-encodings + re-bind, unlisted metadata file)"
     }
   ],
   "hardware_connected": false,
   "hardware_actions": "none",
-  "stats_record": {
-    "path": "meta/nexarm_stats_record.json (record_version 1)",
-    "fields": {
-      "split": "{name, episodes (sorted canonical list), declared_in}",
-      "data_files": "[{path, sha256, rows, episodes_present, rows_contributing, contributes}] for EVERY data/**.parquet",
-      "stats_file": "{path meta/stats.json, sha256}",
-      "keys": "[{key, order, dims, names, dtype}] in the declared order (observation.state, action)",
-      "numeric_conventions": "mean arithmetic; std population ddof=0; min/max elementwise; count rows; float64 accumulation; non-finite not allowed",
-      "generator": "{name, module_sha256, git_commit (best effort, 'unknown' offline), parameters}"
-    },
-    "writer": "nexarm_transfer.stats_record.write_stats_record(root, episodes, split_name, generator_name, generator_module, parameters): records the file INVENTORY only (rows / episodes / contributing rows) and hashes; it never computes statistics, so the checker's recomputation is independent of the writer. The synthetic writer calls it last (record=True default) with the episodes it actually used.",
-    "checker": {
-      "stats_record_readable": "JSON object",
-      "stats_record_version_supported": "record_version == 1",
-      "stats_record_split_matches_info": "name == 'train' and episode set == info.json train range (non-empty)",
-      "stats_record_data_files_bound": "every listed file exists with the recorded sha256 AND no actual data file is unlisted",
-      "stats_record_stats_file_bound": "meta/stats.json sha256 equals the record",
-      "stats_record_keys_bound": "keys, order, dims, names, dtype == info.features; stats.json key order == declared order",
-      "stats_record_generator_declared": "name + parameters dict present",
-      "stats_record_conventions_declared": "exact declared conventions",
-      "stats_record_recomputed_matches": "mean/std/min/max/count recomputed over the RECORD's episodes from the listed files equal stats.json within stats_tol (1e-3)",
-      "provenance_label": "all pass -> train_only_bound_record_recomputed; any fail -> record_binding_failed:<list> (dataset fails); absent -> previous numeric-only labels (unknown generation process, dataset may still pass)"
-    },
-    "negative_controls_in_tests": [
-      "honest all-episode record vs train split -> split binding fails while recomputation matches",
-      "dishonest record claiming train over all-episode statistics -> recomputation fails (max abs diff > tol)",
-      "one data row changed after the record -> sha256 mismatch, CLI exit 1",
-      "stats.json value changed -> stats sha mismatch + recomputation mismatch",
-      "wrong episodes / split name / key order / dims / listed missing file / unlisted file / bad sha / version 99 / generator missing / conventions changed -> each named check fails and provenance names it",
-      "unreadable record -> stats_record_readable fails",
-      "stats.json keys reordered then re-bound -> sha matches but key-order binding fails",
-      "two data files: stale one-file record fails 'unlisted', re-binding passes"
+  "fr20_01": {
+    "change": [
+      "verify_stats_record(): new check stats_record_inventory_bound - for every listed data file the actual inventory (file_inventory over the DECLARED episode subset) is compared field by field: rows, episodes_present (sorted int list), rows_contributing, contributes; a missing field -> '<path>:<field>:missing', a wrong type/negative -> ':invalid', a different value -> ':mismatch', contributes != (rows_contributing > 0) -> ':inconsistent_with_rows_contributing'; a declared subset with zero contributing rows fails. Problems are listed in metrics.stats_record_inventory_problems.",
+      "new check stats_record_count_present_and_matches - when a record exists, stats.json[key].count must be present, a one-element list of a non-bool int, and equal to the recomputed contributing-row count for every key; metrics.stats_record_count_problems lists ':missing', ':invalid:<value>' or ':mismatch:stored=..,actual=..'. The recomputation check no longer treats a missing count as satisfied."
     ],
-    "boundary": "a record proves that stats.json was computed from the recorded episodes of the recorded files with the declared conventions; it does NOT prove the data are real captures, nor that the episodes are the right ones for a task; a missing record is unknown, never a pass of provenance"
+    "closure_evidence": {
+      "reviewer_wrong_inventory": "tests/test_dataset_check.py::test_wrong_inventory_fields_fail_closed_and_cli_exits_1[_inv_all_wrong-...] (rows 9999 / episodes_present [999] / rows_contributing 0 / contributes False with data and stats untouched -> stats_record_inventory_bound fails while the hash and numeric checks still pass, provenance names the failed check, CLI exit 1) plus the four single-field, the missing-field, the invalid-type and the inconsistent-flag variants",
+      "reviewer_count_missing": "tests/test_dataset_check.py::test_missing_count_fails_even_with_a_matching_stats_hash (count removed from both keys and the record re-bound so the stats sha256 matches -> stats_record_count_present_and_matches fails, CLI exit 1)",
+      "count_variants": "tests/test_dataset_check.py::test_wrong_or_malformed_count_fails_and_correct_count_passes[wrong|two_elements|scalar|float] (29, [30,30], 30, [30.0] fail; clean count [30] = 3 train episodes x 10 rows passes as positive control)",
+      "retained_controls": "data-row tamper -> sha256 mismatch + CLI 1; stats value tamper -> sha + recomputation fail; honest all-episode record -> split binding fails; 10 earlier record mutations; clean dataset passes all record checks"
+    }
+  },
+  "fr20_02": {
+    "change": [
+      "provenance label 'train_only_bound_record_recomputed' -> 'declared_train_subset_recomputed_consistent_history_self_declared'; metrics.stats_provenance_note states that the result is consistency of the present files with a self-declared subset, that it does NOT establish how stats.json was historically produced, that an equivalent input set with identical statistics cannot be excluded, and that the generator block is declared, not verified to have run",
+      "metrics.stats_record_generation_history = 'self_declared (...)' whenever a record is present; stats_record.py module and function docstrings, record 'purpose', split.declared_by and generator.status fields, the dataset_check header and the numeric-only notes all rewritten without 'proves' / 'exact inputs that produced it' / 'every binding recomputed'",
+      "generator block: stats_record_generator_declared now requires name + parameters dict + module_sha256 null or 64-hex + git_commit 'unknown' or 40-hex (so 'not-a-sha256' / 'not-a-commit' fail); when the declared name resolves to a local nexarm_transfer module the hash is VERIFIED against the present source (stats_record_generator_module_hash_verified; a well-formed wrong hash fails); otherwise metrics report module_sha256_matches_local_source = null (declared only). metrics.stats_record_generator = {declared: {...}, verified: {module_resolved_locally, module_sha256_matches_local_source, generator_execution_history: 'unverifiable from the record'}}",
+      "the test comment at the FR12-05 identical-statistics case now says the record makes the declared subset explicit and cannot exclude an equivalent input set"
+    ],
+    "closure_evidence": {
+      "reviewer_identical_history_control": "tests/test_dataset_check.py::test_identical_statistics_from_a_different_subset_pass_numerically_but_history_is_not_claimed (four identical episodes, info train = 0,1; stats really computed from held-out 2,3 with compute_statistics; honest 'val' record fails the split binding; re-declared train 0,1 record passes numerically with hashes unchanged; label is the new consistency label, history self_declared, note says history not established, no 'train_only'/'proves' in label/note)",
+      "generator_declared_vs_verified": "tests/test_dataset_check.py::test_generator_block_is_checked_for_format_and_resolvable_module_hash[sha_format|commit_format|sha_well_formed_but_wrong] and ::test_unresolvable_generator_is_declared_only_not_verified"
+    }
+  },
+  "integrity_enhancement_per_reviewer_answer": {
+    "record_version": 2,
+    "metadata_files": "meta/info.json, meta/tasks.parquet, meta/nexarm_splits.json (when present) and every meta/episodes/**.parquet bound by sha256; check stats_record_metadata_files_bound fails on a mismatch, a missing or an unlisted metadata file (semantically identical re-encodings require a re-bind, as the reviewer allowed)",
+    "tests": "tests/test_dataset_check.py::test_metadata_files_are_bound_by_hash[...] (JSON re-indent, parquet re-compression -> mismatch; re-bind -> pass) and ::test_metadata_file_unlisted_or_missing_fails",
+    "boundary": "dataset-version integrity only; not history proof (as stated by the reviewer)"
   },
   "verified_results": [
-    "pytest 424 passed, exit 0 (outputs/m0/pytest_round20.txt)",
-    "clean synthetic dataset: record present, all nine record checks true, provenance train_only_bound_record_recomputed",
-    "identical train/all statistics (FR12-05 case) are now disambiguated by the record (bound) while the record-less copy still reports undetermined",
-    "every injected dataset fault of rounds 12-15 still detected (the record writer tolerates faulty fixtures because it computes no statistics)"
+    "pytest 446 passed, exit 0 (outputs/m0/pytest_round21.txt)",
+    "reviewer's wrong-inventory and count-missing cases now fail with named checks and CLI exit 1; count=30 and the clean dataset still pass",
+    "reviewer's identical-history control passes numerically and is labelled as consistency with a self-declared subset, never as train-only history",
+    "data/stats/metadata hash, key order, split and recomputation negative controls retained"
   ],
   "unverified_claims": [
-    "no real LeRobot export tool exists yet: the future exporter must call write_stats_record after its stats.json; only the synthetic writer does today",
-    "git_commit in the generator block is best effort and may read 'unknown' outside a checkout",
-    "no real data, no video decoding, no training, no hardware"
+    "the record cannot establish the historical generation process, the real origin of the data or that the declared generator ran; it binds present files and recomputes consistency with a declared subset",
+    "no real exporter exists yet; only the synthetic writer calls write_stats_record",
+    "no real data, no video decoding, no training, no hardware; root's SO100 smoke test is reviewed separately and not relied upon here"
   ],
   "needs_user": [
     "unchanged"
   ],
-  "next_step": "Await the round 20 review. Candidate next offline items (no hardware): (a) wire the record writer into the future real export path when root defines it; (b) capture rig integration test combining CaptureManager bundles with the dataset writer (complete-tick gate -> row), still synthetic.",
+  "next_step": "Await the round 21 review. Candidate next offline item: an end-to-end synthetic rehearsal that feeds CaptureManager complete-tick bundles into the dataset writer (complete=False bundles never become rows), writing the stats record last, checked by m3_dataset_check.",
   "questions_for_reviewer": [
-    "Should the record ALSO bind meta/episodes/**.parquet (sha256) so that a re-declared episode range cannot be swapped under an otherwise valid record, or is the split-episode set + data-file binding + metadata-range row binding (FR12-04) sufficient?"
+    "Should an absent meta/nexarm_splits.json be tolerated by the metadata binding when the dataset has no session file at all (today the writer lists only files that exist, and the checker's separate session checks already fail), or should the record require the session file explicitly?"
   ]
 }
