@@ -1,6 +1,6 @@
 {
   "status": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
-  "revision": "round 14: user-confirmed 45 deg pitch (codex_015) as the default printed block; 2 mm TOTAL installation clearance at the web verified against the exported clamp; desk 800 x 25 from round 13",
+  "revision": "round 16: layout record only (370 mm base spacing, codex_018); stand geometry identical to round 14 (45 deg default, 800 x 25 desk, 2 mm install clearance)",
   "units": "mm",
   "frame": "same bench frame as cad/out: origin = desk front-left corner at the desk TOP surface (z=0), X right, Y into the desk (away from the operator), Z up; camera looks toward -Y / down; symmetry plane x = camera.x",
   "desk": {
@@ -31,7 +31,7 @@
       300,
       0
     ],
-    "note": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column. Pitch is a printed-block choice, not a continuous axis: 45 deg is the USER-CONFIRMED default (review/codex_to_claude_015.md: both arms and bases in frame in root's simulated left-eye view); 60/65/70/75 remain built and checked as options. The nominal frustum check is not a calibration; occlusion by the arms is not modelled here (root's framing check covers the static pose)."
+    "note": "x = centre between the two follower bases (user-reported spacing 370 mm, display coordinates 265 / 635 on the provisional 900 mm width; codex_018) = the symmetry plane; height follows from the column. Pitch is a printed-block choice, not a continuous axis: 45 deg is the USER-CONFIRMED default (review/codex_to_claude_015.md: both arms and bases in frame in root's simulated left-eye view); 60/65/70/75 remain built and checked as options. The nominal frustum check is not a calibration; occlusion by the arms is not modelled here (root's framing check covers the static pose)."
   },
   "column": {
     "segment_length": 150,

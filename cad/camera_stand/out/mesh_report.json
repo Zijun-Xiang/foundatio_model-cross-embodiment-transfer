@@ -1,10 +1,10 @@
 {
   "summary": {
-    "generated_at": "2026-11-29T02:00:09-0500",
+    "generated_at": "2026-11-29T02:09:01-0500",
     "cadquery": "2.8.0",
-    "seconds": 26.9,
+    "seconds": 23.5,
     "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
-    "revision": "round 14: user-confirmed 45 deg pitch (codex_015) as the default printed block; 2 mm TOTAL installation clearance at the web verified against the exported clamp; desk 800 x 25 from round 13",
+    "revision": "round 16: layout record only (370 mm base spacing, codex_018); stand geometry identical to round 14 (45 deg default, 800 x 25 desk, 2 mm install clearance)",
     "parts_exported": 29,
     "mesh_ok": 29,
     "mesh_failed": [],
