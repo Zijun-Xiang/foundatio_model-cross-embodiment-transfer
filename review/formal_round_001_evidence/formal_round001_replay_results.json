@@ -1,0 +1,16 @@
+{
+  "scope": "fresh reviewer process, local saved six-dimensional policy replay, network disabled, no hardware",
+  "pid": 63120,
+  "replay": {
+    "chunk_max_abs_diff_vs_primary": 0.0,
+    "actions_max_abs_diff_vs_primary": 0.0,
+    "shape": [
+      1,
+      50,
+      6
+    ],
+    "process": "fresh python process"
+  },
+  "seconds": 30.73114629999327,
+  "reviewer_threshold_passed": true
+}

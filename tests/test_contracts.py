@@ -93,19 +93,92 @@ def _guard():
     return CommandGuard([JointLimits(n) for n in C.JOINT_NAMES], max_delta_per_tick=100, max_observation_age_s=0.2)
 
 
-def test_guard_rejects_nan_inf_stale_and_unusable():
+def _seeded_guard():
     g = _guard()
+    assert g.reset([2048] * 6).accepted
+    return g
+
+
+def test_guard_rejects_nan_inf_target_stale_and_unusable():
+    g = _seeded_guard()
     assert g.guard([float("nan")] + [2048] * 5, 0.01, True).rejected_reason == "non_finite_target"
     assert g.guard([float("inf")] + [2048] * 5, 0.01, True).rejected_reason == "non_finite_target"
     assert g.guard([2048] * 6, 0.5, True).rejected_reason.startswith("observation_stale")
-    assert g.guard([2048] * 6, None, True).rejected_reason.startswith("observation_stale")
+    assert g.guard([2048] * 6, None, True).rejected_reason == "observation_age_missing"
     assert g.guard([2048] * 6, 0.01, False).rejected_reason == "observation_not_usable"
+    assert g.guard([2048] * 6, 0.01, "yes").rejected_reason == "observation_not_usable"
     assert g.guard([2048] * 5, 0.01, True).rejected_reason.startswith("dimension")
+    assert g.last_sent == (2048,) * 6  # rejected commands never move the reference
+
+
+@pytest.mark.parametrize("age, reason", [
+    (float("nan"), "observation_age_non_finite"),
+    (float("inf"), "observation_age_non_finite"),
+    (float("-inf"), "observation_age_non_finite"),
+    (-1.0, "observation_age_negative"),
+    (-1e-9, "observation_age_negative"),
+    ("0.01", "observation_age_not_numeric"),
+    (True, "observation_age_not_numeric"),
+])
+def test_guard_rejects_invalid_observation_age_even_if_caller_says_usable(age, reason):
+    """CODEX-01 / FR1-01: observation_usable=True must never substitute for a valid age."""
+    g = _seeded_guard()
+    r = g.guard([2100] * 6, age, True)
+    assert r.sent is None and r.rejected_reason == reason
+
+
+def test_guard_accepts_zero_and_boundary_age():
+    g = _seeded_guard()
+    assert g.guard([2100] * 6, 0.0, True).rejected_reason is None
+    assert g.guard([2100] * 6, 0.2, True).rejected_reason is None  # == max_observation_age_s
+
+
+def test_guard_unseeded_first_command_rejected():
+    """CODEX-02 / FR1-02: no seed -> no command (previously the first command bypassed the delta limiter)."""
+    g = _guard()
+    r = g.guard([3000] * 6, 0.01, True)
+    assert r.sent is None and r.rejected_reason == "no_valid_seed" and r.seeded is False
+
+
+def test_guard_seed_validation_rejects_instead_of_clamping():
+    lim = [JointLimits("joint", lo=1000, hi=3000)]
+    g = CommandGuard(lim, max_delta_per_tick=150, max_observation_age_s=0.2)
+    assert g.reset([100]).reason.startswith("seed_out_of_limits")
+    assert g.guard([2000], 0.0, True).rejected_reason == "no_valid_seed"   # was: sent 250 (<lo) before the fix
+    assert g.reset([3001]).reason.startswith("seed_out_of_limits")
+    assert g.reset([]).reason.startswith("seed_dimension")
+    assert g.reset([2000, 2000]).reason.startswith("seed_dimension")
+    assert g.reset([float("nan")]).reason == "seed_non_finite"
+    assert g.reset(["2000"]).reason == "seed_not_numeric"
+    assert g.reset(None).reason == "unseeded"
+    assert not g.seeded
+    ok = g.reset([2000])
+    assert ok.accepted and ok.seed == (2000,)
+    r = g.guard([3000], 0.0, True)
+    assert r.sent == (2150,) and r.rate_limited[0] and not r.clamped[0]
+    assert 1000 <= r.sent[0] <= 3000
+
+
+def test_guard_output_satisfies_position_and_rate_constraints_from_valid_seed():
+    lim = [JointLimits("j", lo=1000, hi=3000)]
+    g = CommandGuard(lim, max_delta_per_tick=100, max_observation_age_s=0.2)
+    assert g.reset([2950]).accepted
+    for target in (5000, 3000, -10, 2949, 2951):
+        r = g.guard([target], 0.0, True)
+        assert r.rejected_reason is None
+        assert 1000 <= r.sent[0] <= 3000
+        assert abs(r.sent[0] - g.last_sent[0]) <= 100  # last_sent already updated; identity check
+    # walk down from 2950 toward the lower limit: never below lo, never more than 100 per tick
+    prev = g.last_sent[0]
+    for _ in range(30):
+        r = g.guard([0], 0.0, True)
+        assert r.rejected_reason is None and 1000 <= r.sent[0] <= 3000 and prev - r.sent[0] <= 100
+        prev = r.sent[0]
+    assert prev == 1000
 
 
 def test_guard_clamps_and_rate_limits():
-    g = _guard()
-    g.reset([2048] * 6)
+    g = _seeded_guard()
     r = g.guard([5000, 2048, 2048, 2048, 2048, -10], 0.01, True)
     assert r.rejected_reason is None
     assert r.sent[0] == 2148 and r.clamped[0] and r.rate_limited[0]   # clamp 4095 then step +100
@@ -115,7 +188,51 @@ def test_guard_clamps_and_rate_limits():
     assert r2.sent[0] == 2148 and not r2.rate_limited[0]
 
 
-def test_guard_first_command_without_seed_is_not_rate_limited():
+@pytest.mark.parametrize("kwargs", [
+    dict(lo=3000, hi=1000),
+    dict(lo=-1, hi=1000),
+    dict(lo=0, hi=4096),
+    dict(lo=1000.0, hi=3000),
+])
+def test_joint_limits_validation(kwargs):
+    with pytest.raises(ValueError):
+        JointLimits("j", **kwargs)
+
+
+@pytest.mark.parametrize("kwargs", [
+    dict(max_delta_per_tick=0),
+    dict(max_delta_per_tick=-5),
+    dict(max_delta_per_tick=1.5),
+    dict(max_observation_age_s=0),
+    dict(max_observation_age_s=float("nan")),
+    dict(max_observation_age_s=float("inf")),
+    dict(max_observation_age_s=-0.1),
+])
+def test_guard_configuration_validation(kwargs):
+    with pytest.raises(ValueError):
+        CommandGuard([JointLimits(n) for n in C.JOINT_NAMES], **kwargs)
+    with pytest.raises(ValueError):
+        CommandGuard([])
+    with pytest.raises(ValueError):
+        CommandGuard([JointLimits("a"), JointLimits("a")])
+
+
+def test_guard_sample_integration_with_state_validator():
+    """Age comes from the sample's oldest last-valid time; weak integrity / bad clock are not usable."""
+    from nexarm_transfer.state_validity import StateValidator
+
+    v = StateValidator(C.JOINT_NAMES, max_stale_s=1.0)
     g = _guard()
-    r = g.guard([3000] * 6, 0.01, True)
-    assert r.sent == (3000,) * 6 and not any(r.rate_limited)
+    s0 = v.update([2048] * 6, now=100.0)
+    assert g.seed_from_sample(s0, now=100.01).accepted
+    assert g.guard_sample([2100] * 6, s0, now=100.1).rejected_reason is None
+    assert g.guard_sample([2100] * 6, s0, now=100.5).rejected_reason.startswith("observation_stale")
+    s_sub = v.update([0] * 6, now=100.05)                 # substituted -> ages from 100.0
+    assert s_sub.motion_ok and g.guard_sample([2100] * 6, s_sub, now=100.15).rejected_reason is None
+    assert g.guard_sample([2100] * 6, s_sub, now=100.3).rejected_reason.startswith("observation_stale")
+    s_weak = v.update([2100] * 6, now=100.1, integrity="legacy_short")
+    assert g.guard_sample([2100] * 6, s_weak, now=100.11).rejected_reason == "observation_not_usable"
+    s_clock = v.update([2100] * 6, now=float("nan"))
+    assert g.guard_sample([2100] * 6, s_clock, now=100.12).rejected_reason == "observation_not_usable"
+    assert not g.seed_from_sample(s_weak, now=100.11).accepted
+    assert not g.seed_from_sample(s_sub, now=100.06).accepted   # substituted is not a fresh full measurement

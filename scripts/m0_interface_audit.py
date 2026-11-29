@@ -21,6 +21,12 @@ import tomllib
 import traceback
 from pathlib import Path
 
+import argparse
+
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--out", default="interface_audit.json", help="output file name under outputs/m0 (use a new name per round)")
+_ARGS = _ap.parse_args()
+
 ROOT = Path(__file__).resolve().parents[1]
 VENDOR = ROOT / "vendor" / "lerobot-nexarm"
 SRC = VENDOR / "src" / "lerobot"
@@ -281,6 +287,18 @@ try:
     sv.reset()
     s = sv.update([0] * 6)
     fixed_first_after_reset = {"value": s.values()[0], "usable": s.usable, "reason": s.joints[0].reason}
+    # round 2: clock and integrity propagation
+    sv.reset()
+    clk.t = 100.0
+    sv.update([2048] * 6)
+    s_nan = sv.update([2100] * 6, now=float("nan"))
+    s_back = sv.update([2100] * 6, now=99.0)
+    s_weak = sv.update([2100] * 6, now=100.05, integrity="legacy_short")
+    fixed_round2 = {
+        "nan_clock": {"clock_ok": s_nan.clock_ok, "usable": s_nan.usable, "reason": s_nan.joints[0].reason},
+        "backwards_clock": {"clock_ok": s_back.clock_ok, "usable": s_back.usable, "last_valid_time": s_back.joints[0].last_valid_time},
+        "weak_integrity": {"integrity": s_weak.integrity, "valid": s_weak.joints[0].valid, "motion_ok": s_weak.motion_ok, "training_ok": s_weak.training_ok, "value": s_weak.values()[0]},
+    }
 
     record(
         "SUP-01",
@@ -292,6 +310,7 @@ try:
         vendor_cache_survives_reconnect=o_reconnect[0] == 2048.0,
         project_fix_sequence=fixed,
         project_fix_first_after_reset=fixed_first_after_reset,
+        project_fix_round2_clock_and_integrity=fixed_round2,
         project_fix_tests="tests/test_state_validity.py",
         status="reproduced_and_fixed_offline",
         closure_requires="integration of StateValidator into the project follower wrapper (M2) and fault-injection log on real serial replies with the user present",
@@ -356,7 +375,7 @@ for key, title in [
     record(key, title=title, method="n/a this round", status="open_not_verifiable_offline")
 
 out = {"meta": meta, "results": results}
-(OUT / "interface_audit.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+(OUT / _ARGS.out).write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
 errors = [k for k, v in results.items() if v.get("status") == "error"]
 print("errors:", errors or "none")
 sys.exit(1 if errors else 0)

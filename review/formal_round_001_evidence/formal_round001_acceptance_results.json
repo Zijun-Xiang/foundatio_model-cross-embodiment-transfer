@@ -1,0 +1,18 @@
+{
+  "scope": "frozen AST main/run_replay, in-memory stub policy/tensors; no model execution or downloads",
+  "mismatch_replay": {
+    "difference": 4.0,
+    "ok": true,
+    "exit_code": 0
+  },
+  "injected_failed_metrics": {
+    "missing_keys": [
+      "fixture.weight"
+    ],
+    "finite": false,
+    "child_exit_code": 9,
+    "target12_error": 100.0,
+    "ok": true,
+    "exit_code": 0
+  }
+}

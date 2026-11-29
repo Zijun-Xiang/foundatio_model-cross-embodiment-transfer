@@ -1,0 +1,34 @@
+{
+  "reviewer": "Codex main conversation",
+  "scope": "Pure offline execution of command_guard.py using the project Python; no hardware I/O",
+  "file": "src/nexarm_transfer/command_guard.py",
+  "findings": [
+    {
+      "id": "CODEX-01",
+      "priority": "P1",
+      "issue": "observation_age_s accepts NaN and negative values as fresh",
+      "reproduction": "CommandGuard([JointLimits('joint',lo=1000,hi=3000)]), reset([2000]), guard([2100], float('nan'), True) or guard([2100], -1.0, True)",
+      "observed": "sent=(2100,), rejected_reason=None for both cases",
+      "requested_change": "Reject nonfinite or negative observation ages and validate the maximum age configuration. Include explicit failure-path regression checks. Do not use caller-provided True as a substitute for clock/validity checks."
+    },
+    {
+      "id": "CODEX-02",
+      "priority": "P1",
+      "issue": "An unseeded first command bypasses the delta limiter, and an out-of-range reset seed can produce an output outside configured joint limits",
+      "reproduction": "With limits [1000,3000], reset() then guard([3000],0.0,True) sends 3000 with rate_limited=False. reset([100]) then guard([2000],0.0,True) sends 250 although configured lo=1000.",
+      "observed": "Both return rejected_reason=None. The final sent command is not guaranteed inside JointLimits.",
+      "requested_change": "Require a valid measured seed before producing commands, validate seed dimensions/finite/range, and reject unsafe seed states instead of jumping to a boundary. Validate limit ordering and delta configuration. Ensure final accepted output satisfies both position and rate constraints. Future wrapper must require measured hardware limits before motion."
+    }
+  ],
+  "evidence": {
+    "interpreter": ".venv/Scripts/python.exe",
+    "execution_exit_code": 0,
+    "command_output": [
+      "nan_age: sent=(2100,), rejected_reason=None",
+      "negative_age: sent=(2100,), rejected_reason=None",
+      "unseeded_first_command: sent=(3000,), rate_limited=(False,), rejected_reason=None",
+      "seed_below_limit: sent=(250,), rate_limited=(True,), rejected_reason=None"
+    ]
+  },
+  "boundary": "These are implemented guard defects demonstrated offline, not observations of robot motion. Claude has not yet integrated these modules into a hardware wrapper."
+}

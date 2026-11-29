@@ -1,0 +1,305 @@
+{
+  "scope": "read exported STEP/STL only; Boolean intersections in memory; no exports or print jobs",
+  "camera_assembly_collisions_reconstructed": [
+    {
+      "a": "cradle",
+      "b": "retention_bar",
+      "intersection_volume_mm3": 119.99999999999966
+    },
+    {
+      "a": "cradle",
+      "b": "camera_envelope_nominal",
+      "intersection_volume_mm3": 2165.0549999999985
+    }
+  ],
+  "exported_camera_assembly_solid_count": 5,
+  "camera_assembly_collisions_direct_export": [
+    {
+      "solid_indices": [
+        2,
+        3
+      ],
+      "intersection_volume_mm3": 120.00000000005542
+    },
+    {
+      "solid_indices": [
+        2,
+        4
+      ],
+      "intersection_volume_mm3": 2165.0549999998357
+    }
+  ],
+  "local_bar_z_mm": [
+    33.4,
+    37.4
+  ],
+  "local_bar_slot_z_mm": [
+    35.4,
+    40.0
+  ],
+  "nominal_camera_z_mm": [
+    4.8,
+    31.3
+  ],
+  "usb_cut_start_z_mm": 36.75,
+  "crossbar_lock": {
+    "angle_hole_axis_x_z_mm": [
+      0,
+      22.5
+    ],
+    "crossbar_hole_axis_z_mm": 15.0,
+    "crossbar_hole_x_mm": [
+      -120.0,
+      -80.0,
+      -30.0,
+      20.0,
+      70.0,
+      120.0,
+      140.0
+    ],
+    "pin_crossbar_intersection_mm3": 117.8097245096173,
+    "pin_angle_block_intersection_mm3": 0.0
+  },
+  "tile_2x2_pairwise_intersection_mm3": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mesh_results": [
+    {
+      "part": "angle_block_20deg",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 60.0
+    },
+    {
+      "part": "angle_block_30deg",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 60.0
+    },
+    {
+      "part": "angle_block_40deg",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 69.2549819946289
+    },
+    {
+      "part": "angle_block_50deg",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 86.88768005371094
+    },
+    {
+      "part": "base_adapter_placeholder",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 156.0
+    },
+    {
+      "part": "brace",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 200.0
+    },
+    {
+      "part": "cable_clip",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 36.599998474121094
+    },
+    {
+      "part": "coupon_dovetail_female_c0.2",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 40.0
+    },
+    {
+      "part": "coupon_dovetail_female_c0.3",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 40.0
+    },
+    {
+      "part": "coupon_dovetail_female_c0.4",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 40.0
+    },
+    {
+      "part": "coupon_dovetail_female_c0.5",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 40.0
+    },
+    {
+      "part": "coupon_dovetail_male",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 40.0
+    },
+    {
+      "part": "coupon_pin",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 20.0
+    },
+    {
+      "part": "coupon_pin_hole_c0.2",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 20.0
+    },
+    {
+      "part": "coupon_pin_hole_c0.3",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 20.0
+    },
+    {
+      "part": "coupon_pin_hole_c0.4",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 20.0
+    },
+    {
+      "part": "coupon_pin_hole_c0.5",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 20.0
+    },
+    {
+      "part": "coupon_square_plug_c0.2",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 34.0
+    },
+    {
+      "part": "coupon_square_plug_c0.3",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 34.0
+    },
+    {
+      "part": "coupon_square_plug_c0.4",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 34.0
+    },
+    {
+      "part": "coupon_square_plug_c0.5",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 34.0
+    },
+    {
+      "part": "coupon_square_socket",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 34.0
+    },
+    {
+      "part": "crossbar_segment",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 280.0
+    },
+    {
+      "part": "foot",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 120.0
+    },
+    {
+      "part": "platform_tile",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 156.0
+    },
+    {
+      "part": "post_segment",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 275.0
+    },
+    {
+      "part": "retaining_pin",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 20.0
+    },
+    {
+      "part": "zed_cradle",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 155.10000610351562
+    },
+    {
+      "part": "zed_retention_bar",
+      "watertight": true,
+      "winding_consistent": true,
+      "positive_volume": true,
+      "bodies": 1,
+      "max_extent_mm": 155.10000610351562
+    }
+  ]
+}

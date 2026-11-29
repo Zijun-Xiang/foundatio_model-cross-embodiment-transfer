@@ -1,0 +1,68 @@
+{
+  "reviewed_head": "834785a177f9116c3b6d887b96f5ef1b04c5254c",
+  "handoff_commit": "c093fe68078bdea1501592636ea76cb0cd3579e0",
+  "summary": "软件整改先行单。原 31 项测试已独立重跑通过，但未覆盖以下缺陷；CAD/processor 正式审查继续，最终以 supervisor_formal_round_001.json 汇总为准。",
+  "code_snapshot_complete": true,
+  "code_snapshot_location": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\formal_round001_snapshot",
+  "code_sha256": {
+    "pyproject.toml": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8",
+    "scripts/m0_environment_audit.py": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628",
+    "scripts/m0_interface_audit.py": "105d378ca6d74ed77ad56f0156d103d6bd7544c6f6cc6048e5547bf332b4bf2e",
+    "scripts/m0_offline_smolvla_check.py": "2b89e43e1b963d45af77515840c7c5e73d4a311a2826ab61923a28f8178c7528",
+    "src/nexarm_transfer/__init__.py": "2fc1184d773ad52b46bec50f93e23d81427888a520c3ee5f9326694e8b03f7d1",
+    "src/nexarm_transfer/command_guard.py": "ac682efe1606611b91c53d373a4df5656a3d7584059c42b08d5d50ffbec7bd19",
+    "src/nexarm_transfer/contracts.py": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4",
+    "src/nexarm_transfer/protocol.py": "f5bcec880a5402f4e77d1da957c672a9e6ad3aac926426d77172a2d3dadff28d",
+    "src/nexarm_transfer/state_validity.py": "6dc7f3ce38ed16ac65810062e759ba9337a5f2accbc6f85588861cb882cfb33e",
+    "tests/test_contracts.py": "463a88794c27766da8dd95fc1cc4079f697f0bfb35c8b2daf7a72c519285d2c5",
+    "tests/test_protocol.py": "2a17e6e532b8709f1cbcceebfa9b752c181f3d09749b43abd888ecc9e5b89cb0",
+    "tests/test_state_validity.py": "48b0b6223f061f849ae4960bb2bca063b71c6751742270f8286ae70b1091622d"
+  },
+  "software_fix_may_start": true,
+  "fix_scope": "可修复 src/nexarm_transfer、tests、scripts 并新增日志。暂不修改 cad/、references、既有模型/审查证据或监督文件；新增证据使用新文件名。修复另交新 commit 与 handoff，不与第一轮基线混淆。",
+  "findings": [
+    {
+      "id": "FR1-01",
+      "severity": "P1",
+      "classification": "已确认缺陷",
+      "location": "src/nexarm_transfer/command_guard.py:51-61；src/nexarm_transfer/state_validity.py:104-132",
+      "issue": "年龄及时间未校验有限性、有效范围和单调性。",
+      "reproduction": "独立纯数值检查：guard([2100], NaN/-1/-Inf, True) 均返回 sent=(2100,),reason=None；update([2048],now=100) 后 update([0],now=99) 返回 usable=True,last_valid_time=100；now=NaN/Inf 的有效读数返回 all_valid=True。",
+      "requested_change": "拒绝非有限/负年龄，验证配置阈值；状态时间须有限，明确处理时钟倒退且拒绝路径不得污染缓存。覆盖 NaN/Inf、负年龄、时钟倒退、过期和重连 reset，明确如何用最后有效测量时间计算年龄。"
+    },
+    {
+      "id": "FR1-02",
+      "severity": "P1",
+      "classification": "已确认缺陷",
+      "location": "src/nexarm_transfer/command_guard.py:43-45、63-80；tests/test_contracts.py:118-121",
+      "issue": "首命令无基准时不受增量限制，reset 种子未验证，最终输出可越过关节限位。",
+      "reproduction": "limits=[1000,3000]：reset() 后 guard([3000],0,True) 返回3000且rate_limited=False；reset([100]) 后 guard([2000],0,True) 返回250<1000；reset([]) 后 guard 抛 IndexError。与主对话 CODEX-02 独立结果一致。",
+      "requested_change": "产生可发送命令前要求有效、新鲜、维度/有限值/范围合格的测量基准；验证 lo<=hi、原始值域和正 delta。越界基准拒绝或进入明确恢复流程；接受输出同时满足位置和增量约束。替换固定不安全首命令行为的测试。"
+    },
+    {
+      "id": "FR1-03",
+      "severity": "P1",
+      "classification": "已确认实现与策略不符",
+      "location": "src/nexarm_transfer/protocol.py:70-115、118-144；tests/test_protocol.py:61-68",
+      "issue": "短校验 opt-in 仅检查 legacy_reason 真值，空白或任意 test 字符串即可开通；parse_position_reply 丢弃 checksum_kind。它不是固件证据绑定。",
+      "reproduction": "条件为 if allow_legacy_short_checksum and legacy_reason；独立内存报文检查用 legacy_reason=' ' 或 'test' 可接受载荷改写。默认完整校验与兼容模式应分别验证。",
+      "requested_change": "无固件证据时保持兼容关闭；如保留入口，绑定受验证的固件/角色、抓包证据标识与哈希及显式配置，拒绝未知/不匹配/空白证据。向解码、状态及日志传递 checksum_kind/integrity 降级信息，不能把短校验当作载荷完整性证明。"
+    },
+    {
+      "id": "FR1-04",
+      "severity": "P2",
+      "classification": "已确认自动验收缺陷（静态）",
+      "location": "scripts/m0_offline_smolvla_check.py:59-71、118-133、201-230、275-298、301-326",
+      "issue": "正常返回即 ok=True；加载键、非有限动作、重载差值、12维误差和重放子进程退出码只记录不判失败，并可能读取旧 replay_report。当前实际日志差值为0，本项不声称本次推理失败。",
+      "reproduction": "main 无条件置 ok=True；run_primary 不检查 r.returncode 就读取既存报告；run_replay 计算差值后不执行阈值判定。",
+      "requested_change": "增加有限性、形状、加载键白名单、数值容差与子进程成功门槛；失败必须 ok=False 且非零退出。每次用 run_id/独立目录并绑定模型、输入哈希，拒绝旧报告。故障注入覆盖坏keys、NaN、子进程失败、超容差和陈旧报告，不能只改文案。"
+    }
+  ],
+  "evidence": {
+    "original_tests": "31 passed in 4.76s；监督工作区 work/formal_round001_pytest.log",
+    "independent_probe": "监督工作区 work/formal_round001_logic_probe.py",
+    "main_evidence": "review/codex_guard_findings_round_001.json",
+    "scope": "软件快照已归档；所有复现均为内存/数值执行，无串口、相机或机器人动作。"
+  },
+  "next": "可先启动软件修复。后续修复不属于本次基线审查，需另行复核；CAD 继续按第一轮未变更产物检查。"
+}

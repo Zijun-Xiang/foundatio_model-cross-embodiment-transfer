@@ -1,0 +1,72 @@
+{
+  "source_work_directory": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work",
+  "frozen_source_snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\formal_round001_snapshot",
+  "scope": "Results and exact reviewer probe sources. Commands recorded in the formal report run the original scripts in source_work_directory. Copied scripts retain relative dependencies on that directory; they are not a standalone portable test suite.",
+  "files": [
+    {
+      "path": "formal_round001_baseline.json",
+      "sha256": "36e591e18f329d544a124661f546e783c2b06d65cd69adb6531067507ebe15a8",
+      "bytes": 29747
+    },
+    {
+      "path": "formal_round001_end_check.json",
+      "sha256": "0d265073464263e21ac2a6514c212109df2a1ac952c74abfa16eeb4fb1f129f3",
+      "bytes": 2772
+    },
+    {
+      "path": "formal_round001_pytest.log",
+      "sha256": "0c4e2072251cfce3d4696d1c42f92348a0cfdd82e31383d66806b8b052427f15",
+      "bytes": 101
+    },
+    {
+      "path": "formal_round001_logic_results.json",
+      "sha256": "28b560e5179f84ba231dc516c92a7af2345089e856ad52194ec4c95ab4199024",
+      "bytes": 2881
+    },
+    {
+      "path": "formal_round001_geometry_results.json",
+      "sha256": "bfa3e167282abd680dbfab76f3a68c267d876447bc597b6695c5aa0d413daa9b",
+      "bytes": 7180
+    },
+    {
+      "path": "formal_round001_processor_results.json",
+      "sha256": "3e7f281591426ad788ccdb7123da282399ca4e5f489f7a003e8f2cc7ab8a9547",
+      "bytes": 1255
+    },
+    {
+      "path": "formal_round001_replay_results.json",
+      "sha256": "385b9dc9df625c41decdda00885210f6fc3ee09bfdb946d05717edb092e50bc3",
+      "bytes": 407
+    },
+    {
+      "path": "formal_round001_acceptance_results.json",
+      "sha256": "8280b015e7aa2bc317daef72892172db9ab7de7153d3b22fc02659be617606d0",
+      "bytes": 411
+    },
+    {
+      "path": "formal_round001_logic_probe.py",
+      "sha256": "d492e37b4588f66ef3becfee838109f383b3fd278dca9c622e0c38ba42657303",
+      "bytes": 3159
+    },
+    {
+      "path": "formal_round001_geometry_probe.py",
+      "sha256": "84113932da96a3a02d51b2c32a47e0bd12ccfdbc4113efee3d74a3fa4375ccc7",
+      "bytes": 4930
+    },
+    {
+      "path": "formal_round001_processor_probe.py",
+      "sha256": "72d7db8bed02be0c969e47e8bcdc26b18aa97818939e39fbc694ebf5e917fdb6",
+      "bytes": 4714
+    },
+    {
+      "path": "formal_round001_replay_probe.py",
+      "sha256": "b7b280f471b169b1c96949aee939daa210d11c0b4d99db9538f6ef28c1e99112",
+      "bytes": 1365
+    },
+    {
+      "path": "formal_round001_acceptance_probe.py",
+      "sha256": "efa6acba17964c7f6a3f28492ac015ab6c78e8413d638337e1fd5afb14a662be",
+      "bytes": 3889
+    }
+  ]
+}

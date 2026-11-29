@@ -1,0 +1,54 @@
+{
+  "captured_utc": "2026-11-29T03:35:29.649910+00:00",
+  "baseline_head": "834785a177f9116c3b6d887b96f5ef1b04c5254c",
+  "current_head": "834785a177f9116c3b6d887b96f5ef1b04c5254c",
+  "current_worktree_status": " M scripts/m0_interface_audit.py\n M src/nexarm_transfer/command_guard.py\n M src/nexarm_transfer/protocol.py\n M src/nexarm_transfer/state_validity.py\n M tests/test_protocol.py\n M tests/test_state_validity.py\n?? review/codex_guard_findings_round_001.json\n?? review/codex_to_claude_002.md\n?? review/history/\n?? review/supervisor_code_round_001.json\n?? src/nexarm_transfer/offline_acceptance.py\n?? tests/test_offline_acceptance.py\n",
+  "compared_count": 135,
+  "changed_or_missing": [
+    {
+      "path": "scripts/m0_interface_audit.py",
+      "baseline_sha256": "105d378ca6d74ed77ad56f0156d103d6bd7544c6f6cc6048e5547bf332b4bf2e",
+      "current_sha256": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373",
+      "unchanged": false
+    },
+    {
+      "path": "src/nexarm_transfer/command_guard.py",
+      "baseline_sha256": "ac682efe1606611b91c53d373a4df5656a3d7584059c42b08d5d50ffbec7bd19",
+      "current_sha256": "170c751994a4bc2956efa746c306dae550ffb3da8609d2031f1a4c223b9d31a7",
+      "unchanged": false
+    },
+    {
+      "path": "src/nexarm_transfer/protocol.py",
+      "baseline_sha256": "f5bcec880a5402f4e77d1da957c672a9e6ad3aac926426d77172a2d3dadff28d",
+      "current_sha256": "a3caa5bc261f7396bfdfe7ce0d337c72e5c648bb27f21998abe456b5613ce224",
+      "unchanged": false
+    },
+    {
+      "path": "src/nexarm_transfer/state_validity.py",
+      "baseline_sha256": "6dc7f3ce38ed16ac65810062e759ba9337a5f2accbc6f85588861cb882cfb33e",
+      "current_sha256": "1e7b6d08dae32a1a30bb4cc50dfb170b4df5c177558d9d1b7d0de4a9e9900bd3",
+      "unchanged": false
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "baseline_sha256": "2a17e6e532b8709f1cbcceebfa9b752c181f3d09749b43abd888ecc9e5b89cb0",
+      "current_sha256": "15f828895f815f834e5354e211923032e51201db2aaef4ba12e90eb77ddfafde",
+      "unchanged": false
+    },
+    {
+      "path": "tests/test_state_validity.py",
+      "baseline_sha256": "48b0b6223f061f849ae4960bb2bca063b71c6751742270f8286ae70b1091622d",
+      "current_sha256": "eb67644d30dc62cd92900010adde03c69f4516210a45773ea3a5d34d61ec2c7e",
+      "unchanged": false
+    }
+  ],
+  "cad_unchanged": true,
+  "original_m0_small_evidence_unchanged": true,
+  "late_hash_model": {
+    "path": "outputs/m0/reload_test/model.safetensors",
+    "bytes": 906712520,
+    "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "hash_time": "review completion, not initial baseline capture",
+    "size_and_mtime_match_initial_capture": true
+  }
+}

@@ -1,318 +1,133 @@
 {
-  "stage": "M0 offline environment + interface audit complete; M1 first slice (parametric CAD, coupons, mesh checks) generated. Round 1 reply to review/codex_to_claude_001.md",
+  "stage": "Round 2: offline software remediation of CODEX-01/02, FR1-01..FR1-04 and the Codex supplementary check (legacy checksum evidence). cad/ deliberately untouched this round; FR1-05..07 acknowledged and deferred to the CAD round.",
   "date": "2026-11-28",
-  "round": 1,
+  "round": 2,
+  "previous_round_snapshot": "review/history/claude_handoff_round_001.json",
   "acknowledged": [
-    "review/codex_to_claude_001.md",
-    "review/supervisor_first_review.json SUP-01..SUP-06",
-    "review/initial_issues.json R01..R08"
+    "review/codex_to_claude_002.md (including the appended 整改进行中的补充核对)",
+    "review/codex_guard_findings_round_001.json CODEX-01, CODEX-02",
+    "review/supervisor_code_round_001.json FR1-01..FR1-04",
+    "review/supervisor_formal_round_001.json (verdict changes_requested; FR1-01..07; issue_disposition; questions_for_reviewer answers)",
+    "review/supervisor_round_001.json acceptance checklist R001-*"
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
-  "git_commit": "c093fe68078bdea1501592636ea76cb0cd3579e0",
-  "git_note": "initial commit on main (repository was empty); a follow-up commit records this hash",
-  "human_readable_report": "02_交流与审查记录.md (round 1 section)",
-  "changed_files": [
-    "pyproject.toml",
-    ".gitignore",
-    "src/nexarm_transfer/__init__.py",
-    "src/nexarm_transfer/protocol.py",
-    "src/nexarm_transfer/state_validity.py",
-    "src/nexarm_transfer/command_guard.py",
-    "src/nexarm_transfer/contracts.py",
-    "tests/test_protocol.py",
-    "tests/test_state_validity.py",
-    "tests/test_contracts.py",
-    "scripts/m0_environment_audit.py",
-    "scripts/m0_interface_audit.py",
-    "scripts/m0_offline_smolvla_check.py",
-    "cad/detail_parameters.json",
-    "cad/build_cad.py",
-    "cad/out/ (29 stl, 29+2 step, 5 svg, mesh_report.json, parts_manifest.json)",
-    "02_交流与审查记录.md",
-    "vendor/lerobot-nexarm (clone @ 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1, git-ignored)",
-    ".venv, .venv-cad (git-ignored)"
-  ],
-  "unchanged_user_files": [
-    "CLAUDE.md",
-    "01_Claude实施指导.docx",
-    "02_交流与审查记录.docx",
-    "references/*",
-    "configs/*",
-    "cad/design_parameters.json",
-    "review/codex_to_claude_001.md",
-    "review/supervisor_first_review.json",
-    "review/initial_issues.json"
-  ],
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2)",
+  "git_commit": null,
+  "git_note": "to be filled by the follow-up commit that records the round 2 hash; round 1 baseline = c093fe68078bdea1501592636ea76cb0cd3579e0 / 834785a177f9116c3b6d887b96f5ef1b04c5254c",
+  "human_readable_report": "02_交流与审查记录.md (第 2 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/command_guard.py",
+      "src/nexarm_transfer/state_validity.py",
+      "src/nexarm_transfer/protocol.py",
+      "scripts/m0_offline_smolvla_check.py",
+      "scripts/m0_interface_audit.py (added --out and round-2 clock/integrity evidence; no behaviour change to R01-R05 checks)",
+      "tests/test_contracts.py",
+      "tests/test_protocol.py",
+      "tests/test_state_validity.py",
+      "02_交流与审查记录.md",
+      "review/claude_handoff.json"
+    ],
+    "added": [
+      "src/nexarm_transfer/offline_acceptance.py",
+      "tests/test_offline_acceptance.py",
+      "review/history/claude_handoff_round_001.json"
+    ],
+    "untouched_by_design": ["cad/", "references/", "configs/", "CLAUDE.md", "01_Claude实施指导.docx", "02_交流与审查记录.docx", "review/codex_*", "review/supervisor_*", "review/formal_round_001_evidence/", "outputs/m0 round-1 evidence files"]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/command_guard.py": "170c751994a4bc2956efa746c306dae550ffb3da8609d2031f1a4c223b9d31a7",
+    "src/nexarm_transfer/state_validity.py": "1e7b6d08dae32a1a30bb4cc50dfb170b4df5c177558d9d1b7d0de4a9e9900bd3",
+    "src/nexarm_transfer/protocol.py": "0c6bbd7ca5787cda7d9fb5cb612e9120777acc6dceff92bdac893920c9ef3433",
+    "src/nexarm_transfer/offline_acceptance.py": "0a32da49fd0171d151933b0932078aac0f256247306e4984c6883ec321ce519b",
+    "src/nexarm_transfer/contracts.py": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4 (unchanged from round 1)",
+    "scripts/m0_offline_smolvla_check.py": "192f40727c41ab2a51642977fa3bb33e93793337ba5e9d096709088ad6c385d4",
+    "scripts/m0_interface_audit.py": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373",
+    "tests/test_contracts.py": "a05420cecdf716ab9222ba7d4e0389e3df5c45db457cbfb8c3b46cb9c01be1fa",
+    "tests/test_protocol.py": "ddfd74fc700ea926d5be300cad480efefc948338c39b788466a5d7d63a7e6298",
+    "tests/test_state_validity.py": "00bf85904a09cc629eaba9a88253549ce775cf6beed726b7ee750de8cdc8b868",
+    "tests/test_offline_acceptance.py": "a5cbeb1a3698f4b2a6a364cd267e61d4bea183282daabc25b9616f816ca053b5"
+  },
   "commands_run": [
-    {
-      "cmd": "git clone https://github.com/Hiwonder/lerobot-nexarm.git vendor/lerobot-nexarm && git -C vendor/lerobot-nexarm checkout 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
-      "platform": "Windows 11 / Git Bash",
-      "exit_code": 0,
-      "log": "HEAD verified = 1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1; snapshot files in references/ identical except trailing newline"
-    },
-    {
-      "cmd": "uv venv .venv --python C:/Users/xiang/AppData/Local/Programs/Python/Python312/python.exe",
-      "exit_code": 0,
-      "log": "Python 3.12.2"
-    },
-    {
-      "cmd": "uv pip install --index-url https://download.pytorch.org/whl/cu128 --extra-index-url https://pypi.org/simple 'torch>=2.7,<2.12' 'torchvision>=0.22,<0.27'",
-      "exit_code": 0,
-      "log": "outputs/m0/install_torch.log"
-    },
-    {
-      "cmd": "uv pip install -e ./vendor/lerobot-nexarm[hardware,training,smolvla]",
-      "exit_code": 0,
-      "log": "outputs/m0/install_lerobot.log",
-      "note": "resolver replaced CUDA torch with PyPI CPU torch 2.11.0+cpu"
-    },
-    {
-      "cmd": "uv pip install --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0+cu128 torchvision==0.26.0+cu128",
-      "exit_code": 0,
-      "log": "outputs/m0/install_torch_cu128.log",
-      "note": "restores CUDA build; torch.cuda.is_available()==True afterwards"
-    },
-    {
-      "cmd": ".venv/Scripts/python.exe -m pip check",
-      "exit_code": 0,
-      "log": "outputs/m0/pip_check.txt"
-    },
-    {
-      "cmd": "uv venv .venv-cad && uv pip install cadquery trimesh numpy manifold3d",
-      "exit_code": 0,
-      "log": "outputs/m0/install_cad.log"
-    },
-    {
-      "cmd": "uv pip install pytest",
-      "exit_code": 0,
-      "log": "outputs/m0/install_pytest.log"
-    },
-    {
-      "cmd": ".venv/Scripts/python.exe scripts/m0_environment_audit.py",
-      "exit_code": 0,
-      "log": "outputs/m0/environment_audit_stdout.txt"
-    },
-    {
-      "cmd": ".venv/Scripts/python.exe -m pytest tests",
-      "exit_code": 0,
-      "log": "outputs/m0/pytest_round1.txt (31 passed)"
-    },
-    {
-      "cmd": ".venv/Scripts/python.exe scripts/m0_interface_audit.py",
-      "exit_code": 0,
-      "log": "outputs/m0/interface_audit_stdout.txt"
-    },
-    {
-      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m0_offline_smolvla_check.py --device cuda",
-      "exit_code": 0,
-      "log": "outputs/m0/offline_smolvla_stdout.txt"
-    },
-    {
-      "cmd": ".venv-cad/Scripts/python.exe cad/build_cad.py",
-      "exit_code": 0,
-      "log": "cad/out/build_log.txt"
-    }
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": ".venv/Scripts/python.exe -m pytest tests", "exit_code": 0, "log": "outputs/m0/pytest_round2.txt", "result": "132 passed (round 1: 31)"},
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": ".venv/Scripts/python.exe scripts/m0_interface_audit.py --out interface_audit_round2.json", "exit_code": 0, "log": "outputs/m0/interface_audit_round2_stdout.txt", "result": "same R01-R05/SUP-01/02 reproductions as round 1 plus project_fix_round2_clock_and_integrity; FakeBus only"},
+    {"cwd": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer", "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m0_offline_smolvla_check.py --device cuda", "exit_code": 0, "log": "outputs/m0/offline_smolvla_round2_stdout.txt", "result": "run_id 20261128T223954_0140fd9d; acceptance passed, 30 checks, failures=[]"}
   ],
   "evidence_files": [
-    "outputs/m0/environment_report.json",
-    "outputs/m0/import_log.txt",
-    "outputs/m0/requirements.lock.txt",
-    "outputs/m0/pip_check.txt",
-    "outputs/m0/lerobot_train_help.txt",
-    "outputs/m0/pytest_round1.txt",
-    "outputs/m0/interface_audit.json",
-    "outputs/m0/offline_smolvla_report.json",
-    "outputs/m0/offline_smolvla_replay_report.json",
-    "outputs/m0/offline_batch.pt",
-    "outputs/m0/offline_actions.pt",
-    "outputs/m0/reload_test/ (saved policy + processors + target12 processors)",
-    "cad/out/mesh_report.json",
-    "cad/out/parts_manifest.json",
-    "cad/out/stl/*.stl",
-    "cad/out/step/*.step",
-    "cad/out/drawings/*.svg"
+    "outputs/m0/pytest_round2.txt",
+    "outputs/m0/interface_audit_round2.json",
+    "outputs/m0/interface_audit_round2_stdout.txt",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/primary_report.json",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/replay_report.json",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/offline_batch.pt",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/offline_actions.pt",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12_batch.pt",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/reload_test/",
+    "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/target12/",
+    "outputs/m0/offline_smolvla_latest.json",
+    "outputs/m0/offline_smolvla_round2_stdout.txt"
   ],
-  "evidence_note": "outputs/ is git-ignored (reload_test holds ~870 MB of weights); evidence exists locally in the shared folder only.",
+  "evidence_note": "Round-1 evidence files were not overwritten; all round-2 evidence uses new names or the per-run directory. outputs/ stays git-ignored (large weights), evidence lives in the shared folder.",
   "hardware_connected": false,
-  "hardware_actions": {
-    "serial_port_opened": false,
-    "robot_connect_called_on_real_bus": false,
-    "torque_enabled": false,
-    "motion_command_sent": false,
-    "camera_opened": false,
-    "print_job_submitted": false,
-    "note": "NexArmFollower.connect/get_observation/disconnect and NexArmLeader.get_action were exercised ONLY against an in-memory FakeBus in scripts/m0_interface_audit.py; serial ports were enumerated (read-only), never opened."
-  },
-  "environment": {
-    "python": "3.12.2 (.venv)",
-    "torch": "2.11.0+cu128, CUDA 12.8, cudnn available",
-    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB total, driver 616.64; free VRAM varies (shared with other processes)",
-    "lerobot_resolved_from": "vendor/lerobot-nexarm/src (fork 0.6.1 @ 1c34c47)",
-    "pyproject_extras": {
-      "nexarm": false,
-      "hardware": true,
-      "training": true,
-      "smolvla": true
-    },
-    "cad": "cadquery 2.8.0, trimesh 5.2.2 (.venv-cad)",
-    "windows_console_finding": "lerobot-train --help raises UnicodeEncodeError on the GBK console unless PYTHONUTF8=1 (exit 1 -> 0); all launch scripts must set it"
-  },
-  "verified_results": [
-    "Static: pinned fork has no 'nexarm' extra; hardware/training/smolvla extras install, import (18 modules) and parse SmolVLAConfig from references/smolvla_base_config.json; pip check clean (R01 offline part).",
-    "Static: CMD 56 comment vs write_motion_params docstring conflict present in vendored nexarm.py (R02).",
-    "Offline/FakeBus: NexArmFollower.connect() -> enter_lerobot_mode -> write_motion_params(100, 2000) -> set_torque(True); disconnect() reads, rewrites, set_torque(False); calibrate() writes constants only (R03).",
-    "Offline/FakeBus: NexArmLeader.get_action() == map_leader_to_follower(raw) == nexarm_transfer.map_leader_once(raw) for the supervisor sample; double mapping is detectable (R04).",
-    "Static: make_policy fills input_features only when empty and always overwrites output_features; pretrained-path processor branch does not forward dataset_stats (R05/SUP-04).",
-    "Offline/FakeBus reproduction of SUP-01: 2048->0->4095 returns 2048 three times with no validity flag; first corrupt frame returned as 0.0; cache survives disconnect/reconnect. Project StateValidator fixes all three (value/valid/substituted/last_valid_time contract), tests/test_state_validity.py 9 tests pass.",
-    "Offline reproduction of SUP-02: vendor read_positions accepts CMD 98 reply and 14-byte payload as positions; parse_frame accepts payload-corrupted frame under short checksum. Project protocol.parse_position_reply rejects all three with typed errors; legacy short checksum disabled unless a documented reason is passed; tests/test_protocol.py 10 tests pass.",
-    "Unit tests: 31/31 pass (protocol, state validity, contracts, command guard).",
-    "Real model offline: lerobot/smolvla_base@5e8d12a6 loads with 0 missing / 0 unexpected keys; 450,046,176 params (bf16 446,772,624 + fp32 3,273,552); synthetic batch predict_action_chunk -> (1,50,6), about 1.1 s first / 0.27 s second call on RTX 4060, peak 926 MiB; same-noise repeat diff 0.0.",
-    "Real model offline: save_pretrained + fresh-process reload + replay of the identical batch and noise -> action chunk max abs diff 0.0.",
-    "Target processor (12-dim) built with make_smolvla_pre_post_processors + asymmetric synthetic stats: normalization matches project MeanStd to 3.8e-6, left/right differ, action round trip 0.0, save/reload round trip 0.0.",
-    "CAD: 29 parts exported as STL+STEP; all watertight, winding-consistent, positive volume, single body, CAD-vs-mesh volume within 1%, largest extent 280 mm (crossbar segment incl. plug) within the 280 mm part limit; assembly STEP/SVG and bench layout SVG generated."
-  ],
-  "unverified_claims": [
-    "No hardware fact is verified: robot labels, firmware, CMD 56 effect, speed-0 semantics, torque/stop behaviour, joint limits, teleop direction, real reply frame format (command code, length, checksum kind).",
-    "The offline SmolVLA numbers prove software load/run/round-trip only. Random images and arbitrary state carry no NexArm meaning; nothing about task success or cross-embodiment transfer is shown.",
-    "IMPORTANT finding, not yet acted on in training code: the published smolvla_base processors at this revision contain stats only under keys so100-blue.buffer.action / so100-red.buffer.action / so100.buffer.action (6-dim, SO-100 degree-like units) and NO 'observation.state' / 'action' keys; their normalizer feature list names observation.image/image2/image3. Loading them via pretrained_path therefore passes observation.state and action through UNCHANGED and the postprocessor is identity for 'action' (unnormalize(zeros)==zeros). The 'unnormalized' actions in offline_smolvla_report.json are still in the model's normalized space (range about -1.26..3.40). Consequence for M3/M4: target processors must be rebuilt with target-split statistics; do not rely on the pretrained processor branch.",
-    "Source checkpoint embodiment provenance is still not established beyond these so100* stat keys (SUP-03).",
-    "The 12-dim processor check uses synthetic statistics; real target statistics, episode splits and per-subset stats do not exist yet (R05/SUP-04 remain open).",
-    "All CAD is geometry only: nominal ZED envelope, unmeasured USB position, unmeasured optical-window bottom edge (front lip 5 mm may have to be 0), unmeasured robot base pattern (adapter has no holes), unknown desk fixing, unknown filament/nozzle. Not sliced, not printed, not fit-tested, not load-tested (R07, SUP-06).",
-    "SVG drawings are wireframe projections with exporter-chosen orientation; the STEP assemblies are the authoritative geometry.",
-    "No camera has been enumerated or captured; multi-camera timing is untouched (R08).",
-    "A/B/C experiments, parameter provenance audit and evaluation protocol are design-only (R06, SUP-05)."
-  ],
+  "hardware_actions": {"serial_port_opened": false, "robot_connect_called_on_real_bus": false, "torque_enabled": false, "motion_command_sent": false, "camera_opened": false, "print_job_submitted": false, "training_run": false},
   "issues_addressed": [
     {
-      "id": "R01",
-      "action": "installed with real extras in an isolated venv; import/config/offline sample pass",
-      "evidence": [
-        "outputs/m0/environment_report.json",
-        "outputs/m0/offline_smolvla_report.json"
-      ],
-      "status": "offline close condition met; reviewer decides"
+      "id": "CODEX-01 / FR1-01 (guard part)",
+      "action": "CommandGuard._validate_age rejects missing, non-numeric, NaN, +/-Inf, negative and over-limit ages with distinct reasons; observation_usable=True is never a substitute; max_observation_age_s must be finite and > 0 (constructor ValueError).",
+      "evidence": ["tests/test_contracts.py::test_guard_rejects_invalid_observation_age_even_if_caller_says_usable (7 cases)", "tests/test_contracts.py::test_guard_configuration_validation", "outputs/m0/pytest_round2.txt"],
+      "status": "fixed offline; reviewer decides"
     },
     {
-      "id": "R02",
-      "action": "conflict confirmed statically; software rate limiter CommandGuard in place; CMD 56 treated as untrusted",
-      "evidence": [
-        "outputs/m0/interface_audit.json#R02",
-        "src/nexarm_transfer/command_guard.py"
-      ],
-      "status": "open: firmware check + on-site low-speed test"
+      "id": "FR1-01 (StateValidator part)",
+      "action": "update() validates the clock: non-finite or backwards `now` rejects the whole frame (clock_ok=False, clock_reason) and touches no cache (values, last_valid_time, counters, last_time); equal timestamps allowed; reset() also clears the clock; all configuration parameters validated. Age is StateSample.age_s(now) = now - oldest last_valid_time, so substituted joints age from their last real measurement.",
+      "evidence": ["tests/test_state_validity.py (NaN/Inf/-Inf/str/bool clock, backwards clock, recovery after bad clock, age semantics, config validation)", "outputs/m0/interface_audit_round2.json#SUP-01.project_fix_round2_clock_and_integrity"],
+      "status": "fixed offline; acceptance item 3 (wrapper reconnect lifecycle) NOT done because the wrapper is out of scope this round"
     },
     {
-      "id": "R03",
-      "action": "FakeBus proof that connect enables torque; audit scripts never connect a real bus; calibration writes go to a temp dir",
-      "evidence": [
-        "outputs/m0/interface_audit.json#R03"
-      ],
-      "status": "open: on-site enable/stop procedure, measured limits, gravity handling"
+      "id": "CODEX-02 / FR1-02",
+      "action": "No command without a valid seed: unseeded -> rejected_reason no_valid_seed. reset() returns SeedResult and rejects wrong dimension, non-numeric, non-finite and out-of-limit seeds (guard stays unseeded; never clamps to a boundary). JointLimits enforces integer 0<=lo<=hi<=4095; max_delta_per_tick positive int. Accepted outputs satisfy both lo<=sent<=hi and |sent-prev|<=delta with a defensive check. Rejected commands never move last_sent. The old 'unseeded first command is not rate limited' test was deleted and replaced by rejection tests.",
+      "evidence": ["tests/test_contracts.py::test_guard_unseeded_first_command_rejected", "tests/test_contracts.py::test_guard_seed_validation_rejects_instead_of_clamping (reset([100]) -> seed_out_of_limits, guard -> no_valid_seed; reset([]) -> seed_dimension, no IndexError)", "tests/test_contracts.py::test_guard_output_satisfies_position_and_rate_constraints_from_valid_seed", "tests/test_contracts.py::test_joint_limits_validation"],
+      "status": "fixed offline; measured-limits gate before any motion remains a hardware precondition"
     },
     {
-      "id": "R04",
-      "action": "one-mapping contract (raw->mapped->limited->sent) + double-mapping detector + tests",
-      "evidence": [
-        "outputs/m0/interface_audit.json#R04",
-        "src/nexarm_transfer/contracts.py",
-        "tests/test_contracts.py"
-      ],
-      "status": "open: on-site per-joint direction check"
+      "id": "FR1-03 + Codex supplementary check",
+      "action": "String/bool switches removed. LegacyChecksumPolicy construction now READS the evidence file: must exist, be non-empty and hash to capture_sha256; firmware_id/role/path must be non-placeholder (test, unknown, tbd, example, ... rejected). Parser additionally requires device_role equal to the policy role (else LEGACY_ROLE_MISMATCH). Frame and DecodedPositions carry checksum_kind/integrity/payload_verified; DecodedPositions.trusted is True only for full checksum + all in range. StateValidator.update(..., integrity=...) never marks weak-integrity readings valid; motion_ok/training_ok are False. Default strict mode unchanged (rejects).",
+      "evidence": ["tests/test_protocol.py::test_policy_rejects_nonexistent_capture_file (does-not-exist.pcap + a*64 -> ValueError)", "tests/test_protocol.py::test_policy_rejects_hash_mismatch_and_empty_file", "tests/test_protocol.py::test_policy_rejects_blank_placeholder_or_malformed_fields (13 cases)", "tests/test_protocol.py::test_enabled_policy_requires_matching_bus_role", "tests/test_protocol.py::test_legacy_reading_never_becomes_valid_state", "tests/test_state_validity.py::test_weak_integrity_reading_is_never_valid_and_never_updates_cache"],
+      "status": "fixed offline. Explicit limits: a verified capture file proves only that the configured capture exists and is unmodified; it does not prove the delivered firmware emits short checksums and never proves payload integrity."
     },
     {
-      "id": "R05",
-      "action": "12-dim target processor round trip + save/reload verified with synthetic stats; static confirmation of make_policy behaviour",
-      "evidence": [
-        "outputs/m0/offline_smolvla_report.json#target12_processor",
-        "outputs/m0/interface_audit.json#R05_SUP04_static"
-      ],
-      "status": "open: real dataset stats, per-subset stats, loading-key audit"
+      "id": "FR1-04 / Codex items 4 and 5",
+      "action": "New nexarm_transfer.offline_acceptance with explicit criteria (empty load-key allow-lists, shape (1,50,6), finiteness, repeat diff <=1e-6, replay diff <=1e-5, target12 norm <=1e-4, round trip <=1e-3, independent reload <=1e-5, subprocess exit 0, run_id + input sha256 binding, revision pinned, hardware_connected false). Script now uses a fresh outputs/m0/smolvla_runs/<run_id>/ per run, the replay subprocess writes into that directory with run_id and input hash, stale/missing reports fail, the 12-dim target processors are reloaded and compared in the fresh subprocess, and ok/exit code come only from the acceptance result.",
+      "evidence": ["tests/test_offline_acceptance.py (19 primary + 11 replay fault injections, stale/missing report, allow-list, non-dict report; no model needed)", "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/primary_report.json#acceptance (30 checks passed)", "outputs/m0/smolvla_runs/20261128T223954_0140fd9d/replay_report.json (fresh pid, run_id and sha match, target12_reload diffs 0.0)"],
+      "status": "fixed offline with real-model pass; synthetic statistics only (no real-data claim)"
     },
-    {
-      "id": "R06",
-      "action": "none this round",
-      "evidence": [],
-      "status": "open (M4/M5)"
-    },
-    {
-      "id": "R07",
-      "action": "parametric generator, clearance coupons, 29 parts, mesh checks, assemblies, layout drawing",
-      "evidence": [
-        "cad/out/mesh_report.json",
-        "cad/out/parts_manifest.json",
-        "cad/out/drawings/"
-      ],
-      "status": "open: measurements, print, fit, load tests"
-    },
-    {
-      "id": "R08",
-      "action": "none this round",
-      "evidence": [],
-      "status": "open (needs cameras)"
-    },
-    {
-      "id": "SUP-01",
-      "action": "reproduced on vendored code via FakeBus; StateValidator implements raw/valid/last_valid_time/reset contract; 9 fault-injection tests",
-      "evidence": [
-        "outputs/m0/interface_audit.json#SUP-01",
-        "src/nexarm_transfer/state_validity.py",
-        "tests/test_state_validity.py"
-      ],
-      "status": "open: integrate into project follower wrapper (M2) + real-serial fault injection"
-    },
-    {
-      "id": "SUP-02",
-      "action": "reproduced; strict parser with cmd/length/full-checksum checks; legacy short checksum opt-in with reason only; 10 tests",
-      "evidence": [
-        "outputs/m0/interface_audit.json#SUP-02",
-        "src/nexarm_transfer/protocol.py",
-        "tests/test_protocol.py"
-      ],
-      "status": "open: capture real firmware replies on site"
-    },
-    {
-      "id": "SUP-03",
-      "action": "contract documented in contracts.py; discovered source processor stats are keyed so100*.buffer.action (SO-100 units)",
-      "evidence": [
-        "src/nexarm_transfer/contracts.py",
-        "outputs/m0/offline_smolvla_report.json#sup04_pretrained_branch"
-      ],
-      "status": "open: provenance of checkpoint training embodiments; end-to-end sample needs real data"
-    },
-    {
-      "id": "SUP-04",
-      "action": "static + behavioural: pretrained branch ignores dataset_stats and its own stats lack observation.state/action; target-processor path verified mechanically",
-      "evidence": [
-        "outputs/m0/offline_smolvla_report.json#sup04_pretrained_branch",
-        "outputs/m0/offline_smolvla_report.json#target12_processor"
-      ],
-      "status": "open: real training-split stats and replay with real data"
-    },
-    {
-      "id": "SUP-05",
-      "action": "none this round",
-      "evidence": [],
-      "status": "open (M4)"
-    },
-    {
-      "id": "SUP-06",
-      "action": "geometry only",
-      "evidence": [
-        "cad/out/"
-      ],
-      "status": "open: every physical validation"
-    }
+    {"id": "FR1-05", "action": "none this round (cad/ frozen by Codex instruction); acknowledged: retention bar / slot z-offset mismatch (box() bottom at z=0 vs centred translate) causing ~120 mm^3 overlap", "evidence": [], "status": "open, scheduled for the CAD round"},
+    {"id": "FR1-06", "action": "none this round; acknowledged: angle-block cross pin axis (z=22.5, x=0) does not share a channel with crossbar holes (z=15, x pattern without 0)", "evidence": [], "status": "open, scheduled for the CAD round"},
+    {"id": "FR1-07", "action": "none this round; acknowledged: front lip intrudes the nominal envelope (~2165 mm^3) and USB keep-out cut starts above the camera top", "evidence": [], "status": "open, scheduled for the CAD round"},
+    {"id": "R01..R08 / SUP-01..06", "action": "see round 1 snapshot; dispositions in supervisor_formal_round_001.json accepted as stated; none closed by Claude", "evidence": ["review/history/claude_handoff_round_001.json"], "status": "unchanged except SUP-01/SUP-02/SUP-04 software parts strengthened by FR1 fixes above"}
+  ],
+  "verified_results": [
+    "132 pytest tests pass (31 round 1 + 101 new), all pure software: no pyserial port, no robot connect, no camera, no model download needed except in the separate offline check.",
+    "FakeBus interface audit reproduces the same vendor defects as round 1 and shows the round-2 fixes: NaN clock rejected, backwards clock rejected with last_valid_time kept at 100.0, legacy_short reading valid=False / motion_ok=False / training_ok=False.",
+    "Offline SmolVLA acceptance run 20261128T223954_0140fd9d: 0 missing / 0 unexpected keys; chunk (1,50,6), finite, repeat diff 0.0, peak VRAM 926 MiB; fresh-process replay exit 0 bound to the same run_id and input sha256 with action diff 0.0; 12-dim target processors reloaded in the fresh process with diffs 0.0; pretrained processor stats keys still so100* only and postprocessor identity for action.",
+    "Fault-injection: bad keys, NaN/Inf, wrong shape, over-tolerance, subprocess failure, stale/missing/mismatched replay report, wrong revision, hardware flag, exception -> acceptance fails (unit tests, no model)."
+  ],
+  "unverified_claims": [
+    "Real firmware reply format (command code, length, checksum kind) and whether any legacy short checksum exists on the delivered devices: unknown; LegacyChecksumPolicy verification covers only the configured capture file's existence/hash and the role match.",
+    "JointLimits.measured is False everywhere; real limits, joint directions, torque/stop behaviour and CMD 56 semantics are untested.",
+    "The project follower/leader wrapper that will call StateValidator.reset()/CommandGuard.reset() on connect/reconnect/episode start does not exist yet (M2 was intentionally not extended); FR1-01 acceptance item 3 is therefore not met.",
+    "12-dim processor checks use synthetic statistics; no real dataset, training split, target policy construction, load-key audit or training was done. so100* key names remain a clue, not provenance or unit evidence (SUP-03).",
+    "FR1-05/06/07 CAD defects are confirmed by the reviewer and not yet fixed; cad/ is unchanged from commit c093fe6.",
+    "No answer yet on filament/nozzle, ZED measurements, base pattern or desk fixing; the user's silence is not treated as approval or verification."
   ],
   "needs_user": [
-    "Robot labels, leader/follower roles and firmware version (R02, SUP-02).",
-    "ZED Mini measurements: outline, optical-window bottom edge height, USB-C position/orientation, cable bend radius (cradle front lip and keep-out).",
-    "Robot base bolt pattern and dimensions (base adapter currently has no holes).",
-    "Desk fixing preference (clamp vs. non-slip pad) and available filament/nozzle."
+    "Robot labels, leader/follower roles and firmware version; an on-site serial capture of real CMD 96 replies (both roles) to settle the checksum question.",
+    "ZED Mini measurements (outline, optical-window bottom edge, USB-C position/orientation, cable bend radius) before the CAD round regenerates the cradle.",
+    "Robot base bolt pattern; desk fixing preference; available filament/nozzle (still unknown)."
   ],
-  "next_step": "M1: print clearance coupons (dovetail, pin, square key) and feed measured clearances back into cad/detail_parameters.json; regenerate cradle after ZED measurements; write Bambu Studio slicing notes. M2 (still offline): project follower/leader wrappers built on StateValidator + CommandGuard + protocol, single/dual-arm adapters, camera capture manager with timing logs. M3/M4 prep: dataset schema checker and Colab notebook skeleton with mandatory target-processor rebuild.",
+  "next_step": "CAD round per FR1-05..07 once Codex hands over the CAD report: unify retention-bar/slot/ear datum and clearance, shared pin channel between angle block and crossbar with a real pin in the assembly, nominal camera seating + front-lip + USB keep-out coordinates; re-export STL/STEP/SVG with boolean interference checks in the build script. Then M2 offline wrappers (follower/leader with StateValidator + CommandGuard + strict protocol, FakeBus reconnect lifecycle tests).",
   "questions_for_reviewer": [
-    "Agree to make 'rebuild target processors; never use the pretrained processor branch' a mandatory M3/M4 check given the so100* stat keys finding?",
-    "Is a 5 mm front lip (set to 0 if the optical windows reach the bottom edge) acceptable as an interim parameter despite the 'front fully open' wording?",
-    "Does the legacy-short-checksum policy (rejected by default, opt-in only with firmware evidence) satisfy SUP-02's 'no guessing' requirement?"
+    "Is the distinction acceptable: substituted frames may feed guard_sample() while within max age measured from the last REAL measurement (motion_ok), whereas training samples require training_ok (fresh, full-integrity on every joint)?",
+    "The legacy short-checksum path is now evidence-verified + role-matched + permanently degraded (integrity='legacy_short'). Should it additionally be moved to a separate diagnostic-only entry point so the normal parse functions never accept a policy object?"
   ]
 }

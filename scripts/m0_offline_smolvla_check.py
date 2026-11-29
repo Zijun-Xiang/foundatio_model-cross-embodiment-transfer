@@ -1,77 +1,133 @@
-"""M0 offline SmolVLA sample check (real model, synthetic batch, no robot, no cameras).
+"""M0 offline SmolVLA sample check (real model, synthetic batch, no robot, no cameras). Round 2.
 
 What it does
   1. snapshot_download lerobot/smolvla_base at the pinned revision (json + safetensors only)
-  2. SmolVLAPolicy.from_pretrained -> record missing / unexpected keys explicitly (strict=False in lerobot!)
+  2. SmolVLAPolicy.from_pretrained -> record missing / unexpected keys explicitly (lerobot loads strict=False)
   3. make_pre_post_processors(pretrained_path=...) with a DELIBERATELY WRONG dataset_stats
-     -> shows the pretrained branch ignores dataset_stats (SUP-04 behavioural reproduction)
+     -> shows the pretrained branch ignores dataset_stats and records which stat keys it carries (SUP-04)
   4. one synthetic batch (3 cameras, 6-dim raw state, task string) -> preprocessor -> predict_action_chunk
      with a fixed noise tensor -> postprocessor ; records shape / time / VRAM
-  5. save policy + processors to outputs/m0/reload_test, then re-run this script with --replay in a
-     fresh process to reload and compare the action chunk on the identical batch + noise
-  6. target-processor path: SmolVLAConfig with 12-dim state/action, make_smolvla_pre_post_processors
-     with asymmetric 12-dim stats -> normalize/unnormalize round trip, save/reload equality
+  5. save policy + processors + target12 processors into a per-run directory, then re-run this script
+     with --replay in a FRESH PROCESS bound to the same run_id and input hash; the replay reloads
+     everything and compares the action chunk and the 12-dim processor outputs
+  6. acceptance: nexarm_transfer.offline_acceptance decides ok / exit code from explicit criteria
+     (allow-listed load keys, shapes, finiteness, tolerances, subprocess exit code, run_id and input
+     hash binding, independent-process reload). Any failure -> ok=false and exit code 1.
 
 What it does NOT show: anything about NexArm semantics, task success or transfer. It only proves
-the pinned software stack can load, run and round-trip the model on this machine.
+the pinned software stack can load, run and round-trip the model on this machine with synthetic data.
 
 Run:  set PYTHONUTF8=1 && .venv\\Scripts\\python.exe scripts\\m0_offline_smolvla_check.py [--device cuda|cpu]
+Out:  outputs/m0/smolvla_runs/<run_id>/{primary_report.json, replay_report.json, offline_batch.pt, ...}
+      outputs/m0/offline_smolvla_latest.json  (pointer to the latest run)
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import sys
 import time
 import traceback
+import uuid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs" / "m0"
-OUT.mkdir(parents=True, exist_ok=True)
-RELOAD_DIR = OUT / "reload_test"
+RUNS = OUT / "smolvla_runs"
 MODEL_ID = "lerobot/smolvla_base"
 REVISION = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
-BATCH_FILE = OUT / "offline_batch.pt"
 sys.path.insert(0, str(ROOT / "src"))
+
+from nexarm_transfer.offline_acceptance import AcceptanceCriteria, evaluate_primary, evaluate_replay  # noqa: E402
+
+CRITERIA = AcceptanceCriteria(expected_revision=REVISION)
+
+
+def sha256_file(p: Path) -> str:
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--device", default=None)
-    ap.add_argument("--replay", action="store_true", help="reload from outputs/m0/reload_test and compare")
+    ap.add_argument("--replay", action="store_true", help="reload from --run-dir in this fresh process and compare")
+    ap.add_argument("--run-dir", default=None)
+    ap.add_argument("--run-id", default=None)
     args = ap.parse_args()
 
     import torch
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
+    if args.replay:
+        if not args.run_dir or not args.run_id:
+            print("--replay requires --run-dir and --run-id", file=sys.stderr)
+            return 2
+        run_id, run_dir = args.run_id, Path(args.run_dir)
+    else:
+        run_id = f"{time.strftime('%Y%m%dT%H%M%S')}_{uuid.uuid4().hex[:8]}"
+        run_dir = RUNS / run_id
+        run_dir.mkdir(parents=True, exist_ok=False)
+
     report: dict = {
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "mode": "replay" if args.replay else "primary",
+        "run_id": run_id,
+        "run_dir": str(run_dir),
+        "cwd": os.getcwd(),
+        "interpreter": sys.executable,
         "device": device,
         "model_id": MODEL_ID,
         "revision": REVISION,
         "hardware_connected": False,
-        "scope": "software load/run/round-trip only; no robot semantics, no task result, no transfer claim",
+        "scope": "software load/run/round-trip only; synthetic inputs; no robot semantics, no task result, no transfer claim",
+        "ok": False,
     }
     try:
         if args.replay:
-            run_replay(report, device)
+            run_replay(report, device, run_dir)
         else:
-            run_primary(report, device)
-        report["ok"] = True
+            run_primary(report, device, run_dir)
     except Exception:  # noqa: BLE001
-        report["ok"] = False
         report["error"] = traceback.format_exc()
-    name = "offline_smolvla_replay_report.json" if args.replay else "offline_smolvla_report.json"
-    (OUT / name).write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-    print(json.dumps(report, indent=2, ensure_ascii=False, default=str)[:6000])
+
+    if args.replay:
+        result = evaluate_replay(dict(report, ok=not report.get("error")), run_id, report.get("input_sha256"), CRITERIA)
+        result.checks.pop("replay_ok_flag", None)  # self-referential in the replay process itself
+        result.failures = [k for k in result.failures if k != "replay_ok_flag"]
+        result.passed = not result.failures and not report.get("error")
+        out_name = "replay_report.json"
+    else:
+        replay_path = run_dir / "replay_report.json"
+        replay = json.loads(replay_path.read_text(encoding="utf-8")) if replay_path.exists() else None
+        result = evaluate_primary(report, replay, CRITERIA)
+        if report.get("error"):
+            result.passed = False
+            if "exception" not in result.failures:
+                result.failures.append("exception")
+        out_name = "primary_report.json"
+    report["acceptance"] = result.as_dict()
+    report["ok"] = bool(result.passed)
+    (run_dir / out_name).write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+    if not args.replay:
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / "offline_smolvla_latest.json").write_text(
+            json.dumps({"run_id": run_id, "run_dir": str(run_dir), "ok": report["ok"], "failures": result.failures, "generated_at": report["generated_at"]}, indent=2),
+            encoding="utf-8",
+        )
+    summary = {k: report.get(k) for k in ("mode", "run_id", "ok", "device")}
+    summary["failures"] = result.failures
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
     return 0 if report["ok"] else 1
 
 
-def make_batch(torch, device, dim=6):
+def make_batch(torch, dim=6):
     g = torch.Generator().manual_seed(1234)
     batch = {
         "observation.state": torch.tensor([[1000.0, 3096.0, 2000.0, 3000.0, 2048.0, 2033.0][:dim]]),
@@ -84,7 +140,7 @@ def make_batch(torch, device, dim=6):
     return batch, noise
 
 
-def run_primary(report: dict, device: str) -> None:
+def run_primary(report: dict, device: str, run_dir: Path) -> None:
     import torch
     from huggingface_hub import snapshot_download
     from safetensors.torch import load_model
@@ -95,7 +151,13 @@ def run_primary(report: dict, device: str) -> None:
 
     t0 = time.perf_counter()
     path = snapshot_download(MODEL_ID, revision=REVISION, allow_patterns=["*.json", "*.safetensors"])
-    report["download"] = {"local_path": path, "seconds": round(time.perf_counter() - t0, 1), "files": sorted(os.listdir(path))}
+    report["download"] = {
+        "local_path": path,
+        "revision_requested": REVISION,
+        "seconds": round(time.perf_counter() - t0, 1),
+        "files": sorted(os.listdir(path)),
+        "model_safetensors_sha256": sha256_file(Path(path) / "model.safetensors"),
+    }
 
     cfg = PreTrainedConfig.from_pretrained(path)
     cfg.device = device
@@ -114,11 +176,8 @@ def run_primary(report: dict, device: str) -> None:
     t0 = time.perf_counter()
     policy = SmolVLAPolicy.from_pretrained(path, config=cfg)
     report["load_seconds"] = round(time.perf_counter() - t0, 1)
-    # explicit key audit (lerobot loads with strict=False and only logs)
     missing, unexpected = load_model(policy, os.path.join(path, "model.safetensors"), strict=False, device=device)
-    n_params = sum(p.numel() for p in policy.parameters())
-    n_train = sum(p.numel() for p in policy.parameters() if p.requires_grad)
-    dtypes = {}
+    dtypes: dict[str, int] = {}
     for p in policy.parameters():
         dtypes[str(p.dtype)] = dtypes.get(str(p.dtype), 0) + p.numel()
     report["weights"] = {
@@ -126,10 +185,10 @@ def run_primary(report: dict, device: str) -> None:
         "unexpected_keys": sorted(unexpected),
         "n_missing": len(missing),
         "n_unexpected": len(unexpected),
-        "total_params": n_params,
-        "requires_grad_params_in_eval_instance": n_train,
+        "total_params": sum(p.numel() for p in policy.parameters()),
+        "requires_grad_params_in_eval_instance": sum(p.numel() for p in policy.parameters() if p.requires_grad),
         "param_dtypes": dtypes,
-        "note": "missing keys of the checkpoint vs. module; non-empty lists must be explained before any pretrained claim (SUP-05)",
+        "note": "acceptance allow-list is empty: any missing or unexpected key fails the run (SUP-05 precondition)",
     }
 
     # --- SUP-04 behavioural: pretrained processor branch ignores dataset_stats
@@ -137,24 +196,9 @@ def run_primary(report: dict, device: str) -> None:
         "observation.state": {"mean": torch.full((6,), 12345.0), "std": torch.full((6,), 1.0)},
         "action": {"mean": torch.full((6,), 12345.0), "std": torch.full((6,), 1.0)},
     }
-    pre, post = make_pre_post_processors(
-        cfg,
-        pretrained_path=path,
-        dataset_stats=wrong_stats,
-        preprocessor_overrides={"device_processor": {"device": device}},
-    )
+    pre, post = make_pre_post_processors(cfg, pretrained_path=path, dataset_stats=wrong_stats, preprocessor_overrides={"device_processor": {"device": device}})
     norm_steps = [s for s in pre.steps if type(s).__name__ == "NormalizerProcessorStep"]
     unnorm_steps = [s for s in post.steps if type(s).__name__ == "UnnormalizerProcessorStep"]
-
-    def _stats(step, key):
-        ts = getattr(step, "_tensor_stats", {}) or {}
-        if key not in ts:
-            return None
-        return {k: torch.as_tensor(v).flatten().float().cpu().tolist() for k, v in ts[key].items()}
-
-    loaded_state = _stats(norm_steps[0], "observation.state") if norm_steps else None
-    loaded_action = _stats(unnorm_steps[0], "action") if unnorm_steps else None
-    loaded_mean = loaded_state["mean"] if loaded_state else None
     pre_keys = sorted((getattr(norm_steps[0], "_tensor_stats", {}) or {}).keys()) if norm_steps else []
     post_keys = sorted((getattr(unnorm_steps[0], "_tensor_stats", {}) or {}).keys()) if unnorm_steps else []
     zeros_out = post(torch.zeros(1, 2, 6)).flatten().tolist()
@@ -165,21 +209,18 @@ def run_primary(report: dict, device: str) -> None:
         "pretrained_unnormalizer_stat_keys": post_keys,
         "pretrained_normalizer_feature_keys": sorted(getattr(norm_steps[0], "features", {}).keys()) if norm_steps else [],
         "observation_state_and_action_have_stats_in_pretrained_processor": ("observation.state" in pre_keys and "action" in post_keys),
+        "wrong_stats_mean_passed": 12345.0,
+        "dataset_stats_ignored_by_pretrained_branch": "observation.state" not in pre_keys,
         "unnormalize_of_zeros": zeros_out,
         "postprocessor_is_identity_for_action": all(v == 0.0 for v in zeros_out),
-        "finding": "at this revision the published processors carry stats only under so100*.buffer.action keys; observation.state / action are passed through unchanged, so the 'unnormalized' actions below are still in the model's normalized space",
-        "pretrained_state_stats_loaded_from_safetensors": loaded_state,
-        "pretrained_action_stats_loaded_from_safetensors": loaded_action,
-        "stats_scale_note": "these are the SOURCE training-set statistics of smolvla_base; their unit/semantics are not NexArm raw 0..4095 and must not be reused for the target (SUP-03/04)",
-        "state_mean_in_loaded_normalizer": loaded_mean,
-        "wrong_stats_mean_passed": 12345.0,
-        "dataset_stats_ignored_by_pretrained_branch": ("observation.state" not in pre_keys) or (loaded_mean is not None and all(abs(m - 12345.0) > 1 for m in loaded_mean)),
-        "conclusion": "when pretrained_path is given, dataset_stats is NOT applied; target stats must be injected via a rebuilt processor or overrides",
+        "finding": "at this revision the published processors carry stats only under so100*.buffer.action keys; observation.state / action pass through unchanged, so 'unnormalized' actions below are still in the model's normalized space. The key names do NOT establish the source data's full provenance or units.",
     }
 
     # --- one synthetic batch through the real pipeline
-    batch, noise = make_batch(torch, device)
-    torch.save({"batch": batch, "noise": noise}, BATCH_FILE)
+    batch, noise = make_batch(torch)
+    batch_file = run_dir / "offline_batch.pt"
+    torch.save({"batch": batch, "noise": noise}, batch_file)
+    report["input_sha256"] = sha256_file(batch_file)
     processed = pre(dict(batch))
     report["processed_keys"] = {k: (list(v.shape) if hasattr(v, "shape") else type(v).__name__) for k, v in processed.items()}
     if device == "cuda":
@@ -209,35 +250,35 @@ def run_primary(report: dict, device: str) -> None:
         "actions_first_step": actions[0, 0].flatten().tolist(),
         "finite": bool(torch.isfinite(actions).all()),
         "peak_vram_mib": round(torch.cuda.max_memory_allocated() / 2**20) if device == "cuda" else None,
-        "note": "random images + arbitrary raw state; values carry no robot meaning, only shape/finite/timing",
+        "note": "random images + arbitrary raw state; values carry no robot meaning, only shape/finite/timing; pretrained postprocessor is identity here",
     }
-    torch.save({"chunk": chunk.cpu(), "actions": actions.cpu()}, OUT / "offline_actions.pt")
+    torch.save({"chunk": chunk.cpu(), "actions": actions.cpu()}, run_dir / "offline_actions.pt")
 
-    # --- save / reload in a fresh process
-    RELOAD_DIR.mkdir(parents=True, exist_ok=True)
-    policy.save_pretrained(RELOAD_DIR)
-    pre.save_pretrained(RELOAD_DIR)
-    post.save_pretrained(RELOAD_DIR)
-    report["saved_to"] = {"dir": str(RELOAD_DIR), "files": sorted(os.listdir(RELOAD_DIR))}
+    # --- save policy + processors for the fresh-process replay
+    reload_dir = run_dir / "reload_test"
+    reload_dir.mkdir(parents=True, exist_ok=True)
+    policy.save_pretrained(reload_dir)
+    pre.save_pretrained(reload_dir)
+    post.save_pretrained(reload_dir)
+    report["saved_to"] = {"dir": str(reload_dir), "files": sorted(os.listdir(reload_dir))}
+
+    # --- target processor path (12-dim) with lerobot pieces; expected values saved for the replay
+    target_processor_check(report, run_dir)
+
     del policy
     if device == "cuda":
         torch.cuda.empty_cache()
     env = dict(os.environ, PYTHONUTF8="1")
-    r = subprocess.run([sys.executable, __file__, "--replay", "--device", device], capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=1800)
-    report["replay_subprocess"] = {"exit_code": r.returncode, "stdout_tail": r.stdout[-1500:], "stderr_tail": r.stderr[-1500:]}
-    rp = OUT / "offline_smolvla_replay_report.json"
-    if rp.exists():
-        report["replay_result"] = json.loads(rp.read_text(encoding="utf-8")).get("replay")
-
-    # --- target processor path (12-dim) with lerobot pieces
-    target_processor_check(report, device)
+    cmd = [sys.executable, __file__, "--replay", "--device", device, "--run-dir", str(run_dir), "--run-id", report["run_id"]]
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env, timeout=1800)
+    report["replay_subprocess"] = {"cmd": cmd, "exit_code": r.returncode, "stdout_tail": r.stdout[-1500:], "stderr_tail": r.stderr[-1500:]}
 
 
-def target_processor_check(report: dict, device: str) -> None:
+def target_processor_check(report: dict, run_dir: Path) -> None:
     import numpy as np
     import torch
 
-    from lerobot.configs.types import FeatureType, NormalizationMode, PolicyFeature
+    from lerobot.configs.types import FeatureType, PolicyFeature
     from lerobot.policies.smolvla.configuration_smolvla import SmolVLAConfig
     from lerobot.policies.smolvla.processor_smolvla import make_smolvla_pre_post_processors
     from lerobot.processor import PolicyProcessorPipeline, policy_action_to_transition, transition_to_policy_action
@@ -276,16 +317,17 @@ def target_processor_check(report: dict, device: str) -> None:
     z_state = out["observation.state"].flatten()
     z_ref = torch.tensor(ms.normalize(x.numpy()), dtype=torch.float32).flatten()
     back = post12(out["action"].clone())
-    d = RELOAD_DIR / "target12"
+    d = run_dir / "target12"
     d.mkdir(parents=True, exist_ok=True)
     pre12.save_pretrained(d)
     post12.save_pretrained(d)
+    # same-process reload (kept) ...
     pre12b = PolicyProcessorPipeline.from_pretrained(d, config_filename="policy_preprocessor.json")
-    post12b = PolicyProcessorPipeline.from_pretrained(
-        d, config_filename="policy_postprocessor.json", to_transition=policy_action_to_transition, to_output=transition_to_policy_action
-    )
+    post12b = PolicyProcessorPipeline.from_pretrained(d, config_filename="policy_postprocessor.json", to_transition=policy_action_to_transition, to_output=transition_to_policy_action)
     out_b = pre12b(dict(batch))
     back_b = post12b(out_b["action"].clone())
+    # ... plus the expected values for the independent-process replay
+    torch.save({"batch": batch, "z_state": z_state.clone(), "x": x.clone()}, run_dir / "target12_batch.pt")
     report["target12_processor"] = {
         "state_dim": 12,
         "normalized_state_matches_project_meanstd_max_abs_diff": float((z_state - z_ref).abs().max()),
@@ -294,26 +336,27 @@ def target_processor_check(report: dict, device: str) -> None:
         "reload_normalized_state_max_abs_diff": float((out_b["observation.state"].flatten() - z_state).abs().max()),
         "reload_roundtrip_max_abs_diff": float((back_b.flatten() - x.flatten()).abs().max()),
         "saved_to": str(d),
-        "note": "synthetic stats; real target stats must come from the training split of real episodes (M3)",
+        "note": "SYNTHETIC statistics. Real target statistics must come from the training split of real episodes (M3); the independent-process reload is reported by the replay subprocess.",
     }
 
 
-def run_replay(report: dict, device: str) -> None:
+def run_replay(report: dict, device: str, run_dir: Path) -> None:
     import torch
 
     from lerobot.configs import PreTrainedConfig
     from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
     from lerobot.processor import PolicyProcessorPipeline, policy_action_to_transition, transition_to_policy_action
 
-    cfg = PreTrainedConfig.from_pretrained(RELOAD_DIR)
+    reload_dir = run_dir / "reload_test"
+    batch_file = run_dir / "offline_batch.pt"
+    report["input_sha256"] = sha256_file(batch_file)
+    cfg = PreTrainedConfig.from_pretrained(reload_dir)
     cfg.device = device
-    policy = SmolVLAPolicy.from_pretrained(RELOAD_DIR, config=cfg)
-    pre = PolicyProcessorPipeline.from_pretrained(RELOAD_DIR, config_filename="policy_preprocessor.json", overrides={"device_processor": {"device": device}})
-    post = PolicyProcessorPipeline.from_pretrained(
-        RELOAD_DIR, config_filename="policy_postprocessor.json", to_transition=policy_action_to_transition, to_output=transition_to_policy_action
-    )
-    saved = torch.load(BATCH_FILE)
-    ref = torch.load(OUT / "offline_actions.pt")
+    policy = SmolVLAPolicy.from_pretrained(reload_dir, config=cfg)
+    pre = PolicyProcessorPipeline.from_pretrained(reload_dir, config_filename="policy_preprocessor.json", overrides={"device_processor": {"device": device}})
+    post = PolicyProcessorPipeline.from_pretrained(reload_dir, config_filename="policy_postprocessor.json", to_transition=policy_action_to_transition, to_output=transition_to_policy_action)
+    saved = torch.load(batch_file)
+    ref = torch.load(run_dir / "offline_actions.pt")
     processed = pre(dict(saved["batch"]))
     with torch.no_grad():
         chunk = policy.predict_action_chunk(processed, noise=saved["noise"].to(device))
@@ -322,6 +365,19 @@ def run_replay(report: dict, device: str) -> None:
         "chunk_max_abs_diff_vs_primary": float((chunk.cpu() - ref["chunk"]).abs().max()),
         "actions_max_abs_diff_vs_primary": float((actions.cpu() - ref["actions"]).abs().max()),
         "shape": list(actions.shape),
+        "process": "fresh python process",
+        "pid": os.getpid(),
+    }
+    # independent-process reload of the 12-dim target processors
+    d = run_dir / "target12"
+    t = torch.load(run_dir / "target12_batch.pt")
+    pre12 = PolicyProcessorPipeline.from_pretrained(d, config_filename="policy_preprocessor.json")
+    post12 = PolicyProcessorPipeline.from_pretrained(d, config_filename="policy_postprocessor.json", to_transition=policy_action_to_transition, to_output=transition_to_policy_action)
+    out = pre12(dict(t["batch"]))
+    back = post12(out["action"].clone())
+    report["target12_reload"] = {
+        "normalized_state_max_abs_diff": float((out["observation.state"].flatten() - t["z_state"]).abs().max()),
+        "roundtrip_max_abs_diff": float((back.flatten() - t["x"].flatten()).abs().max()),
         "process": "fresh python process",
     }
 

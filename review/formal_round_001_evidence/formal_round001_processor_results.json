@@ -1,0 +1,46 @@
+{
+  "scope": "real local processors, CPU, cached tokenizer, no model instantiation/download/hardware",
+  "source_checkpoint_processors": {
+    "pre_stats_keys": [
+      "so100-blue.buffer.action",
+      "so100-red.buffer.action",
+      "so100.buffer.action"
+    ],
+    "post_stats_keys": [
+      "so100-blue.buffer.action",
+      "so100-red.buffer.action",
+      "so100.buffer.action"
+    ],
+    "features": [
+      "action",
+      "observation.image",
+      "observation.image2",
+      "observation.image3",
+      "observation.state"
+    ],
+    "state_nonzero_identity": true,
+    "action_nonzero_identity": true,
+    "post_nonzero_identity": true
+  },
+  "target12_first_process": {
+    "pid": 61332,
+    "state_shape": [
+      1,
+      12
+    ],
+    "action_shape": [
+      1,
+      12
+    ],
+    "max_abs_diff_to_independent_numpy": 3.814697265625e-06,
+    "roundtrip_max_abs_diff": 0.0,
+    "resave_dir": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\formal_round001_processor_resave"
+  },
+  "target12_fresh_process_reload": {
+    "pid": 65108,
+    "state_max_abs_diff": 0.0,
+    "action_max_abs_diff": 0.0,
+    "roundtrip_max_abs_diff": 0.0,
+    "passed": true
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "scope": "pure offline functions; no serial/camera/device access",
+  "guard": {
+    "nan_age": {
+      "sent": [
+        2100
+      ],
+      "requested": [
+        2100.0
+      ],
+      "clamped": [
+        false
+      ],
+      "rate_limited": [
+        false
+      ],
+      "rejected_reason": null,
+      "limits_measured": true
+    },
+    "negative_age": {
+      "sent": [
+        2100
+      ],
+      "requested": [
+        2100.0
+      ],
+      "clamped": [
+        false
+      ],
+      "rate_limited": [
+        false
+      ],
+      "rejected_reason": null,
+      "limits_measured": true
+    },
+    "negative_infinite_age": {
+      "sent": [
+        2100
+      ],
+      "requested": [
+        2100.0
+      ],
+      "clamped": [
+        false
+      ],
+      "rate_limited": [
+        false
+      ],
+      "rejected_reason": null,
+      "limits_measured": true
+    },
+    "unseeded": {
+      "sent": [
+        3000
+      ],
+      "requested": [
+        3000.0
+      ],
+      "clamped": [
+        false
+      ],
+      "rate_limited": [
+        false
+      ],
+      "rejected_reason": null,
+      "limits_measured": true
+    },
+    "seed_below_limit": {
+      "sent": [
+        250
+      ],
+      "requested": [
+        2000.0
+      ],
+      "clamped": [
+        false
+      ],
+      "rate_limited": [
+        true
+      ],
+      "rejected_reason": null,
+      "limits_measured": true
+    },
+    "short_seed": {
+      "exception": "IndexError",
+      "message": "list index out of range"
+    }
+  },
+  "state": {
+    "clock_rollback_substitutes": {
+      "t": 99.0,
+      "joints": [
+        {
+          "name": "j",
+          "raw": 0,
+          "value": 2048,
+          "valid": false,
+          "substituted": true,
+          "last_valid_time": 100.0,
+          "jump": false,
+          "reason": "substituted:corrupt_margin"
+        }
+      ],
+      "all_valid": false,
+      "usable": true,
+      "any_substituted": true,
+      "rejected": []
+    },
+    "nan_time": {
+      "all_valid": true,
+      "usable": true,
+      "last_valid_time_finite": false
+    },
+    "infinite_time": {
+      "all_valid": true,
+      "usable": true,
+      "last_valid_time_finite": false
+    }
+  },
+  "protocol": {
+    "whitespace_reason": {
+      "error": null,
+      "raw": [
+        2050,
+        2048,
+        2048,
+        2048,
+        2048,
+        2000
+      ],
+      "all_in_range": true,
+      "checksum_kind_exposed": false
+    },
+    "unverified_reason": {
+      "error": null,
+      "raw": [
+        2050,
+        2048,
+        2048,
+        2048,
+        2048,
+        2000
+      ],
+      "all_in_range": true,
+      "checksum_kind_exposed": false
+    },
+    "default_rejection": "FrameError.LEGACY_SHORT_CHECKSUM_REJECTED"
+  }
+}

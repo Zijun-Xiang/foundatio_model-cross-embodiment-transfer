@@ -1,0 +1,830 @@
+{
+  "root": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "head": "834785a177f9116c3b6d887b96f5ef1b04c5254c",
+  "worktree_status": "",
+  "captured_utc": "2026-11-29T03:19:22.022090+00:00",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 121,
+      "mtime_ns": 1795921080366995900,
+      "sha256": "79a16f5655659873c3d27bb2627198c485e36c45b352b63d38c09598d66e2847"
+    },
+    {
+      "path": "01_Claude实施指导.docx",
+      "bytes": 127470,
+      "mtime_ns": 1795918487976210000,
+      "sha256": "31984b58694e2e84f023e711bd4535462ab47185470f72fdb32fd3cd5bf4c840"
+    },
+    {
+      "path": "02_交流与审查记录.docx",
+      "bytes": 42818,
+      "mtime_ns": 1795918488031214700,
+      "sha256": "26f6ed0d891f3f30c86b79b9b95309ac855fb9bb4a99e560d4168a1f16446231"
+    },
+    {
+      "path": "02_交流与审查记录.md",
+      "bytes": 15603,
+      "mtime_ns": 1795921947540100700,
+      "sha256": "f20387c9ec05f749f401a8072bae20b330acd041cf958b8a9c29b7756512ae8c"
+    },
+    {
+      "path": "cad/build_cad.py",
+      "bytes": 25324,
+      "mtime_ns": 1795920973118845800,
+      "sha256": "161921403595d9382890c262e835a35fbb57f20ab5391626297086f899e76433"
+    },
+    {
+      "path": "cad/design_parameters.json",
+      "bytes": 2146,
+      "mtime_ns": 1795917851083506800,
+      "sha256": "087933b0188f8f32dcf7e6d9b225365792cbed9acdf5b20fd2db6baf59ab52dd"
+    },
+    {
+      "path": "cad/detail_parameters.json",
+      "bytes": 3857,
+      "mtime_ns": 1795920825278975200,
+      "sha256": "f039d94707302ef6d77d1295b374961e3f5970b1ac89a6730113482dc8a2c86e"
+    },
+    {
+      "path": "cad/out/drawings/assembly_camera_mount_front.svg",
+      "bytes": 215640,
+      "mtime_ns": 1795920978631121700,
+      "sha256": "c56d93a381af66ba83506ac990aa515402f1d3c86105585d9c74e30b64a48d9e"
+    },
+    {
+      "path": "cad/out/drawings/assembly_camera_mount_iso.svg",
+      "bytes": 292570,
+      "mtime_ns": 1795920978561724700,
+      "sha256": "50468f708e31c8d650de6f7552c07e9efb5a208fd8b0f46bd0b0ded7869cd6c3"
+    },
+    {
+      "path": "cad/out/drawings/assembly_camera_mount_side.svg",
+      "bytes": 70110,
+      "mtime_ns": 1795920978597700300,
+      "sha256": "58ae949a337b71a66d59c55c9722cad189c2ddcf40d68e121a35c13c2271786d"
+    },
+    {
+      "path": "cad/out/drawings/assembly_tiles_2x2_iso.svg",
+      "bytes": 554746,
+      "mtime_ns": 1795920978809485700,
+      "sha256": "b8512bd90904bdb9b5226aae9d807f96e6eaf92135e1f092c7116b2e6c962e66"
+    },
+    {
+      "path": "cad/out/drawings/bench_layout_top.svg",
+      "bytes": 3509,
+      "mtime_ns": 1795920978810485900,
+      "sha256": "75703af7404584fed499cc37444d7d5b55cf461d582c33930cf0ffb8a9dae685"
+    },
+    {
+      "path": "cad/out/mesh_report.json",
+      "bytes": 11643,
+      "mtime_ns": 1795920980500974200,
+      "sha256": "62fcd28fd870515850c9ea1d8081f34c43365028f595e9fe3db168e10cfeca8b"
+    },
+    {
+      "path": "cad/out/parts_manifest.json",
+      "bytes": 10043,
+      "mtime_ns": 1795920980499470500,
+      "sha256": "c36a4ae56b9a3c9b2825d5eb953190c1030d9962e5ec671343dbaea7cdff2a7c"
+    },
+    {
+      "path": "cad/out/step/angle_block_20deg.step",
+      "bytes": 61178,
+      "mtime_ns": 1795920978249640400,
+      "sha256": "1f2cd0161650b0051d24bf369179f471fe8f958ff677a461be9d6f0147c25d2a"
+    },
+    {
+      "path": "cad/out/step/angle_block_30deg.step",
+      "bytes": 60876,
+      "mtime_ns": 1795920978259151700,
+      "sha256": "239031018bd89a26a22b9d265faf688ac361826df8f61af7ce33a1f595b25e5f"
+    },
+    {
+      "path": "cad/out/step/angle_block_40deg.step",
+      "bytes": 61169,
+      "mtime_ns": 1795920978267658800,
+      "sha256": "e730c555fa4ea4705e258bd612e5d1f3bff0adddc71c86059874053ccda73d7e"
+    },
+    {
+      "path": "cad/out/step/angle_block_50deg.step",
+      "bytes": 61172,
+      "mtime_ns": 1795920978276678200,
+      "sha256": "1277bf22a043e4fec5c3390ddf5584b7b2a27fbdb37ace3a0bb148cea26cfcee"
+    },
+    {
+      "path": "cad/out/step/assembly_camera_mount.step",
+      "bytes": 360304,
+      "mtime_ns": 1795920978516613900,
+      "sha256": "f260a17c71dcc53292a009aafd72badf6ff59d2efaf6caea05d687941131eb45"
+    },
+    {
+      "path": "cad/out/step/assembly_tiles_2x2.step",
+      "bytes": 1205753,
+      "mtime_ns": 1795920978717686700,
+      "sha256": "29e6d611540465281c02f9fce5aecb4fdab4847215821771a3bc533d58b1ee1f"
+    },
+    {
+      "path": "cad/out/step/base_adapter_placeholder.step",
+      "bytes": 303340,
+      "mtime_ns": 1795920978459702300,
+      "sha256": "c600a8219959017de39b64f9886bbeedf4ad02f1dfd6cfdbd30544aac6a91627"
+    },
+    {
+      "path": "cad/out/step/brace.step",
+      "bytes": 25056,
+      "mtime_ns": 1795920978371814600,
+      "sha256": "891b77c80557bca19cc1e9343c24f4b04b7eb4a4eac42bd418120861399b69bf"
+    },
+    {
+      "path": "cad/out/step/cable_clip.step",
+      "bytes": 83049,
+      "mtime_ns": 1795920978474053100,
+      "sha256": "4b70418b767428060279004c40f4af610861982756e2e2d307359b632760a060"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.2.step",
+      "bytes": 59269,
+      "mtime_ns": 1795920978088695700,
+      "sha256": "946b6a14b4b3958c87cdebd6d9bad0e15cf668858927be071a59212741ddb880"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.3.step",
+      "bytes": 74107,
+      "mtime_ns": 1795920978098224000,
+      "sha256": "1bcfc1afdff3d696e15a46b81e1fb2b67fd7ddb817c26dc41857b77b2d8659e5"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.4.step",
+      "bytes": 88879,
+      "mtime_ns": 1795920978108736500,
+      "sha256": "e65d79b09dcf4799999c1acd630dc4ef00e6649c633ef121a28477f99a0efb72"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_female_c0.5.step",
+      "bytes": 103699,
+      "mtime_ns": 1795920978121766800,
+      "sha256": "dc0d070a88c5b9adfdc33c348cb37bebb4689ae2a0fd24b4e63907c8efdecd99"
+    },
+    {
+      "path": "cad/out/step/coupon_dovetail_male.step",
+      "bytes": 29078,
+      "mtime_ns": 1795920978078188000,
+      "sha256": "17ab0666d231ccafb1e8cd347a9466317be60984416f90698334fed5f856727e"
+    },
+    {
+      "path": "cad/out/step/coupon_pin.step",
+      "bytes": 9675,
+      "mtime_ns": 1795920978127839700,
+      "sha256": "46baee786ab729cc799dcc02c58e9fc91b620018b7fc084a56b97ef2a8b76ccc"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.2.step",
+      "bytes": 48549,
+      "mtime_ns": 1795920978136464700,
+      "sha256": "a37d05a8a3b0968526fe78819e05245fc93e950c2985efec52b100d6c483be34"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.3.step",
+      "bytes": 63290,
+      "mtime_ns": 1795920978145971400,
+      "sha256": "d288e847c6cbe63c5da146f4d06316dc9e6fb73294832b2b425e054f54a800b1"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.4.step",
+      "bytes": 74286,
+      "mtime_ns": 1795920978156485500,
+      "sha256": "4fab562c138727e122d218ad7084e6464d906bb4faa23f621a190713ebe00077"
+    },
+    {
+      "path": "cad/out/step/coupon_pin_hole_c0.5.step",
+      "bytes": 74272,
+      "mtime_ns": 1795920978166996200,
+      "sha256": "332667e3ae4ea8b979dfe4f18d6606782e0fb6e8e0a5442f224492f6682361e5"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.2.step",
+      "bytes": 58206,
+      "mtime_ns": 1795920978179013000,
+      "sha256": "81360af36d7d495079e9012b85e9c46d1bde44e4b4ba4c94fbd3e05b0cbd3815"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.3.step",
+      "bytes": 73034,
+      "mtime_ns": 1795920978187523800,
+      "sha256": "65baeaaad1f597e67a2900cc46c975f03ae17a4d6917000fe19026bb553ef8b6"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.4.step",
+      "bytes": 87847,
+      "mtime_ns": 1795920978197789700,
+      "sha256": "c992641b07dd5ea6f467bb4e4363f25cef9f09f0386b90e7b9ad36ec859db572"
+    },
+    {
+      "path": "cad/out/step/coupon_square_plug_c0.5.step",
+      "bytes": 102667,
+      "mtime_ns": 1795920978209929200,
+      "sha256": "24d05cc40dc5b559cdf85e3866fccdb0497d33201edf35f8707dfaff6f1722f2"
+    },
+    {
+      "path": "cad/out/step/coupon_square_socket.step",
+      "bytes": 29759,
+      "mtime_ns": 1795920978171499300,
+      "sha256": "0ab7608984802e9c0ade0b0bc54b4862bf9ea4cc8cd25f641f211585f5221141"
+    },
+    {
+      "path": "cad/out/step/crossbar_segment.step",
+      "bytes": 107135,
+      "mtime_ns": 1795920978309240200,
+      "sha256": "ea27f7c90fa88b2cc7f7dddae93dee6308d749d13c9973cc85e974b7a2a1b539"
+    },
+    {
+      "path": "cad/out/step/foot.step",
+      "bytes": 72731,
+      "mtime_ns": 1795920978363795700,
+      "sha256": "2ab7312cd2d7b6f4591594a31ad1c899e888dfb01fecae687629b6a382cd4f96"
+    },
+    {
+      "path": "cad/out/step/platform_tile.step",
+      "bytes": 303340,
+      "mtime_ns": 1795920978413524400,
+      "sha256": "fb01e98beda68cc6d65c33a33a8ba39f550656f3c620ed5bde84e570cf770b52"
+    },
+    {
+      "path": "cad/out/step/post_segment.step",
+      "bytes": 107301,
+      "mtime_ns": 1795920978344774500,
+      "sha256": "c6d2ccada843ed97dc287b9a500496775ae1197b22646cb6ec5a498738abcbe9"
+    },
+    {
+      "path": "cad/out/step/retaining_pin.step",
+      "bytes": 9677,
+      "mtime_ns": 1795920978240968900,
+      "sha256": "7c2fedbb1fb47d6c368749a119daad471735e464b231dc00df4e0eb9e306fc91"
+    },
+    {
+      "path": "cad/out/step/zed_cradle.step",
+      "bytes": 139933,
+      "mtime_ns": 1795920978227454400,
+      "sha256": "8f61f81e890895fc631e420b6682f8602abf7df6a3ee26728a8c2721a4a7ee6a"
+    },
+    {
+      "path": "cad/out/step/zed_retention_bar.step",
+      "bytes": 24983,
+      "mtime_ns": 1795920978235961400,
+      "sha256": "2422ff1582133f3ad6a210b7f6a75f7764a123371badd3089756f546024e5c40"
+    },
+    {
+      "path": "cad/out/stl/angle_block_20deg.stl",
+      "bytes": 78284,
+      "mtime_ns": 1795920978246475600,
+      "sha256": "0c6fe81a2273a79b0bb007c294e1a1b1e83bb470301cbb76816f6c38c495d282"
+    },
+    {
+      "path": "cad/out/stl/angle_block_30deg.stl",
+      "bytes": 78284,
+      "mtime_ns": 1795920978255639800,
+      "sha256": "30623d12ea0022142be3620a9a840ad2b5fb83efb2bc7aab8f1995aba113becc"
+    },
+    {
+      "path": "cad/out/stl/angle_block_40deg.stl",
+      "bytes": 78284,
+      "mtime_ns": 1795920978264151600,
+      "sha256": "5a5609be3b0de4814458725f099541d2833cf7aca4d3670799c1b0fe48e49294"
+    },
+    {
+      "path": "cad/out/stl/angle_block_50deg.stl",
+      "bytes": 78284,
+      "mtime_ns": 1795920978273169600,
+      "sha256": "bfc4f51221000e8482a814b0a8e076df7e12a66e675a7079172c5d75f1557c1a"
+    },
+    {
+      "path": "cad/out/stl/base_adapter_placeholder.stl",
+      "bytes": 279084,
+      "mtime_ns": 1795920978443053700,
+      "sha256": "89a2fb7233e93017f301369dc1ca3900cd8a466316854836ee325a072671e42f"
+    },
+    {
+      "path": "cad/out/stl/brace.stl",
+      "bytes": 51484,
+      "mtime_ns": 1795920978369307500,
+      "sha256": "6b88ca77243486d321211d0ff7a6449725db462b4c87c24149b8a9330e44f90e"
+    },
+    {
+      "path": "cad/out/stl/cable_clip.stl",
+      "bytes": 54684,
+      "mtime_ns": 1795920978468752700,
+      "sha256": "ea81952da5b369c5988db266314857f4ee510133896735dab5264b98aa08c423"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.2.stl",
+      "bytes": 3084,
+      "mtime_ns": 1795920978082187400,
+      "sha256": "49d6013b69c8d141dcf224b87615a608cb76b0babef525fee13328f64d204a97"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.3.stl",
+      "bytes": 3884,
+      "mtime_ns": 1795920978093203400,
+      "sha256": "bf8772a98aaf1286f7b63443e6dfcfed16f806714facc8e57dad0abdce143817"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.4.stl",
+      "bytes": 4684,
+      "mtime_ns": 1795920978103224400,
+      "sha256": "97b24024162cbe180e9e0d787ec94af00cbc1ced350de776994a5e9dc6686688"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_female_c0.5.stl",
+      "bytes": 5484,
+      "mtime_ns": 1795920978114736800,
+      "sha256": "307dcab8e1b127ec04b38ed63475ab891c12dbe47869d6636de91421f0128282"
+    },
+    {
+      "path": "cad/out/stl/coupon_dovetail_male.stl",
+      "bytes": 1484,
+      "mtime_ns": 1795920978050132000,
+      "sha256": "374b19b7621ed13ed0de270ba7dfa0140f2a1fe1015414e94f385995a70e4c59"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin.stl",
+      "bytes": 50284,
+      "mtime_ns": 1795920978125764900,
+      "sha256": "2f3aecb93d5b6b995fb94959e91c901c96206eb79345aa40105b2b8e4f14352e"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.2.stl",
+      "bytes": 27684,
+      "mtime_ns": 1795920978131838000,
+      "sha256": "c3fa5dbf1a228e6fabddafceac73e726b585f67b468c79b1ff14bd8fcc02ef57"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.3.stl",
+      "bytes": 28484,
+      "mtime_ns": 1795920978141469400,
+      "sha256": "aebff295c54165bb39782e4fceb05065f68dddb0ad0d8514d3bca7cd79f97124"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.4.stl",
+      "bytes": 29084,
+      "mtime_ns": 1795920978150979500,
+      "sha256": "ac127ecf3c8b24ee4c18997544b214eac6c19a1f8a50240a2f9b34d165f9d092"
+    },
+    {
+      "path": "cad/out/stl/coupon_pin_hole_c0.5.stl",
+      "bytes": 29084,
+      "mtime_ns": 1795920978161489600,
+      "sha256": "2819107f49012246865993e9ed0531692b3213073be53ff5ff0871acbdbb5565"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.2.stl",
+      "bytes": 3084,
+      "mtime_ns": 1795920978175502900,
+      "sha256": "9b23d16592efb21dc3dc0e307f4aa33ac26852ec3ee0f722948c0ee1bc1e500a"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.3.stl",
+      "bytes": 3884,
+      "mtime_ns": 1795920978183013000,
+      "sha256": "333def7db8d79823e3728529b885644e787ef98e16fd1061c8f38fd4bfc7638e"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.4.stl",
+      "bytes": 4684,
+      "mtime_ns": 1795920978192529100,
+      "sha256": "3ba024fbb0ecf0c1e0db9237e6a15f8cd90296012f61c5608bbf72937763625f"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_plug_c0.5.stl",
+      "bytes": 5484,
+      "mtime_ns": 1795920978203795000,
+      "sha256": "11c70d4e0057ad79ce633e7ebf99568a99e46e7ad5bf56b67a005d285b3f7a44"
+    },
+    {
+      "path": "cad/out/stl/coupon_square_socket.stl",
+      "bytes": 1484,
+      "mtime_ns": 1795920978169995700,
+      "sha256": "18f3fc3898246b0c21bd54a838d3afb29c0cdce0ce3cb5863a462aa10a5d9153"
+    },
+    {
+      "path": "cad/out/stl/crossbar_segment.stl",
+      "bytes": 332484,
+      "mtime_ns": 1795920978302729200,
+      "sha256": "8b49ac7c84de2ff65a196a062c741b6ca90c84586e0e9cf3891919621a7d70be"
+    },
+    {
+      "path": "cad/out/stl/foot.stl",
+      "bytes": 154684,
+      "mtime_ns": 1795920978358796800,
+      "sha256": "17f88507f2dee144da6f5219679977cd674374ef3559152404ef334cd82f4c3d"
+    },
+    {
+      "path": "cad/out/stl/platform_tile.stl",
+      "bytes": 279084,
+      "mtime_ns": 1795920978398015700,
+      "sha256": "2e8905d38658c37b463110ccb51e724902fe6e58a81b2bb441efb4d1238eecb2"
+    },
+    {
+      "path": "cad/out/stl/post_segment.stl",
+      "bytes": 332484,
+      "mtime_ns": 1795920978337769900,
+      "sha256": "cf4f9e3eb5db3d3249e996cd2c20a1e3c95d806eb4b99f51a9a831cc5fe3707f"
+    },
+    {
+      "path": "cad/out/stl/retaining_pin.stl",
+      "bytes": 50284,
+      "mtime_ns": 1795920978239968400,
+      "sha256": "2f3aecb93d5b6b995fb94959e91c901c96206eb79345aa40105b2b8e4f14352e"
+    },
+    {
+      "path": "cad/out/stl/zed_cradle.stl",
+      "bytes": 82884,
+      "mtime_ns": 1795920978219947000,
+      "sha256": "55a2197e1960642702a717d30fbb564425ef5212908a6077ab2f420545e5acb2"
+    },
+    {
+      "path": "cad/out/stl/zed_retention_bar.stl",
+      "bytes": 51484,
+      "mtime_ns": 1795920978234458700,
+      "sha256": "c4d3c3d120c494d75e0e63d1f7a376ac332073a2de2e15104df8c893bd370654"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 2081,
+      "mtime_ns": 1795917851083506800,
+      "sha256": "e353f6d5e97988d3f4b1a800ec7456930ba79c950bf9947e80e123236ce3f492"
+    },
+    {
+      "path": "configs/hardware_inventory.json",
+      "bytes": 1554,
+      "mtime_ns": 1795917851082001000,
+      "sha256": "f1ff6bc15b8a4282d73eafc78c2203b00a556b331caea089a73dc2d3787d9716"
+    },
+    {
+      "path": "outputs/m0/environment_audit_stdout.txt",
+      "bytes": 1996,
+      "mtime_ns": 1795920652713673700,
+      "sha256": "d8163f63c8a4cb57e719e962c14d3bc10c04bbbab946cc0558449fa8677b7232"
+    },
+    {
+      "path": "outputs/m0/environment_report.json",
+      "bytes": 11128,
+      "mtime_ns": 1795920651691782700,
+      "sha256": "ae731cccc78a7604fb98dc891cf445434cdd405800062bffe2ff8babcc2616e7"
+    },
+    {
+      "path": "outputs/m0/import_log.txt",
+      "bytes": 727,
+      "mtime_ns": 1795920611403641800,
+      "sha256": "0433ee516b55ecd6bda6832c65c58e3a74003982f6b5766b29dd0a22aab069ec"
+    },
+    {
+      "path": "outputs/m0/install_cad.log",
+      "bytes": 1777,
+      "mtime_ns": 1795919703674334500,
+      "sha256": "ffbf395eee39fae017a04e3c1a43a769c589c946f5bbaec62cb3f9934700bfa8"
+    },
+    {
+      "path": "outputs/m0/install_lerobot.log",
+      "bytes": 3125,
+      "mtime_ns": 1795919629588238800,
+      "sha256": "1088588bd05437344438c0e67e81c3c534aa1eb129517fcf2aa429270d1f7685"
+    },
+    {
+      "path": "outputs/m0/install_pytest.log",
+      "bytes": 141,
+      "mtime_ns": 1795920328193665200,
+      "sha256": "69dce3c4e13aea0100326baee765c8f7b6c0278b4e90f204e811efda85b7321d"
+    },
+    {
+      "path": "outputs/m0/install_torch.log",
+      "bytes": 655,
+      "mtime_ns": 1795919606940165900,
+      "sha256": "975f132ed352e08034df69fd46e917f518f1fff5909519eefc62d682101472ed"
+    },
+    {
+      "path": "outputs/m0/install_torch_cu128.log",
+      "bytes": 323,
+      "mtime_ns": 1795919891168752500,
+      "sha256": "4195d94a47f70062114a4e6a346fdb3d1a8f6b055f3e15e4a3f1d741b9824a34"
+    },
+    {
+      "path": "outputs/m0/install_torch_cuda_reinstall.log",
+      "bytes": 166,
+      "mtime_ns": 1795919737392061700,
+      "sha256": "1d25fcb85f233c029284e8a1ee862657933b87378e54a9841acc22c6dbaba800"
+    },
+    {
+      "path": "outputs/m0/interface_audit.json",
+      "bytes": 8629,
+      "mtime_ns": 1795920413449593000,
+      "sha256": "a965dcc2a4f845e842c6f3d5cfb4e593b4cdf1753ec4ca55b21e83d1dc342398"
+    },
+    {
+      "path": "outputs/m0/interface_audit_stdout.txt",
+      "bytes": 3770,
+      "mtime_ns": 1795920413450592600,
+      "sha256": "03b715be8fe8b4f3dcad1bab372b6d2a6c64127eeb21314004756172ac605504"
+    },
+    {
+      "path": "outputs/m0/lerobot_train_help.txt",
+      "bytes": 201899,
+      "mtime_ns": 1795920649758743700,
+      "sha256": "75f278b56ed5988e32a4a25973283959981627881e8e8d364d12b4bfe7fd80fe"
+    },
+    {
+      "path": "outputs/m0/offline_actions.pt",
+      "bytes": 4261,
+      "mtime_ns": 1795921386678993100,
+      "sha256": "4ffd5a283c61d33b38cb4389bb3622ae831b456a19ab071ccd9db734e0c08443"
+    },
+    {
+      "path": "outputs/m0/offline_batch.pt",
+      "bytes": 2368603,
+      "mtime_ns": 1795921385654179500,
+      "sha256": "6d995600d77bd24cd40b0dabd1355bbc4acd4329e075c3d4ffa7e0ab6afc5f08"
+    },
+    {
+      "path": "outputs/m0/offline_smolvla_replay_report.json",
+      "bytes": 543,
+      "mtime_ns": 1795921414033920800,
+      "sha256": "be422d8d2ece13285bd84dce085d870632f5b1b38c637d84ac2c9a3557749333"
+    },
+    {
+      "path": "outputs/m0/offline_smolvla_report.json",
+      "bytes": 8711,
+      "mtime_ns": 1795921416181294500,
+      "sha256": "d3a70637544571dd25dff75dfb41229a7b4cb5cb11d555f2b51b40f8e3d47374"
+    },
+    {
+      "path": "outputs/m0/offline_smolvla_stdout.txt",
+      "bytes": 7261,
+      "mtime_ns": 1795921417264460000,
+      "sha256": "57b141e77580c9702009dd9531850cbca02413b83ac10b700570e3d1c00c3686"
+    },
+    {
+      "path": "outputs/m0/pip_check.txt",
+      "bytes": 31,
+      "mtime_ns": 1795920650852913300,
+      "sha256": "672aec65a45bed50e70229c70934a7eebf0462595c459b83023027645d57cccf"
+    },
+    {
+      "path": "outputs/m0/pytest_round1.txt",
+      "bytes": 101,
+      "mtime_ns": 1795920418797079400,
+      "sha256": "fead7c59db409ecaa4a68f34bfecf97ebe2e4e80d9b1fb501df7680262446691"
+    },
+    {
+      "path": "outputs/m0/reload_test/config.json",
+      "bytes": 2575,
+      "mtime_ns": 1795921386679993200,
+      "sha256": "e50fb2a24809f9e47d40f8eb4395ee4a0911e3543b5d93f5419523f05a29e5c6"
+    },
+    {
+      "path": "outputs/m0/reload_test/model.safetensors",
+      "bytes": 906712520,
+      "mtime_ns": 1795921387549777300,
+      "hash_note": "large binary: metadata only, not copied"
+    },
+    {
+      "path": "outputs/m0/reload_test/policy_postprocessor.json",
+      "bytes": 691,
+      "mtime_ns": 1795921387576303000,
+      "sha256": "f9dddc832597a49fef22a83d94f188776d1b8c8313f75d4f1c7344455fc7e4a3"
+    },
+    {
+      "path": "outputs/m0/reload_test/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "bytes": 640,
+      "mtime_ns": 1795921387575302600,
+      "sha256": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8"
+    },
+    {
+      "path": "outputs/m0/reload_test/policy_preprocessor.json",
+      "bytes": 1958,
+      "mtime_ns": 1795921387574302600,
+      "sha256": "04c7b26bae55f612870904291e49ba99035cc32bb772024742a86231439128c4"
+    },
+    {
+      "path": "outputs/m0/reload_test/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "bytes": 640,
+      "mtime_ns": 1795921387573302700,
+      "sha256": "490ab239d96e263687c0b2e386a0afbc235a2eceb9857c36ed32f2f162a3e7c8"
+    },
+    {
+      "path": "outputs/m0/reload_test/target12/policy_postprocessor.json",
+      "bytes": 692,
+      "mtime_ns": 1795921415616929600,
+      "sha256": "4381f88cb5394d668aeeb3fea5543679376aef88959c237a296a8474a8de6460"
+    },
+    {
+      "path": "outputs/m0/reload_test/target12/policy_postprocessor_step_0_unnormalizer_processor.safetensors",
+      "bytes": 488,
+      "mtime_ns": 1795921415615929000,
+      "sha256": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3"
+    },
+    {
+      "path": "outputs/m0/reload_test/target12/policy_preprocessor.json",
+      "bytes": 1981,
+      "mtime_ns": 1795921415614929500,
+      "sha256": "fdcc1eb1e1d7bf2fdd93e1b02861ff5801fa5bd72f53429cda937857617bbe1a"
+    },
+    {
+      "path": "outputs/m0/reload_test/target12/policy_preprocessor_step_5_normalizer_processor.safetensors",
+      "bytes": 488,
+      "mtime_ns": 1795921415612924400,
+      "sha256": "ec20503532040b68108d5b008fb4d8a045bfa058b3bb776a06d6f55dc02f0de3"
+    },
+    {
+      "path": "outputs/m0/requirements.lock.txt",
+      "bytes": 1861,
+      "mtime_ns": 1795920651690778400,
+      "sha256": "1468180a874603d504747d8e3b82a6fb65cab8d73416c21a0c38aa05f5a9d870"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 352,
+      "mtime_ns": 1795920327110688900,
+      "sha256": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8"
+    },
+    {
+      "path": "references/nexarm_follower.py",
+      "bytes": 7782,
+      "mtime_ns": 1795917641326605200,
+      "sha256": "bbec4956cb8115227b7a42ad01c62a0110d50940f067612d860fa664a8db466c"
+    },
+    {
+      "path": "references/nexarm_leader_excerpt.py",
+      "bytes": 1115,
+      "mtime_ns": 1795917641327606500,
+      "sha256": "e8fea04f2cd4c72f842dbd982bb33b4fc9ee824fe58d5fd5fff62973186ce19f"
+    },
+    {
+      "path": "references/nexarm_motors.py",
+      "bytes": 9457,
+      "mtime_ns": 1795917641328606500,
+      "sha256": "ae46974a10ed1df26e9c888fbecd9dc851325ce38c5a9d8761f45d9b917ef4d7"
+    },
+    {
+      "path": "references/nexarm_policy_factory.py",
+      "bytes": 28329,
+      "mtime_ns": 1795917641329607100,
+      "sha256": "41f09a2983e9b8d3e8a0eccd23188ddf1c9a33488b9fa64def66fbc4a285317c"
+    },
+    {
+      "path": "references/nexarm_pyproject.toml",
+      "bytes": 21850,
+      "mtime_ns": 1795917641324605300,
+      "sha256": "09a42ae273f6f1b058b73f09ca7153fdb3b68db88158b8414e374d0b308431f6"
+    },
+    {
+      "path": "references/nexarm_README.md",
+      "bytes": 15240,
+      "mtime_ns": 1795918428722100200,
+      "sha256": "5d3db71f51481c7017f73ec93b675a6e49fcd863af7a4ff3f71f7fcd5d10e218"
+    },
+    {
+      "path": "references/nexarm_smolvla_processor.py",
+      "bytes": 3726,
+      "mtime_ns": 1795917641329607100,
+      "sha256": "29e60d8932c667723a4a0ba33c25af15b7b167b224580fb71d05d89bfbbe652a"
+    },
+    {
+      "path": "references/SmolVLA_2506.01844v1.pdf",
+      "bytes": 8921356,
+      "mtime_ns": 1795917559214678300,
+      "hash_note": "large binary: metadata only, not copied"
+    },
+    {
+      "path": "references/smolvla_base_config.json",
+      "bytes": 2299,
+      "mtime_ns": 1795917559467845700,
+      "sha256": "650584b56c104720f7a3c91d1ec6bec9e8de8ac11e60c92ba2fa82d93eda147d"
+    },
+    {
+      "path": "references/smolvla_model_metadata.json",
+      "bytes": 2475,
+      "mtime_ns": 1795917559359809000,
+      "sha256": "59802d936d0227d5db1d1816ad86059c8b24183aa6e3b66bb1ecec1c85f25cfe"
+    },
+    {
+      "path": "references/source_manifest.json",
+      "bytes": 2301,
+      "mtime_ns": 1795918445049252600,
+      "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d"
+    },
+    {
+      "path": "review/claude_handoff.json",
+      "bytes": 17299,
+      "mtime_ns": 1795921947535591500,
+      "sha256": "83bceef41fb5922e39ce760a0f6a3866cd90070dd051b37d0fd299c0658872fb"
+    },
+    {
+      "path": "review/codex_to_claude_001.md",
+      "bytes": 3517,
+      "mtime_ns": 1795919585122657400,
+      "sha256": "a6cb3aa7130f2db98ccf4d6d62c953b192d855561b72f238e33d7614ae75895a"
+    },
+    {
+      "path": "review/initial_issues.json",
+      "bytes": 3798,
+      "mtime_ns": 1795918488032214600,
+      "sha256": "18e397a85f79b056e1b9f7628fa79b0814eeb0a279d542c7347fe23fd197cc26"
+    },
+    {
+      "path": "review/supervision_thread.json",
+      "bytes": 958,
+      "mtime_ns": 1795919683319690500,
+      "sha256": "cb0b5f7f96ac341b61bb35ea11341961a07a3e99e0878ba1bbfc5e1c5378619f"
+    },
+    {
+      "path": "review/supervisor_first_review.json",
+      "bytes": 11049,
+      "mtime_ns": 1795918863503128200,
+      "sha256": "803c0637a346a2646865848a82cf38c09c32d02112e5ea90c34ebaa4e04820ea"
+    },
+    {
+      "path": "review/supervisor_round_001.json",
+      "bytes": 15691,
+      "mtime_ns": 1795919944275722700,
+      "sha256": "46335da3a39f5a6abec0a31cdc2718db182c0a16b79f2c9ff8cff7720b4c95e8"
+    },
+    {
+      "path": "scripts/m0_environment_audit.py",
+      "bytes": 12310,
+      "mtime_ns": 1795920596061122800,
+      "sha256": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628"
+    },
+    {
+      "path": "scripts/m0_interface_audit.py",
+      "bytes": 17366,
+      "mtime_ns": 1795920407503612900,
+      "sha256": "105d378ca6d74ed77ad56f0156d103d6bd7544c6f6cc6048e5547bf332b4bf2e"
+    },
+    {
+      "path": "scripts/m0_offline_smolvla_check.py",
+      "bytes": 17155,
+      "mtime_ns": 1795921362578962000,
+      "sha256": "2b89e43e1b963d45af77515840c7c5e73d4a311a2826ab61923a28f8178c7528"
+    },
+    {
+      "path": "src/nexarm_transfer/__init__.py",
+      "bytes": 850,
+      "mtime_ns": 1795920183411322100,
+      "sha256": "2fc1184d773ad52b46bec50f93e23d81427888a520c3ee5f9326694e8b03f7d1"
+    },
+    {
+      "path": "src/nexarm_transfer/command_guard.py",
+      "bytes": 3346,
+      "mtime_ns": 1795920183678850200,
+      "sha256": "ac682efe1606611b91c53d373a4df5656a3d7584059c42b08d5d50ffbec7bd19"
+    },
+    {
+      "path": "src/nexarm_transfer/contracts.py",
+      "bytes": 6414,
+      "mtime_ns": 1795920183760791400,
+      "sha256": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4"
+    },
+    {
+      "path": "src/nexarm_transfer/protocol.py",
+      "bytes": 5436,
+      "mtime_ns": 1795920183495049100,
+      "sha256": "f5bcec880a5402f4e77d1da957c672a9e6ad3aac926426d77172a2d3dadff28d"
+    },
+    {
+      "path": "src/nexarm_transfer/state_validity.py",
+      "bytes": 6321,
+      "mtime_ns": 1795920183588731300,
+      "sha256": "6dc7f3ce38ed16ac65810062e759ba9337a5f2accbc6f85588861cb882cfb33e"
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "bytes": 5286,
+      "mtime_ns": 1795920368273188300,
+      "sha256": "463a88794c27766da8dd95fc1cc4079f697f0bfb35c8b2daf7a72c519285d2c5"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "bytes": 3444,
+      "mtime_ns": 1795920327200106600,
+      "sha256": "2a17e6e532b8709f1cbcceebfa9b752c181f3d09749b43abd888ecc9e5b89cb0"
+    },
+    {
+      "path": "tests/test_state_validity.py",
+      "bytes": 3257,
+      "mtime_ns": 1795920327907181900,
+      "sha256": "48b0b6223f061f849ae4960bb2bca063b71c6751742270f8286ae70b1091622d"
+    },
+    {
+      "path": "tools/build_guides.py",
+      "bytes": 44401,
+      "mtime_ns": 1795918487353159400,
+      "sha256": "3e4695ddf582310ac1f446fa0e8c1e40a8887a8b73a7b144255c4322737724de"
+    },
+    {
+      "path": "tools/render_with_word.ps1",
+      "bytes": 1342,
+      "mtime_ns": 1795918328956207300,
+      "sha256": "b5e27078777727896dfd344a9d57469417e59ebe0f24b9748fa7434cf8402352"
+    }
+  ]
+}
