@@ -1,31 +1,34 @@
 {
   "summary": {
-    "generated_at": "2026-11-29T00:51:26-0500",
+    "generated_at": "2026-11-29T01:20:13-0500",
     "cadquery": "2.8.0",
-    "seconds": 7.2,
-    "scope": "camera-stand-only scope (review/codex_to_claude_011.md, 2026-11-29): ZED Mini screw-free cradle + compact single-column stand on one desk-edge clamp; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+    "seconds": 21.2,
+    "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+    "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
     "parts_exported": 27,
     "mesh_ok": 27,
     "mesh_failed": [],
     "printed_parts_over_200mm_goal": [],
-    "camera_mount_variants_pass": true,
+    "pitch_variants_pass": true,
     "stand_pass": true,
     "manifest_rebuild_pass": true,
     "pad_bom_pass": true,
     "wedge_pass": true,
+    "wedge_thicknesses_checked": 33,
+    "symmetry_pass": true,
     "negative_controls_pass": true,
-    "camera_height_above_desk_mm": 557.83,
-    "instances": 28,
+    "camera_height_above_desk_mm": 560.5,
+    "instances": 27,
     "bom": {
-      "distinct_printed_parts": 19,
-      "printed_instances": 25,
-      "total_mass_g_solid_estimate": 1431.0,
+      "distinct_printed_parts": 18,
+      "printed_instances": 24,
+      "total_mass_g_solid_estimate": 1592.7,
       "parts_over_goal": []
     },
     "check_errors": [],
     "build_errors": {},
     "not_validated": [
-      "print fit, snap force, clamp force / slip, column stiffness and vibration, TPU pad stiffness/creep, real desk thickness/edge, real ZED Mini envelope/USB position, occlusion by the arms"
+      "print fit, snap force, clamp force / slip, column stiffness and vibration, TPU pad stiffness/creep, real desk thickness/edge, real ZED Mini envelope/USB position, occlusion by the arms, arm sweep vs the head"
     ]
   },
   "parts": {
@@ -118,20 +121,37 @@
       "watertight": true,
       "winding_consistent": true,
       "volume_positive": true,
-      "volume_mm3": 274723.9,
+      "volume_mm3": 277203.9,
       "volume_matches_cad_within_1pct": true,
       "extents_mm": [
         60.0,
         130.0,
-        94.0
+        94.6
       ],
       "within_part_limit": true,
-      "faces": 2076,
+      "faces": 10036,
       "bodies": 1,
       "printed": true,
       "ok": true
     },
     "clamp_wedge": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 62424.0,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        68.6,
+        60.0,
+        30.0
+      ],
+      "within_part_limit": true,
+      "faces": 28,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "clamp_wedge_NO_FLANGE_negative_control": {
       "watertight": true,
       "winding_consistent": true,
       "volume_positive": true,
@@ -145,41 +165,7 @@
       "within_part_limit": true,
       "faces": 12,
       "bodies": 1,
-      "printed": true,
-      "ok": true
-    },
-    "corner_connector": {
-      "watertight": true,
-      "winding_consistent": true,
-      "volume_positive": true,
-      "volume_mm3": 196849.2,
-      "volume_matches_cad_within_1pct": true,
-      "extents_mm": [
-        60.0,
-        60.0,
-        70.0
-      ],
-      "within_part_limit": true,
-      "faces": 3108,
-      "bodies": 1,
-      "printed": true,
-      "ok": true
-    },
-    "crossbar_stub_150": {
-      "watertight": true,
-      "winding_consistent": true,
-      "volume_positive": true,
-      "volume_mm3": 61264.2,
-      "volume_matches_cad_within_1pct": true,
-      "extents_mm": [
-        170.0,
-        30.0,
-        30.0
-      ],
-      "within_part_limit": true,
-      "faces": 4616,
-      "bodies": 1,
-      "printed": true,
+      "printed": false,
       "ok": true
     },
     "desk_nominal_reference": {
@@ -197,23 +183,6 @@
       "faces": 12,
       "bodies": 1,
       "printed": false,
-      "ok": true
-    },
-    "pin_brace_70": {
-      "watertight": true,
-      "winding_consistent": true,
-      "volume_positive": true,
-      "volume_mm3": 1409.1,
-      "volume_matches_cad_within_1pct": true,
-      "extents_mm": [
-        8.0,
-        8.0,
-        72.0
-      ],
-      "within_part_limit": true,
-      "faces": 1630,
-      "bodies": 1,
-      "printed": true,
       "ok": true
     },
     "pin_conn_68": {
@@ -294,6 +263,23 @@
         8.0,
         8.0,
         62.0
+      ],
+      "within_part_limit": true,
+      "faces": 1630,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "pin_stop_24": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 506.2,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        8.0,
+        8.0,
+        26.0
       ],
       "within_part_limit": true,
       "faces": 1630,
@@ -433,6 +419,23 @@
       ],
       "within_part_limit": true,
       "faces": 12,
+      "bodies": 1,
+      "printed": true,
+      "ok": true
+    },
+    "t_head": {
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_positive": true,
+      "volume_mm3": 380482.8,
+      "volume_matches_cad_within_1pct": true,
+      "extents_mm": [
+        190.0,
+        105.0,
+        70.0
+      ],
+      "within_part_limit": true,
+      "faces": 2688,
       "bodies": 1,
       "printed": true,
       "ok": true

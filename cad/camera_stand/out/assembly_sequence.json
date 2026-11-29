@@ -11,7 +11,7 @@
     },
     {
       "step": 1,
-      "title": "clamp body over the rear desk edge",
+      "title": "clamp body over the rear desk edge (centreline)",
       "instances": [
         "clamp_base"
       ],
@@ -23,15 +23,16 @@
       "instances": [
         "clamp_wedge"
       ],
-      "note": "slide in thin-end-first from the arm tip toward the web until it jams between desk underside and arm face (position depends on desk thickness)"
+      "note": "slide in thin-end-first from the arm tip toward the web, flanges over the arm sides, until it jams (position depends on desk thickness)"
     },
     {
       "step": 3,
-      "title": "wedge retention pin",
+      "title": "stop pin(s)",
       "instances": [
-        "pin_clamp_wedge"
+        "pin_stop_0",
+        "pin_stop_1"
       ],
-      "note": "snap pin along +X through the first ladder hole BEHIND the wedge heel; its crest stands above the arm face and blocks the heel from backing out"
+      "note": "vertical snap pin(s) from below through the first free bore behind the heel (centre hole or the +-15 pair); tips stand above the arm face"
     },
     {
       "step": 4,
@@ -55,33 +56,24 @@
     },
     {
       "step": 6,
-      "title": "corner connector + pin",
+      "title": "T-head + pin",
       "instances": [
-        "corner_connector",
-        "pin_post_connector"
+        "t_head",
+        "pin_head_post"
       ],
-      "note": "pocket over the top plug; snap pin from +Y"
+      "note": "pocket over the top plug, bar toward the workspace; snap pin from +Y"
     },
     {
       "step": 7,
-      "title": "stub + pin",
+      "title": "camera angle block",
       "instances": [
-        "crossbar_stub",
-        "pin_stub_connector"
+        "cam_angle_block_75deg",
+        "cam_pin_block_crossbar"
       ],
-      "note": "stub plug into the connector's +X pocket; snap pin from +Y"
+      "note": "full-wrap saddle at the bar centre hole; snap pin from +Y"
     },
     {
       "step": 8,
-      "title": "camera angle block",
-      "instances": [
-        "cam_angle_block_70deg",
-        "cam_pin_block_crossbar"
-      ],
-      "note": "full-wrap saddle on the stub at the camera hole; snap pin from +Y"
-    },
-    {
-      "step": 9,
       "title": "cradle + lock pin",
       "instances": [
         "cam_cradle",
@@ -90,7 +82,7 @@
       "note": "slide the cradle onto the dovetail (+X); lock pin from the EMPTY cavity"
     },
     {
-      "step": 10,
+      "step": 9,
       "title": "pads + camera + bar + ear pins",
       "instances": [
         "cam_soft_pad_floor",
@@ -105,16 +97,16 @@
       "note": "FREE-state pads (soft_pad_*_free) compress 0.5 mm when the bar is slid in; snap the ear pins from above; USB plug on the +X side"
     },
     {
-      "step": 11,
+      "step": 10,
       "title": "cable clip + pin",
       "instances": [
         "cable_clip",
         "pin_cable_clip"
       ],
-      "note": "strain relief on the +X stub hole; snap pin from +Y"
+      "note": "strain relief on the +X bar hole (declared local asymmetry); snap pin from +Y"
     },
     {
-      "step": 12,
+      "step": 11,
       "title": "unassigned (must be empty)",
       "instances": [],
       "note": ""

@@ -138,49 +138,126 @@
     "printed": true,
     "material": "PETG candidate",
     "boss_pin_z": 24,
-    "pin_ladder": [
+    "stop_pin_holes": [
       [
-        65,
-        -39.0
+        "centre",
+        0.0,
+        62,
+        -39.4
       ],
       [
-        75,
-        -41.0
+        "centre",
+        0.0,
+        72,
+        -41.4
       ],
       [
-        85,
-        -43.0
+        "centre",
+        0.0,
+        82,
+        -43.4
       ],
       [
-        95,
-        -45.0
+        "centre",
+        0.0,
+        92,
+        -45.4
       ],
       [
-        105,
-        -47.0
+        "centre",
+        0.0,
+        102,
+        -47.4
+      ],
+      [
+        "centre",
+        0.0,
+        112,
+        -49.4
+      ],
+      [
+        "pair",
+        -15,
+        67,
+        -40.4
+      ],
+      [
+        "pair",
+        15,
+        67,
+        -40.4
+      ],
+      [
+        "pair",
+        -15,
+        77,
+        -42.4
+      ],
+      [
+        "pair",
+        15,
+        77,
+        -42.4
+      ],
+      [
+        "pair",
+        -15,
+        87,
+        -44.4
+      ],
+      [
+        "pair",
+        15,
+        87,
+        -44.4
+      ],
+      [
+        "pair",
+        -15,
+        97,
+        -46.4
+      ],
+      [
+        "pair",
+        15,
+        97,
+        -46.4
+      ],
+      [
+        "pair",
+        -15,
+        107,
+        -48.4
+      ],
+      [
+        "pair",
+        15,
+        107,
+        -48.4
       ]
     ],
+    "stop_pin_tip_z": -34.6,
     "arm_face_z_at_web": -27,
     "arm_slope": 0.2,
+    "arm_bottom_z": -58.6,
     "desk_range": [
       19,
       27
     ],
-    "face_opening_mm": 4.583,
-    "note": "single desk-edge clamp; carries the post boss; wedge on the inclined bottom arm; desk thickness range 19-27 mm (nominal 25): thinnest = wedge fully in at the web, thickest = wedge 40 mm out; pin ladder [65, 75, 85, 95, 105] behind the heel; pending_measurement: desk thickness/edge profile",
+    "note": "single centred desk-edge clamp; carries the post boss; wedge on the inclined bottom arm; desk thickness range 19-27 mm (nominal 25): thinnest = wedge fully in at the web, thickest = wedge 40 mm out; vertical snap stop pins from below (centre row [62, 72, 82, 92, 102, 112], pair row +-15 [67, 77, 87, 97, 107]); pending_measurement: desk thickness/edge profile",
     "stl": "cad/camera_stand/out/stl/clamp_base.stl",
     "step": "cad/camera_stand/out/step/clamp_base.step",
     "bbox_mm": [
       60.0,
       130.0,
-      94.0
+      94.6
     ],
     "bbox_min": [
       -30.0,
       -10.0,
-      -58.0
+      -58.6
     ],
-    "cad_volume_mm3": 274722.6,
+    "cad_volume_mm3": 277202.1,
     "exported": true
   },
   "clamp_wedge": {
@@ -190,9 +267,35 @@
     "material": "PETG candidate",
     "heel_thickness": 20.0,
     "thin_end_thickness": 8,
-    "note": "plain wedge: inserted thin-end-first from the arm tip toward the web until it jams; the ladder pin behind its vertical heel blocks backing out; release = pull the pin, slide out toward the tip",
+    "flange": [
+      4,
+      10,
+      0.3
+    ],
+    "width_over_flanges": 68.6,
+    "note": "flanged wedge: inserted thin-end-first from the arm tip toward the web until it jams; flanges ride the arm's side faces (no sideways exit); the vertical stop pin(s) behind its heel block backing out; release = squeeze the pin tines above the arm face, push the pin down, slide the wedge out toward the tip",
     "stl": "cad/camera_stand/out/stl/clamp_wedge.stl",
     "step": "cad/camera_stand/out/step/clamp_wedge.step",
+    "bbox_mm": [
+      68.6,
+      60.0,
+      30.0
+    ],
+    "bbox_min": [
+      -34.3,
+      -0.0,
+      -30.0
+    ],
+    "cad_volume_mm3": 62424.0,
+    "exported": true
+  },
+  "clamp_wedge_NO_FLANGE_negative_control": {
+    "group": "negative_control",
+    "color": "brace",
+    "printed": false,
+    "note": "checker negative control: wedge without flanges must leave sideways",
+    "stl": "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl",
+    "step": "cad/camera_stand/out/step/clamp_wedge_NO_FLANGE_negative_control.step",
     "bbox_mm": [
       58.0,
       60.0,
@@ -204,63 +307,6 @@
       -20.0
     ],
     "cad_volume_mm3": 48720.0,
-    "exported": true
-  },
-  "corner_connector": {
-    "group": "gantry",
-    "color": "connector",
-    "size": [
-      60,
-      60,
-      70
-    ],
-    "crossbar_axis_z": 50,
-    "note": "post plug pocket from below; crossbar plug / double plug pockets on both X faces",
-    "stl": "cad/camera_stand/out/stl/corner_connector.stl",
-    "step": "cad/camera_stand/out/step/corner_connector.step",
-    "bbox_mm": [
-      60.0,
-      60.0,
-      70.0
-    ],
-    "bbox_min": [
-      -30.0,
-      -30.0,
-      -0.0
-    ],
-    "cad_volume_mm3": 196848.2,
-    "exported": true
-  },
-  "crossbar_stub_150": {
-    "group": "gantry",
-    "color": "crossbar",
-    "length": 150,
-    "outer": 30,
-    "wall": 3,
-    "inner": 24,
-    "plug": 20,
-    "hole_x_local": [
-      -65.0,
-      -15.0,
-      35.0,
-      65.0,
-      85.0
-    ],
-    "hole_x_local_zrow": [],
-    "note": "axis-centred; x from -L/2 (socket end) to +L/2+plug; cross holes along Y (hole_x_local) and, for posts, along local Z = global X when stood up",
-    "stl": "cad/camera_stand/out/stl/crossbar_stub_150.stl",
-    "step": "cad/camera_stand/out/step/crossbar_stub_150.step",
-    "bbox_mm": [
-      170.0,
-      30.0,
-      30.0
-    ],
-    "bbox_min": [
-      -75.0,
-      -15.0,
-      -15.0
-    ],
-    "cad_volume_mm3": 61263.7,
     "exported": true
   },
   "desk_nominal_reference": {
@@ -281,26 +327,6 @@
       -0.0
     ],
     "cad_volume_mm3": 13500000.0,
-    "exported": true
-  },
-  "pin_brace_70": {
-    "group": "gantry",
-    "color": "pin",
-    "shaft": 70,
-    "note": "brace (+spacer) + tube; snap tip",
-    "stl": "cad/camera_stand/out/stl/pin_brace_70.stl",
-    "step": "cad/camera_stand/out/step/pin_brace_70.step",
-    "bbox_mm": [
-      8.0,
-      8.0,
-      72.01
-    ],
-    "bbox_min": [
-      -4.0,
-      -4.0,
-      -0.01
-    ],
-    "cad_volume_mm3": 1409.6,
     "exported": true
   },
   "pin_conn_68": {
@@ -401,6 +427,26 @@
       -0.01
     ],
     "cad_volume_mm3": 1213.3,
+    "exported": true
+  },
+  "pin_stop_24": {
+    "group": "stand",
+    "color": "pin",
+    "shaft": 24,
+    "note": "vertical wedge stop pin: inserted from below through the bottom arm, snap tip above the arm face",
+    "stl": "cad/camera_stand/out/stl/pin_stop_24.stl",
+    "step": "cad/camera_stand/out/step/pin_stop_24.step",
+    "bbox_mm": [
+      8.0,
+      8.0,
+      26.01
+    ],
+    "bbox_min": [
+      -4.0,
+      -4.0,
+      -0.01
+    ],
+    "cad_volume_mm3": 506.4,
     "exported": true
   },
   "pin_tube_52": {
@@ -610,6 +656,34 @@
       -0.0
     ],
     "cad_volume_mm3": 2482.0,
+    "exported": true
+  },
+  "t_head": {
+    "group": "stand",
+    "color": "connector",
+    "printed": true,
+    "material": "PETG candidate",
+    "bar_axis_z": 55.0,
+    "bar_y": -60,
+    "bar_hole_x": [
+      -50,
+      0,
+      50
+    ],
+    "note": "symmetric T-head: pocket for the top post plug (pinned along Y at post_pin_z), forward arm, yoke + two prongs outside the saddle, centred 30 mm bar with Y holes at bar_hole_x",
+    "stl": "cad/camera_stand/out/stl/t_head.stl",
+    "step": "cad/camera_stand/out/step/t_head.step",
+    "bbox_mm": [
+      190.0,
+      105.0,
+      70.0
+    ],
+    "bbox_min": [
+      -95.0,
+      -75.0,
+      -0.0
+    ],
+    "cad_volume_mm3": 380481.7,
     "exported": true
   },
   "usb_plug_envelope": {
