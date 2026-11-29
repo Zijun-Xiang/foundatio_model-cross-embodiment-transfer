@@ -1,23 +1,36 @@
 {
   "status": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
-  "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
+  "revision": "round 13: user-measured desk depth 800 mm / thickness 25 mm (references/user_measurements/desk_20261129.json); layout moved +200 mm in Y, parts unchanged; pitch options 60/65/70/75 with 60 default (axis hit nearest the look-at target at the new depth)",
   "units": "mm",
   "frame": "same bench frame as cad/out: origin = desk front-left corner at the desk TOP surface (z=0), X right, Y into the desk (away from the operator), Z up; camera looks toward -Y / down; symmetry plane x = camera.x",
   "desk": {
     "width_x": 900,
-    "depth_y": 600,
+    "depth_y": 800,
     "thickness_nominal": 25,
-    "thickness_range_design": [19, 27],
+    "thickness_range_design": [
+      19,
+      27
+    ],
     "thickness_check_step": 0.5,
     "clamp_edge": "rear",
-    "note": "900 x 600 and 25 mm are placeholders (pending_measurement); the clamp hooks the REAR edge (y = depth_y) on the centreline x = camera.x. If the rear edge is against a wall a side-edge variant needs a longer forward reach (not designed)."
+    "note": "depth 800 and thickness 25 are USER-REPORTED (tolerance, edge profile and underside apron clearance not measured); width 900 is provisional. The clamp hooks the REAR edge (y = depth_y) on the centreline x = camera.x; moving the desk depth moves the whole stand in +Y, no part is rescaled. If the rear edge is against a wall a side-edge variant needs a longer forward reach (not designed).",
+    "source": "references/user_measurements/desk_20261129.json (user: camera-side edge to arm-side edge 80 cm, board thickness 2.5 cm; left-right width NOT measured, 900 provisional)"
   },
   "camera": {
     "x": 450,
-    "pitch_default_deg": 75,
-    "pitch_options_deg": [65, 70, 75],
-    "look_at_target_mm": [450, 300, 0],
-    "note": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column (reported, not assumed); the nominal 90 x 60 FOV covers the provisional shared workspace from well below 300 mm, so the column height is chosen for clearance above the arms, not for FOV"
+    "pitch_default_deg": 60,
+    "pitch_options_deg": [
+      60,
+      65,
+      70,
+      75
+    ],
+    "look_at_target_mm": [
+      450,
+      300,
+      0
+    ],
+    "note": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column (reported, not assumed). Pitch is a printed-block choice (60/65/70/75), not a continuous adjustment: at the 800 mm desk depth the 60 deg block puts the optical axis nearest the look-at target (y~315 vs 300); 65/70/75 land at ~377/434/488. All four options see the provisional workspace corners in the NOMINAL frustum, which is not a calibration."
   },
   "column": {
     "segment_length": 150,
@@ -39,7 +52,11 @@
     "prong_x": 75,
     "prong_width_x": 20,
     "bar_length": 190,
-    "bar_hole_x": [-50, 0, 50],
+    "bar_hole_x": [
+      -50,
+      0,
+      50
+    ],
     "cable_clip_hole_x": 50,
     "note": "one printed head on top of the column: post-plug pocket from below (same as the corner connector), two 15 mm rails (30 mm centre gap, so the Y-axis post pin exits the boss front face between them) reaching forward_offset toward the workspace, a yoke under the bar with two prongs at +-prong_x carrying a 30 mm square bar of bar_length centred on the column; the camera saddle sits at the bar centre (x=0), the prongs stay outside the 60 mm saddle, the arm top stays 2 mm below the bar so the saddle legs never touch it; USB cable clip at +cable_clip_hole_x (declared local asymmetry)"
   },
@@ -56,8 +73,21 @@
     "wedge_flange_thickness": 4,
     "wedge_flange_depth": 10,
     "wedge_flange_clearance": 0.3,
-    "stop_pin_centre_row_y": [62, 72, 82, 92, 102, 112],
-    "stop_pin_pair_row_y": [67, 77, 87, 97, 107],
+    "stop_pin_centre_row_y": [
+      62,
+      72,
+      82,
+      92,
+      102,
+      112
+    ],
+    "stop_pin_pair_row_y": [
+      67,
+      77,
+      87,
+      97,
+      107
+    ],
     "stop_pin_pair_row_x": 15,
     "stop_pin_shaft": 24,
     "stop_pin_selection_margin": 0.2,
@@ -76,13 +106,31 @@
   },
   "symmetry": {
     "plane": "x = camera.x",
-    "main_structure_instances": ["clamp_base", "clamp_wedge", "post_1", "post_2", "post_3", "t_head", "cam_angle_block", "cam_cradle", "cam_retention_bar"],
-    "declared_local_asymmetry": ["cable_clip + pin_cable_clip on the +X bar hole", "usb_plug_envelope on the camera's +X side", "zed_cradle USB window on +X (existing validated part)", "pins whose heads sit on one side"],
+    "main_structure_instances": [
+      "clamp_base",
+      "clamp_wedge",
+      "post_1",
+      "post_2",
+      "post_3",
+      "t_head",
+      "cam_angle_block",
+      "cam_cradle",
+      "cam_retention_bar"
+    ],
+    "declared_local_asymmetry": [
+      "cable_clip + pin_cable_clip on the +X bar hole",
+      "usb_plug_envelope on the camera's +X side",
+      "zed_cradle USB window on +X (existing validated part)",
+      "pins whose heads sit on one side"
+    ],
     "note": "each main structure instance is checked to coincide with its mirror image about the plane (volume of instance AND mirror(instance) == volume); the clamp centre, column axis, bar centre and camera centre are checked to lie on the plane. The cradle is listed although its USB window makes it slightly asymmetric: the check reports its actual symmetric fraction."
   },
   "print": {
     "max_edge_goal_mm": 200,
-    "material_density_g_cm3": {"PETG candidate": 1.27, "TPU candidate (95A)": 1.21},
+    "material_density_g_cm3": {
+      "PETG candidate": 1.27,
+      "TPU candidate (95A)": 1.21
+    },
     "mass_note": "mass = CAD solid volume x density: an upper bound for solid prints; real mass depends on walls/infill",
     "orientation": {
       "clamp_base": "on its -X side face (C profile and inclined arm face in the layer plane; vertical stop-pin bores then lie horizontal: short bridged bores); the boss socket prints as a 40 mm bridge: supports recommended inside the socket",

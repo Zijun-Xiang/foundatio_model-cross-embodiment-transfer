@@ -4,7 +4,7 @@
   "parts_over_goal": [],
   "distinct_printed_parts": 18,
   "printed_instances": 24,
-  "total_mass_g_solid_estimate": 1592.7,
+  "total_mass_g_solid_estimate": 1606.4,
   "pad_free_vs_installed": {
     "soft_pad_floor": {
       "manufactured_as": "soft_pad_floor_free",
@@ -30,22 +30,22 @@
   },
   "parts": [
     {
-      "part": "angle_block_75deg",
+      "part": "angle_block_60deg",
       "qty": 1,
       "material": "PETG candidate",
       "group": "gantry",
-      "stl": "cad/camera_stand/out/stl/angle_block_75deg.stl",
-      "step": "cad/camera_stand/out/step/angle_block_75deg.step",
+      "stl": "cad/camera_stand/out/stl/angle_block_60deg.stl",
+      "step": "cad/camera_stand/out/step/angle_block_60deg.step",
       "bbox_mm": [
         60.0,
         50.0,
-        69.49
+        69.68
       ],
-      "max_edge_mm": 69.49,
+      "max_edge_mm": 69.68,
       "within_200mm_goal": true,
-      "volume_mm3_each": 115679.9,
-      "mass_g_each_solid_estimate": 146.9,
-      "mass_g_total_solid_estimate": 146.9,
+      "volume_mm3_each": 126471.4,
+      "mass_g_each_solid_estimate": 160.6,
+      "mass_g_total_solid_estimate": 160.6,
       "print_orientation": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
       "supports": "yes",
       "supports_note": "declared from the orientation text; not slicer-verified",
@@ -53,7 +53,7 @@
         7
       ],
       "instances": [
-        "cam_angle_block_75deg"
+        "cam_angle_block_60deg"
       ]
     },
     {

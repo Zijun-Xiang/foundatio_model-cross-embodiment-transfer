@@ -1,6 +1,35 @@
 {
   "tolerance_mm3": 0.01,
   "pitch_variants": {
+    "60deg": {
+      "pairwise_pass": true,
+      "pairs_checked": 345,
+      "interferences": [],
+      "symmetry_pass": true,
+      "symmetry_instances": {
+        "clamp_base": "clamp_base",
+        "clamp_wedge": "clamp_wedge",
+        "post_1": "post_1",
+        "post_2": "post_2",
+        "post_3": "post_3",
+        "t_head": "t_head",
+        "cam_angle_block": "cam_angle_block_60deg",
+        "cam_cradle": "cam_cradle",
+        "cam_retention_bar": "cam_retention_bar"
+      },
+      "camera_mount_scene_pass": true,
+      "camera_centre_mm": [
+        450,
+        638.862,
+        566.855
+      ],
+      "optical_axis_hits_desk_at": [
+        450.0,
+        311.6,
+        0.0
+      ],
+      "all_workspace_corners_visible": true
+    },
     "65deg": {
       "pairwise_pass": true,
       "pairs_checked": 345,
@@ -20,12 +49,12 @@
       "camera_mount_scene_pass": true,
       "camera_centre_mm": [
         450,
-        436.853,
+        636.853,
         564.95
       ],
       "optical_axis_hits_desk_at": [
         450.0,
-        173.4,
+        373.4,
         0.0
       ],
       "all_workspace_corners_visible": true
@@ -49,12 +78,12 @@
       "camera_mount_scene_pass": true,
       "camera_centre_mm": [
         450,
-        437.209,
+        637.209,
         562.827
       ],
       "optical_axis_hits_desk_at": [
         450.0,
-        232.4,
+        432.4,
         0.0
       ],
       "all_workspace_corners_visible": true
@@ -78,12 +107,12 @@
       "camera_mount_scene_pass": true,
       "camera_centre_mm": [
         450,
-        438.457,
+        638.457,
         560.502
       ],
       "optical_axis_hits_desk_at": [
         450.0,
-        288.3,
+        488.3,
         0.0
       ],
       "all_workspace_corners_visible": true
@@ -92,9 +121,9 @@
   "stand": {
     "symmetry_plane_x": 450,
     "column_x": 450,
-    "column_y": 530,
+    "column_y": 730,
     "camera_x": 450,
-    "bar_y": 470,
+    "bar_y": 670,
     "bar_axis_z": 519.0,
     "head_bottom_z": 464,
     "post_bottoms_z": [
@@ -105,11 +134,11 @@
     "forward_offset_mm": 60,
     "achieved_camera_centre_mm": [
       450,
-      438.457,
-      560.502
+      638.862,
+      566.855
     ],
-    "camera_height_above_desk_mm": 560.5,
-    "desk_edge_y": 600,
+    "camera_height_above_desk_mm": 566.86,
+    "desk_edge_y": 800,
     "wedge_y_start_local_nominal": 30.0,
     "stop_pins_nominal": {
       "found": true,
@@ -124,7 +153,7 @@
       "stop_height_mm": 10.4,
       "crest_above_face_at_hole_mm": 11.8
     },
-    "pitch_deg": 75,
+    "pitch_deg": 60,
     "skip_pairs": [
       [
         "cam_camera_envelope_nominal",
@@ -160,7 +189,7 @@
       "pass": true
     },
     "camera_mount_checks": {
-      "pitch_deg": 75,
+      "pitch_deg": 60,
       "pairwise": {
         "pairs_checked": 60,
         "tolerance_mm3": 0.01,
@@ -301,13 +330,13 @@
           "instance": "pin_block_crossbar",
           "part": "pin_long_60",
           "shaft": 60,
-          "exit_face_from_tip": 10.86,
+          "exit_face_from_tip": 10.0,
           "shoulder_from_tip": 4.0,
-          "engagement_beyond_exit_face": 6.86,
+          "engagement_beyond_exit_face": 6.0,
           "stack": [
             {
-              "part": "angle_block_75deg",
-              "from_tip": 10.86,
+              "part": "angle_block_60deg",
+              "from_tip": 10.0,
               "to_tip": 60.0
             }
           ],
@@ -362,13 +391,13 @@
           "instance": "pin_dovetail_lock",
           "part": "pin_lock_14",
           "shaft": 14,
-          "exit_face_from_tip": -0.0,
+          "exit_face_from_tip": 0.0,
           "shoulder_from_tip": 4.0,
           "engagement_beyond_exit_face": -4.0,
           "stack": [
             {
-              "part": "angle_block_75deg",
-              "from_tip": -0.0,
+              "part": "angle_block_60deg",
+              "from_tip": 0.0,
               "to_tip": 5.7
             },
             {
@@ -384,13 +413,13 @@
       ],
       "camera_centre_mm": [
         450,
-        438.457,
-        560.502
+        638.862,
+        566.855
       ],
       "camera_optical_axis_direction": [
         0,
-        -0.2588,
-        -0.9659
+        -0.5,
+        -0.866
       ],
       "front_lip_mm": 5.0,
       "all_sweeps_pass": true,
@@ -398,6 +427,65 @@
       "scene_pass": true
     },
     "view_check": {
+      "60deg": {
+        "fov_deg_hv_nominal": [
+          90,
+          60
+        ],
+        "camera_centre_mm": [
+          450,
+          638.86,
+          566.86
+        ],
+        "pitch_deg": 60,
+        "optical_axis_hits_platform_at": [
+          450.0,
+          311.6,
+          0.0
+        ],
+        "footprint_corners_on_platform_top": {
+          "top_left": [
+            -531.8,
+            -343.0,
+            0.0
+          ],
+          "top_right": [
+            1431.8,
+            -343.0,
+            0.0
+          ],
+          "bottom_left": [
+            -40.9,
+            638.9,
+            0.0
+          ],
+          "bottom_right": [
+            940.9,
+            638.9,
+            0.0
+          ]
+        },
+        "shared_workspace_mm": {
+          "x": [
+            250,
+            650
+          ],
+          "y": [
+            150,
+            450
+          ],
+          "z_top": 0.0,
+          "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+        },
+        "workspace_corners_inside_frustum": {
+          "ws_front_left": true,
+          "ws_front_right": true,
+          "ws_back_left": true,
+          "ws_back_right": true
+        },
+        "all_workspace_corners_visible": true,
+        "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+      },
       "65deg": {
         "fov_deg_hv_nominal": [
           90,
@@ -405,34 +493,34 @@
         ],
         "camera_centre_mm": [
           450,
-          438.46,
-          560.5
+          638.86,
+          566.86
         ],
         "pitch_deg": 65,
         "optical_axis_hits_platform_at": [
           450.0,
-          177.1,
+          374.5,
           0.0
         ],
         "footprint_corners_on_platform_top": {
           "top_left": [
-            -396.3,
-            -362.0,
+            -405.9,
+            -170.7,
             0.0
           ],
           "top_right": [
-            1296.3,
-            -362.0,
+            1305.9,
+            -170.7,
             0.0
           ],
           "bottom_left": [
-            -37.3,
-            487.5,
+            -42.8,
+            688.5,
             0.0
           ],
           "bottom_right": [
-            937.3,
-            487.5,
+            942.8,
+            688.5,
             0.0
           ]
         },
@@ -464,34 +552,34 @@
         ],
         "camera_centre_mm": [
           450,
-          438.46,
-          560.5
+          638.86,
+          566.86
         ],
         "pitch_deg": 70,
         "optical_axis_hits_platform_at": [
           450.0,
-          234.5,
+          432.5,
           0.0
         ],
         "footprint_corners_on_platform_top": {
           "top_left": [
-            -305.2,
-            -229.5,
+            -313.7,
+            -36.7,
             0.0
           ],
           "top_right": [
-            1205.2,
-            -229.5,
+            1213.7,
+            -36.7,
             0.0
           ],
           "bottom_left": [
-            -42.9,
-            537.3,
+            -48.5,
+            738.8,
             0.0
           ],
           "bottom_right": [
-            942.9,
-            537.3,
+            948.5,
+            738.8,
             0.0
           ]
         },
@@ -523,34 +611,34 @@
         ],
         "camera_centre_mm": [
           450,
-          438.46,
-          560.5
+          638.86,
+          566.86
         ],
         "pitch_deg": 75,
         "optical_axis_hits_platform_at": [
           450.0,
-          288.3,
+          487.0,
           0.0
         ],
         "footprint_corners_on_platform_top": {
           "top_left": [
-            -236.5,
-            -122.0,
+            -244.3,
+            72.0,
             0.0
           ],
           "top_right": [
-            1136.5,
-            -122.0,
+            1144.3,
+            72.0,
             0.0
           ],
           "bottom_left": [
-            -52.5,
-            588.6,
+            -58.2,
+            790.8,
             0.0
           ],
           "bottom_right": [
-            952.5,
-            588.6,
+            958.2,
+            790.8,
             0.0
           ]
         },
@@ -695,8 +783,8 @@
         "stage": 8,
         "axis_tip_to_head": [
           0,
-          -0.9659,
-          0.2588
+          -0.866,
+          0.5
         ]
       },
       "cam_pin_ear_left": {
@@ -710,8 +798,8 @@
         "stage": 9,
         "axis_tip_to_head": [
           0,
-          -0.9659,
-          0.2588
+          -0.866,
+          0.5
         ]
       },
       "cam_pin_ear_right": {
@@ -725,8 +813,8 @@
         "stage": 9,
         "axis_tip_to_head": [
           0,
-          -0.9659,
-          0.2588
+          -0.866,
+          0.5
         ]
       },
       "pin_cable_clip": {
@@ -873,9 +961,9 @@
         "instance": "cam_pin_block_crossbar",
         "part": "pin_long_60",
         "shaft": 60,
-        "exit_face_from_tip": 10.86,
+        "exit_face_from_tip": 10.0,
         "shoulder_from_tip": 4.0,
-        "engagement_beyond_exit_face": 6.86,
+        "engagement_beyond_exit_face": 6.0,
         "stack": [
           {
             "part": "t_head",
@@ -883,8 +971,8 @@
             "to_tip": 50.0
           },
           {
-            "part": "cam_angle_block_75deg",
-            "from_tip": 10.86,
+            "part": "cam_angle_block_60deg",
+            "from_tip": 10.0,
             "to_tip": 60.0
           }
         ],
@@ -895,13 +983,13 @@
         "instance": "cam_pin_dovetail_lock",
         "part": "pin_lock_14",
         "shaft": 14,
-        "exit_face_from_tip": -0.0,
+        "exit_face_from_tip": 0.0,
         "shoulder_from_tip": 4.0,
         "engagement_beyond_exit_face": -4.0,
         "stack": [
           {
-            "part": "cam_angle_block_75deg",
-            "from_tip": -0.0,
+            "part": "cam_angle_block_60deg",
+            "from_tip": 0.0,
             "to_tip": 5.7
           },
           {
@@ -2412,8 +2500,8 @@
           "pass": true
         },
         "cam_angle_block": {
-          "resolved": "cam_angle_block_75deg",
-          "volume_mm3": 115679.9,
+          "resolved": "cam_angle_block_60deg",
+          "volume_mm3": 126471.4,
           "symmetric_fraction": 1.0,
           "required": true,
           "pass": true
@@ -2457,7 +2545,7 @@
           "pass": true
         },
         "cam_angle_block": {
-          "instance": "cam_angle_block_75deg",
+          "instance": "cam_angle_block_60deg",
           "x": 450.0,
           "pass": true
         },
@@ -2522,8 +2610,8 @@
         "pass": true
       },
       "symmetry_check_detects_mutated_angle_block": {
-        "instance": "cam_angle_block_75deg",
-        "mutated_fraction": 0.66442,
+        "instance": "cam_angle_block_60deg",
+        "mutated_fraction": 0.66446,
         "checker_pass": false,
         "pass": true
       },
@@ -2582,13 +2670,13 @@
     }
   },
   "summary": {
-    "generated_at": "2026-11-29T01:36:19-0500",
+    "generated_at": "2026-11-29T01:50:35-0500",
     "cadquery": "2.8.0",
-    "seconds": 23.6,
+    "seconds": 22.3,
     "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
-    "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
-    "parts_exported": 27,
-    "mesh_ok": 27,
+    "revision": "round 13: user-measured desk depth 800 mm / thickness 25 mm (references/user_measurements/desk_20261129.json); layout moved +200 mm in Y, parts unchanged; pitch options 60/65/70/75 with 60 default (axis hit nearest the look-at target at the new depth)",
+    "parts_exported": 28,
+    "mesh_ok": 28,
     "mesh_failed": [],
     "printed_parts_over_200mm_goal": [],
     "pitch_variants_pass": true,
@@ -2599,12 +2687,12 @@
     "wedge_thicknesses_checked": 33,
     "symmetry_pass": true,
     "negative_controls_pass": true,
-    "camera_height_above_desk_mm": 560.5,
+    "camera_height_above_desk_mm": 566.86,
     "instances": 27,
     "bom": {
       "distinct_printed_parts": 18,
       "printed_instances": 24,
-      "total_mass_g_solid_estimate": 1592.7,
+      "total_mass_g_solid_estimate": 1606.4,
       "parts_over_goal": []
     },
     "check_errors": [],
@@ -2614,6 +2702,10 @@
     ]
   },
   "size_goal_200mm": {
+    "angle_block_60deg": {
+      "max_edge_mm": 69.68,
+      "within_goal": true
+    },
     "angle_block_65deg": {
       "max_edge_mm": 69.89,
       "within_goal": true
