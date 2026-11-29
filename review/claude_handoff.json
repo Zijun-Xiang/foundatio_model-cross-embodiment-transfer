@@ -37,7 +37,7 @@
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1 / TRANSFORMERS_OFFLINE=1 set by the module)",
-  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_commit": "8514d2c2f02f2bd4b7aa4474b34aa840602eb755",
   "git_note": "round 28 commit stages only Claude-owned paths (src/nexarm_transfer/mask_chain.py, scripts/m3_mask_chain_check.py, tests/test_mask_chain.py, review/claude_handoff.json, review/history/claude_handoff_round_027.json, 02_交流与审查记录.md). No other source changed (hashes below). outputs/ git-ignored.",
   "human_readable_report": "02_交流与审查记录.md (第 28 轮 Claude 提交 section)",
   "changed_files": {
