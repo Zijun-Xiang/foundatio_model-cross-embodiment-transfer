@@ -35,7 +35,9 @@ class TinyPolicy(torch.nn.Module):
             loss = loss * float("nan")
         elif self.mode == "nan_grad":
             self.w.register_hook(lambda g: g * float("nan"))
-        return loss, {"loss": float(loss) if torch.isfinite(loss) else float("nan")}
+        elif self.mode == "huge_grad":
+            self.w.register_hook(lambda g: torch.full_like(g, 1e30))     # finite per element, but the FP32 norm (sqrt(3e60)) overflows to inf inside the locked clip
+        return loss, {"loss": float(loss.detach()) if torch.isfinite(loss) else float("nan")}
 
 
 def _tracker(acc):
@@ -51,7 +53,7 @@ def _run(mode):
     policy, opt, sched = acc.prepare(policy, opt, sched)
     unwrapped = acc.unwrap_model(policy)
     before = unwrapped.w.detach().clone()
-    guard = PreStepGuard(unwrapped, opt, sched)
+    guard = PreStepGuard(unwrapped, opt, sched, acc)
     sched_before = json.dumps(sched.state_dict(), default=str)
     raised = None
     try:
@@ -149,3 +151,55 @@ def test_real_diagnostic_early_exit_path_writes_a_bound_report_through_finalize(
     assert verify_run_manifest(out) == []
     (out / "report.json").write_text(json.dumps(dict(saved, passed=True)), encoding="utf-8")        # tamper the final report -> detected
     assert verify_run_manifest(out) == ["sha256_mismatch:report.json"]
+
+
+# ----------------------------------------------------------------------------- FR31-01 / FR31-02 (supervisor round 31)
+def test_finite_elementwise_gradients_with_overflowing_clip_norm_are_blocked_before_the_real_step():
+    """The reviewer's case: loss finite, every gradient element finite (1e30), but the locked FP32 clip_grad_norm_ returns inf and zeroes the
+    gradients; the guard must see the norm at the clip boundary and block the real optimizer step."""
+    guard, raised, before, after, s0, s1, opt = _run("huge_grad")
+    assert raised is not None and guard.requests == 1 and guard.blocked == 1 and guard.completed == 0, guard.summary()
+    c = guard.summary()["clip"]
+    assert c["calls"] >= 1 and c["pre_clip_all_finite"] is True and c["pre_clip_norm_fp64"] == pytest.approx(1.7320508e30, rel=1e-6) and c["norm_returned_by_locked_clip"] == float("inf")
+    assert any(r.startswith("grad_norm_not_finite_at_clip") for r in guard.block_reasons)
+    assert torch.equal(before, after) and s0 == s1 and all(len(v) == 0 for v in opt.state_dict()["state"].values())
+
+
+def test_guard_restores_clip_functions_and_finite_control_records_the_real_norm():
+    import torch
+
+    orig_torch_clip = torch.nn.utils.clip_grad_norm_
+    guard, raised, before, after, s0, s1, opt = _run("finite")
+    assert torch.nn.utils.clip_grad_norm_ is orig_torch_clip                      # restored after the step
+    c = guard.summary()["clip"]
+    assert raised is None and c["calls"] >= 1 and c["norm_problem"] is None and c["norm_returned_by_locked_clip"] == pytest.approx(c["pre_clip_norm_fp64"], rel=1e-5) and c["pre_clip_all_finite"] is True
+    assert guard.completed == 1 and not torch.equal(before, after)
+
+
+@pytest.mark.parametrize("mode", ["nan_loss", "nan_grad", "huge_grad"])
+def test_blocked_summaries_finalize_to_strict_json_with_markers(tmp_path, mode):
+    from nexarm_transfer.train_step import sanitize_non_finite
+    guard, raised, *_ = _run(mode)
+    assert raised is not None
+    summ = guard.summary()
+    rep = {"run_id": "blocked", "command": "x", "passed": False, "update_count": 0, "optimizer_steps_completed": 0, "guard": summ, "problems": {"update_blocked": raised}, "inf_test": float("inf"), "neg_inf_test": -float("inf"), "finite": 1.5, "ints": [1, 2]}
+    out = tmp_path / f"run_{mode}"
+    out.mkdir()
+    finalize_run(out, rep)
+    text = (out / "report.json").read_text(encoding="utf-8")
+
+    def reject(c):
+        raise ValueError(f"non-standard JSON constant {c}")
+    loaded = json.loads(text, parse_constant=reject)                                   # strict: bare NaN / Infinity would raise here
+    assert loaded["passed"] is False and loaded["optimizer_steps_completed"] == 0 and loaded["problems"]["update_blocked"].startswith(("loss_not_finite", "grad_not_finite", "grad_norm_not_finite_at_clip"))
+    assert loaded["inf_test"] == {"non_finite": "+Infinity", "value": None} and loaded["neg_inf_test"] == {"non_finite": "-Infinity", "value": None} and loaded["finite"] == 1.5 and loaded["ints"] == [1, 2]
+    flat = json.dumps(loaded)
+    if mode == "nan_loss":
+        assert loaded["guard"]["last_loss"] == {"non_finite": "NaN", "value": None}
+    if mode == "huge_grad":
+        assert loaded["guard"]["clip"]["norm_returned_by_locked_clip"] == {"non_finite": "+Infinity", "value": None}
+    assert "NaN" not in flat.replace('"non_finite": "NaN"', "") and "Infinity" not in flat.replace('"non_finite": "+Infinity"', "").replace('"non_finite": "-Infinity"', "")
+    assert verify_run_manifest(out) == []
+    (out / "report.json").write_text(text.replace('"passed": false', '"passed": true'), encoding="utf-8")
+    assert verify_run_manifest(out) == ["sha256_mismatch:report.json"]
+    assert sanitize_non_finite({"a": [float("nan"), 2.0, {"b": float("-inf")}]}) == {"a": [{"non_finite": "NaN", "value": None}, 2.0, {"b": {"non_finite": "-Infinity", "value": None}}]}
