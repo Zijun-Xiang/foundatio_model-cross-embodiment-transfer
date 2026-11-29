@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_bundle_recorder import FPS, run_rehearsal  # noqa: E402
 
 from nexarm_transfer.dataset_check import ExpectedSchema, check_dataset  # noqa: E402
-from nexarm_transfer.mask_chain import check_loader_batch, check_processed_batch, expected_masks, mask_chain_check  # noqa: E402
+from nexarm_transfer.mask_chain import CallCounter, check_loader_batch, check_processed_batch, chw_from_feature, dtype_histogram, expected_masks, mask_chain_check  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts" / "m3_mask_chain_check.py"
@@ -42,6 +42,10 @@ def test_stages_a_and_b_keep_the_mask_and_its_values(stalled_dataset):
     assert dt["action"] == [i / FPS for i in range(CHUNK)] and all(dt[k] == [0.0] for k in dt if k != "action")   # resolve_delta_timestamps: action chunk + current-step observations, as the train script
     assert "NormalizerProcessorStep" in rep["stages"]["B_processor"]["steps"] and rep["stages"]["B_processor"]["first_batch_keys"]["action_is_pad"] == {"shape": [2, CHUNK], "dtype": "bool"}
     assert rep["metrics"]["A"]["padded_positions"] > 0
+    # FR28-02: the declared visual shapes are (C, H, W) = [3, 24, 32] for this NON-SQUARE 24x32 dataset and match the tensor tails
+    vis = {k: v for k, v in rep["stages"]["config"]["input_features"].items() if k.startswith("observation.images.")}
+    assert vis and all(v == [3, 24, 32] for v in vis.values()), vis
+    assert all(fb["keys"][k]["shape"][-3:] == [3, 24, 32] for k in vis)
 
 
 def test_loader_and_processor_checks_fail_on_mutated_batches(stalled_dataset):
@@ -91,3 +95,40 @@ def test_stage_c_loss_is_the_masked_reduction_on_the_cached_checkpoint(stalled_d
     assert by["all_padded"]["loss"] == 0.0 and by["corrupt_one_valid_action"]["delta_vs_baseline"] != 0.0
     assert by["corrupt_padded_actions"]["mean_loss_at_padded_positions"] > by["corrupt_padded_actions"]["mean_loss_at_valid_positions"]
     assert rep["environment"]["model_params"] > 4e8 and rep["environment"]["hf_hub_offline"] == "1" and c["original_action_dim"] == 12
+    dt = rep["environment"]["model_dtypes"]["tensors_by_dtype"]
+    assert set(dt) >= {"float32", "bfloat16"} and dt["bfloat16"] > 0                                   # FR28-01: the checkpoint is a FP32 + BF16 mix, never reported as pure FP32
+    mc = rep["metrics"]["C"]
+    assert mc["policy_forward_calls"] == 6 and mc["core_model_forward_calls_direct"] == 2 and mc["core_model_forward_calls_total"] == 8
+
+
+# ----------------------------------------------------------------------------- FR28-01 / FR28-02 (supervisor round 28)
+def test_chw_from_feature_maps_by_axis_name_and_rejects_bad_shapes():
+    assert chw_from_feature({"shape": [24, 32, 3], "names": ["height", "width", "channels"]}) == (3, 24, 32)
+    assert chw_from_feature({"shape": [3, 24, 32], "names": ["channels", "height", "width"]}) == (3, 24, 32)
+    assert chw_from_feature({"shape": [24, 32, 3]}) == (3, 24, 32)                       # positional fallback (H, W, C)
+    assert chw_from_feature({"shape": [3, 24, 32]}) == (3, 24, 32)                       # already (C, H, W)
+    assert tuple(reversed([24, 32, 3])) == (3, 32, 24) != chw_from_feature({"shape": [24, 32, 3], "names": ["height", "width", "channels"]})   # the round-28 bug
+    with pytest.raises(ValueError):
+        chw_from_feature({"shape": [24, 32]})
+
+
+def test_call_counter_and_dtype_histogram():
+    import torch
+
+    class Owner:
+        def __init__(self):
+            self.n = 0
+
+        def forward(self, x):
+            self.n += 1
+            return x * 2
+
+    o = Owner()
+    c = CallCounter(o, "forward")
+    assert o.forward(torch.tensor(1.0)).item() == 2.0 and o.forward(torch.tensor(2.0)).item() == 4.0 and c.calls == 2 and o.n == 2
+    c.restore()
+    o.forward(torch.tensor(1.0))
+    assert c.calls == 2 and o.n == 3
+    m = torch.nn.Sequential(torch.nn.Linear(4, 3), torch.nn.Linear(3, 2).to(torch.bfloat16))
+    h = dtype_histogram(m)
+    assert h["tensors_by_dtype"] == {"float32": 2, "bfloat16": 2} and h["numel_by_dtype"] == {"float32": 4 * 3 + 3, "bfloat16": 3 * 2 + 2}

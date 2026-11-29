@@ -69,6 +69,51 @@ def _tensor_summary(t: Any) -> Any:
     return type(t).__name__
 
 
+# ---------------------------------------------------------------------------- helpers (unit-testable)
+def chw_from_feature(feature: dict) -> tuple[int, int, int]:
+    """FR28-02: map a dataset image feature to the (C, H, W) PolicyFeature shape EXPLICITLY by axis name. LeRobot v3 image
+    features declare shape [H, W, C] with names [height, width, channels]; a plain reversal would give (C, W, H) and mislabel
+    every non-square image. Falls back to position (H, W, C) when names are absent; refuses anything that is not 3-D."""
+    shape = [int(x) for x in feature.get("shape", [])]
+    if len(shape) != 3:
+        raise ValueError(f"image feature shape must be 3-D, got {shape}")
+    names = feature.get("names")
+    if isinstance(names, (list, tuple)) and len(names) == 3 and {str(n) for n in names} == {"height", "width", "channels"}:
+        by = {str(n): shape[i] for i, n in enumerate(names)}
+        return by["channels"], by["height"], by["width"]
+    if shape[0] in (1, 3, 4) and shape[2] not in (1, 3, 4):
+        return shape[0], shape[1], shape[2]          # already (C, H, W)
+    return shape[2], shape[0], shape[1]              # (H, W, C) by position
+
+
+class CallCounter:
+    """Counts calls to a bound method by wrapping it (FR28-01: forward counts come from real counters, not from len(variants))."""
+
+    def __init__(self, owner: Any, name: str):
+        self.owner, self.name, self.calls = owner, name, 0
+        self._orig = getattr(owner, name)
+
+        def wrapped(*a, **k):
+            self.calls += 1
+            return self._orig(*a, **k)
+
+        setattr(owner, name, wrapped)
+
+    def restore(self) -> None:
+        setattr(self.owner, self.name, self._orig)
+
+
+def dtype_histogram(module: Any) -> dict[str, Any]:
+    """Tensor count and element count per dtype over a module's state_dict (FR28-01: the loaded weights are NOT all FP32)."""
+    counts: dict[str, int] = {}
+    numel: dict[str, int] = {}
+    for t in module.state_dict().values():
+        k = str(t.dtype).replace("torch.", "")
+        counts[k] = counts.get(k, 0) + 1
+        numel[k] = numel.get(k, 0) + int(t.numel())
+    return {"tensors_by_dtype": counts, "numel_by_dtype": numel}
+
+
 # ---------------------------------------------------------------------------- pure checks (unit-testable on real or mutated batches)
 def expected_masks(indices: list[int], segments: list[dict], chunk: int) -> list[list[bool]]:
     seg_for = {}
@@ -171,8 +216,10 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
     segs = json.loads((root / SEGMENTS_REL_PATH).read_text(encoding="utf-8"))["segments"]
     n_action = len(info["features"]["action"]["names"])
     # ---- policy config: the 12-dim target with this dataset's camera keys (shapes do not matter to SmolVLA: images are resized)
-    cfg = SmolVLAConfig(input_features={"observation.state": PolicyFeature(type=FeatureType.STATE, shape=(STATE_DIM,)), **{k: PolicyFeature(type=FeatureType.VISUAL, shape=tuple(int(x) for x in info["features"][k]["shape"][::-1])) for k in cams}},
+    cfg = SmolVLAConfig(input_features={"observation.state": PolicyFeature(type=FeatureType.STATE, shape=(STATE_DIM,)), **{k: PolicyFeature(type=FeatureType.VISUAL, shape=chw_from_feature(info["features"][k])) for k in cams}},
                         output_features={"action": PolicyFeature(type=FeatureType.ACTION, shape=(n_action,))}, device=device, chunk_size=chunk, n_action_steps=chunk)
+    stages["config"] = {"input_features": {k: list(v.shape) for k, v in cfg.input_features.items()}, "output_features": {k: list(v.shape) for k, v in cfg.output_features.items()}, "chunk_size": cfg.chunk_size, "device": device,
+                        "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"}
     # ---- stage A: dataset / DataLoader / collate exactly as the train script
     t0 = time.perf_counter()
     ds = LeRobotDataset("local/nexarm_synthetic_rehearsal", root=root, download_videos=False)
@@ -209,6 +256,9 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
         batches.append(batch)
         n_items += len(idx)
         pad_positions += int(batch["action_is_pad"].sum().item())
+        for k in cams:
+            if tuple(int(x) for x in batch[k].shape[-3:]) != tuple(cfg.input_features[k].shape):
+                a_problems.append(f"batch{bi}:{k}:visual_feature_shape_{list(cfg.input_features[k].shape)}_differs_from_tensor_tail_{list(batch[k].shape[-3:])}")
         if bi == 0:
             stages["A_loader"]["first_batch"] = {"keys": {k: _tensor_summary(v) for k, v in batch.items()}, "action_is_pad": batch["action_is_pad"].tolist(), "index": idx, "episode_index": batch["episode_index"].tolist()}
     checks["A_mask_present_bool_shaped_and_segment_consistent"] = not a_problems and n_items > 0
@@ -247,7 +297,11 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
         p.requires_grad_(False)
     rep["environment"]["model_path"] = path
     rep["environment"]["model_params"] = int(sum(p.numel() for p in policy.parameters()))
+    rep["environment"]["model_dtypes"] = dtype_histogram(policy)                       # FR28-01: native weight dtypes (FP32 + BF16 mix at this checkpoint), not "pure FP32"
+    rep["environment"]["loss_reduction_dtype"] = "float32 (per-element losses are returned as float32; GPU / autocast / gradients untested)"
     metrics["C_model_load_seconds"] = round(time.perf_counter() - t2, 1)
+    cnt_policy = CallCounter(policy, "forward")
+    cnt_core = CallCounter(policy.model, "forward")
     c_problems: list[str] = []
     variants: list[dict] = []
     batch = processed[0]
@@ -324,13 +378,16 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
                          "manual_masked_recomputed": float((el_p * valid).sum() / ((~pad).sum() * el_p.shape[-1]).clamp_min(1))})
         if not torch.allclose(loss_p, (el_p * valid).sum() / ((~pad).sum() * el_p.shape[-1]).clamp_min(1), rtol=1e-5, atol=1e-6):
             c_problems.append("corrupt_padded_variant_loss_not_the_masked_reduction")
-    stages["C_training_entry"] = {"mode": "policy.eval(), torch.no_grad(), fixed noise/time, no optimizer, no parameter update", "original_action_dim": int(cfg.action_feature.shape[0]), "max_action_dim": cfg.max_action_dim,
+    stages["C_training_entry"] = {"mode": "policy.eval(), torch.no_grad(), fixed noise/time, no optimizer, no parameter update; CPU with the checkpoint's native dtypes (see environment.model_dtypes), loss reduced in float32", "original_action_dim": int(cfg.action_feature.shape[0]), "max_action_dim": cfg.max_action_dim,
                                   "prepare_action_pads_to": cfg.max_action_dim, "variants": variants}
     checks["C_loss_is_the_masked_reduction"] = not any(p.startswith(("forward_loss", "losses_after_in_ep_bound", "reduction_none", "corrupt_padded_variant")) for p in c_problems)
     checks["C_mask_actually_changes_the_loss"] = not any(p.startswith(("masked_loss_equals", "loss_with_and_without", "mask_removed")) for p in c_problems)
     checks["C_all_padded_gives_zero_loss"] = not any(p.startswith("all_padded") for p in c_problems)
     checks["C_valid_action_sensitivity"] = not any(p.startswith("corrupting_a_valid") for p in c_problems)
-    metrics["C"] = {"forwards": len(variants) + 1, "seconds": round(time.perf_counter() - t3, 1)}
+    cnt_policy.restore()
+    cnt_core.restore()
+    metrics["C"] = {"policy_forward_calls": cnt_policy.calls, "core_model_forward_calls_total": cnt_core.calls, "core_model_forward_calls_direct": cnt_core.calls - cnt_policy.calls,
+                    "note": "every policy.forward calls policy.model.forward once; the direct core calls are the per-element loss recomputations (FR28-01: real counters)", "seconds": round(time.perf_counter() - t3, 1)}
     if c_problems:
         problems["C"] = c_problems[:10]
     rep["passed"] = all(checks.values())
