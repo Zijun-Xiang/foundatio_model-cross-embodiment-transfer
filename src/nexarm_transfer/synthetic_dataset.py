@@ -1,8 +1,10 @@
 """Synthetic LeRobot-v3-style dataset writer (tests and offline rehearsal of the M3 tools). SYNTHETIC: no robot semantics.
 
 Writes meta/info.json, meta/tasks.parquet, meta/episodes/chunk-000/file-000.parquet, data/chunk-000/file-000.parquet,
-meta/stats.json (train-only by default) and meta/nexarm_splits.json (episode -> capture session) with pyarrow.
-`mutate(ctx)` lets a test inject faults before the files are written.
+meta/stats.json (train-only by default), meta/nexarm_splits.json (episode -> capture session) and, by default, the statistics
+generation record meta/nexarm_stats_record.json (binds stats.json to the split, the data files, the keys and this generator;
+written HONESTLY from what was actually used, so `stats_from="all"` records all episodes and the checker then reports the
+split mismatch). `mutate(ctx)` lets a test inject faults before the files are written. `record=False` writes no record.
 """
 from __future__ import annotations
 
@@ -15,12 +17,13 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from .contracts import dual_arm_feature_names
+from .stats_record import write_stats_record
 
 CAMERA_KEYS = ("observation.images.zed_left", "observation.images.wrist_left", "observation.images.wrist_right")
 
 
 def write_synthetic_v3_dataset(root: Path, n_ep: int = 4, length: int = 10, fps: int = 20, train: Sequence[int] = (0, 1, 2), sessions: dict | None = None,
-                               stats_from: str = "train", mutate: Callable[[dict], None] | None = None, seed: int = 0) -> Path:
+                               stats_from: str = "train", mutate: Callable[[dict], None] | None = None, seed: int = 0, record: bool = True) -> Path:
     names = dual_arm_feature_names()
     rng = np.random.default_rng(seed)
     root = Path(root)
@@ -79,4 +82,8 @@ def write_synthetic_v3_dataset(root: Path, n_ep: int = 4, length: int = 10, fps:
     pq.write_table(pa.table({"task": ctx["tasks"], "task_index": list(range(len(ctx["tasks"])))}), root / "meta" / "tasks.parquet")
     pq.write_table(pa.table(ctx["eps"]), root / "meta" / "episodes" / "chunk-000" / "file-000.parquet")
     pq.write_table(pa.table(ctx["rows"]), root / "data" / "chunk-000" / "file-000.parquet")
+    if record:
+        used = sorted(int(e) for e in train) if stats_from == "train" else list(range(n_ep))
+        write_stats_record(root, used, "train" if stats_from == "train" else "all", "nexarm_transfer.synthetic_dataset.write_synthetic_v3_dataset", Path(__file__),
+                           {"n_ep": n_ep, "length": length, "fps": fps, "train": list(train), "stats_from": stats_from, "seed": seed, "synthetic": True})
     return root

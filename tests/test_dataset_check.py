@@ -8,6 +8,7 @@ import pytest
 
 from nexarm_transfer.contracts import dual_arm_feature_names
 from nexarm_transfer.dataset_check import ExpectedSchema, check_dataset
+from nexarm_transfer.stats_record import RECORD_REL_PATH, write_stats_record
 from nexarm_transfer.synthetic_dataset import write_synthetic_v3_dataset
 
 NAMES = dual_arm_feature_names()
@@ -27,7 +28,8 @@ def test_clean_synthetic_dataset_passes(tmp_path):
     assert r.metrics["episodes"]["n"] == 4 and r.metrics["timestamp_step_violations"] == 0
     assert len(r.metrics["state"]["saturation_ratio_at_raw_limits"]) == 12 and r.metrics["session_split_leaks"] == {}
     assert r.metrics["stats_vs_recomputed"]["observation.state"]["train_only_max_abs_diff"] < 1e-6
-    assert r.metrics["stats_provenance"] == "train_only_numeric_match_contamination_not_detected" and r.checks["episode_rows_bound_to_metadata_ranges"]
+    assert r.metrics["stats_provenance"] == "train_only_bound_record_recomputed" and r.checks["episode_rows_bound_to_metadata_ranges"]
+    assert all(r.checks[k] for k in r.checks if k.startswith("stats_record_"))
 
 
 def _ts_jump(ctx):
@@ -139,7 +141,9 @@ def test_stats_computed_from_all_episodes_are_rejected(tmp_path):
     build(tmp_path / "ds", stats_from="all")
     r = check_dataset(tmp_path / "ds", ExpectedSchema(fps=20))
     assert "stats_numeric_match_train_only" in r.failures and "stats_all_episode_contamination_not_detected" in r.failures
-    assert r.metrics["stats_vs_recomputed"]["observation.state"]["all_episodes_max_abs_diff"] < 1e-6 and r.metrics["stats_provenance"] == "all_episodes_detected"
+    assert r.metrics["stats_vs_recomputed"]["observation.state"]["all_episodes_max_abs_diff"] < 1e-6
+    # the HONEST record says split "all" over episodes 0..3 -> the binding to info's train split fails; the recomputation itself matches
+    assert "stats_record_split_matches_info" in r.failures and r.checks["stats_record_recomputed_matches"] and r.metrics["stats_provenance"].startswith("record_binding_failed:")
 
 
 # ----------------------------------------------------------------------------- FR12-03: non-finite values
@@ -247,7 +251,11 @@ def test_two_data_files_with_correct_declarations_pass(tmp_path):
     eps["data/file_index"] = [0, 0, 1, 1]
     pq.write_table(pa.table(eps), ep_path)
     r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert not r.passed and "stats_record_data_files_bound" in r.failures and any("unlisted" in p for p in r.metrics["stats_record_file_problems"])   # the record still describes ONE file
+    write_stats_record(ds, [0, 1, 2], "train", "test_rewrite", None, {"files": 2})                                                                         # re-bind after the rewrite
+    r = check_dataset(ds, ExpectedSchema(fps=20))
     assert r.passed, r.failures
+    assert r.metrics["stats_provenance"] == "train_only_bound_record_recomputed" and len(json.loads((ds / "meta" / "nexarm_stats_record.json").read_text(encoding="utf-8"))["data_files"]) == 2
 
 
 # ----------------------------------------------------------------------------- FR12-05: identical statistics -> provenance unknown, numeric pass
@@ -257,10 +265,14 @@ def test_identical_train_and_all_statistics_report_unknown_provenance(tmp_path):
         base_a = ctx["rows"]["action"][:10]
         ctx["rows"]["observation.state"] = [list(v) for _ in range(4) for v in base]
         ctx["rows"]["action"] = [list(v) for _ in range(4) for v in base_a]
-    ds = build(tmp_path / "ds", mutate=same_values)
+    ds = build(tmp_path / "ds", mutate=same_values, record=False)
     r = check_dataset(ds, ExpectedSchema(fps=20))
     assert r.checks["stats_numeric_match_train_only"] and r.metrics["stats_provenance"] == "undetermined_identical_statistics"
-    assert r.passed and any("UNKNOWN" in n for n in r.notes)
+    assert r.passed and any("UNKNOWN" in n for n in r.notes) and r.metrics["stats_record"] == "absent"
+    # with the record the same values are no longer ambiguous: the binding proves which episodes the statistics came from
+    ds2 = build(tmp_path / "ds2", mutate=same_values)
+    r2 = check_dataset(ds2, ExpectedSchema(fps=20))
+    assert r2.passed and r2.metrics["stats_provenance"] == "train_only_bound_record_recomputed"
 
 
 def _run_main_root(ds):
@@ -301,3 +313,145 @@ def test_trajectory_plots_render_from_a_dataset(tmp_path):
     assert r.returncode == 0, r.stderr[-800:]
     idx = json.loads((out / "plots_index.json").read_text(encoding="utf-8"))
     assert len(idx["files"]) == 3 and (out / "episode_0000_state_action.png").exists() and (out / "state_histograms.png").exists()
+
+
+# ----------------------------------------------------------------------------- stats generation record (round 20): bound provenance, recomputed fail-closed
+def _load_record(ds):
+    return json.loads((ds / RECORD_REL_PATH).read_text(encoding="utf-8"))
+
+
+def _save_record(ds, rec):
+    (ds / RECORD_REL_PATH).write_text(json.dumps(rec), encoding="utf-8")
+
+
+def test_record_absent_keeps_numeric_only_unknown_provenance(tmp_path):
+    ds = build(tmp_path / "ds", record=False)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert r.passed and r.metrics["stats_record"] == "absent" and r.metrics["stats_provenance"] == "train_only_numeric_match_contamination_not_detected"
+    assert not any(k.startswith("stats_record_") for k in r.checks) and any("no meta/nexarm_stats_record.json" in n for n in r.notes)
+
+
+def test_record_contents_are_bound_to_the_actual_files(tmp_path):
+    ds = build(tmp_path / "ds")
+    rec = _load_record(ds)
+    assert rec["record_version"] == 1 and rec["split"] == {"name": "train", "episodes": [0, 1, 2], "declared_in": "meta/info.json splits"}
+    assert [f["path"] for f in rec["data_files"]] == ["data/chunk-000/file-000.parquet"] and rec["data_files"][0]["contributes"] and rec["data_files"][0]["rows_contributing"] == 30
+    assert [k["key"] for k in rec["keys"]] == ["observation.state", "action"] and rec["keys"][0]["dims"] == [12] and rec["keys"][0]["names"] == NAMES
+    assert rec["generator"]["name"].endswith("write_synthetic_v3_dataset") and rec["generator"]["parameters"]["synthetic"] is True and len(rec["generator"]["module_sha256"]) == 64
+    assert len(rec["stats_file"]["sha256"]) == 64
+
+
+def test_dishonest_record_claiming_train_over_all_episode_statistics_fails_recomputation(tmp_path):
+    ds = build(tmp_path / "ds", stats_from="all")
+    rec = _load_record(ds)
+    rec["split"] = {"name": "train", "episodes": [0, 1, 2], "declared_in": "meta/info.json splits"}   # lie about the split: the numbers do not recompute
+    _save_record(ds, rec)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert r.checks["stats_record_split_matches_info"] and not r.checks["stats_record_recomputed_matches"] and "stats_record_recomputed_matches" in r.failures
+    assert r.metrics["stats_record_recomputed_max_abs_diff"]["observation.state"] > 1e-3
+
+
+def test_tampered_data_file_breaks_the_record_binding_and_cli_exits_1(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    ds = build(tmp_path / "ds")
+    f0 = ds / "data" / "chunk-000" / "file-000.parquet"
+    d = pq.read_table(f0).to_pydict()
+    d["action"][3] = [v + 1.0 for v in d["action"][3]]                      # one row changed after the record was written
+    pq.write_table(pa.table(d), f0)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "stats_record_data_files_bound" in r.failures and any(p.startswith("sha256_mismatch:") for p in r.metrics["stats_record_file_problems"])
+    assert r.metrics["stats_provenance"].startswith("record_binding_failed:")
+    code, out = _run_main_root(ds)
+    assert code == 1 and "stats_record_data_files_bound" in out["failures"]
+
+
+def test_tampered_stats_file_breaks_sha_and_recomputation(tmp_path):
+    ds = build(tmp_path / "ds")
+    sp = ds / "meta" / "stats.json"
+    st = json.loads(sp.read_text(encoding="utf-8"))
+    st["observation.state"]["mean"][0] += 5.0
+    sp.write_text(json.dumps(st), encoding="utf-8")
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "stats_record_stats_file_bound" in r.failures and "stats_record_recomputed_matches" in r.failures and "stats_numeric_match_train_only" in r.failures
+
+
+def _rec_wrong_episodes(rec):
+    rec["split"]["episodes"] = [0, 1, 2, 3]
+
+
+def _rec_wrong_split_name(rec):
+    rec["split"]["name"] = "all"
+
+
+def _rec_key_order_swapped(rec):
+    rec["keys"] = [dict(rec["keys"][1], order=0), dict(rec["keys"][0], order=1)]
+
+
+def _rec_dims_wrong(rec):
+    rec["keys"][0]["dims"] = [6]
+
+
+def _rec_missing_file_listed(rec):
+    rec["data_files"].append({"path": "data/chunk-000/file-009.parquet", "sha256": "0" * 64, "rows": 1, "episodes_present": [9], "rows_contributing": 0, "contributes": False})
+
+
+def _rec_file_unlisted(rec):
+    rec["data_files"] = []
+
+
+def _rec_bad_sha(rec):
+    rec["data_files"][0]["sha256"] = "f" * 64
+
+
+def _rec_version(rec):
+    rec["record_version"] = 99
+
+
+def _rec_generator_missing(rec):
+    rec["generator"] = {"parameters": {}}
+
+
+def _rec_conventions_changed(rec):
+    rec["numeric_conventions"]["std"] = "sample standard deviation (ddof=1)"
+
+
+@pytest.mark.parametrize("mutate, expected_failure", [
+    (_rec_wrong_episodes, "stats_record_split_matches_info"),
+    (_rec_wrong_split_name, "stats_record_split_matches_info"),
+    (_rec_key_order_swapped, "stats_record_keys_bound"),
+    (_rec_dims_wrong, "stats_record_keys_bound"),
+    (_rec_missing_file_listed, "stats_record_data_files_bound"),
+    (_rec_file_unlisted, "stats_record_data_files_bound"),
+    (_rec_bad_sha, "stats_record_data_files_bound"),
+    (_rec_version, "stats_record_version_supported"),
+    (_rec_generator_missing, "stats_record_generator_declared"),
+    (_rec_conventions_changed, "stats_record_conventions_declared"),
+])
+def test_record_mutations_fail_closed(tmp_path, mutate, expected_failure):
+    ds = build(tmp_path / "ds")
+    rec = _load_record(ds)
+    mutate(rec)
+    _save_record(ds, rec)
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert expected_failure in r.failures, r.failures
+    assert not r.passed and r.metrics["stats_provenance"].startswith("record_binding_failed:") and expected_failure in r.metrics["stats_provenance"]
+
+
+def test_unreadable_record_fails_closed(tmp_path):
+    ds = build(tmp_path / "ds")
+    (ds / RECORD_REL_PATH).write_text("{not json", encoding="utf-8")
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert "stats_record_readable" in r.failures and r.metrics["stats_record"].startswith("unreadable:")
+
+
+def test_stats_key_order_in_stats_json_must_match_the_record(tmp_path):
+    ds = build(tmp_path / "ds")
+    sp = ds / "meta" / "stats.json"
+    st = json.loads(sp.read_text(encoding="utf-8"))
+    reordered = {"action": st["action"], "observation.state": st["observation.state"]}
+    sp.write_text(json.dumps(reordered), encoding="utf-8")
+    write_stats_record(ds, [0, 1, 2], "train", "test", None, {})                       # record re-bound to the reordered file: sha matches ...
+    r = check_dataset(ds, ExpectedSchema(fps=20))
+    assert r.checks["stats_record_stats_file_bound"] and "stats_record_keys_bound" in r.failures   # ... but the key order no longer matches the declared order

@@ -11,6 +11,10 @@ Typed checks (each id is True/False; metrics are reported separately):
                     global index contiguous, episode_index / task_index consistent, state/action finite and 12-dim
   stats             meta/stats.json present for state/action; mean/std recomputed from the TRAIN episodes only must match
                     (train-only normalisation); when a validation split exists, all-episode stats must NOT be what was stored
+  stats_record      meta/nexarm_stats_record.json (optional): when present, EVERY binding is recomputed fail-closed - split
+                    episodes == info train split, every data file present with its sha256 and none unlisted, stats.json sha256,
+                    key order/dims/names == info.features and stats.json order, generator + conventions declared, statistics
+                    recomputed over the record's episodes from the listed files == stats.json; absent record -> provenance unknown
   splits            info.splits are episode ranges (never frame ranges), non-overlapping; nexarm_splits.json (optional)
                     assigns every episode to exactly one split and no capture session spans two splits
 Metrics: per-joint min/max/mean/std, saturation ratio at the declared raw limits, timestamp step violations, frame counts.
@@ -31,6 +35,7 @@ except Exception:  # noqa: BLE001  pragma: no cover
     pq = None
 
 from .contracts import dual_arm_feature_names
+from .stats_record import verify_stats_record
 
 
 @dataclass(frozen=True)
@@ -330,6 +335,21 @@ def check_dataset(root: str | Path, expected: ExpectedSchema = ExpectedSchema())
     else:
         c["stats_numeric_match_train_only"] = False
         c["stats_all_episode_contamination_not_detected"] = False
+
+    # ------------------------------------------------------------------ stats generation record (bound provenance, recomputed)
+    rec_checks, rec_metrics = verify_stats_record(root, info, stats, set(train_eps), (expected.state_key, expected.action_key), expected.stats_tol)
+    c.update(rec_checks)
+    m.update(rec_metrics)
+    if rec_metrics.get("stats_record") == "present":
+        if all(rec_checks.values()):
+            m["stats_provenance"] = "train_only_bound_record_recomputed"
+            m["stats_provenance_note"] = "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures."
+        else:
+            failed = [k for k, v in rec_checks.items() if not v]
+            m["stats_provenance"] = "record_binding_failed:" + ",".join(failed)
+            r.notes.append(f"stats generation record present but its bindings FAIL ({', '.join(failed)}): the record does not describe this dataset")
+    else:
+        r.notes.append("no meta/nexarm_stats_record.json: stats provenance stays numeric-only (unknown generation process)")
     r.notes.append("videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test")
     r.failures = [k for k, v in c.items() if not v]
     r.passed = not r.failures
