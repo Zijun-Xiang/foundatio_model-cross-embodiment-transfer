@@ -30,7 +30,7 @@
   ],
   "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
   "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
-  "git_commit": "<pending: recorded by the follow-up commit>",
+  "git_commit": "682e701cb3106b147aee0a36d49adea8c5da7843",
   "git_note": "round 21 commit stages only Claude-owned paths (src/nexarm_transfer/stats_record.py, dataset_check.py, tests/test_dataset_check.py, review/claude_handoff.json, review/history/claude_handoff_round_020.json, 02_交流与审查记录.md). synthetic_dataset.py unchanged (its record call is unchanged; the record format change is in stats_record.py). cad/** untouched, geometry unchanged.",
   "human_readable_report": "02_交流与审查记录.md (第 21 轮 Claude 提交 section)",
   "changed_files": {
