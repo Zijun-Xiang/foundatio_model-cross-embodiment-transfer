@@ -1,0 +1,116 @@
+{
+  "stage": "Round 10 (software, offline): FR8-01..04 from supervisor_formal_round_008.json closed in the offline scope: isolation states (cleanup_pending / manual_recovery) that no later I/O error or flush can override, deferred disconnect while a transport call is outstanding (enable/write/read/connect), cancellable 'connecting' state, dependency-ordered cleanup (torque-off -> exit-bridge -> close) with controlled bridge re-entry, force_close + manual_recovery for unrecoverable steps, strict fake bus that refuses I/O on a closed port / without the bridge. CAD untouched (round 9 symmetric stand stands as delivered).",
+  "date": "2026-11-29",
+  "round": 10,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_008.json + supervisor_to_claude_round_008.md (FR8-01 P1, FR8-02 P2, FR8-03 P1, FR8-04 P2; reviewer answers: cancelled writes stay 'stopped'; isolated_request_response stays an offline declaration; use strict open/bridge constraints, before/after, positive controls and the actual next command)",
+    "the reviewer's probes (review/formal_round_008_evidence/software_round008_fault_probe.py, software_round008_authorbus_control.py) were mirrored: a strict mode of the author FakeFrameBus refuses I/O on a closed port and torque/position/request I/O without the bridge; close is idempotent"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12.2)",
+  "git_commit": "81e283efee63e6808b5d50d264c75d58e7c9d69a",
+  "git_note": "round 10 commit stages only Claude-owned paths (src/, tests/, scripts/, review/claude_handoff.json, review/history/claude_handoff_round_009.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 10 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/guarded_follower.py",
+      "src/nexarm_transfer/fake_bus.py",
+      "tests/test_guarded_follower.py",
+      "scripts/m2_fault_injection_log.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_009.json"
+    ],
+    "untouched_by_design": [
+      "cad/",
+      "simulation/",
+      "experiments/",
+      "scripts/m0_*",
+      "src/nexarm_transfer/{protocol,state_validity,command_guard,contracts,offline_acceptance}.py",
+      "CLAUDE.md",
+      "docx"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/guarded_follower.py": "c8384bb09b70affdcab3d0b82960af6e1e8c24b4763ebb2fd4edccfe1935ed8e",
+    "src/nexarm_transfer/fake_bus.py": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1",
+    "tests/test_guarded_follower.py": "18054922452ebec292511e4f2d9ca89c58a38ab7fafbc44e98b3598437a97afc",
+    "scripts/m2_fault_injection_log.py": "c9b5b85bd2f191eb2f3286004c51b40c3746426e4cafbb3628083eddd073edc0",
+    "review/history/claude_handoff_round_009.json": "84c7284656779556323099839085c66680834a8fd678fee8fab59f492f7444e1"
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "result": "313 passed, 0 failed (round 8: 287)",
+      "log": "outputs/m0/pytest_round10.txt"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m2_fault_injection_log.py",
+      "exit_code": 0,
+      "result": "44 scenarios through the real wrapper (FR4/FR6 sets re-run under the new cleanup chain + 12 FR8 scenarios incl. strict-bus variants), all_ok=True",
+      "log": "outputs/m2/fault_injection_round10.json"
+    }
+  ],
+  "evidence_files": {
+    "outputs/m0/pytest_round10.txt": "0ed9319c78099ab5662265257b7952b05a260a1a81508ffd274c4f938591989d",
+    "outputs/m2/fault_injection_round10.json": "5e92f1da344d16dd80a3030580f629fa87edb09f0f8b297ed124664fa1c4ac7a"
+  },
+  "hardware_connected": false,
+  "hardware_actions": "none",
+  "issues_addressed": [
+    {
+      "id": "FR8-01",
+      "status": "closed_offline",
+      "change": "States split into live (connected/armed/stopped/fault) and isolation (cleanup_pending/manual_recovery). _fault() never leaves an isolation state (it logs io_error_in_isolation); every read/enable/write exception branch re-checks epoch/state before faulting; clear_stop() returns False while a transport call is outstanding, while cleanup is pending or when the channel is not confirmed open+bridged; arm() additionally requires a usable channel; after a discarded stale reply the flush is skipped on a non-usable channel; a boundary during the pre-request flush abandons the read without issuing a request.",
+      "evidence": "fault_injection_round10.json 'FR8-01 failed cleanup inside a read, then discard-flush fault' (cleanup_pending kept, clear_stop False, no write), 'successful disconnect inside a read, no flush on the closed port'; tests test_fr8_01_* (4 paths incl. read/enable/write exceptions after a failed teardown; strict and author bus)"
+    },
+    {
+      "id": "FR8-02",
+      "status": "closed_offline",
+      "change": "Dependency-ordered cleanup: torque-off needs the bridged port (the bridge is re-entered only to deliver a pending torque-off), exit-bridge only after torque-off succeeded (or not wanted / never touched), close only after both; a failed dependent step keeps the channel open and stays pending (disconnect() retries). disconnect(force_close=True) abandons unconfirmed steps, closes the port and enters manual_recovery: connect() refused until acknowledge_manual_recovery(user_present=True) after the operator checked the device. FakeFrameBus(strict=True) refuses I/O on a closed port / without the bridge.",
+      "evidence": "scenarios 'FR8-02 set_torque/exit_bridge fails on a strict channel, close deferred, retry' (no refused_closed_or_no_bridge call ever issued), 'persistent torque-off failure -> force_close -> manual_recovery'; tests test_fr8_02_* and the updated FR4-02/FR6-03 teardown tests (3 retries for 3 one-shot faults)"
+    },
+    {
+      "id": "FR8-03",
+      "status": "closed_offline",
+      "change": "disconnect() while a transport call is outstanding withdraws permission immediately (state cleanup_pending, boundary advanced, cleanup_pending={'outstanding_io': kind}) and returns False; the resource cleanup is DEFERRED and runs in the _call() finally block as soon as the outstanding call has returned (torque is recorded known_on when the enable returned, then turned off by the deferred cleanup). A later disconnect() is idempotent only once the cleanup is confirmed.",
+      "evidence": "scenarios 'FR8-03 disconnect inside enable (before/after-effect, strict False/True)': inner disconnect False, device OFF after the enable returned, no armed, second disconnect True with zero extra calls; tests test_fr8_03_*"
+    },
+    {
+      "id": "FR8-04",
+      "status": "closed_offline",
+      "change": "connect() runs in state 'connecting' with its own epoch; after open / enter_bridge / flush it re-checks that no boundary happened; a disconnect() requested inside any of those calls is deferred and cancels the connect (resources acquired so far are released by the deferred cleanup; the connect ends disconnected or cleanup_pending, never connected). connect() and clear_stop() are refused while a transport call is outstanding.",
+      "evidence": "scenarios 'FR8-04 disconnect during connect (open/enter_bridge/flush after)' on the strict bus; tests test_fr8_04_* (4 hooks x strict False/True) and the connect/clear_stop re-entrancy test"
+    }
+  ],
+  "verified_results": [
+    "313 tests pass (pytest exit 0)",
+    "44 fault-injection scenarios pass through the real wrapper call chain (12 FR8 scenarios, strict and author bus)"
+  ],
+  "unverified_claims": [
+    "All I/O is the fake bus (deterministic callbacks inside transport calls); real serial timing, true concurrency and a real adapter's close/bridge semantics are untested; 'strict' only mirrors the reviewer's model of a serial adapter.",
+    "The controlled bridge re-entry for a pending torque-off and the manual_recovery acknowledgement are software states; whether the device is really de-energised must be checked on site.",
+    "isolated_request_response stays an unverifiable declaration (not used by default).",
+    "M2 control chain remains an offline candidate until re-reviewed."
+  ],
+  "needs_user": [
+    "unchanged: device replies/firmware identity capture, joint limits, stop/gravity policy, desk measurements for the camera stand"
+  ],
+  "next_step": "M3 offline tooling: camera capture manager with fake devices (three-way timestamps, drop/duplicate accounting, per-device mode enumeration placeholders for the 0.5 MP wrist cameras) and a LeRobot dataset schema / episode-split checker; CAD: await the round 9 symmetric-stand review.",
+  "questions_for_reviewer": [
+    "FR8-02: the bridge is re-entered during cleanup solely to deliver a pending torque-off (logged cleanup_reenter_bridge). Acceptable as the 'controlled re-entry' path, or should a pending torque-off with the bridge already off go straight to manual_recovery?",
+    "FR8-03: a disconnect requested inside an outstanding call returns False and completes in the call's finally block (same Python stack). Is that synchronous deferral acceptable, or should the completion be exposed only through a later explicit disconnect() so the caller never observes a state change it did not request?"
+  ]
+}

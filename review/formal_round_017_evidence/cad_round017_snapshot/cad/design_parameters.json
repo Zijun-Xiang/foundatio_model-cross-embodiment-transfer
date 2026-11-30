@@ -1,0 +1,156 @@
+{
+  "status": "Design specification only; no load rating or print-fit validation",
+  "units": "mm",
+  "bench": {
+    "width": 900,
+    "depth": 600,
+    "nominal_tile": 150,
+    "tiles_x": 6,
+    "tiles_y": 4,
+    "nominal_height": 30,
+    "support": "Every tile and each robot pedestal supported on existing desk",
+    "surface_connection": "Keyed joints with independent retention; no friction-only structural joints"
+  },
+  "robot_layout": {
+    "layout_revision": "2026-11-29 codex_018: user-reported follower base centre spacing 370 mm (supersedes the 600 mm provisional spacing and the 290 mm record of codex_016); both FOLLOWER bases clamp the desk FRONT edge with the OEM clamps; the camera stand centreline is the midpoint",
+    "left_base_center_from_front_left": [
+      265,
+      75
+    ],
+    "right_base_center_from_front_left": [
+      635,
+      75
+    ],
+    "center_spacing": 370,
+    "base_orientation": "arms reach toward +Y (into the desk); spacing and y position are provisional (photo gives no scale)",
+    "mount": "official clamp baseplate 168 x 120 x 5 mm (references/robot_model_research/.../NexArm Baseplate.stp) clamped to the desk edge; the printed platform is cut out around it and does NOT carry the arm",
+    "previous_assumption_retired": "150 x 150 printed base adapter at (150,375)/(750,375) conflicts with the 168 mm baseplate width and the front-edge clamp position; retired, listed separately",
+    "actual_hole_pattern": null,
+    "base_adapter_outer_size": null,
+    "base_keepout_design_xy_mm": [
+      180,
+      120
+    ],
+    "base_keepout_source": "user approximate 170-180 x 120 mm; official STEP 168 x 120 x 5 unscaled reference; hole pattern and clamp geometry unmeasured",
+    "center_spacing_source": "user statement 2026-11-29 (37 cm); 290 mm (codex_016) superseded; the 75 mm front offset, the 900 mm desk width and the absolute x=450 centreline are DISPLAY assumptions, not measurements",
+    "desk_from_user": {
+      "depth_y_mm": 800,
+      "thickness_mm": 25,
+      "width_x_mm": null,
+      "source": "references/user_measurements/desk_20261129.json"
+    },
+    "history": {
+      "600_mm_provisional": "[150,75]/[750,75] used by the retired bench rounds 3-5 and the camera-stand rounds 7-14 for the view check only",
+      "290_mm_codex_016": "superseded by 370 mm (codex_018)"
+    }
+  },
+  "camera_gantry": {
+    "nominal_height_above_platform": 650,
+    "nominal_width": 800,
+    "height_adjustment": [
+      500,
+      600,
+      650,
+      700,
+      750
+    ],
+    "nominal_camera_position_from_front_left": [
+      450,
+      500,
+      680
+    ],
+    "structure": "Twin posts with side bracing and segmented keyed crossbar",
+    "largest_segment_limit": [
+      280,
+      280,
+      280
+    ],
+    "post_x_positions": [
+      60,
+      840
+    ],
+    "gantry_y": 525,
+    "crossbar_segments_mm": [
+      260,
+      260,
+      200
+    ],
+    "note": "posts at x=60/840 keep 120 mm feet inside the 900 platform; 60 mm connectors leave a 720 mm span filled by 260+260+200 segments; achieved camera height is reported by build_cad.py, not assumed",
+    "look_at_point_mm": [
+      450,
+      300,
+      30
+    ],
+    "nominal_pitch_deg": 70,
+    "pitch_note": "optical-axis depression below horizontal; 20-50 deg options kept for shallow views, 65/70/75 added for the shared-workspace view; actual FOV coverage reported by build_cad.py view_check",
+    "gantry_y_note": "moved from 500 to 525 so each 120 x 150 foot sits entirely on one anchor tile (row 3, y 450..600)"
+  },
+  "zed_cradle": {
+    "nominal_manufacturer_envelope": [
+      124.5,
+      30.5,
+      26.5
+    ],
+    "axis_mapping": "Verify against manufacturer STEP and real camera before generating final cavity",
+    "fasteners": "No screws; sliding retention bar plus printed retaining pin",
+    "contact": "Housing only, never optical windows or USB connector",
+    "soft_insert_material": "TPU if available",
+    "clearance_coupon_per_side": [
+      0.2,
+      0.3,
+      0.4,
+      0.5
+    ],
+    "trial_pitch_degrees": [
+      20,
+      30,
+      40,
+      50
+    ]
+  },
+  "printing": {
+    "printer": "Bambu Lab H2D",
+    "single_nozzle_build_volume": [
+      325,
+      320,
+      325
+    ],
+    "dual_nozzle_common_build_volume": [
+      300,
+      320,
+      325
+    ],
+    "preferred_part_limit": [
+      280,
+      280,
+      280
+    ],
+    "structural_material_candidate": "PETG subject to facility availability and validation",
+    "layer_height_start": 0.2,
+    "wall_count_start": 6,
+    "infill_start_percent": 35,
+    "these_are_starting_settings_not_strength_certification": true
+  },
+  "release_requires": [
+    "Real base measurements",
+    "Camera envelope and connector keepout",
+    "Coupon fit",
+    "Assembly interference check",
+    "Mesh checks",
+    "Bambu Studio slice review",
+    "Dummy-load stability check",
+    "Low-speed supervised vibration check"
+  ],
+  "shared_workspace_mm": {
+    "x": [
+      250,
+      650
+    ],
+    "y": [
+      150,
+      450
+    ],
+    "z_top": 30,
+    "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+  }
+}

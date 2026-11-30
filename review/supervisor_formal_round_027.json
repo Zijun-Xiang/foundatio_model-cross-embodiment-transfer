@@ -1,0 +1,297 @@
+{
+  "review_round": 27,
+  "reviewed_utc": "2026-11-29T10:17:29.350398+00:00",
+  "review_type": "bounded_independent_FR26_policy_and_task_consistency_closure",
+  "verdict": "有限离线通过：FR26-01/02关闭，可继续实际batch/mask传递阶段。",
+  "summary": "701文件冻结，18声明SHA、27其他软件和80CAD哈希一致，锁定vendor未变；本轮完整504pytest一次退出0。独立正常/自定义有限容差两组7行数据保持正确三段、图像/状态/动作来源和padding。原NaN参数在构造时拒绝；落盘NaN/period不一致、各层一起合并断点、错误任务字符串/缺失声明在重绑SHA后均被dataset与reader语义检查拒绝，两个CLI均1。本轮没有新确认缺陷。",
+  "baseline": {
+    "implementation_commit": "e0f3937bdf90470c7cb2167455b8aa37093e3e0e",
+    "HEAD": "ced5864ae3cf6d61d9f3d181c036921400d18f50",
+    "handoff_sha256": "8c00092a3af5dea1981674dd67b40ec14a1134e89caa74d1c3951f73707f7784",
+    "snapshot_manifest": "review/formal_round_027_evidence/software_round027_snapshot_manifest.json",
+    "frozen_files": 701,
+    "declared_hash_matches": 18,
+    "unchanged_other_software": 27,
+    "unchanged_CAD_hashes": 80,
+    "vendor_HEAD": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+    "vendor_worktree_at_freeze": "",
+    "import_binding": "独立脚本与CLI的PYTHONPATH显式指向冻结src及vendor源码；离线标志开启；本次采用已解决Windows路径问题的own cwd + work/c27r缓存。"
+  },
+  "findings": [],
+  "prior_findings": [
+    {
+      "id": "FR26-01",
+      "severity_at_discovery": "P2",
+      "status": "closed_with_independent_entry_disk_and_merged_break_controls",
+      "location": "src/nexarm_transfer/bundle_recorder.py:71-117,242-253,592-600,804-811,869-882; src/nexarm_transfer/reader_load.py:87-109",
+      "verified_change": "共享策略校验要求正整数fps、有限数值、period==1/fps，0<=gap_tol<period、0<=jitter_tol<period/2；writer构造拒绝无效参数。两个阶段从trace tick重新推导分段，而非只相信segments定义。",
+      "construction_controls": [
+        {
+          "label": "both_nan",
+          "rejected": true,
+          "error": "invalid segmentation policy (FR26-01): segment_gap_tol_s_not_finite:nan; tick_jitter_tol_s_not_finite:nan",
+          "no_output_created": true
+        },
+        {
+          "label": "gap_inf",
+          "rejected": true,
+          "error": "invalid segmentation policy (FR26-01): segment_gap_tol_s_not_finite:inf",
+          "no_output_created": true
+        },
+        {
+          "label": "gap_equal_period",
+          "rejected": true,
+          "error": "invalid segmentation policy (FR26-01): segment_gap_tol_out_of_range:0.05 (valid 0 <= tol < 0.05)",
+          "no_output_created": true
+        },
+        {
+          "label": "jitter_equal_half_period",
+          "rejected": true,
+          "error": "invalid segmentation policy (FR26-01): tick_jitter_tol_out_of_range:0.025 (valid 0 <= tol < 0.025)",
+          "no_output_created": true
+        }
+      ],
+      "on_disk_controls": {
+        "nan_policy_on_disk": {
+          "dataset_passed": false,
+          "dataset_failures": [
+            "capture_trace_declared_in_info",
+            "capture_trace_segments_consistent"
+          ],
+          "reader_passed": false,
+          "reader_failed_checks": [
+            "segment_policy_valid",
+            "segments_match_policy"
+          ],
+          "dataset_CLI": 1,
+          "reader_CLI": 1
+        },
+        "period_mismatch": {
+          "dataset_passed": false,
+          "dataset_failures": [
+            "capture_trace_declared_in_info",
+            "capture_trace_segments_consistent"
+          ],
+          "reader_passed": false,
+          "reader_failed_checks": [
+            "segment_policy_valid",
+            "segments_match_policy"
+          ],
+          "dataset_CLI": 1,
+          "reader_CLI": 1
+        },
+        "merged_break_valid_policy": {
+          "dataset_passed": false,
+          "dataset_failures": [
+            "capture_trace_segments_consistent"
+          ],
+          "reader_passed": false,
+          "reader_failed_checks": [
+            "segments_match_policy"
+          ],
+          "dataset_CLI": 1,
+          "reader_CLI": 1
+        }
+      },
+      "merged_break_evidence": {
+        "method": "独立正常7行数据中，将第一capture的两段合并；同步更新data/trace episode及frame/timestamp、episodes元数据、segments/capture映射、info/splits，并重建统计记录。保留真实tick时间及有限正常策略，排除文件哈希和表层索引不一致作为唯一失败原因。",
+        "dataset_segment_problems": [
+          "episode0:unsplit_gap_inside_segment:0.350000",
+          "episode0:row_timestamp_unfaithful_to_owned_clock:frame=2",
+          "capture_episode0:segments_not_reproducible_from_policy:derived=[[0, 2], [2, 4]],declared=[[0, 4]]"
+        ],
+        "reader_segment_problems": [
+          "capture_episode0:derived=[[0, 2], [2, 4]],declared=[[0, 4]]"
+        ],
+        "metadata_files_bound": true
+      },
+      "positive_controls": "默认正常策略及gap_tol=.02/jitter_tol=.01两组都由原输入得到[2,2,3]三段；0.35s断点不进入非padding动作步。四种无效构造均ValueError且无输出创建。",
+      "evidence": "review/formal_round_027_evidence/software_round027_independent_results.json"
+    },
+    {
+      "id": "FR26-02",
+      "severity_at_discovery": "P2",
+      "status": "closed_with_independent_text_and_missing_declaration_controls",
+      "location": "src/nexarm_transfer/dataset_check.py:161-165; src/nexarm_transfer/bundle_recorder.py:895-935; src/nexarm_transfer/reader_load.py:110-122,222-232",
+      "verified_change": "dataset核对任务表、episode任务列表、声明和逐行索引；reader分别核对任务类型、按task_index解析的文本及rehearsal声明。错误的正常字符串不再跳过。",
+      "controls": {
+        "task_metadata_disagrees": {
+          "dataset_passed": false,
+          "dataset_failures": [
+            "episode_tasks_in_task_table",
+            "capture_trace_task_consistent"
+          ],
+          "reader_passed": false,
+          "reader_failed_checks": [
+            "task_declaration_consistent",
+            "task_string"
+          ],
+          "dataset_CLI": 1,
+          "reader_CLI": 1
+        },
+        "task_declaration_missing": {
+          "dataset_passed": false,
+          "dataset_failures": [
+            "capture_trace_declared_in_info",
+            "capture_trace_task_consistent"
+          ],
+          "reader_passed": false,
+          "reader_failed_checks": [
+            "task_declaration_consistent"
+          ],
+          "dataset_CLI": 1,
+          "reader_CLI": 1
+        }
+      },
+      "task_mismatch_problems": {
+        "dataset": [
+          "task_table_disagrees_with_declaration:['DIFFERENT synthetic task B']!=['independent synthetic task A']",
+          "rows_task_index_unresolved_or_not_declared_task:[0]"
+        ],
+        "reader": [
+          "item0:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item1:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item2:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item3:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item4:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item5:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item6:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'"
+        ]
+      },
+      "positive_controls": "两组正常数据的independent synthetic task A均实际由reader返回且通过；错误B字符串与缺失声明均重绑元数据SHA后仍失败。",
+      "evidence": "review/formal_round_027_evidence/software_round027_independent_results.json"
+    }
+  ],
+  "test_run": {
+    "utc": "2026-11-29T10:15:26.831452+00:00",
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\tests",
+      "-c",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\pyproject.toml",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+    "exit_code": 0,
+    "elapsed_s": 160.77156320000358,
+    "HF_DATASETS_CACHE": "work/c27r",
+    "reason": "One full frozen Round27 test run from the known-working own cwd and short relative cache; no downloads or installs.",
+    "passed": 504,
+    "log_sha256": "62500e57e48a1a5dc7dff8b45eb348e9c03363262c57ed5e838d005dd623f50f",
+    "count_note": "7x72 passing dots; one full run, exit0"
+  },
+  "independent_cases": {
+    "baseline": {
+      "dataset_passed": true,
+      "dataset_failures": [],
+      "reader_passed": true,
+      "reader_failed_checks": [],
+      "dataset_CLI": 0,
+      "reader_CLI": 0
+    },
+    "finite_custom_policy": {
+      "dataset_passed": true,
+      "dataset_failures": [],
+      "reader_passed": true,
+      "reader_failed_checks": [],
+      "dataset_CLI": 0,
+      "reader_CLI": 0
+    },
+    "merged_break_valid_policy": {
+      "dataset_passed": false,
+      "dataset_failures": [
+        "capture_trace_segments_consistent"
+      ],
+      "reader_passed": false,
+      "reader_failed_checks": [
+        "segments_match_policy"
+      ],
+      "dataset_CLI": 1,
+      "reader_CLI": 1
+    },
+    "nan_policy_on_disk": {
+      "dataset_passed": false,
+      "dataset_failures": [
+        "capture_trace_declared_in_info",
+        "capture_trace_segments_consistent"
+      ],
+      "reader_passed": false,
+      "reader_failed_checks": [
+        "segment_policy_valid",
+        "segments_match_policy"
+      ],
+      "dataset_CLI": 1,
+      "reader_CLI": 1
+    },
+    "period_mismatch": {
+      "dataset_passed": false,
+      "dataset_failures": [
+        "capture_trace_declared_in_info",
+        "capture_trace_segments_consistent"
+      ],
+      "reader_passed": false,
+      "reader_failed_checks": [
+        "segment_policy_valid",
+        "segments_match_policy"
+      ],
+      "dataset_CLI": 1,
+      "reader_CLI": 1
+    },
+    "task_declaration_missing": {
+      "dataset_passed": false,
+      "dataset_failures": [
+        "capture_trace_declared_in_info",
+        "capture_trace_task_consistent"
+      ],
+      "reader_passed": false,
+      "reader_failed_checks": [
+        "task_declaration_consistent"
+      ],
+      "dataset_CLI": 1,
+      "reader_CLI": 1
+    },
+    "task_metadata_disagrees": {
+      "dataset_passed": false,
+      "dataset_failures": [
+        "episode_tasks_in_task_table",
+        "capture_trace_task_consistent"
+      ],
+      "reader_passed": false,
+      "reader_failed_checks": [
+        "task_declaration_consistent",
+        "task_string"
+      ],
+      "dataset_CLI": 1,
+      "reader_CLI": 1
+    }
+  },
+  "verified_scope": [
+    "只复核FR26两项闭环及其实际调用链；本轮504pytest单次通过，包含7项reader测试。",
+    "两个独立正控各7行/21图/3段/23padding，真实CaptureManager和两个GuardedFollower/FakeFrameBus；逐图、状态、动作来源及实际mask检查。",
+    "五个落盘负控均更新元数据绑定：NaN策略、period不符、各层合并断点、错误任务字符串、缺失任务声明，两个CLI均1。",
+    "四种构造参数负控均拒绝且不创建输出；正常有限容差与正确任务文本保持通过。",
+    "作者本轮36行产物与报告已冻结并核对声明SHA；未重复Round26对作者36行/108图/134padding的全套重放，既有正证据保持其原轮次范围。"
+  ],
+  "questions_for_reviewer_answers": [],
+  "next_offline_scope": "可按已定范围继续：用实际DataLoader/collate及processor产生真实batch，检查action_is_pad未丢失、形状/语义正确，并验证实际训练入口按它排除padding loss。保留短段原始诊断与session归属，不制造缺失动作；完成该链再由主线决定有界合成训练检查。本轮不新增GPU、硬件、模型重放或CAD工作。",
+  "not_verified": [
+    "实际collate/processor到训练入口的action_is_pad保留与loss使用仍待下一阶段；静态mask代码存在不等于该路径已串通。",
+    "真实相机/机器人/leader或发送动作来源，当前action仍合成；无训练成功或NexArm跨本体迁移结论。",
+    "真实采集时序下容差调参、视频路径、多文件多chunk、任意其他环境导入锁定、外部历史过程真实性。",
+    "新的机械、打印、装配、承重、动态避碰、GPU模型或真实示范训练审查。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_vendor_changed_since_freeze": [],
+    "review_basis": "完整Round27冻结软件、产物与vendor"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_027_evidence/evidence_manifest.json",
+    "sha256": "98a6f58ede61168a9ad5ead7e4ac6d8b0a771b6479d7332e3347c10d10b5c9db",
+    "files": 927
+  }
+}

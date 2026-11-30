@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-29-camera-stand-only-symmetric",
+  "revision": "2026-11-29-symmetric-stand-measured-desk",
   "authority": "Explicit user scope reduction in root chat",
   "mechanical_deliverable": "Compact printable ZED Mini camera stand and screw-free camera cradle only",
   "excluded_current_mechanical_scope": [
@@ -16,12 +16,27 @@
   "printing_design_goal_is_user_hard_requirement": false,
   "camera_screw_free": true,
   "retain_for_history": "Old platform CAD and independent review reports; do not mark scoped-out findings repaired",
-  "desk_thickness_measured_mm": null,
+  "desk_thickness_measured_mm": 25,
   "filament_confirmed": null,
   "nozzle_confirmed_mm": null,
   "smolvla_software_scope": "Unchanged; complete current offline software handoff",
   "simulation_scope": "Two followers on existing desk plus new camera stand; no leader arms",
-  "handoff": "review/codex_to_claude_013.md (supplements codex_to_claude_011.md)",
+  "handoff": "review/codex_to_claude_020.md",
   "wrist_camera_mounts": "Retain existing bent metal brackets shown in 2026-11-29 user photos; no new wrist mount CAD",
-  "wrist_camera_evidence": "references/user_measurements/wrist_camera_20261129/evidence.json"
+  "wrist_camera_evidence": "references/user_measurements/wrist_camera_20261129/evidence.json",
+  "desk_depth_y_measured_mm": 800,
+  "desk_width_x_measured_mm": null,
+  "desk_measurement_evidence": "references/user_measurements/desk_20261129.json",
+  "camera_pitch_down_deg_user_selected": 45,
+  "desk_installation_clearance_total_mm": 2,
+  "desk_minimum_unclamped_opening_mm": 27,
+  "follower_spacing_measured_mm": 370,
+  "follower_spacing_preview_mm": 370,
+  "preview_rollback": "Historical: camera angle and original display posture retained; latest 37 cm spacing overrides earlier preview rollback",
+  "layout_symmetry": "Follower base centers at +/-185 mm about their common midpoint; camera and stand centered opposite",
+  "initial_joint1_deg_provisional": {
+    "left": 15,
+    "right": -15
+  },
+  "latest_pose_adjustment": "User requested no overlapping arms. Preserve measured370 mm and45-degree pitch; change display pose only. Static separation verified, not real command/calibration or motion sweep."
 }

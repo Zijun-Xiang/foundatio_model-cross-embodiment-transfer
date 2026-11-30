@@ -1,0 +1,76 @@
+{
+  "mujoco": "4.0.1",
+  "scene_sha256": "92a31f3f5476a02de11e5665b9173cc8376781e6a8aea1a986d3fb76a20994b6",
+  "nq": 31,
+  "nv": 28,
+  "actuators": 10,
+  "cameras": 8,
+  "physics_steps": 500,
+  "elapsed_sim_s": 1.0000000000000007,
+  "finite": true,
+  "max_hold_error_mixed_rad_m": 6.096983871124983e-20,
+  "initial_contacts": [],
+  "settled_contacts": [
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713340909261149e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713340912765767e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713339756105774e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.7133397526011556e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713340908479267e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.7133409098784e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713339756892513e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.71333975549338e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.7133409144578125e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.7133409145801525e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713339750919519e-05
+    },
+    {
+      "a": "platform_collision_3",
+      "b": null,
+      "distance_m": -5.713339750797179e-05
+    }
+  ],
+  "scope": "Engine compilation, rendering and finite stepping only; official link geometry and frozen CAD are visual-only. Uncalibrated masses/actuators do not validate robot dynamics, collisions or structural safety."
+}

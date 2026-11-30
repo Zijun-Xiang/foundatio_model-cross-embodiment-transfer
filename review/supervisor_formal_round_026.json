@@ -1,0 +1,326 @@
+{
+  "review_round": 26,
+  "reviewed_utc": "2026-11-29T09:55:38.924809+00:00",
+  "review_type": "bounded_independent_segmentation_and_actual_locked_reader_review",
+  "verdict": "正常分段/真实reader加载取得独立正证据；两项P2假绿仍需关闭。",
+  "summary": "固定701文件（含实际产物及锁定vendor源码），22声明SHA匹配。作者36行/3段/108图/36动作块/134padding位置在全离线锁定reader复现；独立7行、3段长度2/2/3、6拒绝tick及23padding位置逐来源核对。正常容差分段、同session分组和图像字节存储有效。但NaN分段容差能关闭断点检查，使100.07→100.42跨入同一非padding动作块；不同任务字符串与rehearsal声明矛盾也被接受，两个反例的dataset/reader CLI均0。测试独立覆盖486项加环境修正后5项reader全部通过，不表述为一次491全过。",
+  "baseline": {
+    "implementation_commit": "3bb980347e08cfefc505361063a58a4e30997bf0",
+    "HEAD": "651918db6029c16ebb790cc379703ce6de2212a1",
+    "handoff_sha256": "9abcf09b484ec81c9f7ed68be7eda3f28f3b4f842057790659968e329f3e47eb",
+    "snapshot_manifest": "review/formal_round_026_evidence/software_round026_snapshot_manifest.json",
+    "frozen_files": 701,
+    "snapshot_counts": {
+      "src/": 14,
+      "tests/": 10,
+      "scripts/": 8,
+      "vendor/": 542,
+      "outputs/m3/rehearsal_round26/": 118
+    },
+    "declared_hash_matches": 22,
+    "unchanged_other_software": 25,
+    "unchanged_CAD_hashes": 80,
+    "vendor_HEAD": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+    "vendor_worktree_at_freeze": "",
+    "import_binding": "独立进程PYTHONPATH显式指向冻结src及冻结vendor/lerobot-nexarm/src；实际lerobot.__file__和source_manifest记录在证据。未联网取得源码。",
+    "handoff_note": "dataset_check.py虽列untouched，实际diff有一处docstring修改；以实际diff和SHA为准，不将其误算未变。"
+  },
+  "findings": [
+    {
+      "id": "FR26-01",
+      "severity": "P2",
+      "classification": "confirmed_defect",
+      "location": "src/nexarm_transfer/bundle_recorder.py:198-201,393-401,557-561,765-768,810-816",
+      "issue": "新增分段容差只转float/判断数值类型，没有有限性验证。NaN使gap和jitter的大小比较均为False；writer把真实断点保留在同一段，checker同样被NaN关闭。reader按该错误段定义返回跨断点动作，并将它们标为非padding。",
+      "reproduction": {
+        "case": "nan_tolerances",
+        "method": "与独立正常流水线相同，仅EpisodeRecorder(...,segment_gap_tol_s=float(\"nan\"),tick_jitter_tol_s=float(\"nan\"))；由API直接生成，未事后修改产物或重绑SHA。",
+        "same_input": "13次tick，7接受/6拒绝；正常配置为3段(2/2/3)，NaN配置为2段(4/3)。",
+        "first_chunk": {
+          "index": 0,
+          "source_indices": [
+            0,
+            1,
+            2,
+            3,
+            3
+          ],
+          "is_pad": [
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "source_owned_times": [
+            100.02,
+            100.07,
+            100.42,
+            100.47,
+            100.47
+          ]
+        },
+        "actual_gap_s": 0.35,
+        "nominal_action_step_s": 0.05,
+        "dataset_passed": true,
+        "reader_passed": true,
+        "dataset_CLI_exit_code": 0,
+        "reader_CLI_exit_code": 0,
+        "evidence": "review/formal_round_026_evidence/software_round026_independent_results.json"
+      },
+      "requested_change": "在构造入口和落盘策略校验两处验证fps/period与分段容差：数值必须有限、范围有效，period必须与1/fps一致；禁止NaN/Inf或未声明的容差使断点检查失效。reader阶段综合通过必须依赖有效的分段策略预检，不能单凭错误segments定义给成功。",
+      "closure_conditions": [
+        "无效容差在写入前明确拒绝；对已有非有限策略产物，dataset checker必须语义失败/CLI1，不能仅依赖文件SHA。",
+        "reader阶段需拒绝或明确阻断无效策略的综合通过；上述0.35s断点不得以0.05s的非padding动作步跨越。",
+        "保留正常有限容差、真实分段、短段及实际mask正控；不通过放宽容差来消除失败。"
+      ]
+    },
+    {
+      "id": "FR26-02",
+      "severity": "P2",
+      "classification": "confirmed_defect",
+      "location": "src/nexarm_transfer/reader_load.py:187-188,203; src/nexarm_transfer/dataset_check.py:138-151,248",
+      "issue": "任务检查使用“与期望不同 AND 不是str”，因此任何错误的字符串都放行。当前单任务rehearsal的info/episodes仍任务A，但tasks.parquet和reader返回任务B，两个CLI均通过；语言输入和记录声明已矛盾。",
+      "reproduction": {
+        "case": "task_metadata_disagrees",
+        "method": "复制正常独立数据，只将tasks.parquet索引任务改为DIFFERENT synthetic task B；info.nexarm_rehearsal.task及episodes.tasks保留independent synthetic task A，更新stats record对该元数据的SHA，隔离语义漏检。",
+        "declared_task": "independent synthetic task A",
+        "actual_reader_task": "DIFFERENT synthetic task B",
+        "dataset_passed": true,
+        "reader_passed": true,
+        "task_check": true,
+        "dataset_CLI_exit_code": 0,
+        "reader_CLI_exit_code": 0,
+        "evidence": "review/formal_round_026_evidence/software_round026_independent_results.json"
+      },
+      "requested_change": "分别校验任务类型与语义一致性。按每行task_index解析任务，并核对当前单任务rehearsal声明、episodes/tasks元数据和reader返回值；任一不一致须失败，不能用AND使错误字符串跳过。为dataset及reader阶段提供明确的一致性检查。",
+      "closure_conditions": [
+        "本反例在重绑元数据SHA后仍应因任务语义失败，两个CLI退出非零。",
+        "正确、非空的任务字符串和合法索引保持正控；错误字符串、缺失或非字符串须有清楚失败项。",
+        "不通过把期望值默认设成reader返回值、删除声明或降低检查范围掩盖矛盾。"
+      ]
+    }
+  ],
+  "verified_progress": {
+    "author_artifact_replay": {
+      "root_in_snapshot": "outputs/m3/rehearsal_round26",
+      "dataset_check_passed": true,
+      "reader_passed": true,
+      "metrics": {
+        "construct_seconds": 0.024,
+        "num_frames": 36,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.164,
+        "items_checked": 36,
+        "images_checked_pixel_exact": 108,
+        "action_chunks_checked": 36,
+        "padded_chunk_positions": 134
+      },
+      "sample": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          2010.0,
+          2452.0,
+          1642.0
+        ],
+        "action_chunk_shape": [
+          10,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "synthetic rehearsal (no task semantics)"
+      },
+      "scope": "冻结产物的实际离线重放；没有重造作者数据、没有运行训练或模型。时间数值仅本次机器观测，不等同全任务耗时。"
+    },
+    "independent_normal": {
+      "capture_sessions": 2,
+      "offered_ticks": 13,
+      "accepted_rows": 7,
+      "rejected_ticks": 6,
+      "segment_lengths": [
+        2,
+        2,
+        3
+      ],
+      "train_segments": [
+        0,
+        1
+      ],
+      "val_segments": [
+        2
+      ],
+      "PNG": 21,
+      "pixel_exact_images": 21,
+      "padded_chunk_positions": 23,
+      "oracle": "使用独立四源调度及两个真实GuardedFollower/FakeFrameBus；每张reader图像与当次选中payload逐字节一致，每行状态与actual sample相等。动作来源按输入时刻的已知组[0,2)/[2,4)/[4,7)独立推导，逐个核对值/源行/mask，不单从segments metadata复述。",
+      "train_statistics": "从首capture的4个实际accepted rows独立重算float64 population mean/std，与stats逐值一致；无holdout贡献。",
+      "commands_written": 0
+    },
+    "negative_controls": {
+      "split_cuts_session": {
+        "dataset_passed": false,
+        "failed_gate": "no_session_spans_two_splits",
+        "CLI": 1
+      },
+      "gap_before_wrong": {
+        "dataset_passed": false,
+        "failed_gate": "capture_trace_segments_consistent",
+        "CLI": 1
+      },
+      "note": "两个负控均更新相关元数据SHA；确认存在实际session/分段语义检查，而非只有哈希检查。"
+    },
+    "image_storage": "HF Image结构中的PNG bytes由冻结reader原生解码；PNG副本是trace参照。可在审查独立目录从非数据集cwd读出，无需MP4。",
+    "previous_state_semantics": "FR24关闭结果保留；本轮独立标准样本仍按正确名称和值入行，派生时间/源元数据保持一致，未扩展重跑旧全矩阵。"
+  },
+  "test_evidence": {
+    "distinct_tests_covered": 491,
+    "coverage_explanation": "486项在全套运行中通过；5项reader因reviewer缓存/工作目录问题先失败，随后仅重跑这5项全部通过。没有称一次491测试退出0。",
+    "runs": {
+      "software_round026_test_run.json": {
+        "utc": "2026-11-29T09:44:57.678176+00:00",
+        "argv": [
+          "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot",
+        "exit_code": 1,
+        "elapsed_s": 65.0768112000078,
+        "scope": "One frozen Round26 offline pytest run; exit status persisted directly."
+      },
+      "software_round026_test_run_cachefix.json": {
+        "utc": "2026-11-29T09:51:25.994813+00:00",
+        "argv": [
+          "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "tests",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot",
+        "exit_code": 1,
+        "elapsed_s": 74.51575570000568,
+        "HF_DATASETS_CACHE": "../c26r",
+        "resolved_cache": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\c26r",
+        "offline_flags": [
+          "HF_HUB_OFFLINE",
+          "HF_DATASETS_OFFLINE",
+          "TRANSFORMERS_OFFLINE"
+        ],
+        "reason_for_rerun": "First reader tests hit Windows WinError206 due reviewer cache lock path length. Only own cache path shortened; no source/vendor change, downloads or installs."
+      },
+      "software_round026_reader_test_run.json": {
+        "utc": "2026-11-29T09:52:31.870180+00:00",
+        "argv": [
+          "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+          "-m",
+          "pytest",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot\\tests\\test_reader_load.py",
+          "-c",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot\\pyproject.toml",
+          "-q",
+          "-p",
+          "no:cacheprovider"
+        ],
+        "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+        "exit_code": 0,
+        "elapsed_s": 26.27955629999633,
+        "HF_DATASETS_CACHE": "work/c26r",
+        "reason": "Only the five reader tests retried from the same known-working cwd/cache used by independent true reader replay; other 486 tests already passed."
+      }
+    },
+    "log_counts": {
+      "first_full": {
+        "passed_dots": 486,
+        "failed_F": 5,
+        "log_sha256": "8aaacc37755ad660f6c88eb62eb3d6854837bd628a9d015e549b6e134b0c445b"
+      },
+      "relative_cache_full": {
+        "passed_dots": 486,
+        "failed_F": 5,
+        "log_sha256": "25b62185dd45a02887cb6d547152028d21fc264737791b930f7c98256f17b32f"
+      },
+      "five_reader_retry": {
+        "passed_dots": 5,
+        "failed_F": 0,
+        "log_sha256": "c7e4112ee00157f6cd73b78553233801e1ebd66836f258ef8f46fb8e60480444"
+      }
+    },
+    "environment_resolution": "首次根因WinError206：HF datasets拼接完整cache路径成lock文件名，审查cache目录过长；扩展路径尝试也不兼容该命名。短相对cache从冻结目录仍触发DatasetGenerationError。使用已成功独立重放的本聊天cwd + work/c26r，5项reader全过。缓存始终在own work内，HF_HUB_OFFLINE/HF_DATASETS_OFFLINE始终开启，无下载/安装；这些环境失败不列实现缺陷。"
+  },
+  "questions_for_reviewer_answers": [
+    {
+      "question": "Should very short segments (e.g. 1-3 rows, shorter than the policy's action chunk) be kept as LeRobot episodes (current: kept, is_pad marks the tail) or dropped with a recorded reason, given that nothing may be fabricated?",
+      "answer": "保留短段作为原始诊断与审计数据，不伪造缺失动作，也不把相邻段拼起来。当前独立2/3行短段已验证reader尾部重复值均有正确action_is_pad，作者产物也覆盖短段。锁定SmolVLA.forward在batch包含action_is_pad时会屏蔽对应loss并按有效项归一化（vendor policies/smolvla/modeling_smolvla.py:380,387-411，静态核对）。但本轮没有验证实际collate/processor到训练入口保留该键。下一步先验这个实际路径，再决定训练采样的最短有效长度/短段权重或带理由排除规则；保留原始数据及session归属。本轮无需GPU，不把静态存在mask代码当作训练入口已串通。"
+    }
+  ],
+  "next_offline_scope": "先修FR26-01/02并保留正常容差/正确任务文本正控；收完整交接后有限复核。随后仅检查实际collate/processor保留action_is_pad及训练入口使用，再由主线决定有界合成训练诊断。不要重复未变GPU、CAD或渲染。",
+  "verified_scope": [
+    "完整handoff、新recorder分段与reader实际调用链；锁定vendor HEAD、工作树和实际导入路径。",
+    "作者产物+独立小型流水线真实加载；session split、动作源行、padding、图像/状态及train统计。",
+    "两项false-green的API或文件变体及两个明确负控；全部本地离线，只有自有scratch和review写入。"
+  ],
+  "not_verified": [
+    "真实相机曝光/SDK队列、真实串口/机器人或leader/实际发送action；action仍合成。",
+    "真实时序下容差合理值、任务成功、实际训练入口mask传递、目标12D跨本体迁移。",
+    "MP4视频reader、多文件/多chunk数据、任意其他环境中的import锁定及恶意历史记录真实性。",
+    "机械CAD、打印、装配承重、动态避碰或新的模型/GPU训练。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_vendor_changed_since_freeze": [],
+    "review_basis": "完整Round26冻结软件、产物与vendor"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_026_evidence/evidence_manifest.json",
+    "sha256": "ebd47734db03038eea937bf8dcfeaf09bf7669ed5f4f578530e7014fad9ae0b9",
+    "files": 874
+  }
+}

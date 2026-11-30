@@ -1,0 +1,58 @@
+{
+  "stage": "Complete public SO100 real-demonstration optimizer diagnostic submitted for independent review",
+  "run": "outputs/public_demo_smoke/so100_002",
+  "dataset_audit": "references/public_dataset_audit/svla_so100_pickplace_subset.json",
+  "model_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "source_revision": "87169e502b742f989b96c952bff7af55e248d467",
+  "steps": 20,
+  "train_episodes": [
+    0,
+    1
+  ],
+  "holdout_episode": 10,
+  "holdout_limit": "Held out from this run only; upstream pretraining membership unknown",
+  "state_action_dims": [
+    6,
+    6
+  ],
+  "train_stats_rows": 922,
+  "camera_mapping": {
+    "top": "camera1",
+    "wrist": "camera2"
+  },
+  "parameter_update": {
+    "trainable_updated": 155,
+    "frozen_changed": [],
+    "saved_tensors_exact": 500
+  },
+  "file_sha256": {
+    "experiments/public_demo_train_smoke.py": "4096da29b21ef16c85c13c690e3e8c946179d732ddf2c7de6432dbbe6e2e53ad",
+    "experiments/fetch_public_demo_subset.py": "1308a4f33ba3c080ab7124a0f26d72c91ee990d7ef1741dd57dd2c2ea849c8f6",
+    "references/public_dataset_audit/svla_so100_pickplace_subset.json": "3bcb378d2d7eb9dd8f02c8ff49b6315922b965f0b89cb5c7958082c4bbb9c05e",
+    "outputs/public_demo_smoke/so100_002/artifact_manifest.json": "db81dffa8367630ca6cffbcffa3ab237e52acbc9d56201538f5dc8e429cb42d8",
+    "outputs/public_demo_smoke/so100_002/data_plan.json": "5ae80affc8452d1e4d3a346368ea5f695384e9bf13840ace1cbc72a66d81d325",
+    "outputs/public_demo_smoke/so100_002/fixed_evaluation_noise.pt": "a950817af37459ec74a15ee6d11587839d2e228e02685399328c15cde8cae8a2",
+    "outputs/public_demo_smoke/so100_002/optimizer.pt": "b951a87d81598169a9d338a9aba030220b2df8c53d8b412946ae7522ed41c962",
+    "outputs/public_demo_smoke/so100_002/report.json": "58ec0e47e3c182ef67efed3b52998c2c8f7eca94ffd7442d933d6bcf31d7f73c",
+    "outputs/public_demo_smoke/so100_002/train_statistics.json": "2f7812eefdec574f950a95d33e04ad14ff07d381b4156f2e71107afaa82442bd",
+    "outputs/public_demo_smoke/so100_002/checkpoint/config.json": "b801fbf6cefa91237cec9122bdcdd723e5b68e551860d2a0c0cd930793c40386",
+    "outputs/public_demo_smoke/so100_002/checkpoint/model.safetensors": "6f334dc54648b91cf7f0c327be18c37a2f35c3fe106101f060ebbd8e69ef624d",
+    "outputs/public_demo_smoke/so100_002/checkpoint/policy_postprocessor.json": "f9dddc832597a49fef22a83d94f188776d1b8c8313f75d4f1c7344455fc7e4a3",
+    "outputs/public_demo_smoke/so100_002/checkpoint/policy_postprocessor_step_0_unnormalizer_processor.safetensors": "2d350e75b00ec0e6960092e8b274ab9b2d7ce5ef7e8b2cdc3b1ea96f40555fbd",
+    "outputs/public_demo_smoke/so100_002/checkpoint/policy_preprocessor.json": "11f1797c8fbe0d34a589215c32b47a379742bc305993ca5bffe11561e20ba8b0",
+    "outputs/public_demo_smoke/so100_002/checkpoint/policy_preprocessor_step_5_normalizer_processor.safetensors": "2d350e75b00ec0e6960092e8b274ab9b2d7ce5ef7e8b2cdc3b1ea96f40555fbd"
+  },
+  "review_requested": [
+    "Verify source identity, subset-only download, train-only stats, episode/action chunk and frame-time alignment",
+    "Check checkpoint/processor/stat binding and fresh-process faithful FP32 restoration; optimizer20 state if practical",
+    "No hardware, no additional downloads, do not overwrite original run or launch a long training job"
+  ],
+  "limitations": [
+    "20-step-scale optimizer diagnostic on two source episodes, not a converged policy",
+    "Three fixed-noise losses on one held-out episode are not task success or generalization",
+    "No exclusion claim against base-model pretraining data",
+    "No NexArm joint/camera mapping, target demonstrations, hardware or simulation policy evaluation",
+    "Fresh-process checkpoint restore not yet independently reviewed"
+  ],
+  "vendor_head": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1"
+}

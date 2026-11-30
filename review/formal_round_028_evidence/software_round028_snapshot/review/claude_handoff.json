@@ -1,0 +1,384 @@
+{
+  "stage": "Round 28 (software, next_offline_scope of supervisor_formal_round_027.json / codex_to_claude_027): the LOCKED training input chain is followed on the verified segmented synthetic dataset and action_is_pad is checked on RUNNING inputs and the RUNNING loss, not on source text. New module src/nexarm_transfer/mask_chain.py + scripts/m3_mask_chain_check.py + tests/test_mask_chain.py. Stage A: LeRobotDataset with delta_timestamps from resolve_delta_timestamps(policy config, meta) (as lerobot_train), DataLoader with the collate the train script selects (torch default here: no language columns; lerobot_collate_fn gives identical tensors), per batch the mask is present, bool, (B, chunk), equal to the per-item expectation from segments.json, and the action chunk equals the clamped segment rows. Stage B: make_pre_post_processors(config, dataset_stats=meta.stats) (the train path without a pretrained processor): the mask survives with identical values/dtype/shape while state/action are normalised and language tokens are added. Stage C: SmolVLAPolicy from the cached locked checkpoint (12-dim config, this dataset's camera keys) on CPU, eval mode, fixed noise/time, no optimizer: the forward's scalar loss equals the masked reduction recomputed from the per-element losses of policy.model.forward (sum over ~pad / (valid steps x 12)); losses_after_in_ep_bound equals the masked mean; reduction='none' equals the per-sample formula; removing the key falls back to the unmasked mean (negative control, in_ep_bound entry disappears); an all-padded mask gives loss 0; corrupting a valid action changes the loss; corrupting padded actions leaves the masked reduction equal to the forward loss (measured scalar delta recorded; 0.0 observed) while their own loss terms are excluded. Not claimed: training success, convergence, task ability; synthetic data/action; no GPU; no download; no hardware.",
+  "date": "2026-11-29",
+  "round": 28,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json",
+    "review/history/claude_handoff_round_015.json",
+    "review/history/claude_handoff_round_016.json",
+    "review/history/claude_handoff_round_017.json",
+    "review/history/claude_handoff_round_018.json",
+    "review/history/claude_handoff_round_019.json",
+    "review/history/claude_handoff_round_020.json",
+    "review/history/claude_handoff_round_021.json",
+    "review/history/claude_handoff_round_022.json",
+    "review/history/claude_handoff_round_023.json",
+    "review/history/claude_handoff_round_024.json",
+    "review/history/claude_handoff_round_025.json",
+    "review/history/claude_handoff_round_026.json",
+    "review/history/claude_handoff_round_027.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_027.json + supervisor_to_claude_round_027.md (FR26-01/02 closed; proceed with the real DataLoader/collate/processor/batch -> training entry chain: mask presence, dtype, shape, values, loss exclusion; short segments kept; no fabricated actions; no GPU, hardware, model replay or CAD)",
+    "review/codex_to_claude_027.md (same scope; evidence must cover running inputs and loss computation; no optimizer if the path can be proven without it; no long training; locked model and processors; Word v0.11 by root)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1 / TRANSFORMERS_OFFLINE=1 set by the module)",
+  "git_commit": "8514d2c2f02f2bd4b7aa4474b34aa840602eb755",
+  "git_note": "round 28 commit stages only Claude-owned paths (src/nexarm_transfer/mask_chain.py, scripts/m3_mask_chain_check.py, tests/test_mask_chain.py, review/claude_handoff.json, review/history/claude_handoff_round_027.json, 02_交流与审查记录.md). No other source changed (hashes below). outputs/ git-ignored.",
+  "human_readable_report": "02_交流与审查记录.md (第 28 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [],
+    "added": [
+      "src/nexarm_transfer/mask_chain.py",
+      "scripts/m3_mask_chain_check.py",
+      "tests/test_mask_chain.py",
+      "review/history/claude_handoff_round_027.json"
+    ],
+    "untouched_by_design": [
+      "bundle_recorder.py / reader_load.py / dataset_check.py / stats_record.py (round 27 state)",
+      "vendor",
+      "cad/**",
+      "root paths"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/mask_chain.py": "356154b349f878b0eb2037a2018951803bb86c2bd798f4f051a9e7e2a234a082",
+    "scripts/m3_mask_chain_check.py": "61e8c627b14454e5c77e6f5123310a1edbbf443db57a7269f1d2c013160f4a6a",
+    "tests/test_mask_chain.py": "5d4e3d9528b86cf6567b5f2141451b209470fe281215f375f66eb94659dcf469",
+    "git_ignored_outputs": {
+      "outputs/m3/rehearsal_round27_mask_chain.json": "2d2c39eee632ee19b16895a58056fb6e61a2ec35762e23f0fe72db2344d414bb",
+      "outputs/m0/pytest_round28.txt": "0be26b00e5e00684686f404b53670de288c2d2deeeb0e0ae1ae4e712621647ec"
+    },
+    "unchanged": {
+      "src/nexarm_transfer/bundle_recorder.py": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+      "src/nexarm_transfer/reader_load.py": "db5309d1e7a43dfb828839a22e0eb7f520218c2823f6c35c6bc0c6d86c0cb1d4",
+      "src/nexarm_transfer/dataset_check.py": "df6a647f30f13e0b6a5c5fd2ea9a7ed16425284c1b5367f448d9400c4953399e",
+      "src/nexarm_transfer/stats_record.py": "405927361d1b1fe579ff297c3a488a05b773636382d5abb6a5fc72f5a2661c8b",
+      "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
+      "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+      "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
+      "scripts/m3_reader_load_check.py": "dbbde13cf17f3c191d83f81b4366ecc3d446a807c05124ea923bdf418bb50623",
+      "tests/test_bundle_recorder.py": "d3c7412d8f1638e5e1c44c72189ce693af3acf16d53e6003f65ba493ace7cc65",
+      "tests/test_reader_load.py": "135f2a606419600d09912979d0913c207dc4a1c82076212e1e8566428021e09e",
+      "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
+      "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round28.txt",
+      "result": "508 passed in one run (incl. the stage-C test that loads the cached checkpoint on CPU; skippable with NEXARM_SKIP_MODEL_TESTS=1)"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_mask_chain_check.py --root outputs/m3/rehearsal_round27 --chunk 10 --batch-size 2 --max-batches 3 --out outputs/m3/rehearsal_round27_mask_chain.json",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "checks": {
+          "A_mask_present_bool_shaped_and_segment_consistent": true,
+          "A_padding_exercised": true,
+          "B_mask_survives_processor_unchanged": true,
+          "C_loss_is_the_masked_reduction": true,
+          "C_mask_actually_changes_the_loss": true,
+          "C_all_padded_gives_zero_loss": true,
+          "C_valid_action_sensitivity": true
+        },
+        "metrics": {
+          "A": {
+            "batches": 3,
+            "items": 6,
+            "padded_positions": 27,
+            "seconds": 0.167
+          },
+          "B": {
+            "seconds": 0.232
+          },
+          "C_model_load_seconds": 22.6,
+          "C": {
+            "forwards": 7,
+            "seconds": 17.7
+          }
+        },
+        "environment": {
+          "python": "3.12.2",
+          "torch": "2.11.0+cu128",
+          "lerobot_path": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+          "lerobot_version": "0.6.1",
+          "hf_hub_offline": "1",
+          "model_id": "lerobot/smolvla_base",
+          "model_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+          "threads": 16,
+          "model_path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+          "model_params": 450046176
+        },
+        "first_batch_keys": {
+          "observation.state": {
+            "shape": [
+              2,
+              1,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "action": {
+            "shape": [
+              2,
+              10,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.zed_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_right": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "timestamp": {
+            "shape": [
+              2
+            ],
+            "dtype": "float32"
+          },
+          "frame_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "episode_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "task_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "observation.state_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "action_is_pad": {
+            "shape": [
+              2,
+              10
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.zed_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_right_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "task": {
+            "type": "list",
+            "len": 2
+          }
+        },
+        "first_batch_action_is_pad": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        ],
+        "collate": "torch.default_collate (train script choice: dataset has no language columns)",
+        "processor_steps": [
+          "RenameObservationsProcessorStep",
+          "AddBatchDimensionProcessorStep",
+          "NewLineTaskProcessorStep",
+          "TokenizerProcessorStep",
+          "DeviceProcessorStep",
+          "NormalizerProcessorStep"
+        ],
+        "loss_evidence": {
+          "baseline_loss": 8.004557609558105,
+          "manual_masked_reduction": 8.004557609558105,
+          "manual_unmasked_mean": 7.6319804191589355,
+          "loss_dict": {
+            "losses_after_forward": 7.631979465484619,
+            "losses_after_in_ep_bound": 6.00341796875,
+            "losses_after_rm_padding": 6.00341796875,
+            "loss": 8.004557609558105
+          },
+          "padded_positions": 5,
+          "valid_positions": 15,
+          "mask_removed_loss": 7.6319804191589355,
+          "mask_removed_loss_dict_keys": [
+            "loss",
+            "losses_after_forward",
+            "losses_after_rm_padding"
+          ],
+          "all_padded_loss": 0.0,
+          "corrupt_valid_delta": 0.13774967193603516,
+          "corrupt_padded": {
+            "loss": 8.004557609558105,
+            "delta_vs_baseline": 0.0,
+            "mean_loss_at_padded_positions": 1003010.3125,
+            "mean_loss_at_valid_positions": 8.004556655883789,
+            "manual_masked_recomputed": 8.004557609558105,
+            "note": "padded actions enter the action expert as (noisy) inputs; whether they influence valid positions is MEASURED here as delta_vs_baseline (0.0 means no influence in this forward); their own loss terms are excluded by the mask (padded-position losses below are large but do not reach the scalar loss)"
+          },
+          "reduction_none": {
+            "name": "reduction_none",
+            "per_sample": [
+              11.004440307617188,
+              4.576117992401123
+            ],
+            "manual_per_sample": [
+              11.004440307617188,
+              4.576117992401123
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none (CPU only; cached checkpoint lerobot/smolvla_base@5e8d12a loaded with local_files_only; no optimizer step; no parameter update)",
+  "chain_evidence": {
+    "A_loader": {
+      "what": "LeRobotDataset(root, delta_timestamps=resolve_delta_timestamps(SmolVLAConfig(chunk_size=10), meta)) -> {action: [0..9]/fps, observation.*: [0]}; DataLoader(batch_size=2, collate=train-script choice); every batch: action_is_pad present, torch.bool, (B, 10), equal to [(index + j >= segment row_to)] from segments.json; action (B, 10, 12) equals the clamped source rows; task list of strings; both collate variants identical",
+      "result": true,
+      "padding_exercised": 27
+    },
+    "B_processor": {
+      "what": "make_pre_post_processors(cfg, dataset_stats=ds.meta.stats) -> steps RenameObservationsProcessorStep, AddBatchDimensionProcessorStep, NewLineTaskProcessorStep, TokenizerProcessorStep, DeviceProcessorStep, NormalizerProcessorStep; after pre(batch): action_is_pad identical (torch.equal), state/action == (x - mean)/std from meta/stats.json (train split), language tokens/attention mask added, no spurious batch dimension",
+      "result": true
+    },
+    "C_training_entry": {
+      "what": "policy.forward(batch, noise, time) with fixed noise/time (eval, no_grad); per-element losses recomputed via policy.prepare_images/state/action + policy.model.forward with the same noise/time; masked reduction == forward loss; losses_after_in_ep_bound == masked mean; reduction='none' == per-sample formula; mask removed -> unmasked mean and no in_ep_bound entry; all padded -> 0; valid-action corruption changes the loss; padded-action corruption documented as input influence only",
+      "results": {
+        "C_loss_is_the_masked_reduction": true,
+        "C_mask_actually_changes_the_loss": true,
+        "C_all_padded_gives_zero_loss": true,
+        "C_valid_action_sensitivity": true
+      },
+      "baseline": {
+        "loss": 8.004557609558105,
+        "manual_masked": 8.004557609558105,
+        "unmasked_mean": 7.6319804191589355,
+        "padded": 5,
+        "valid": 15
+      },
+      "mask_removed_loss": 7.6319804191589355,
+      "all_padded_loss": 0.0,
+      "corrupt_valid_delta": 0.13774967193603516,
+      "corrupt_padded_delta": 0.0,
+      "timing": {
+        "model_load_s": 22.6,
+        "forwards_s": 17.7,
+        "forwards": 7
+      }
+    },
+    "config_note": "SmolVLAConfig with input_features observation.state (12,) + this dataset's three image keys, output action (12,), chunk_size = n_action_steps = 10, device cpu; the checkpoint's weights load because SmolVLA pads state/action to max dims 32 (original_action_dim 12 sliced before the loss); load_vlm_weights default False in this fresh config: all weights come from the checkpoint file (M0 recorded the missing/unexpected keys of that load)",
+    "boundary": "padded actions enter the action expert as noisy inputs; their LOSS TERMS are excluded by the mask (the masked reduction still equals the forward loss after corrupting them). Their measured influence on the scalar loss in this forward is delta_vs_baseline = 0.0 (0.0 observed: the corrupted padded inputs did not change the valid positions' losses in this run; this is a measurement, not a claim about the attention structure). Short segments keep their rows; nothing is fabricated."
+  },
+  "verified_results": [
+    "pytest 508 passed, exit 0 (outputs/m0/pytest_round28.txt)",
+    "reference run: all stage A/B/C checks true, CLI exit 0 (report hash above)",
+    "forward loss 8.004558 == masked reduction 8.004558; unmasked mean 7.631980; mask removed -> 7.631980; all padded -> 0.0",
+    "the mask is present, boolean, (B, chunk) and segment-consistent after collate and after the processor; both collate variants agree"
+  ],
+  "unverified_claims": [
+    "training success, convergence, task ability, or that gradients/optimizer steps behave well: no backward or optimizer was run (the reviewer allowed proving the path without one)",
+    "real data / real action source: the action vector is synthetic; the images are synthetic patterns resized by the model to 512x512",
+    "GPU path and mixed precision untested (CPU fp32 only); the pretrained VLM weights path (load_vlm_weights=True) not exercised in this fresh config",
+    "no hardware"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "Await the targeted review of the mask chain. The decision on a bounded synthetic training check is root's; no long training planned.",
+  "questions_for_reviewer": [
+    "Is the loss-decomposition evidence (forward loss == masked reduction of the same per-element losses, negative control without the key, all-padded zero) sufficient to close the mask-usage question without a backward pass, or do you want a gradient-level check (e.g. zero gradient contribution from padded positions on action_out_proj) added?"
+  ]
+}

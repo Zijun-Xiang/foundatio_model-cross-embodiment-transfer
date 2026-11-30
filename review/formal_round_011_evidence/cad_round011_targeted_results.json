@@ -1,0 +1,116 @@
+{
+  "scope": "Targeted FR9-01 regression only: no generator run, pairwise audit or rendering.",
+  "variants": {
+    "65": {
+      "normal_pass": true,
+      "resolved": "cam_angle_block_65deg",
+      "normal_fraction": 1.0,
+      "mutant_pass": false,
+      "mutant_fraction": 0.6648,
+      "missing_pass": false,
+      "missing_required": [
+        "cam_angle_block"
+      ],
+      "ambiguous_pass": false,
+      "ambiguous_missing": [
+        "cam_angle_block"
+      ]
+    },
+    "70": {
+      "normal_pass": true,
+      "resolved": "cam_angle_block_70deg",
+      "normal_fraction": 1.0,
+      "mutant_pass": false,
+      "mutant_fraction": 0.66474,
+      "missing_pass": false,
+      "missing_required": [
+        "cam_angle_block"
+      ],
+      "ambiguous_pass": false,
+      "ambiguous_missing": [
+        "cam_angle_block"
+      ]
+    },
+    "75": {
+      "normal_pass": true,
+      "resolved": "cam_angle_block_75deg",
+      "normal_fraction": 1.0,
+      "mutant_pass": false,
+      "mutant_fraction": 0.66472,
+      "missing_pass": false,
+      "missing_required": [
+        "cam_angle_block"
+      ],
+      "ambiguous_pass": false,
+      "ambiguous_missing": [
+        "cam_angle_block"
+      ]
+    }
+  },
+  "unchanged_geometry_evidence": {
+    "STLs": {
+      "angle_block_65deg.stl": true,
+      "angle_block_70deg.stl": true,
+      "angle_block_75deg.stl": true,
+      "cable_clip.stl": true,
+      "camera_envelope_nominal.stl": true,
+      "clamp_base.stl": true,
+      "clamp_wedge.stl": true,
+      "clamp_wedge_NO_FLANGE_negative_control.stl": true,
+      "desk_nominal_reference.stl": true,
+      "pin_conn_68.stl": true,
+      "pin_ear_43.stl": true,
+      "pin_foot_62.stl": true,
+      "pin_lock_14.stl": true,
+      "pin_long_60.stl": true,
+      "pin_stop_24.stl": true,
+      "pin_tube_52.stl": true,
+      "post_segment_150.stl": true,
+      "soft_pad_floor.stl": true,
+      "soft_pad_floor_free.stl": true,
+      "soft_pad_rear.stl": true,
+      "soft_pad_rear_free.stl": true,
+      "soft_pad_top.stl": true,
+      "soft_pad_top_free.stl": true,
+      "t_head.stl": true,
+      "usb_plug_envelope.stl": true,
+      "zed_cradle.stl": true,
+      "zed_retention_bar.stl": true
+    },
+    "assembly_instances_identical": true,
+    "BOM_identical": true,
+    "parts_manifest_identical": true,
+    "shared_builder_parameters_identical": {
+      "cad/build_cad.py": true,
+      "cad/detail_parameters.json": true,
+      "cad/design_parameters.json": true
+    }
+  },
+  "changed_functions": [
+    "negative_controls",
+    "_resolve_instance",
+    "mirror_fraction",
+    "symmetry_check",
+    "main"
+  ],
+  "only_parameter_change_is_note": true,
+  "corrected_note_has_minus7_6": true,
+  "published_variants": {
+    "65deg": {
+      "symmetry_pass": true,
+      "resolved": "cam_angle_block_65deg",
+      "axis_hit_y": 173.4
+    },
+    "70deg": {
+      "symmetry_pass": true,
+      "resolved": "cam_angle_block_70deg",
+      "axis_hit_y": 232.4
+    },
+    "75deg": {
+      "symmetry_pass": true,
+      "resolved": "cam_angle_block_75deg",
+      "axis_hit_y": 288.3
+    }
+  },
+  "handoff_acknowledges_real_axis_values": true
+}

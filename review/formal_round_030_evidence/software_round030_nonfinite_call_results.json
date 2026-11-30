@@ -1,0 +1,44 @@
+{
+  "utc": "2026-11-29T11:18:19.712185+00:00",
+  "scope": "Two tiny CPU forward/backward call-order probes of the real locked update_policy; StepSpy is not an optimizer and performs ZERO numerical updates. No full model or GPU.",
+  "update_policy_file": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\scripts\\lerobot_train.py",
+  "results": [
+    {
+      "case": "finite_positive",
+      "step_requested": 1,
+      "events": [
+        {
+          "event": "step_requested",
+          "gradient_finite": true,
+          "gradient": "2.0"
+        },
+        {
+          "event": "zero_grad"
+        }
+      ],
+      "loss": "1.0",
+      "loss_finite": true,
+      "grad_norm": "2.0",
+      "weight_unchanged_because_spy_performs_no_update": true
+    },
+    {
+      "case": "nonfinite_loss",
+      "step_requested": 1,
+      "events": [
+        {
+          "event": "step_requested",
+          "gradient_finite": false,
+          "gradient": "nan"
+        },
+        {
+          "event": "zero_grad"
+        }
+      ],
+      "loss": "nan",
+      "loss_finite": false,
+      "grad_norm": "nan",
+      "weight_unchanged_because_spy_performs_no_update": true
+    }
+  ],
+  "diagnostic_source_relation": "train_step.py:298-300 passes straight through to the real optimizer step; checks loss/grad finiteness only at 341-343 AFTER update_policy returns. Thus the wrapper does not provide the pre-step stop promised in its module/CLI docstrings. This does not invalidate finite gradients of the submitted positive run."
+}

@@ -1,0 +1,231 @@
+diff --git a/src/nexarm_transfer/train_step.py b/src/nexarm_transfer/train_step.py
+index bb13628..06a9fbd 100644
+--- a/src/nexarm_transfer/train_step.py
++++ b/src/nexarm_transfer/train_step.py
+@@ -94,10 +94,44 @@ def _manifest(out: Path, exclude: tuple[str, ...] = (MANIFEST_NAME,)) -> dict[st
+     return {p.relative_to(out).as_posix(): sha256_file(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name not in exclude}
+ 
+ 
++NON_FINITE_MARKERS = {"nan": "NaN", "+inf": "+Infinity", "-inf": "-Infinity"}
++
++
++def sanitize_non_finite(obj: Any) -> Any:
++    """FR31-02: recursively replace non-finite floats by an explicit marker object {"non_finite": "NaN"|"+Infinity"|"-Infinity", "value": null}
++    so that the final report is STRICT JSON (allow_nan=False) while NaN and +/-Inf stay distinguishable; finite numbers are untouched."""
++    if isinstance(obj, bool) or obj is None or isinstance(obj, (int, str)):
++        return obj
++    if isinstance(obj, float):
++        if math.isnan(obj):
++            return {"non_finite": NON_FINITE_MARKERS["nan"], "value": None}
++        if math.isinf(obj):
++            return {"non_finite": NON_FINITE_MARKERS["+inf" if obj > 0 else "-inf"], "value": None}
++        return obj
++    if isinstance(obj, dict):
++        return {str(k): sanitize_non_finite(v) for k, v in obj.items()}
++    if isinstance(obj, (list, tuple)):
++        return [sanitize_non_finite(v) for v in obj]
++    try:
++        import numpy as _np
++
++        if isinstance(obj, _np.generic):
++            return sanitize_non_finite(obj.item())
++    except Exception:  # noqa: BLE001
++        pass
++    return str(obj)
++
++
++def strict_json_dumps(obj: Any, **kw) -> str:
++    """json.dumps with allow_nan=False over a sanitized object; raises if any non-finite float slipped through."""
++    return json.dumps(sanitize_non_finite(obj), allow_nan=False, **kw)
++
++
+ def finalize_run(out: Path, report: dict[str, Any]) -> Path:
+     """FR30-01: write the COMPLETE report first, then the manifest that binds every file including report.json by its real sha256.
+-    Nothing may be appended to the report afterwards; callers pass their final fields (e.g. the command line) before this call."""
+-    (out / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
++    Nothing may be appended to the report afterwards; callers pass their final fields (e.g. the command line) before this call.
++    FR31-02: the report is strict JSON (non-finite floats become explicit markers; allow_nan=False)."""
++    (out / "report.json").write_text(strict_json_dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+     man = {"files": _manifest(out), "excluded": [MANIFEST_NAME], "report_included": True, "note": "generated after the final report.json; verify with nexarm_transfer.train_step.verify_run_manifest"}
+     (out / MANIFEST_NAME).write_text(json.dumps(man, indent=2), encoding="utf-8")
+     return out / MANIFEST_NAME
+@@ -163,16 +197,57 @@ class PreStepGuard:
+     the gradient statistics BEFORE the step (not after zero_grad). The locked update_policy is not modified: on a block the guard
+     raises NonFiniteBeforeStep out of optimizer.step, so update_policy's scheduler.step/zero_grad never run and no state advances."""
+ 
+-    def __init__(self, policy_unwrapped: Any, optimizer: Any, lr_scheduler: Any = None):
+-        self.policy, self.optimizer, self.lr_scheduler = policy_unwrapped, optimizer, lr_scheduler
++    def __init__(self, policy_unwrapped: Any, optimizer: Any, lr_scheduler: Any = None, accelerator: Any = None):
++        import torch
++
++        self.policy, self.optimizer, self.lr_scheduler, self.accelerator = policy_unwrapped, optimizer, lr_scheduler, accelerator
+         self.requests = 0
+         self.blocked = 0
+         self.completed = 0
+         self.last_loss: float | None = None
+         self.block_reasons: list[str] = []
+         self.grad_stats: dict[str, Any] = {}
++        self.clip_calls = 0
++        self.pre_clip_norm_fp64: float | None = None
++        self.pre_clip_all_finite: bool | None = None
++        self.clip_norm_returned: float | None = None
++        self.norm_problem: str | None = None
+         self._orig_step = optimizer.step
+         self._orig_forward = policy_unwrapped.forward
++        self._orig_clip_torch = torch.nn.utils.clip_grad_norm_
++        self._orig_clip_acc = accelerator.__dict__.get("clip_grad_norm_") if accelerator is not None else None   # instance override only; class method restored by deletion
++        self._acc_had_instance_attr = self._orig_clip_acc is not None
++
++        def pre_clip_scan():
++            sq = 0.0
++            fin = True
++            for _, p in self.policy.named_parameters():
++                if p.requires_grad and p.grad is not None:
++                    g = p.grad.detach()
++                    fin = fin and bool(torch.isfinite(g).all())
++                    sq += float(g.double().pow(2).sum().item())          # float64 accumulation: does not overflow where the locked FP32 clip does
++            return math.sqrt(sq), fin
++
++        def clip_spy(orig):
++            def wrapped(parameters, max_norm, *a, **k):
++                params = list(parameters)
++                self.clip_calls += 1
++                if self.clip_calls == 1:                                   # the outermost call sees the pre-clip gradients
++                    self.pre_clip_norm_fp64, self.pre_clip_all_finite = pre_clip_scan()
++                total = orig(params, max_norm, *a, **k)
++                try:
++                    tot = float(total.detach().float().item()) if hasattr(total, "detach") else float(total)
++                except Exception:  # noqa: BLE001
++                    tot = float("nan")
++                self.clip_norm_returned = tot
++                if not math.isfinite(tot) or self.pre_clip_norm_fp64 is None or not math.isfinite(self.pre_clip_norm_fp64) or not self.pre_clip_all_finite:
++                    self.norm_problem = f"grad_norm_not_finite_at_clip:returned={tot!r},pre_clip_fp64={self.pre_clip_norm_fp64!r},pre_clip_all_finite={self.pre_clip_all_finite}"   # FR31-01
++                return total
++            return wrapped
++
++        torch.nn.utils.clip_grad_norm_ = clip_spy(self._orig_clip_torch)   # covers lerobot_train's direct torch path (grad_clip_norm == 0) and accelerate's internal call
++        if accelerator is not None:
++            accelerator.clip_grad_norm_ = clip_spy(type(accelerator).clip_grad_norm_.__get__(accelerator))   # covers accelerator.clip_grad_norm_ (grad_clip_norm > 0)
+ 
+         def forward_spy(*a, **k):
+             out = self._orig_forward(*a, **k)
+@@ -211,6 +286,8 @@ class PreStepGuard:
+             self.grad_stats = {"captured": "before optimizer.step", "trainable_with_grad": n_with_grad, "trainable_without_grad": n_none, "all_grads_finite": n_finite == n_with_grad and n_with_grad > 0, "post_clip_global_norm": math.sqrt(sq), "grad_dtypes": per_dtype}
+             if n_with_grad == 0:
+                 reasons.append("no_trainable_gradient")
++            if self.norm_problem is not None:
++                reasons.append(self.norm_problem)                          # FR31-01: the locked clip produced a non-finite norm -> the post-clip gradients are meaningless (zeros / NaN)
+             if reasons:
+                 self.blocked += 1
+                 self.block_reasons = reasons
+@@ -223,11 +300,20 @@ class PreStepGuard:
+         policy_unwrapped.forward = forward_spy
+ 
+     def restore(self) -> None:
++        import torch
++
+         self.optimizer.step = self._orig_step
+         self.policy.forward = self._orig_forward
++        torch.nn.utils.clip_grad_norm_ = self._orig_clip_torch
++        if self.accelerator is not None:
++            if self._acc_had_instance_attr:
++                self.accelerator.clip_grad_norm_ = self._orig_clip_acc
++            else:
++                self.accelerator.__dict__.pop("clip_grad_norm_", None)
+ 
+     def summary(self) -> dict[str, Any]:
+-        return {"step_requests_to_guard": self.requests, "step_requests_blocked_before_real_optimizer": self.blocked, "real_optimizer_steps_completed": self.completed, "block_reasons": self.block_reasons, "last_loss": self.last_loss, "gradients": self.grad_stats}
++        return {"step_requests_to_guard": self.requests, "step_requests_blocked_before_real_optimizer": self.blocked, "real_optimizer_steps_completed": self.completed, "block_reasons": self.block_reasons, "last_loss": self.last_loss,
++                "clip": {"calls": self.clip_calls, "pre_clip_norm_fp64": self.pre_clip_norm_fp64, "pre_clip_all_finite": self.pre_clip_all_finite, "norm_returned_by_locked_clip": self.clip_norm_returned, "norm_problem": self.norm_problem}, "gradients": self.grad_stats}
+ 
+ 
+ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int = 10, seed: int = 20261129, cuda_memory_fraction: float = 0.75, run_id: str | None = None,
+@@ -448,7 +534,7 @@ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int
+     tracker = MetricsTracker(1, len(ds), ds.meta.total_episodes, {"loss": AverageMeter("loss", ":.3f", reduction="mean"), "grad_norm": AverageMeter("grdn", ":.3f"), "lr": AverageMeter("lr", ":0.1e"),
+                                                                     "update_s": AverageMeter("updt_s", ":.3f", reduction="max"), "dataloading_s": AverageMeter("data_s", ":.3f", reduction="max"), "gpu_mem_gb": AverageMeter("mem_gb", ":.2f", reduction="max")}, initial_step=0, accelerator=accelerator)
+     unwrapped = accelerator.unwrap_model(policy)
+-    guard = PreStepGuard(unwrapped, optimizer, lr_scheduler)          # FR30-02: non-finite loss / gradients block the REAL optimizer.step before it runs
++    guard = PreStepGuard(unwrapped, optimizer, lr_scheduler, accelerator)   # FR30-02 / FR31-01: non-finite loss, gradients or clip norm block the REAL optimizer.step before it runs
+     lr_before_update = float(optimizer.param_groups[0]["lr"])          # the lr the single optimizer.step uses (update_policy steps the scheduler AFTER it)
+     sched_state_before = json.dumps(lr_scheduler.state_dict(), default=str) if lr_scheduler is not None else None
+     t2 = time.perf_counter()
+diff --git a/tests/test_train_step_guards.py b/tests/test_train_step_guards.py
+index 0b0d53b..00bd983 100644
+--- a/tests/test_train_step_guards.py
++++ b/tests/test_train_step_guards.py
+@@ -35,7 +35,9 @@ class TinyPolicy(torch.nn.Module):
+             loss = loss * float("nan")
+         elif self.mode == "nan_grad":
+             self.w.register_hook(lambda g: g * float("nan"))
+-        return loss, {"loss": float(loss) if torch.isfinite(loss) else float("nan")}
++        elif self.mode == "huge_grad":
++            self.w.register_hook(lambda g: torch.full_like(g, 1e30))     # finite per element, but the FP32 norm (sqrt(3e60)) overflows to inf inside the locked clip
++        return loss, {"loss": float(loss.detach()) if torch.isfinite(loss) else float("nan")}
+ 
+ 
+ def _tracker(acc):
+@@ -51,7 +53,7 @@ def _run(mode):
+     policy, opt, sched = acc.prepare(policy, opt, sched)
+     unwrapped = acc.unwrap_model(policy)
+     before = unwrapped.w.detach().clone()
+-    guard = PreStepGuard(unwrapped, opt, sched)
++    guard = PreStepGuard(unwrapped, opt, sched, acc)
+     sched_before = json.dumps(sched.state_dict(), default=str)
+     raised = None
+     try:
+@@ -149,3 +151,55 @@ def test_real_diagnostic_early_exit_path_writes_a_bound_report_through_finalize(
+     assert verify_run_manifest(out) == []
+     (out / "report.json").write_text(json.dumps(dict(saved, passed=True)), encoding="utf-8")        # tamper the final report -> detected
+     assert verify_run_manifest(out) == ["sha256_mismatch:report.json"]
++
++
++# ----------------------------------------------------------------------------- FR31-01 / FR31-02 (supervisor round 31)
++def test_finite_elementwise_gradients_with_overflowing_clip_norm_are_blocked_before_the_real_step():
++    """The reviewer's case: loss finite, every gradient element finite (1e30), but the locked FP32 clip_grad_norm_ returns inf and zeroes the
++    gradients; the guard must see the norm at the clip boundary and block the real optimizer step."""
++    guard, raised, before, after, s0, s1, opt = _run("huge_grad")
++    assert raised is not None and guard.requests == 1 and guard.blocked == 1 and guard.completed == 0, guard.summary()
++    c = guard.summary()["clip"]
++    assert c["calls"] >= 1 and c["pre_clip_all_finite"] is True and c["pre_clip_norm_fp64"] == pytest.approx(1.7320508e30, rel=1e-6) and c["norm_returned_by_locked_clip"] == float("inf")
++    assert any(r.startswith("grad_norm_not_finite_at_clip") for r in guard.block_reasons)
++    assert torch.equal(before, after) and s0 == s1 and all(len(v) == 0 for v in opt.state_dict()["state"].values())
++
++
++def test_guard_restores_clip_functions_and_finite_control_records_the_real_norm():
++    import torch
++
++    orig_torch_clip = torch.nn.utils.clip_grad_norm_
++    guard, raised, before, after, s0, s1, opt = _run("finite")
++    assert torch.nn.utils.clip_grad_norm_ is orig_torch_clip                      # restored after the step
++    c = guard.summary()["clip"]
++    assert raised is None and c["calls"] >= 1 and c["norm_problem"] is None and c["norm_returned_by_locked_clip"] == pytest.approx(c["pre_clip_norm_fp64"], rel=1e-5) and c["pre_clip_all_finite"] is True
++    assert guard.completed == 1 and not torch.equal(before, after)
++
++
++@pytest.mark.parametrize("mode", ["nan_loss", "nan_grad", "huge_grad"])
++def test_blocked_summaries_finalize_to_strict_json_with_markers(tmp_path, mode):
++    from nexarm_transfer.train_step import sanitize_non_finite
++    guard, raised, *_ = _run(mode)
++    assert raised is not None
++    summ = guard.summary()
++    rep = {"run_id": "blocked", "command": "x", "passed": False, "update_count": 0, "optimizer_steps_completed": 0, "guard": summ, "problems": {"update_blocked": raised}, "inf_test": float("inf"), "neg_inf_test": -float("inf"), "finite": 1.5, "ints": [1, 2]}
++    out = tmp_path / f"run_{mode}"
++    out.mkdir()
++    finalize_run(out, rep)
++    text = (out / "report.json").read_text(encoding="utf-8")
++
++    def reject(c):
++        raise ValueError(f"non-standard JSON constant {c}")
++    loaded = json.loads(text, parse_constant=reject)                                   # strict: bare NaN / Infinity would raise here
++    assert loaded["passed"] is False and loaded["optimizer_steps_completed"] == 0 and loaded["problems"]["update_blocked"].startswith(("loss_not_finite", "grad_not_finite", "grad_norm_not_finite_at_clip"))
++    assert loaded["inf_test"] == {"non_finite": "+Infinity", "value": None} and loaded["neg_inf_test"] == {"non_finite": "-Infinity", "value": None} and loaded["finite"] == 1.5 and loaded["ints"] == [1, 2]
++    flat = json.dumps(loaded)
++    if mode == "nan_loss":
++        assert loaded["guard"]["last_loss"] == {"non_finite": "NaN", "value": None}
++    if mode == "huge_grad":
++        assert loaded["guard"]["clip"]["norm_returned_by_locked_clip"] == {"non_finite": "+Infinity", "value": None}
++    assert "NaN" not in flat.replace('"non_finite": "NaN"', "") and "Infinity" not in flat.replace('"non_finite": "+Infinity"', "").replace('"non_finite": "-Infinity"', "")
++    assert verify_run_manifest(out) == []
++    (out / "report.json").write_text(text.replace('"passed": false', '"passed": true'), encoding="utf-8")
++    assert verify_run_manifest(out) == ["sha256_mismatch:report.json"]
++    assert sanitize_non_finite({"a": [float("nan"), 2.0, {"b": float("-inf")}]}) == {"a": [{"non_finite": "NaN", "value": None}, 2.0, {"b": {"non_finite": "-Infinity", "value": None}}]}

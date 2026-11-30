@@ -1,0 +1,517 @@
+diff --git a/scripts/m3_train_step_check.py b/scripts/m3_train_step_check.py
+index 7c82c2f..9b6646a 100644
+--- a/scripts/m3_train_step_check.py
++++ b/scripts/m3_train_step_check.py
+@@ -16,7 +16,7 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "src"))
+ 
+-from nexarm_transfer.train_step import train_step_diagnostic  # noqa: E402
++from nexarm_transfer.train_step import train_step_diagnostic, verify_run_manifest, write_binding_correction  # noqa: E402
+ 
+ 
+ def main() -> int:
+@@ -28,12 +28,22 @@ def main() -> int:
+     ap.add_argument("--memory-fraction", type=float, default=0.75)
+     ap.add_argument("--dataset-root", default=None)
+     ap.add_argument("--run-id", default=None)
++    ap.add_argument("--rebind", default=None, metavar="RUN_DIR", help="FR30-01: write a separate binding-correction record for an EXISTING run (no training, originals untouched) and exit")
++    ap.add_argument("--verify", default=None, metavar="RUN_DIR", help="recompute every sha256 of an existing run's manifest (report included) and exit 0 iff bound")
+     args = ap.parse_args()
+-    rep = train_step_diagnostic(args.out_root, device=args.device, chunk=args.chunk, seed=args.seed, cuda_memory_fraction=args.memory_fraction, run_id=args.run_id, dataset_root=args.dataset_root)
+-    rep_path = Path(rep["out_dir"]) / "report.json"
+-    rep["command"] = " ".join([Path(sys.executable).name, Path(__file__).name] + sys.argv[1:])
+-    rep_path.write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+-    print(json.dumps({"passed": rep["passed"], "out_dir": rep["out_dir"], "update_count": rep["update_count"], "optimizer_steps_counted": rep["optimizer_steps_counted"], "checks": rep["checks"], "problems": rep.get("problems", {}),
++    if args.verify:
++        probs = verify_run_manifest(Path(args.verify))
++        print(json.dumps({"run_dir": args.verify, "bound": not probs, "problems": probs}, ensure_ascii=False))
++        return 0 if not probs else 1
++    if args.rebind:
++        p = write_binding_correction(Path(args.rebind), note="round 31 correction for FR30-01: the original manifest was generated before the CLI appended `command` to report.json, so its report entry did not bind the final file; originals kept, hashes recomputed, nothing re-run")
++        rec = json.loads(p.read_text(encoding="utf-8"))
++        print(json.dumps({"correction": str(p), "original_declared_report_sha256": rec["original_declared_report_sha256"], "actual_report_sha256": rec["actual_report_sha256"], "mismatched_entries": rec["mismatched_entries"]}, ensure_ascii=False))
++        return 0
++    command = " ".join([Path(sys.executable).name, Path(__file__).name] + sys.argv[1:])
++    rep = train_step_diagnostic(args.out_root, device=args.device, chunk=args.chunk, seed=args.seed, cuda_memory_fraction=args.memory_fraction, run_id=args.run_id, dataset_root=args.dataset_root, command=command)
++    print(json.dumps({"passed": rep["passed"], "out_dir": rep["out_dir"], "update_count": rep["update_count"], "optimizer_step_requests": rep["optimizer_step_requests"], "optimizer_steps_blocked": rep["optimizer_steps_blocked"], "optimizer_steps_completed": rep["optimizer_steps_completed"],
++                      "manifest_self_check": verify_run_manifest(Path(rep["out_dir"])), "checks": rep["checks"], "problems": rep.get("problems", {}),
+                       "update": rep.get("stages", {}).get("update"), "parameters_after": {k: v for k, v in rep.get("stages", {}).get("parameters_after", {}).items() if k in ("trainable_tensors_changed", "trainable_tensors_unchanged", "max_abs_change", "frozen_tensors_changed")}}, ensure_ascii=False, default=str))
+     return 0 if rep["passed"] else 1
+ 
+diff --git a/src/nexarm_transfer/train_step.py b/src/nexarm_transfer/train_step.py
+index f3c2b5b..bb13628 100644
+--- a/src/nexarm_transfer/train_step.py
++++ b/src/nexarm_transfer/train_step.py
+@@ -85,17 +85,158 @@ def _dtype_hist(named_params, only_trainable: bool | None = None) -> dict[str, A
+     return {"tensors": n, "tensors_by_dtype": counts, "numel_by_dtype": numel}
+ 
+ 
+-def _manifest(out: Path) -> dict[str, str]:
+-    return {p.relative_to(out).as_posix(): sha256_file(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name != "manifest.json"}
++MANIFEST_NAME = "manifest.json"
++CORRECTION_NAME = "binding_correction_round31.json"
++
++
++def _manifest(out: Path, exclude: tuple[str, ...] = (MANIFEST_NAME,)) -> dict[str, str]:
++    """sha256 of every file under `out` except the manifest itself (and any other named exclusion). The final report IS included."""
++    return {p.relative_to(out).as_posix(): sha256_file(p) for p in sorted(out.rglob("*")) if p.is_file() and p.name not in exclude}
++
++
++def finalize_run(out: Path, report: dict[str, Any]) -> Path:
++    """FR30-01: write the COMPLETE report first, then the manifest that binds every file including report.json by its real sha256.
++    Nothing may be appended to the report afterwards; callers pass their final fields (e.g. the command line) before this call."""
++    (out / "report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
++    man = {"files": _manifest(out), "excluded": [MANIFEST_NAME], "report_included": True, "note": "generated after the final report.json; verify with nexarm_transfer.train_step.verify_run_manifest"}
++    (out / MANIFEST_NAME).write_text(json.dumps(man, indent=2), encoding="utf-8")
++    return out / MANIFEST_NAME
++
++
++def verify_run_manifest(out: Path, manifest_name: str = MANIFEST_NAME) -> list[str]:
++    """Recompute every listed file's sha256 (report.json included) and detect unlisted files. Empty list = bound."""
++    out = Path(out)
++    problems: list[str] = []
++    try:
++        man = json.loads((out / manifest_name).read_text(encoding="utf-8"))
++        files = man["files"]
++        assert isinstance(files, dict)
++    except Exception as e:  # noqa: BLE001
++        return [f"manifest_unreadable:{type(e).__name__}"]
++    excluded = set(man.get("excluded", [])) | {manifest_name, CORRECTION_NAME}      # a later correction record is never part of the original binding
++    if man.get("report_included") is not True or "report.json" not in files:
++        problems.append("report_not_bound_by_manifest")
++    actual = _manifest(out, exclude=tuple(excluded))
++    for rel, sha in files.items():
++        if rel not in actual:
++            problems.append(f"missing:{rel}")
++        elif actual[rel] != sha:
++            problems.append(f"sha256_mismatch:{rel}")
++    for rel in actual:
++        if rel not in files:
++            problems.append(f"unlisted:{rel}")
++    return problems
++
++
++def write_binding_correction(run_dir: Path, note: str) -> Path:
++    """FR30-01 for runs that already exist: do NOT touch report.json or the original manifest; write a separate, traceable correction
++    record that quotes the original manifest's declared report sha256 and the report's actual sha256, recomputes every file's sha256
++    (report included) and states the mismatch. No training, no model, no optimizer is run."""
++    run_dir = Path(run_dir)
++    orig = json.loads((run_dir / MANIFEST_NAME).read_text(encoding="utf-8"))
++    declared = orig.get("files", {})
++    actual = _manifest(run_dir, exclude=(MANIFEST_NAME, CORRECTION_NAME))
++    mismatches = sorted(rel for rel in set(declared) | set(actual) if declared.get(rel) != actual.get(rel))
++    rec = {"kind": "binding_correction", "round": 31, "written_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "run_dir": run_dir.as_posix(), "note": note,
++           "original_manifest_sha256": sha256_file(run_dir / MANIFEST_NAME), "original_manifest_flag_report_sha256_excluded": orig.get("report_sha256_excluded"),
++           "original_declared_report_sha256": declared.get("report.json"), "actual_report_sha256": actual.get("report.json"),
++           "mismatched_entries": mismatches, "entries_declared": len(declared), "entries_actual": len(actual), "corrected_files": actual, "originals_untouched": True}
++    (run_dir / CORRECTION_NAME).write_text(json.dumps(rec, indent=2), encoding="utf-8")
++    return run_dir / CORRECTION_NAME
++
++
++ENTRY_CHECKS_REQUIRED_BEFORE_UPDATE = ("dataset_checker_passed", "reader_load_passed", "sample_with_valid_and_padding_found", "mask_survives_processor", "checkpoint_keys_and_shapes_match_strictly")
++
++
++def entry_blockers(checks: dict[str, bool]) -> list[str]:
++    """FR30-02: entry conditions that must hold BEFORE update_policy is called; any False/missing one blocks the update."""
++    return [k for k in ENTRY_CHECKS_REQUIRED_BEFORE_UPDATE if checks.get(k) is not True]
++
++
++class NonFiniteBeforeStep(RuntimeError):
++    """Raised by the pre-step guard inside optimizer.step BEFORE the real optimizer runs."""
++
++
++class PreStepGuard:
++    """FR30-02: wraps a (possibly accelerator-wrapped) optimizer so that the REAL optimizer.step runs only when the last loss returned
++    by policy.forward and every trainable gradient are finite. Counts requests, blocked requests and completed real steps; captures
++    the gradient statistics BEFORE the step (not after zero_grad). The locked update_policy is not modified: on a block the guard
++    raises NonFiniteBeforeStep out of optimizer.step, so update_policy's scheduler.step/zero_grad never run and no state advances."""
++
++    def __init__(self, policy_unwrapped: Any, optimizer: Any, lr_scheduler: Any = None):
++        self.policy, self.optimizer, self.lr_scheduler = policy_unwrapped, optimizer, lr_scheduler
++        self.requests = 0
++        self.blocked = 0
++        self.completed = 0
++        self.last_loss: float | None = None
++        self.block_reasons: list[str] = []
++        self.grad_stats: dict[str, Any] = {}
++        self._orig_step = optimizer.step
++        self._orig_forward = policy_unwrapped.forward
++
++        def forward_spy(*a, **k):
++            out = self._orig_forward(*a, **k)
++            loss = out[0] if isinstance(out, tuple) else out
++            try:
++                self.last_loss = float(loss.detach().float().item())
++            except Exception:  # noqa: BLE001
++                self.last_loss = float("nan")
++            return out
++
++        def guarded_step(*a, **k):
++            import torch
++
++            self.requests += 1
++            reasons: list[str] = []
++            if self.last_loss is None or not math.isfinite(self.last_loss):
++                reasons.append(f"loss_not_finite:{self.last_loss!r}")
++            n_with_grad = n_finite = n_none = 0
++            sq = 0.0
++            per_dtype: dict[str, int] = {}
++            for n, p in self.policy.named_parameters():
++                if not p.requires_grad:
++                    continue
++                if p.grad is None:
++                    n_none += 1
++                    continue
++                n_with_grad += 1
++                g = p.grad.detach()
++                fin = bool(torch.isfinite(g).all())
++                n_finite += int(fin)
++                if not fin and len(reasons) < 6:
++                    reasons.append(f"grad_not_finite:{n}")
++                sq += float(g.float().pow(2).sum().item())
++                kk = str(g.dtype).replace("torch.", "")
++                per_dtype[kk] = per_dtype.get(kk, 0) + 1
++            self.grad_stats = {"captured": "before optimizer.step", "trainable_with_grad": n_with_grad, "trainable_without_grad": n_none, "all_grads_finite": n_finite == n_with_grad and n_with_grad > 0, "post_clip_global_norm": math.sqrt(sq), "grad_dtypes": per_dtype}
++            if n_with_grad == 0:
++                reasons.append("no_trainable_gradient")
++            if reasons:
++                self.blocked += 1
++                self.block_reasons = reasons
++                raise NonFiniteBeforeStep("; ".join(reasons))
++            out = self._orig_step(*a, **k)
++            self.completed += 1
++            return out
++
++        optimizer.step = guarded_step
++        policy_unwrapped.forward = forward_spy
++
++    def restore(self) -> None:
++        self.optimizer.step = self._orig_step
++        self.policy.forward = self._orig_forward
++
++    def summary(self) -> dict[str, Any]:
++        return {"step_requests_to_guard": self.requests, "step_requests_blocked_before_real_optimizer": self.blocked, "real_optimizer_steps_completed": self.completed, "block_reasons": self.block_reasons, "last_loss": self.last_loss, "gradients": self.grad_stats}
+ 
+ 
+ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int = 10, seed: int = 20261129, cuda_memory_fraction: float = 0.75, run_id: str | None = None,
+-                          dataset_root: str | Path | None = None) -> dict[str, Any]:
++                          dataset_root: str | Path | None = None, command: str | None = None) -> dict[str, Any]:
+     _ensure_vendor()
+     import torch
+ 
+-    rep: dict[str, Any] = {"run_id": run_id or time.strftime("%Y%m%dT%H%M%S", time.gmtime()) + "_" + uuid.uuid4().hex[:8], "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+-                           "requested_device": device, "chunk": chunk, "seed": seed, "checks": {}, "metrics": {}, "problems": {}, "stages": {}, "update_count": 0, "optimizer_steps_counted": 0, "passed": False}
++    rep: dict[str, Any] = {"run_id": run_id or time.strftime("%Y%m%dT%H%M%S", time.gmtime()) + "_" + uuid.uuid4().hex[:8], "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "command": command,
++                           "requested_device": device, "chunk": chunk, "seed": seed, "checks": {}, "metrics": {}, "problems": {}, "stages": {}, "update_count": 0, "optimizer_step_requests": 0, "optimizer_steps_blocked": 0, "optimizer_steps_completed": 0, "passed": False}
+     out = Path(out_root) / f"train_step_{rep['run_id']}"
+     out.mkdir(parents=True, exist_ok=True)
+     rep["out_dir"] = str(out)
+@@ -104,8 +245,7 @@ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int
+     def finish(ok: bool) -> dict[str, Any]:
+         rep["passed"] = ok and all(checks.values())
+         rep["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+-        (out / "report.json").write_text(json.dumps(rep, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
+-        (out / "manifest.json").write_text(json.dumps({"files": _manifest(out), "report_sha256_excluded": True}, indent=2), encoding="utf-8")
++        finalize_run(out, rep)                                   # FR30-01: complete report first, then the manifest binding it; nothing is appended afterwards
+         return rep
+ 
+     # ---- environment and preconditions (never force an update)
+@@ -156,14 +296,23 @@ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int
+     else:
+         ds_root = Path(dataset_root)
+         stages["dataset"] = {"built_in_place": False, "root": str(ds_root)}
+-    dchk = check_dataset(ds_root, ExpectedSchema(fps=FPS))
+-    rchk = reader_load_check(ds_root, chunk=chunk)
+-    checks["dataset_checker_passed"] = bool(dchk.passed)
+-    checks["reader_load_passed"] = bool(rchk["passed"])
+-    stages["dataset"].update({"dataset_checker_failures": dchk.failures, "reader_checks": rchk["checks"], "segments": json.loads((ds_root / SEGMENTS_REL_PATH).read_text(encoding="utf-8"))["segments"], "seconds": round(time.perf_counter() - t0, 2)})
+-    (out / "dataset_check.json").write_text(json.dumps(dchk.as_dict(), indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+-    (out / "reader_load_check.json").write_text(json.dumps(rchk, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+-    if not (dchk.passed and rchk["passed"]):
++    try:
++        dchk = check_dataset(ds_root, ExpectedSchema(fps=FPS))
++        checks["dataset_checker_passed"] = bool(dchk.passed)
++        stages["dataset"]["dataset_checker_failures"] = dchk.failures
++        (out / "dataset_check.json").write_text(json.dumps(dchk.as_dict(), indent=1, ensure_ascii=False, default=str), encoding="utf-8")
++        rchk = reader_load_check(ds_root, chunk=chunk)
++        checks["reader_load_passed"] = bool(rchk["passed"])
++        stages["dataset"]["reader_checks"] = rchk["checks"]
++        (out / "reader_load_check.json").write_text(json.dumps(rchk, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
++        stages["dataset"]["segments"] = json.loads((ds_root / SEGMENTS_REL_PATH).read_text(encoding="utf-8"))["segments"]
++    except Exception as e:  # noqa: BLE001
++        checks.setdefault("dataset_checker_passed", False)
++        checks.setdefault("reader_load_passed", False)
++        problems["dataset"] = f"dataset verification raised {type(e).__name__}: {str(e)[:200]}; not training on unverified data"
++        return finish(False)
++    stages["dataset"]["seconds"] = round(time.perf_counter() - t0, 2)
++    if not (checks["dataset_checker_passed"] and checks["reader_load_passed"]):
+         problems["dataset"] = "dataset or reader check failed; not training on unverified data"
+         return finish(False)
+     info = json.loads((ds_root / "meta" / "info.json").read_text(encoding="utf-8"))
+@@ -224,6 +373,10 @@ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int
+             batch[cam_key] = batch[cam_key].to(dtype=torch.float32) / 255.0
+     proc = pre(dict(batch))
+     checks["mask_survives_processor"] = "action_is_pad" in proc and proc["action_is_pad"].dtype == torch.bool and torch.equal(proc["action_is_pad"].cpu(), batch["action_is_pad"])
++    if not checks["mask_survives_processor"]:
++        problems["entry"] = "action_is_pad lost or altered by the processor; update not attempted"
++        checks["entry_conditions_held_before_update"] = False
++        return finish(False)
+     stages["processor"] = {"steps": [type(s).__name__ for s in pre.steps], "processed_keys": {k: ({"shape": list(v.shape), "dtype": str(v.dtype).replace("torch.", ""), "device": str(v.device)} if hasattr(v, "shape") else type(v).__name__) for k, v in proc.items()}}
+     torch.save({k: (v.detach().cpu().clone() if hasattr(v, "detach") else v) for k, v in proc.items()}, out / "processed_batch.pt")
+ 
+@@ -259,6 +412,11 @@ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int
+                                 "note": "safetensors load_model copies each stored tensor into the module parameter's existing dtype (the vendored from_pretrained path); keys and shapes are checked strictly here, dtype differences are the known stored-BF16 -> module-FP32 copies of M0/round 28 and are recorded, not failed. The vendored train entry does no upcast; trainable expert BF16 / projections FP32 as loaded."}
+     checks["checkpoint_keys_and_shapes_match_strictly"] = not strict_missing and not strict_unexpected and not shape_mismatch
+     del ckpt
++    blockers = entry_blockers(checks)
++    checks["entry_conditions_held_before_update"] = not blockers
++    if blockers:
++        problems["entry"] = f"entry conditions failed before the update: {blockers}; update not attempted"
++        return finish(False)
+     policy.to(device)
+     before_trainable = {n: p.detach().clone().cpu() for n, p in policy.named_parameters() if p.requires_grad}
+     before_frozen_hash = {n: _param_sha256(p) for n, p in policy.named_parameters() if not p.requires_grad}
+@@ -289,61 +447,47 @@ def train_step_diagnostic(out_root: str | Path, device: str = "cuda", chunk: int
+ 
+     tracker = MetricsTracker(1, len(ds), ds.meta.total_episodes, {"loss": AverageMeter("loss", ":.3f", reduction="mean"), "grad_norm": AverageMeter("grdn", ":.3f"), "lr": AverageMeter("lr", ":0.1e"),
+                                                                     "update_s": AverageMeter("updt_s", ":.3f", reduction="max"), "dataloading_s": AverageMeter("data_s", ":.3f", reduction="max"), "gpu_mem_gb": AverageMeter("mem_gb", ":.2f", reduction="max")}, initial_step=0, accelerator=accelerator)
+-    grad_stats: dict[str, Any] = {}
+-    step_calls = {"n": 0}
+     unwrapped = accelerator.unwrap_model(policy)
+-    orig_zero_grad = optimizer.zero_grad
+-    orig_step = optimizer.step
+-
+-    def counting_step(*a, **k):
+-        step_calls["n"] += 1
+-        return orig_step(*a, **k)
+-
+-    def capturing_zero_grad(*a, **k):
+-        n_with_grad = n_finite = n_none = 0
+-        sq = 0.0
+-        per_dtype: dict[str, int] = {}
+-        for n, p in unwrapped.named_parameters():
+-            if not p.requires_grad:
+-                continue
+-            if p.grad is None:
+-                n_none += 1
+-                continue
+-            n_with_grad += 1
+-            g = p.grad.detach()
+-            if bool(torch.isfinite(g).all()):
+-                n_finite += 1
+-            sq += float(g.float().pow(2).sum().item())
+-            k_ = str(g.dtype).replace("torch.", "")
+-            per_dtype[k_] = per_dtype.get(k_, 0) + 1
+-        grad_stats.update({"trainable_with_grad": n_with_grad, "trainable_without_grad": n_none, "all_grads_finite": n_finite == n_with_grad and n_with_grad > 0, "post_clip_global_norm": math.sqrt(sq), "grad_dtypes": per_dtype})
+-        return orig_zero_grad(*a, **k)
+-
+-    optimizer.step = counting_step
+-    optimizer.zero_grad = capturing_zero_grad
++    guard = PreStepGuard(unwrapped, optimizer, lr_scheduler)          # FR30-02: non-finite loss / gradients block the REAL optimizer.step before it runs
+     lr_before_update = float(optimizer.param_groups[0]["lr"])          # the lr the single optimizer.step uses (update_policy steps the scheduler AFTER it)
++    sched_state_before = json.dumps(lr_scheduler.state_dict(), default=str) if lr_scheduler is not None else None
+     t2 = time.perf_counter()
++    blocked_exc: str | None = None
+     try:
+         tracker, output_dict = update_policy(tracker, policy, proc, optimizer, cfg.optimizer_grad_clip_norm, accelerator=accelerator, lr_scheduler=lr_scheduler)
+-        rep["update_count"] = 1
++    except NonFiniteBeforeStep as e:
++        blocked_exc = str(e)
++        output_dict = None
+     except Exception as e:  # noqa: BLE001
+         problems["update_policy"] = f"{type(e).__name__}: {e}"
+         checks["update_policy_ran"] = False
++        guard.restore()
++        rep["guard"] = guard.summary()
++        rep["optimizer_step_requests"], rep["optimizer_steps_blocked"], rep["optimizer_steps_completed"] = guard.requests, guard.blocked, guard.completed
+         return finish(False)
+     finally:
+-        optimizer.step = orig_step
+-        optimizer.zero_grad = orig_zero_grad
++        guard.restore()
+     metrics["update_seconds"] = round(time.perf_counter() - t2, 2)
+-    rep["optimizer_steps_counted"] = step_calls["n"]
++    rep["guard"] = guard.summary()
++    rep["optimizer_step_requests"], rep["optimizer_steps_blocked"], rep["optimizer_steps_completed"] = guard.requests, guard.blocked, guard.completed
++    rep["update_count"] = guard.completed
++    grad_stats = guard.grad_stats
++    if blocked_exc is not None:
++        checks["update_policy_ran"] = True
++        checks["non_finite_blocked_before_real_step"] = guard.completed == 0 and guard.blocked == 1
++        checks["state_not_advanced_after_block"] = (json.dumps(lr_scheduler.state_dict(), default=str) if lr_scheduler is not None else None) == sched_state_before and all(len(v) == 0 for v in optimizer.state_dict().get("state", {}).values())
++        problems["update_blocked"] = blocked_exc
++        stages["update"] = {"blocked_before_real_optimizer_step": True, "reasons": guard.block_reasons, "last_loss": guard.last_loss, "gradients": grad_stats, "lr_used_for_the_step": None}
++        return finish(False)
+     checks["update_policy_ran"] = True
+-    checks["exactly_one_optimizer_step"] = step_calls["n"] == 1
++    checks["exactly_one_optimizer_step"] = guard.requests == 1 and guard.completed == 1 and guard.blocked == 0
+     loss_val, grad_norm_val, lr_after = float(tracker.loss.val), float(tracker.grad_norm.val), float(tracker.lr.val)
+-    checks["loss_finite"] = math.isfinite(loss_val)
++    checks["loss_finite"] = math.isfinite(loss_val) and guard.last_loss is not None and math.isfinite(guard.last_loss)
+     checks["grad_norm_finite"] = math.isfinite(grad_norm_val)
+     checks["all_parameter_grads_finite"] = bool(grad_stats.get("all_grads_finite"))
+     stages["update"] = {"loss": loss_val, "grad_norm_pre_clip": grad_norm_val, "lr_used_for_the_step": lr_before_update, "lr_after_scheduler_step": lr_after,
+                         "lr_note": "scheduler built with num_training_steps=1 as lerobot_train would for a 1-step run: warmup scales to 0 steps, so the step uses the peak lr; after update_policy's lr_scheduler.step() the cosine schedule is fully decayed to decay_lr", "output_dict": {k: (float(v) if isinstance(v, (int, float)) else str(v)) for k, v in (output_dict or {}).items()},
+-                        "gradients": grad_stats, "update_s": float(tracker.update_s.val), "gpu_mem_gb_peak_during_update": float(tracker.gpu_mem_gb.val) if device == "cuda" else None}
++                        "gradients": grad_stats, "guard": guard.summary(), "update_s": float(tracker.update_s.val), "gpu_mem_gb_peak_during_update": float(tracker.gpu_mem_gb.val) if device == "cuda" else None}
+ 
+     # ---- parameter deltas: trainable changed, frozen bitwise unchanged
+     changed = 0
+diff --git a/tests/test_train_step_guards.py b/tests/test_train_step_guards.py
+new file mode 100644
+index 0000000..0b0d53b
+--- /dev/null
++++ b/tests/test_train_step_guards.py
+@@ -0,0 +1,151 @@
++"""Round 31: FR30-01 (final report bound by the manifest; tamper detected) and FR30-02 (pre-step guard blocks non-finite loss / gradients
++before the REAL optimizer.step inside the LOCKED lerobot_train.update_policy; entry conditions block before the update). Small CPU
++models only: no GPU, no SmolVLA, no re-run of the one-step diagnostic."""
++import json
++import os
++import sys
++from pathlib import Path
++
++import pytest
++
++os.environ.setdefault("HF_HUB_OFFLINE", "1")
++from nexarm_transfer.train_step import (ENTRY_CHECKS_REQUIRED_BEFORE_UPDATE, CORRECTION_NAME, MANIFEST_NAME, NonFiniteBeforeStep, PreStepGuard, _ensure_vendor,  # noqa: E402
++                                        entry_blockers, finalize_run, verify_run_manifest, write_binding_correction)
++
++_ensure_vendor()
++import torch  # noqa: E402
++from accelerate import Accelerator  # noqa: E402
++from lerobot.scripts.lerobot_train import update_policy  # noqa: E402
++from lerobot.utils.logging_utils import AverageMeter, MetricsTracker  # noqa: E402
++
++
++class TinyPolicy(torch.nn.Module):
++    """forward(batch) -> (loss, dict) like a PreTrainedPolicy; `mode` injects a non-finite loss or a non-finite gradient."""
++
++    def __init__(self, mode: str = "finite"):
++        super().__init__()
++        self.w = torch.nn.Parameter(torch.tensor([1.0, -2.0, 0.5]))
++        self.frozen = torch.nn.Parameter(torch.tensor([3.0]), requires_grad=False)
++        self.mode = mode
++
++    def forward(self, batch, reduction="mean"):
++        x = batch["x"]
++        loss = (self.w * x).pow(2).sum()
++        if self.mode == "nan_loss":
++            loss = loss * float("nan")
++        elif self.mode == "nan_grad":
++            self.w.register_hook(lambda g: g * float("nan"))
++        return loss, {"loss": float(loss) if torch.isfinite(loss) else float("nan")}
++
++
++def _tracker(acc):
++    return MetricsTracker(1, 10, 1, {"loss": AverageMeter("loss", ":.3f"), "grad_norm": AverageMeter("grdn", ":.3f"), "lr": AverageMeter("lr", ":0.1e"), "update_s": AverageMeter("updt_s", ":.3f"), "dataloading_s": AverageMeter("data_s", ":.3f"), "gpu_mem_gb": AverageMeter("mem_gb", ":.2f")}, initial_step=0, accelerator=acc)
++
++
++def _run(mode):
++    torch.manual_seed(0)
++    policy = TinyPolicy(mode)
++    opt = torch.optim.AdamW([p for p in policy.parameters()], lr=0.1)
++    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 1.0)
++    acc = Accelerator(cpu=True, step_scheduler_with_optimizer=False)
++    policy, opt, sched = acc.prepare(policy, opt, sched)
++    unwrapped = acc.unwrap_model(policy)
++    before = unwrapped.w.detach().clone()
++    guard = PreStepGuard(unwrapped, opt, sched)
++    sched_before = json.dumps(sched.state_dict(), default=str)
++    raised = None
++    try:
++        update_policy(_tracker(acc), policy, {"x": torch.tensor([1.0, 2.0, 3.0])}, opt, 10.0, accelerator=acc, lr_scheduler=sched)
++    except NonFiniteBeforeStep as e:
++        raised = str(e)
++    finally:
++        guard.restore()
++    return guard, raised, before, unwrapped.w.detach().clone(), sched_before, json.dumps(sched.state_dict(), default=str), opt
++
++
++def test_finite_batch_completes_exactly_one_real_step_through_the_locked_update_policy():
++    guard, raised, before, after, s0, s1, opt = _run("finite")
++    assert raised is None and guard.requests == 1 and guard.blocked == 0 and guard.completed == 1
++    assert not torch.equal(before, after) and guard.grad_stats["all_grads_finite"] and guard.grad_stats["captured"] == "before optimizer.step" and guard.last_loss is not None
++    assert s0 != s1 and len(opt.state_dict()["state"]) > 0                      # scheduler and optimizer state advanced exactly once
++
++
++@pytest.mark.parametrize("mode", ["nan_loss", "nan_grad"])
++def test_non_finite_loss_or_gradient_is_blocked_before_the_real_optimizer_step(mode):
++    guard, raised, before, after, s0, s1, opt = _run(mode)
++    assert raised is not None and guard.requests == 1 and guard.blocked == 1 and guard.completed == 0, guard.summary()
++    assert torch.equal(before, after)                                                 # parameters untouched
++    assert s0 == s1 and all(len(v) == 0 for v in opt.state_dict()["state"].values())  # scheduler not stepped, optimizer has no state
++    assert any(r.startswith("loss_not_finite") or r.startswith("grad_not_finite") for r in guard.block_reasons)
++    assert (mode == "nan_loss") == any(r.startswith("loss_not_finite") for r in guard.block_reasons) or mode == "nan_grad"
++
++
++def test_entry_blockers_name_every_failed_precondition():
++    ok = {k: True for k in ENTRY_CHECKS_REQUIRED_BEFORE_UPDATE}
++    assert entry_blockers(ok) == []
++    bad = dict(ok, mask_survives_processor=False)
++    assert entry_blockers(bad) == ["mask_survives_processor"]
++    assert entry_blockers({}) == list(ENTRY_CHECKS_REQUIRED_BEFORE_UPDATE)
++    assert "checkpoint_keys_and_shapes_match_strictly" in ENTRY_CHECKS_REQUIRED_BEFORE_UPDATE
++
++
++def test_finalize_binds_the_final_report_and_tampering_is_detected(tmp_path):
++    out = tmp_path / "run"
++    out.mkdir()
++    (out / "inputs.pt").write_bytes(b"\x00\x01\x02")
++    (out / "sub").mkdir()
++    (out / "sub" / "a.json").write_text("{}", encoding="utf-8")
++    rep = {"run_id": "t", "command": "python m3_train_step_check.py --x", "passed": True}
++    finalize_run(out, rep)
++    man = json.loads((out / MANIFEST_NAME).read_text(encoding="utf-8"))
++    assert man["report_included"] is True and "report.json" in man["files"] and man["excluded"] == [MANIFEST_NAME] and "report_sha256_excluded" not in man
++    assert verify_run_manifest(out) == []
++    # the round-30 failure mode: appending a field to the report AFTER the manifest -> detected
++    rep2 = dict(rep, command="python m3_train_step_check.py --x --appended-later")
++    (out / "report.json").write_text(json.dumps(rep2), encoding="utf-8")
++    assert verify_run_manifest(out) == ["sha256_mismatch:report.json"]
++    finalize_run(out, rep2)
++    assert verify_run_manifest(out) == []
++    (out / "extra.bin").write_bytes(b"x")
++    assert verify_run_manifest(out) == ["unlisted:extra.bin"]
++    (out / "extra.bin").unlink()
++    (out / "inputs.pt").write_bytes(b"\x00\x01\x03")
++    assert verify_run_manifest(out) == ["sha256_mismatch:inputs.pt"]
++
++
++def test_binding_correction_record_quotes_the_original_mismatch_without_touching_originals(tmp_path):
++    out = tmp_path / "run"
++    out.mkdir()
++    (out / "model.bin").write_bytes(b"weights")
++    import hashlib
++    stale_report = json.dumps({"passed": True})
++    (out / "report.json").write_text(stale_report, encoding="utf-8")
++    declared_report_sha = hashlib.sha256(stale_report.encode()).hexdigest()
++    (out / MANIFEST_NAME).write_text(json.dumps({"files": {"model.bin": hashlib.sha256(b"weights").hexdigest(), "report.json": declared_report_sha}, "report_sha256_excluded": True}), encoding="utf-8")
++    (out / "report.json").write_text(json.dumps({"passed": True, "command": "appended later"}), encoding="utf-8")   # the round-30 situation
++    orig_manifest_bytes = (out / MANIFEST_NAME).read_bytes()
++    orig_report_bytes = (out / "report.json").read_bytes()
++    p = write_binding_correction(out, note="test")
++    rec = json.loads(p.read_text(encoding="utf-8"))
++    assert p.name == CORRECTION_NAME and rec["original_declared_report_sha256"] == declared_report_sha and rec["actual_report_sha256"] == hashlib.sha256(orig_report_bytes).hexdigest()
++    assert rec["mismatched_entries"] == ["report.json"] and rec["original_manifest_flag_report_sha256_excluded"] is True and rec["originals_untouched"] is True
++    assert (out / MANIFEST_NAME).read_bytes() == orig_manifest_bytes and (out / "report.json").read_bytes() == orig_report_bytes
++    assert rec["corrected_files"]["model.bin"] == hashlib.sha256(b"weights").hexdigest() and CORRECTION_NAME not in rec["corrected_files"]
++
++
++def test_real_diagnostic_early_exit_path_writes_a_bound_report_through_finalize(tmp_path):
++    """The real train_step_diagnostic finalisation path (no model, no GPU): a dataset that is not a verified rehearsal (no trace / segments)
++    stops before any model load and the written report.json (with the CLI command field) is bound by the manifest."""
++    from nexarm_transfer.synthetic_dataset import write_synthetic_v3_dataset
++    from nexarm_transfer.train_step import train_step_diagnostic
++    ds = write_synthetic_v3_dataset(tmp_path / "plain")
++    rep = train_step_diagnostic(tmp_path / "runs", device="cpu", dataset_root=ds, command="python m3_train_step_check.py --device cpu --dataset-root plain", run_id="earlyexit")
++    out = Path(rep["out_dir"])
++    assert rep["passed"] is False and rep["update_count"] == 0 and rep["optimizer_step_requests"] == 0 and "dataset" in rep["problems"]
++    saved = json.loads((out / "report.json").read_text(encoding="utf-8"))
++    assert saved["command"] == "python m3_train_step_check.py --device cpu --dataset-root plain" and saved["passed"] is False
++    man = json.loads((out / MANIFEST_NAME).read_text(encoding="utf-8"))
++    assert man["report_included"] is True and "report.json" in man["files"]
++    assert verify_run_manifest(out) == []
++    (out / "report.json").write_text(json.dumps(dict(saved, passed=True)), encoding="utf-8")        # tamper the final report -> detected
++    assert verify_run_manifest(out) == ["sha256_mismatch:report.json"]

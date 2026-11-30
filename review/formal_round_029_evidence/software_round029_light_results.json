@@ -1,0 +1,907 @@
+{
+  "utc": "2026-11-29T10:56:47.771390+00:00",
+  "scope": "P3-only; no model load/forward/backward/GPU, no full suite or old reader matrix",
+  "source": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot",
+  "pytest": {
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\tests\\test_mask_chain.py",
+      "-c",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\pyproject.toml",
+      "-o",
+      "addopts=",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-k",
+      "test_chw_from_feature_maps_by_axis_name_and_rejects_bad_shapes or test_call_counter_and_dtype_histogram"
+    ],
+    "exit_code": 0
+  },
+  "permutations": [
+    {
+      "names": [
+        "height",
+        "width",
+        "channels"
+      ],
+      "shape": [
+        3,
+        24,
+        32
+      ]
+    },
+    {
+      "names": [
+        "height",
+        "channels",
+        "width"
+      ],
+      "shape": [
+        3,
+        24,
+        32
+      ]
+    },
+    {
+      "names": [
+        "width",
+        "height",
+        "channels"
+      ],
+      "shape": [
+        3,
+        24,
+        32
+      ]
+    },
+    {
+      "names": [
+        "width",
+        "channels",
+        "height"
+      ],
+      "shape": [
+        3,
+        24,
+        32
+      ]
+    },
+    {
+      "names": [
+        "channels",
+        "height",
+        "width"
+      ],
+      "shape": [
+        3,
+        24,
+        32
+      ]
+    },
+    {
+      "names": [
+        "channels",
+        "width",
+        "height"
+      ],
+      "shape": [
+        3,
+        24,
+        32
+      ]
+    }
+  ],
+  "counter_check": {
+    "policy": 6,
+    "core_total": 8,
+    "core_direct": 2
+  },
+  "dtype_check": {
+    "tensors_by_dtype": {
+      "float32": 2,
+      "bfloat16": 1
+    },
+    "numel_by_dtype": {
+      "float32": 8,
+      "bfloat16": 12
+    }
+  },
+  "positive": {
+    "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\outputs\\m3\\rehearsal_round27",
+    "chunk": 10,
+    "batch_size": 2,
+    "device": "cpu",
+    "checks": {
+      "A_mask_present_bool_shaped_and_segment_consistent": true,
+      "A_padding_exercised": true,
+      "B_mask_survives_processor_unchanged": true
+    },
+    "metrics": {
+      "A": {
+        "batches": 1,
+        "items": 2,
+        "padded_positions": 5,
+        "seconds": 0.149
+      },
+      "B": {
+        "seconds": 0.272
+      }
+    },
+    "problems": {},
+    "stages": {
+      "config": {
+        "input_features": {
+          "observation.state": [
+            12
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ]
+        },
+        "output_features": {
+          "action": [
+            12
+          ]
+        },
+        "chunk_size": 10,
+        "device": "cpu",
+        "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"
+      },
+      "A_loader": {
+        "delta_timestamps": {
+          "observation.state": [
+            0.0
+          ],
+          "action": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45
+          ],
+          "observation.images.zed_left": [
+            0.0
+          ],
+          "observation.images.wrist_left": [
+            0.0
+          ],
+          "observation.images.wrist_right": [
+            0.0
+          ]
+        },
+        "collate": "torch.default_collate (train script choice: dataset has no language columns)",
+        "num_frames": 36,
+        "num_episodes": 3,
+        "first_batch": {
+          "keys": {
+            "observation.state": {
+              "shape": [
+                2,
+                1,
+                12
+              ],
+              "dtype": "float32"
+            },
+            "action": {
+              "shape": [
+                2,
+                10,
+                12
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.zed_left": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.wrist_left": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.wrist_right": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "timestamp": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "frame_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "episode_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "task_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "observation.state_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "action_is_pad": {
+              "shape": [
+                2,
+                10
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.zed_left_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.wrist_left_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.wrist_right_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "task": {
+              "type": "list",
+              "len": 2
+            }
+          },
+          "action_is_pad": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true
+            ]
+          ],
+          "index": [
+            0,
+            1
+          ],
+          "episode_index": [
+            0,
+            0
+          ]
+        }
+      },
+      "B_processor": {
+        "steps": [
+          "RenameObservationsProcessorStep",
+          "AddBatchDimensionProcessorStep",
+          "NewLineTaskProcessorStep",
+          "TokenizerProcessorStep",
+          "DeviceProcessorStep",
+          "NormalizerProcessorStep"
+        ],
+        "dataset_stats_keys": [
+          "action",
+          "observation.state"
+        ],
+        "first_batch_keys": {
+          "action": {
+            "shape": [
+              2,
+              10,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "next.reward": "float",
+          "next.done": "bool",
+          "next.truncated": "bool",
+          "info": "dict",
+          "observation.state_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "action_is_pad": {
+            "shape": [
+              2,
+              10
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.zed_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_right_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "task": {
+            "type": "list",
+            "len": 2
+          },
+          "index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "task_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "episode_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "timestamp": {
+            "shape": [
+              2
+            ],
+            "dtype": "float32"
+          },
+          "observation.state": {
+            "shape": [
+              2,
+              1,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.zed_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_right": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.language.tokens": {
+            "shape": [
+              2,
+              9
+            ],
+            "dtype": "int64"
+          },
+          "observation.language.attention_mask": {
+            "shape": [
+              2,
+              9
+            ],
+            "dtype": "bool"
+          }
+        }
+      }
+    },
+    "environment": {
+      "python": "3.12.2",
+      "torch": "2.11.0+cu128",
+      "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+      "lerobot_version": "0.6.1",
+      "hf_hub_offline": "1",
+      "model_id": "lerobot/smolvla_base",
+      "model_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "threads": 16
+    },
+    "started_utc": "2026-11-29T10:56:57Z",
+    "passed": true
+  },
+  "former_CWH_negative": {
+    "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\outputs\\m3\\rehearsal_round27",
+    "chunk": 10,
+    "batch_size": 2,
+    "device": "cpu",
+    "checks": {
+      "A_mask_present_bool_shaped_and_segment_consistent": false,
+      "A_padding_exercised": true,
+      "B_mask_survives_processor_unchanged": true
+    },
+    "metrics": {
+      "A": {
+        "batches": 1,
+        "items": 2,
+        "padded_positions": 5,
+        "seconds": 0.119
+      },
+      "B": {
+        "seconds": 0.104
+      }
+    },
+    "problems": {
+      "A": [
+        "batch0:observation.images.zed_left:visual_feature_shape_[3, 32, 24]_differs_from_tensor_tail_[3, 24, 32]",
+        "batch0:observation.images.wrist_left:visual_feature_shape_[3, 32, 24]_differs_from_tensor_tail_[3, 24, 32]",
+        "batch0:observation.images.wrist_right:visual_feature_shape_[3, 32, 24]_differs_from_tensor_tail_[3, 24, 32]"
+      ]
+    },
+    "stages": {
+      "config": {
+        "input_features": {
+          "observation.state": [
+            12
+          ],
+          "observation.images.zed_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_right": [
+            3,
+            32,
+            24
+          ]
+        },
+        "output_features": {
+          "action": [
+            12
+          ]
+        },
+        "chunk_size": 10,
+        "device": "cpu",
+        "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"
+      },
+      "A_loader": {
+        "delta_timestamps": {
+          "observation.state": [
+            0.0
+          ],
+          "action": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45
+          ],
+          "observation.images.zed_left": [
+            0.0
+          ],
+          "observation.images.wrist_left": [
+            0.0
+          ],
+          "observation.images.wrist_right": [
+            0.0
+          ]
+        },
+        "collate": "torch.default_collate (train script choice: dataset has no language columns)",
+        "num_frames": 36,
+        "num_episodes": 3,
+        "first_batch": {
+          "keys": {
+            "observation.state": {
+              "shape": [
+                2,
+                1,
+                12
+              ],
+              "dtype": "float32"
+            },
+            "action": {
+              "shape": [
+                2,
+                10,
+                12
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.zed_left": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.wrist_left": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.wrist_right": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "timestamp": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "frame_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "episode_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "task_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "observation.state_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "action_is_pad": {
+              "shape": [
+                2,
+                10
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.zed_left_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.wrist_left_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.wrist_right_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "task": {
+              "type": "list",
+              "len": 2
+            }
+          },
+          "action_is_pad": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true
+            ]
+          ],
+          "index": [
+            0,
+            1
+          ],
+          "episode_index": [
+            0,
+            0
+          ]
+        }
+      },
+      "B_processor": {
+        "steps": [
+          "RenameObservationsProcessorStep",
+          "AddBatchDimensionProcessorStep",
+          "NewLineTaskProcessorStep",
+          "TokenizerProcessorStep",
+          "DeviceProcessorStep",
+          "NormalizerProcessorStep"
+        ],
+        "dataset_stats_keys": [
+          "action",
+          "observation.state"
+        ],
+        "first_batch_keys": {
+          "action": {
+            "shape": [
+              2,
+              10,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "next.reward": "float",
+          "next.done": "bool",
+          "next.truncated": "bool",
+          "info": "dict",
+          "observation.state_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "action_is_pad": {
+            "shape": [
+              2,
+              10
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.zed_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_right_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "task": {
+            "type": "list",
+            "len": 2
+          },
+          "index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "task_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "episode_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "timestamp": {
+            "shape": [
+              2
+            ],
+            "dtype": "float32"
+          },
+          "observation.state": {
+            "shape": [
+              2,
+              1,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.zed_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_right": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.language.tokens": {
+            "shape": [
+              2,
+              9
+            ],
+            "dtype": "int64"
+          },
+          "observation.language.attention_mask": {
+            "shape": [
+              2,
+              9
+            ],
+            "dtype": "bool"
+          }
+        }
+      }
+    },
+    "environment": {
+      "python": "3.12.2",
+      "torch": "2.11.0+cu128",
+      "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+      "lerobot_version": "0.6.1",
+      "hf_hub_offline": "1",
+      "model_id": "lerobot/smolvla_base",
+      "model_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "threads": 16
+    },
+    "started_utc": "2026-11-29T10:56:57Z",
+    "passed": false
+  },
+  "elapsed_s": 10.42078689999471
+}

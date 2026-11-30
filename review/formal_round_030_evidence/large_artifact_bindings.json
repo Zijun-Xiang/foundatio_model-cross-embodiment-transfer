@@ -1,0 +1,16 @@
+[
+  {
+    "source_path": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110614_be5a284e\\checkpoint_after_step\\model.safetensors",
+    "frozen_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\outputs\\m3\\train_step_20261129T110614_be5a284e\\checkpoint_after_step\\model.safetensors",
+    "bytes": 1197789224,
+    "sha256": "d2627c908be7c873778c5952a95e9b340b7b998e440278e36871eb92cd0dcd4d",
+    "copied_into_repo_evidence": false
+  },
+  {
+    "source_path": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110614_be5a284e\\optimizer_after_step.pt",
+    "frozen_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\outputs\\m3\\train_step_20261129T110614_be5a284e\\optimizer_after_step.pt",
+    "bytes": 412759326,
+    "sha256": "5f8eb3ff40222166f31e663b14ac9b721ca39abc668be85f50daa5494449667d",
+    "copied_into_repo_evidence": false
+  }
+]

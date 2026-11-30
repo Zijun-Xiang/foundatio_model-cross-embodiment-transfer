@@ -1,0 +1,51 @@
+{
+  "scene_sha256": "7387dfc3ef38f5d7be042e6d23b3b6b886b9464e5c77e12c2e9a799ca666d9d7",
+  "method": "Single-sample object masks. Each target compared with the same camera and pose while every other geometry is hidden.",
+  "limits": "Occlusion includes the robot mounted on its own baseplate; the whole plate cannot be visually exposed with the robot attached. Not a stability/collision check.",
+  "eyes": {
+    "zed_left": {
+      "official_baseplate_left": {
+        "visible_pixels": 2157,
+        "pixels_without_other_geometry": 6626,
+        "visible_fraction_of_isolated_projection": 0.3255357681859342
+      },
+      "official_baseplate_right": {
+        "visible_pixels": 1602,
+        "pixels_without_other_geometry": 6646,
+        "visible_fraction_of_isolated_projection": 0.24104724646403852
+      },
+      "follower_left_base_link_visual": {
+        "visible_pixels": 4124,
+        "pixels_without_other_geometry": 6073,
+        "visible_fraction_of_isolated_projection": 0.67907129919315
+      },
+      "follower_right_base_link_visual": {
+        "visible_pixels": 4278,
+        "pixels_without_other_geometry": 6235,
+        "visible_fraction_of_isolated_projection": 0.6861267040898156
+      }
+    },
+    "zed_right": {
+      "official_baseplate_left": {
+        "visible_pixels": 1603,
+        "pixels_without_other_geometry": 6646,
+        "visible_fraction_of_isolated_projection": 0.24119771291002107
+      },
+      "official_baseplate_right": {
+        "visible_pixels": 2157,
+        "pixels_without_other_geometry": 6626,
+        "visible_fraction_of_isolated_projection": 0.3255357681859342
+      },
+      "follower_left_base_link_visual": {
+        "visible_pixels": 4277,
+        "pixels_without_other_geometry": 6235,
+        "visible_fraction_of_isolated_projection": 0.6859663191659984
+      },
+      "follower_right_base_link_visual": {
+        "visible_pixels": 4123,
+        "pixels_without_other_geometry": 6074,
+        "visible_fraction_of_isolated_projection": 0.6787948633519921
+      }
+    }
+  }
+}

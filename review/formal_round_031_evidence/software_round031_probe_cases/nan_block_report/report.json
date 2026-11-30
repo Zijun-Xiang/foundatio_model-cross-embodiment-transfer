@@ -1,0 +1,38 @@
+{
+  "passed": false,
+  "update_count": 0,
+  "guard": {
+    "step_requests_to_guard": 1,
+    "step_requests_blocked_before_real_optimizer": 1,
+    "real_optimizer_steps_completed": 0,
+    "block_reasons": [
+      "loss_not_finite:nan"
+    ],
+    "last_loss": NaN,
+    "gradients": {
+      "captured": "before optimizer.step",
+      "trainable_with_grad": 1,
+      "trainable_without_grad": 0,
+      "all_grads_finite": true,
+      "post_clip_global_norm": 7.483314773547883,
+      "grad_dtypes": {
+        "float32": 1
+      }
+    }
+  },
+  "stages": {
+    "update": {
+      "last_loss": NaN,
+      "gradients": {
+        "captured": "before optimizer.step",
+        "trainable_with_grad": 1,
+        "trainable_without_grad": 0,
+        "all_grads_finite": true,
+        "post_clip_global_norm": 7.483314773547883,
+        "grad_dtypes": {
+          "float32": 1
+        }
+      }
+    }
+  }
+}

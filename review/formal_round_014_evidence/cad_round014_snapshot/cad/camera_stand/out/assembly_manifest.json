@@ -1,0 +1,1168 @@
+{
+  "units": "mm",
+  "frame": "same bench frame as cad/out: origin = desk front-left corner at the desk TOP surface (z=0), X right, Y into the desk (away from the operator), Z up; camera looks toward -Y / down; symmetry plane x = camera.x",
+  "pose_convention": "solid = rotate(part, global X, rx) -> rotate(global Y, ry) -> rotate(global Z, rz), rotations about the part origin in degrees (right-hand rule), then translate by translation_mm",
+  "precision": "translation_mm and rotation_deg_xyz at full double precision; the published file is re-imported and re-checked (interference_report.json stand.manifest_rebuild)",
+  "part_local_frames": "see parts_manifest.json bbox_min; clamp_base: x centred, y=0 at the desk edge face (arms toward +y), z=0 desk top; clamp_wedge: thin end at y=0, flat top at z=0, heel at y=wedge_length, flanges below; t_head: post axis at x=y=0, bottom at z=0, bar toward -y; tubes axis-centred along X; pins tip at z=0 shaft along +Z (stop pins placed tip-up with rot 180 about X)",
+  "status": "GEOMETRY ONLY; nothing print-fit, strength, snap-force, clamp-force, stiffness or hardware validated; desk size/thickness pending_measurement",
+  "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+  "revision": "round 14: user-confirmed 45 deg pitch (codex_015) as the default printed block; 2 mm TOTAL installation clearance at the web verified against the exported clamp; desk 800 x 25 from round 13",
+  "generated_at": "2026-11-29T02:00:08-0500",
+  "instances": [
+    {
+      "instance": "desk_nominal_reference",
+      "part": "desk_nominal_reference",
+      "stl": "cad/camera_stand/out/stl/desk_nominal_reference.stl",
+      "step": "cad/camera_stand/out/step/desk_nominal_reference.step",
+      "translation_mm": [
+        450.0,
+        400.0,
+        -25.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "clamp_base",
+      "part": "clamp_base",
+      "stl": "cad/camera_stand/out/stl/clamp_base.stl",
+      "step": "cad/camera_stand/out/step/clamp_base.step",
+      "translation_mm": [
+        450.0,
+        800.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "color_rgba": [
+        0.35,
+        0.35,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement"
+    },
+    {
+      "instance": "clamp_wedge",
+      "part": "clamp_wedge",
+      "stl": "cad/camera_stand/out/stl/clamp_wedge.stl",
+      "step": "cad/camera_stand/out/step/clamp_wedge.step",
+      "translation_mm": [
+        450.0,
+        770.0,
+        -25.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement",
+      "wedge_y_start_local": 30.0
+    },
+    {
+      "instance": "pin_stop_0",
+      "part": "pin_stop_24",
+      "stl": "cad/camera_stand/out/stl/pin_stop_24.stl",
+      "step": "cad/camera_stand/out/step/pin_stop_24.step",
+      "translation_mm": [
+        465.0,
+        703.0,
+        -34.6
+      ],
+      "rotation_deg_xyz": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "stop_hole": [
+        "pair",
+        -15,
+        97
+      ]
+    },
+    {
+      "instance": "pin_stop_1",
+      "part": "pin_stop_24",
+      "stl": "cad/camera_stand/out/stl/pin_stop_24.stl",
+      "step": "cad/camera_stand/out/step/pin_stop_24.step",
+      "translation_mm": [
+        435.0,
+        703.0,
+        -34.6
+      ],
+      "rotation_deg_xyz": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "stop_hole": [
+        "pair",
+        15,
+        97
+      ]
+    },
+    {
+      "instance": "post_1",
+      "part": "post_segment_150",
+      "stl": "cad/camera_stand/out/stl/post_segment_150.stl",
+      "step": "cad/camera_stand/out/step/post_segment_150.step",
+      "translation_mm": [
+        450.0,
+        730.0,
+        89.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_2",
+      "part": "post_segment_150",
+      "stl": "cad/camera_stand/out/stl/post_segment_150.stl",
+      "step": "cad/camera_stand/out/step/post_segment_150.step",
+      "translation_mm": [
+        450.0,
+        730.0,
+        239.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_3",
+      "part": "post_segment_150",
+      "stl": "cad/camera_stand/out/stl/post_segment_150.stl",
+      "step": "cad/camera_stand/out/step/post_segment_150.step",
+      "translation_mm": [
+        450.0,
+        730.0,
+        389.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_boss",
+      "part": "pin_foot_62",
+      "stl": "cad/camera_stand/out/stl/pin_foot_62.stl",
+      "step": "cad/camera_stand/out/step/pin_foot_62.step",
+      "translation_mm": [
+        450.0,
+        695.0,
+        24.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_joint_1",
+      "part": "pin_tube_52",
+      "stl": "cad/camera_stand/out/stl/pin_tube_52.stl",
+      "step": "cad/camera_stand/out/step/pin_tube_52.step",
+      "translation_mm": [
+        450.0,
+        698.0,
+        174.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_joint_2",
+      "part": "pin_tube_52",
+      "stl": "cad/camera_stand/out/stl/pin_tube_52.stl",
+      "step": "cad/camera_stand/out/step/pin_tube_52.step",
+      "translation_mm": [
+        450.0,
+        698.0,
+        324.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "t_head",
+      "part": "t_head",
+      "stl": "cad/camera_stand/out/stl/t_head.stl",
+      "step": "cad/camera_stand/out/step/t_head.step",
+      "translation_mm": [
+        450.0,
+        730.0,
+        464.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.45,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_head_post",
+      "part": "pin_conn_68",
+      "stl": "cad/camera_stand/out/stl/pin_conn_68.stl",
+      "step": "cad/camera_stand/out/step/pin_conn_68.step",
+      "translation_mm": [
+        450.0,
+        692.0,
+        474.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_angle_block_45deg",
+      "part": "angle_block_45deg",
+      "stl": "cad/camera_stand/out/stl/angle_block_45deg.stl",
+      "step": "cad/camera_stand/out/step/angle_block_45deg.step",
+      "translation_mm": [
+        450.0,
+        670.0,
+        504.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.2,
+        0.5,
+        0.8,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_block_crossbar",
+      "part": "pin_long_60",
+      "stl": "cad/camera_stand/out/stl/pin_long_60.stl",
+      "step": "cad/camera_stand/out/step/pin_long_60.step",
+      "translation_mm": [
+        450.0,
+        635.0,
+        519.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_cradle",
+      "part": "zed_cradle",
+      "stl": "cad/camera_stand/out/stl/zed_cradle.stl",
+      "step": "cad/camera_stand/out/step/zed_cradle.step",
+      "translation_mm": [
+        450.0,
+        658.5258405333407,
+        557.9374675043084
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.9,
+        0.5,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_dovetail_lock",
+      "part": "pin_lock_14",
+      "stl": "cad/camera_stand/out/stl/pin_lock_14.stl",
+      "step": "cad/camera_stand/out/step/pin_lock_14.step",
+      "translation_mm": [
+        450.0,
+        667.0111219075792,
+        549.4521861300699
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_soft_pad_floor",
+      "part": "soft_pad_floor",
+      "stl": "cad/camera_stand/out/stl/soft_pad_floor.stl",
+      "step": "cad/camera_stand/out/step/soft_pad_floor.step",
+      "translation_mm": [
+        450.0,
+        656.086322138247,
+        561.1548033587072
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+      "printed": false,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_soft_pad_rear",
+      "part": "soft_pad_rear",
+      "stl": "cad/camera_stand/out/stl/soft_pad_rear.stl",
+      "step": "cad/camera_stand/out/step/soft_pad_rear.step",
+      "translation_mm": [
+        450.0,
+        666.0565277529774,
+        573.2463293169972
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+      "printed": false,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_camera_envelope_nominal",
+      "part": "camera_envelope_nominal",
+      "stl": "cad/camera_stand/out/stl/camera_envelope_nominal.stl",
+      "step": "cad/camera_stand/out/step/camera_envelope_nominal.step",
+      "translation_mm": [
+        450.0,
+        654.566042558696,
+        561.7558441227158
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.05,
+        0.05,
+        0.05,
+        0.5
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "cam_soft_pad_top",
+      "part": "soft_pad_top",
+      "stl": "cad/camera_stand/out/stl/soft_pad_top.stl",
+      "step": "cad/camera_stand/out/step/soft_pad_top.step",
+      "translation_mm": [
+        450.0,
+        642.3684505832281,
+        587.0349115501349
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+      "printed": false,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_retention_bar",
+      "part": "zed_retention_bar",
+      "stl": "cad/camera_stand/out/stl/zed_retention_bar.stl",
+      "step": "cad/camera_stand/out/step/zed_retention_bar.step",
+      "translation_mm": [
+        450.0,
+        641.3077904114482,
+        588.0955717219147
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.7,
+        0.3,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_ear_left",
+      "part": "pin_ear_43",
+      "stl": "cad/camera_stand/out/stl/pin_ear_43.stl",
+      "step": "cad/camera_stand/out/step/pin_ear_43.step",
+      "translation_mm": [
+        378.45,
+        668.8849548777235,
+        560.5184072556393
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_ear_right",
+      "part": "pin_ear_43",
+      "stl": "cad/camera_stand/out/stl/pin_ear_43.stl",
+      "step": "cad/camera_stand/out/step/pin_ear_43.step",
+      "translation_mm": [
+        521.55,
+        668.8849548777235,
+        560.5184072556393
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_usb_plug_envelope",
+      "part": "usb_plug_envelope",
+      "stl": "cad/camera_stand/out/stl/usb_plug_envelope.stl",
+      "step": "cad/camera_stand/out/step/usb_plug_envelope.step",
+      "translation_mm": [
+        527.25,
+        643.2523340597112,
+        564.2307178568686
+      ],
+      "rotation_deg_xyz": [
+        45.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.9,
+        0.1,
+        0.9,
+        0.5
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "cable_clip",
+      "part": "cable_clip",
+      "stl": "cad/camera_stand/out/stl/cable_clip.stl",
+      "step": "cad/camera_stand/out/step/cable_clip.step",
+      "translation_mm": [
+        500.0,
+        670.0,
+        504.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.7,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_cable_clip",
+      "part": "pin_long_60",
+      "stl": "cad/camera_stand/out/stl/pin_long_60.stl",
+      "step": "cad/camera_stand/out/step/pin_long_60.step",
+      "translation_mm": [
+        500.0,
+        628.3,
+        519.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    }
+  ],
+  "instance_count": 27,
+  "achieved": {
+    "symmetry_plane_x": 450,
+    "column_x": 450,
+    "column_y": 730,
+    "camera_x": 450,
+    "bar_y": 670,
+    "bar_axis_z": 519.0,
+    "forward_offset_mm": 60,
+    "achieved_camera_centre_mm": [
+      450,
+      645.197,
+      571.125
+    ],
+    "camera_height_above_desk_mm": 571.12,
+    "desk_edge_y": 800,
+    "pitch_deg": 45,
+    "stop_pins_nominal": {
+      "found": true,
+      "kind": "pair",
+      "hole_y": 97,
+      "xs": [
+        -15,
+        15
+      ],
+      "heel_y": 90.0,
+      "backout_play_mm": 4.2,
+      "stop_height_mm": 10.4,
+      "crest_above_face_at_hole_mm": 11.8
+    }
+  },
+  "view_check": {
+    "45deg": {
+      "fov_deg_hv_nominal": [
+        90,
+        60
+      ],
+      "camera_centre_mm": [
+        450,
+        645.2,
+        571.12
+      ],
+      "pitch_deg": 45,
+      "optical_axis_hits_platform_at": [
+        450.0,
+        74.1,
+        0.0
+      ],
+      "footprint_corners_on_platform_top": {
+        "top_left": [
+          -1461.0,
+          -1486.3,
+          0.0
+        ],
+        "top_right": [
+          2361.0,
+          -1486.3,
+          0.0
+        ],
+        "bottom_left": [
+          -62.1,
+          492.2,
+          0.0
+        ],
+        "bottom_right": [
+          962.1,
+          492.2,
+          0.0
+        ]
+      },
+      "shared_workspace_mm": {
+        "x": [
+          250,
+          650
+        ],
+        "y": [
+          150,
+          450
+        ],
+        "z_top": 0.0,
+        "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+      },
+      "workspace_corners_inside_frustum": {
+        "ws_front_left": true,
+        "ws_front_right": true,
+        "ws_back_left": true,
+        "ws_back_right": true
+      },
+      "all_workspace_corners_visible": true,
+      "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+    },
+    "60deg": {
+      "fov_deg_hv_nominal": [
+        90,
+        60
+      ],
+      "camera_centre_mm": [
+        450,
+        645.2,
+        571.12
+      ],
+      "pitch_deg": 60,
+      "optical_axis_hits_platform_at": [
+        450.0,
+        315.5,
+        0.0
+      ],
+      "footprint_corners_on_platform_top": {
+        "top_left": [
+          -539.2,
+          -344.0,
+          0.0
+        ],
+        "top_right": [
+          1439.2,
+          -344.0,
+          0.0
+        ],
+        "bottom_left": [
+          -44.6,
+          645.2,
+          0.0
+        ],
+        "bottom_right": [
+          944.6,
+          645.2,
+          0.0
+        ]
+      },
+      "shared_workspace_mm": {
+        "x": [
+          250,
+          650
+        ],
+        "y": [
+          150,
+          450
+        ],
+        "z_top": 0.0,
+        "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+      },
+      "workspace_corners_inside_frustum": {
+        "ws_front_left": true,
+        "ws_front_right": true,
+        "ws_back_left": true,
+        "ws_back_right": true
+      },
+      "all_workspace_corners_visible": true,
+      "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+    },
+    "65deg": {
+      "fov_deg_hv_nominal": [
+        90,
+        60
+      ],
+      "camera_centre_mm": [
+        450,
+        645.2,
+        571.12
+      ],
+      "pitch_deg": 65,
+      "optical_axis_hits_platform_at": [
+        450.0,
+        378.9,
+        0.0
+      ],
+      "footprint_corners_on_platform_top": {
+        "top_left": [
+          -412.3,
+          -170.5,
+          0.0
+        ],
+        "top_right": [
+          1312.3,
+          -170.5,
+          0.0
+        ],
+        "bottom_left": [
+          -46.5,
+          695.2,
+          0.0
+        ],
+        "bottom_right": [
+          946.5,
+          695.2,
+          0.0
+        ]
+      },
+      "shared_workspace_mm": {
+        "x": [
+          250,
+          650
+        ],
+        "y": [
+          150,
+          450
+        ],
+        "z_top": 0.0,
+        "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+      },
+      "workspace_corners_inside_frustum": {
+        "ws_front_left": true,
+        "ws_front_right": true,
+        "ws_back_left": true,
+        "ws_back_right": true
+      },
+      "all_workspace_corners_visible": true,
+      "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+    },
+    "70deg": {
+      "fov_deg_hv_nominal": [
+        90,
+        60
+      ],
+      "camera_centre_mm": [
+        450,
+        645.2,
+        571.12
+      ],
+      "pitch_deg": 70,
+      "optical_axis_hits_platform_at": [
+        450.0,
+        437.3,
+        0.0
+      ],
+      "footprint_corners_on_platform_top": {
+        "top_left": [
+          -319.5,
+          -35.4,
+          0.0
+        ],
+        "top_right": [
+          1219.5,
+          -35.4,
+          0.0
+        ],
+        "bottom_left": [
+          -52.2,
+          745.9,
+          0.0
+        ],
+        "bottom_right": [
+          952.2,
+          745.9,
+          0.0
+        ]
+      },
+      "shared_workspace_mm": {
+        "x": [
+          250,
+          650
+        ],
+        "y": [
+          150,
+          450
+        ],
+        "z_top": 0.0,
+        "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+      },
+      "workspace_corners_inside_frustum": {
+        "ws_front_left": true,
+        "ws_front_right": true,
+        "ws_back_left": true,
+        "ws_back_right": true
+      },
+      "all_workspace_corners_visible": true,
+      "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+    },
+    "75deg": {
+      "fov_deg_hv_nominal": [
+        90,
+        60
+      ],
+      "camera_centre_mm": [
+        450,
+        645.2,
+        571.12
+      ],
+      "pitch_deg": 75,
+      "optical_axis_hits_platform_at": [
+        450.0,
+        492.2,
+        0.0
+      ],
+      "footprint_corners_on_platform_top": {
+        "top_left": [
+          -249.5,
+          74.1,
+          0.0
+        ],
+        "top_right": [
+          1149.5,
+          74.1,
+          0.0
+        ],
+        "bottom_left": [
+          -62.1,
+          798.2,
+          0.0
+        ],
+        "bottom_right": [
+          962.1,
+          798.2,
+          0.0
+        ]
+      },
+      "shared_workspace_mm": {
+        "x": [
+          250,
+          650
+        ],
+        "y": [
+          150,
+          450
+        ],
+        "z_top": 0.0,
+        "note": "provisional region both followers reach from the front-edge bases; to be replaced by measured reach"
+      },
+      "workspace_corners_inside_frustum": {
+        "ws_front_left": true,
+        "ws_front_right": true,
+        "ws_back_left": true,
+        "ws_back_right": true
+      },
+      "all_workspace_corners_visible": true,
+      "note": "nominal FOV and nominal pose only; not a calibration; occlusion by the arms is not evaluated"
+    }
+  },
+  "symmetry": {
+    "plane_x": 450,
+    "instances": {
+      "clamp_base": {
+        "resolved": "clamp_base",
+        "volume_mm3": 277202.1,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "clamp_wedge": {
+        "resolved": "clamp_wedge",
+        "volume_mm3": 62424.0,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "post_1": {
+        "resolved": "post_1",
+        "volume_mm3": 106334.1,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "post_2": {
+        "resolved": "post_2",
+        "volume_mm3": 106334.1,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "post_3": {
+        "resolved": "post_3",
+        "volume_mm3": 106334.1,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "t_head": {
+        "resolved": "t_head",
+        "volume_mm3": 380481.7,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "cam_angle_block": {
+        "resolved": "cam_angle_block_45deg",
+        "volume_mm3": 117526.9,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      },
+      "cam_cradle": {
+        "resolved": "cam_cradle",
+        "volume_mm3": 58299.7,
+        "symmetric_fraction": 0.97068,
+        "required": false,
+        "pass": true
+      },
+      "cam_retention_bar": {
+        "resolved": "cam_retention_bar",
+        "volume_mm3": 5510.6,
+        "symmetric_fraction": 1.0,
+        "required": true,
+        "pass": true
+      }
+    },
+    "centres_on_plane": {
+      "column_x": {
+        "x": 450,
+        "pass": true
+      },
+      "camera_x": {
+        "x": 450,
+        "pass": true
+      },
+      "symmetry_plane_x": {
+        "x": 450,
+        "pass": true
+      },
+      "clamp_base": {
+        "instance": "clamp_base",
+        "x": 450.0,
+        "pass": true
+      },
+      "t_head": {
+        "instance": "t_head",
+        "x": 450.0,
+        "pass": true
+      },
+      "cam_angle_block": {
+        "instance": "cam_angle_block_45deg",
+        "x": 450.0,
+        "pass": true
+      },
+      "cam_cradle": {
+        "instance": "cam_cradle",
+        "x": 450.0,
+        "pass": true
+      }
+    },
+    "missing_required": [],
+    "declared_local_asymmetry": [
+      "cable_clip + pin_cable_clip on the +X bar hole",
+      "usb_plug_envelope on the camera's +X side",
+      "zed_cradle USB window on +X (existing validated part)",
+      "pins whose heads sit on one side"
+    ],
+    "pass": true
+  },
+  "reference_only_instances": [
+    "desk_nominal_reference",
+    "cam_soft_pad_floor",
+    "cam_soft_pad_rear",
+    "cam_camera_envelope_nominal",
+    "cam_soft_pad_top",
+    "cam_usb_plug_envelope"
+  ],
+  "installed_state_pad_references": {
+    "soft_pad_floor": {
+      "manufactured_as": "soft_pad_floor_free",
+      "thickness_axis": "z",
+      "free_thickness_mm": 2.0,
+      "installed_thickness_mm": 1.5,
+      "compression_mm": 0.5
+    },
+    "soft_pad_rear": {
+      "manufactured_as": "soft_pad_rear_free",
+      "thickness_axis": "y",
+      "free_thickness_mm": 2.5,
+      "installed_thickness_mm": 2.0,
+      "compression_mm": 0.5
+    },
+    "soft_pad_top": {
+      "manufactured_as": "soft_pad_top_free",
+      "thickness_axis": "z",
+      "free_thickness_mm": 2.5,
+      "installed_thickness_mm": 2.0,
+      "compression_mm": 0.5
+    }
+  }
+}

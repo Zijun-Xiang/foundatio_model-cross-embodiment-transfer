@@ -1,0 +1,220 @@
+diff --git a/src/nexarm_transfer/capture.py b/src/nexarm_transfer/capture.py
+index 5606b91..bdb5aae 100644
+--- a/src/nexarm_transfer/capture.py
++++ b/src/nexarm_transfer/capture.py
+@@ -329,10 +329,10 @@ class CaptureManager:
+             st.invalid_driver_stamp_rejected += 1
+             self._log("invalid_driver_stamp_rejected", role=role, seq=repr(fr.seq), value=repr(fr.host_time_s), now=now, last_host_time=st.last_host_time)
+             return None                                   # FR12-01: an explicitly invalid stamp is never re-stamped as fresh
+-        elif self._session_open_t is not None and fr.host_time_s < self._session_open_t:
++        elif self._session_open_t is not None and (fr.host_time_s < self._session_open_t or (fr.host_time_s == self._session_open_t and role not in self._flushed)):
+             st.pre_session_stamp_rejected += 1
+-            self._log("pre_session_stamp_rejected", role=role, seq=repr(fr.seq), stamp=fr.host_time_s, session_open_t=self._session_open_t)
+-            return None                                   # FR15-02: stamped before this session opened -> an old-session frame
++            self._log("pre_session_stamp_rejected", role=role, seq=repr(fr.seq), stamp=fr.host_time_s, session_open_t=self._session_open_t, flushed=role in self._flushed)
++            return None                                   # FR15-02/FR18-01: stamped before this session opened, or AT the open instant without a queue-isolation proof (equal stamps cannot separate old from new)
+         else:
+             t_host, provenance = float(fr.host_time_s), "driver"
+         if not isinstance(fr.seq, int) or isinstance(fr.seq, bool):
+@@ -495,7 +495,9 @@ class FakeFrameSource:
+         """Discard every frame the driver has queued up to now (queue isolation at open)."""
+         self.calls.append("flush")
+         now = self._clock()
+-        while self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s < now:   # queued strictly BEFORE this instant
++        # FR18-01: everything already queued (readable) at the instant of the call is discarded, INCLUDING frames whose
++        # available_at equals now; a frame appended after the flush (extend) is causally new even with the same clock value
++        while self._cursor < len(self._schedule) and self._schedule[self._cursor].available_at_s <= now:
+             self._cursor += 1
+ 
+     def extend(self, schedule: Sequence[ScheduledFrame]) -> None:
+diff --git a/tests/test_capture.py b/tests/test_capture.py
+index f753f21..a72ab7c 100644
+--- a/tests/test_capture.py
++++ b/tests/test_capture.py
+@@ -9,6 +9,18 @@ WRIST_MODES = [{"width": 640, "height": 480, "fps": 30, "pixel_format": "MJPG"},
+ GROUPS = {"zed": ["zed_left", "zed_right"], "wrist_left": ["wrist_left"], "wrist_right": ["wrist_right"]}
+ 
+ 
++def open_before_frames(cm, clk, pref, lead_s=0.01):
++    """Open the session `lead_s` BEFORE the fixture's first scheduled frame. Under the causal queue contract (FR18-01) a frame
++    that is already available at the open instant is a pre-session frame and the open-time flush discards it, so a
++    positive-path fixture must open before its frames exist; the equal-time counterexamples below keep the clock fixed."""
++    t0 = clk.t
++    clk.t = t0 - lead_s
++    try:
++        return cm.open_all(pref)
++    finally:
++        clk.t = t0
++
++
+ def prefer(width):
+     def sel(role, modes):
+         for m in modes:
+@@ -76,7 +88,7 @@ def test_modes_are_enumerated_from_the_device_and_a_hardcoded_mode_is_refused():
+ def test_drops_and_duplicates_are_counted_and_duplicates_never_become_new_frames():
+     clk = FakeClock(100.0)
+     cm = rig(clk, zl={"drop_seqs": [10, 11, 50]}, wl={"duplicate_seqs": [3, 77]})
+-    cm.open_all(prefer(1280))
++    open_before_frames(cm, clk, prefer(1280))
+     ticks = run(cm, clk)
+     rep = cm.report()["sources"]
+     assert rep["zed_left"]["drops"] == 3 and rep["zed_left"]["frames"] == 197
+@@ -91,7 +103,7 @@ def test_drops_and_duplicates_are_counted_and_duplicates_never_become_new_frames
+ def test_effective_fps_ages_and_skews_are_measured_not_assumed():
+     clk = FakeClock(100.0)
+     cm = rig(clk)
+-    cm.open_all(prefer(1280))
++    open_before_frames(cm, clk, prefer(1280))
+     ticks = run(cm, clk)
+     rep = cm.report()["sources"]
+     assert abs(rep["zed_left"]["effective_fps"] - 20.0) < 1e-6
+@@ -132,7 +144,7 @@ def test_non_monotonic_device_time_and_bad_seq_are_flagged():
+     sched = [ScheduledFrame(100.0, 0, 10.0), ScheduledFrame(100.05, 1, 9.9), ScheduledFrame(100.1, "x", 10.1)]
+     src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, sched, clk)
+     cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+-    cm.open_all(prefer(640))
++    open_before_frames(cm, clk, prefer(640))
+     cm.poll()
+     clk.t = 100.06
+     cm.poll()
+@@ -171,7 +183,7 @@ def test_invalid_driver_stamp_rejects_the_frame_instead_of_restamping_it(bad):
+     sched = [ScheduledFrame(100.0, 0, None, payload="good"), ScheduledFrame(100.005, 1, None, payload="bad", host_stamp=bad)]
+     src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, sched, clk)
+     cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+-    cm.open_all(prefer(640))
++    open_before_frames(cm, clk, prefer(640))
+     cm.poll()
+     clk.t = 100.01
+     cm.poll()
+@@ -185,7 +197,7 @@ def test_missing_driver_stamp_is_poll_attributed_and_labelled():
+     clk = FakeClock(100.0)
+     src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, host_stamp=None)], clk)
+     cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+-    cm.open_all(prefer(640))
++    open_before_frames(cm, clk, prefer(640))
+     cm.poll()
+     t = cm.select_for_tick(None, 0.05)
+     e = t["sources"]["wrist_left"]
+@@ -196,7 +208,7 @@ def test_missing_driver_stamp_is_poll_attributed_and_labelled():
+ def test_invalid_selection_inputs_raise_instead_of_completing():
+     clk = FakeClock(100.0)
+     cm = rig(clk)
+-    cm.open_all(prefer(1280))
++    open_before_frames(cm, clk, prefer(1280))
+     cm.poll()
+     with pytest.raises(ValueError):
+         cm.select_for_tick(float("nan"), 0.05)
+@@ -217,7 +229,7 @@ def test_close_revokes_selection_and_reopen_accepts_seq_zero_never_old_frames():
+     clk = FakeClock(100.0)
+     src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 10, None, payload="old-session")], clk)
+     cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+-    cm.open_all(prefer(640))
++    open_before_frames(cm, clk, prefer(640))
+     cm.poll()
+     assert cm.select_for_tick(None, 0.05)["sources"]["wrist_left"]["frame"].payload == "old-session"
+     assert cm.close_all() == {} and not cm.opened and not src.is_open
+@@ -296,7 +308,7 @@ def test_clock_rollback_between_poll_and_first_selection_is_refused():
+ def test_clock_rollback_between_two_selections_seen_only_by_a_poll_is_refused():
+     clk = FakeClock(100.0)
+     cm = rig(clk)
+-    cm.open_all(prefer(1280))
++    open_before_frames(cm, clk, prefer(1280))
+     cm.poll()
+     cm.select_for_tick(None, 0.05)
+     clk.t = 100.4
+@@ -354,7 +366,7 @@ def test_in_flight_read_across_close_and_reopen_is_discarded():
+     clk = FakeClock(100.0)
+     src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, payload="old-read")], clk)
+     cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
+-    cm.open_all(prefer(640))
++    open_before_frames(cm, clk, prefer(640))
+ 
+     def boundary():
+         cm.close_all()
+@@ -376,9 +388,85 @@ def test_in_flight_read_across_close_and_reopen_is_discarded():
+ def test_close_only_mid_stream_in_a_multi_source_rig_discards_the_outstanding_read():
+     clk = FakeClock(100.0)
+     cm = rig(clk)
+-    cm.open_all(prefer(1280))
++    open_before_frames(cm, clk, prefer(1280))
+     cm.sources["zed_right"].read_hook = lambda: cm.close_all()
+     out = cm.poll()
+     assert out["zed_right"] is None and not cm.opened
+     with pytest.raises(RuntimeError):
+         cm.select_for_tick(None, 0.05)
++
++
++# ----------------------------------------------------------------------------- FR18-01: equal-timestamp causality at the reopen boundary
++# The clock does NOT advance in these cases: equal readings are legal for a non-decreasing clock, so causality (what was
++# queued before the flush / before the open) must decide, never the timestamp value.
++def test_no_flush_stamped_frame_equal_to_the_open_time_is_not_attributed_to_the_new_session():
++    clk = FakeClock(100.0)
++    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, None, payload="queued-before-close-at-same-time")], clk, has_flush=False)
++    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
++    cm.open_all(prefer(640))
++    cm.close_all()
++    cm.open_all(prefer(640))                                    # same instant: session 2 opens at 100.0, the old frame is stamped 100.0
++    out = cm.poll()
++    assert out["wrist_left"] is None and cm.latest["wrist_left"] is None
++    t = cm.select_for_tick(100.0, 0.05, max_skew_s=0.05)
++    assert not t["complete"] and t["sources"]["wrist_left"]["reason"] == "no_frame_received_in_this_session"
++    rep = cm.report()["sources"]["wrist_left"]
++    assert rep["pre_session_stamp_rejected"] == 1 and rep["frames"] == 0
++    assert any(e["kind"] == "pre_session_stamp_rejected" and e.get("flushed") is False for e in cm.report()["events"])
++
++
++@pytest.mark.parametrize("stamp", ["auto", None], ids=["driver_stamped", "unstamped"])
++def test_fake_source_flush_discards_a_frame_queued_at_the_very_instant_of_the_reopen(stamp):
++    clk = FakeClock(99.0)
++    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(100.0, 0, 100.0, payload="queued-in-old-session", host_stamp=stamp)], clk)
++    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
++    cm.open_all(prefer(640))                                    # session 1 at 99.0
++    clk.t = 100.0                                               # the frame is now readable but NOT read
++    cm.close_all()
++    cm.open_all(prefer(640))                                    # session 2 at the SAME instant: flush must take the queued frame
++    out = cm.poll()
++    assert out["wrist_left"] is None and cm.latest["wrist_left"] is None
++    t = cm.select_for_tick(100.0, 0.05, max_skew_s=0.05)
++    assert not t["complete"] and t["session_id"] == 2
++    rep = cm.report()["sources"]["wrist_left"]
++    assert rep["frames"] == 0 and rep["unverified_queue_frames"] == 0 and src.calls.count("flush") == 2
++    # positive control at the SAME clock value: a frame appended after the flush is causally new and is selected
++    src.extend([ScheduledFrame(100.0, 0, 100.0, payload="new", host_stamp=stamp)])
++    cm.poll()
++    t = cm.select_for_tick(100.0, 0.05, max_skew_s=0.05)
++    e = t["sources"]["wrist_left"]
++    assert t["complete"] and e["frame"].payload == "new" and e["frame"].session_id == 2 and e["queue_isolation"] == "verified" and e["age_s"] == 0.0
++
++
++def test_fake_source_flush_boundary_semantics_below_equal_above():
++    clk = FakeClock(100.0)
++    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(99.99, 0, None, payload="below"), ScheduledFrame(100.0, 1, None, payload="equal"), ScheduledFrame(100.01, 2, None, payload="above")], clk)
++    src.enumerate_modes()
++    src.open(WRIST_MODES[0])
++    src.flush()                                                 # at 100.0: 'below' and 'equal' were already queued -> gone; 'above' is not yet available
++    assert src.read() is None
++    clk.t = 100.01
++    fr = src.read()
++    assert fr is not None and fr.payload == "above" and fr.seq == 2
++    assert src.read() is None
++
++
++def test_fake_source_older_frame_control_is_still_flushed_and_no_flush_unstamped_stays_unverified():
++    clk = FakeClock(99.0)
++    src = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [ScheduledFrame(99.99, 0, None, host_stamp=None, payload="older")], clk)
++    cm = CaptureManager([src], {"wrist_left": ["wrist_left"]}, clock=clk)
++    cm.open_all(prefer(640))
++    clk.t = 100.0
++    cm.close_all()
++    cm.open_all(prefer(640))
++    cm.poll()
++    assert not cm.select_for_tick(100.0, 0.05, max_skew_s=0.05)["complete"]          # the reviewer's 99.99 control still fails closed
++    clk2 = FakeClock(100.0)
++    src2 = FakeFrameSource("dev", "wrist_left", WRIST_MODES, [], clk2, has_flush=False)
++    cm2 = CaptureManager([src2], {"wrist_left": ["wrist_left"]}, clock=clk2)
++    cm2.open_all(prefer(640))
++    src2.extend([ScheduledFrame(100.0, 0, None, host_stamp=None, payload="diag")])  # appended after open, no stamp, no flush contract
++    cm2.poll()
++    t = cm2.select_for_tick(None, 0.05)
++    e = t["sources"]["wrist_left"]
++    assert e["frame"] is not None and e["queue_isolation"] == "unverified" and not t["complete"]  # visible for diagnostics, never a complete tick

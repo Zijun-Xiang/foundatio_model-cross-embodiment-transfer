@@ -1,0 +1,452 @@
+{
+  "initial_unknown": {
+    "before": {
+      "state": "connected",
+      "torque": "unknown",
+      "physical_torque_in_fake_device": null,
+      "resources": {
+        "open": "open",
+        "bridge": "on"
+      },
+      "pending": {},
+      "open": true,
+      "bridge": true,
+      "epoch": 1,
+      "torque_touched": false,
+      "seeded": false,
+      "calls": [
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=413117e87a10:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        }
+      ]
+    },
+    "arm": {
+      "accepted": false,
+      "reason": "enable_torque_io_error:OSError;state=disconnected",
+      "seed": null,
+      "session": null
+    },
+    "inner": {
+      "result": false,
+      "state": "cleanup_pending"
+    },
+    "again": true,
+    "retry_calls": [],
+    "final": {
+      "state": "disconnected",
+      "torque": "unknown",
+      "physical_torque_in_fake_device": false,
+      "resources": {
+        "open": "closed",
+        "bridge": "off"
+      },
+      "pending": {},
+      "open": false,
+      "bridge": false,
+      "epoch": 2,
+      "torque_touched": true,
+      "seeded": false,
+      "calls": [
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ],
+        [
+          "set_torque",
+          true
+        ],
+        [
+          "set_torque:hook_after"
+        ],
+        [
+          "set_torque",
+          false
+        ],
+        [
+          "exit_bridge"
+        ],
+        [
+          "close"
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=413117e87a10:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect_deferred",
+          "detail": "transport call 'enable' outstanding: permission withdrawn now, cleanup runs when it returns"
+        },
+        {
+          "t": 100.0,
+          "kind": "deferred_disconnect_running",
+          "detail": "outstanding enable returned; running the cleanup requested during it"
+        },
+        {
+          "t": 100.0,
+          "kind": "torque_off",
+          "detail": "confirmed (gravity policy pending on site)"
+        },
+        {
+          "t": 100.0,
+          "kind": "cleanup_complete",
+          "detail": "attempt 1; resources={'open': 'closed', 'bridge': 'off'}; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "from connected; caches/seed/session cleared; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "io_error_in_isolation",
+          "detail": "enable_torque_io_error:OSError after a boundary; state disconnected kept"
+        }
+      ]
+    }
+  },
+  "reconnected_known_off": {
+    "before": {
+      "state": "connected",
+      "torque": "known_off",
+      "physical_torque_in_fake_device": false,
+      "resources": {
+        "open": "open",
+        "bridge": "on"
+      },
+      "pending": {},
+      "open": true,
+      "bridge": true,
+      "epoch": 3,
+      "torque_touched": true,
+      "seeded": false,
+      "calls": [
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ],
+        [
+          "set_torque",
+          true
+        ],
+        [
+          "set_torque",
+          false
+        ],
+        [
+          "exit_bridge"
+        ],
+        [
+          "close"
+        ],
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=5c6c3bb77508:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=5c6c3bb77508:1 seq=1 epoch=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "torque_off",
+          "detail": "confirmed (gravity policy pending on site)"
+        },
+        {
+          "t": 100.0,
+          "kind": "cleanup_complete",
+          "detail": "attempt 1; resources={'open': 'closed', 'bridge': 'off'}; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "from armed; caches/seed/session cleared; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=5c6c3bb77508:3; epoch=3; torque=known_off (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.01,
+          "kind": "flush",
+          "detail": "before request"
+        }
+      ]
+    },
+    "arm": {
+      "accepted": false,
+      "reason": "enable_torque_io_error:OSError;state=disconnected",
+      "seed": null,
+      "session": null
+    },
+    "inner": {
+      "result": false,
+      "state": "cleanup_pending"
+    },
+    "again": true,
+    "retry_calls": [],
+    "final": {
+      "state": "disconnected",
+      "torque": "unknown",
+      "physical_torque_in_fake_device": true,
+      "resources": {
+        "open": "closed",
+        "bridge": "off"
+      },
+      "pending": {},
+      "open": false,
+      "bridge": false,
+      "epoch": 4,
+      "torque_touched": true,
+      "seeded": false,
+      "calls": [
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ],
+        [
+          "set_torque",
+          true
+        ],
+        [
+          "set_torque",
+          false
+        ],
+        [
+          "exit_bridge"
+        ],
+        [
+          "close"
+        ],
+        [
+          "open"
+        ],
+        [
+          "enter_bridge"
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "flush",
+          0
+        ],
+        [
+          "request_positions"
+        ],
+        [
+          "set_torque",
+          true
+        ],
+        [
+          "set_torque:hook_after"
+        ],
+        [
+          "exit_bridge"
+        ],
+        [
+          "close"
+        ]
+      ],
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=5c6c3bb77508:1; epoch=1; torque=unknown (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.0,
+          "kind": "armed",
+          "detail": "seed=(2000, 2000, 2000, 2000, 2000, 2000) session=5c6c3bb77508:1 seq=1 epoch=1"
+        },
+        {
+          "t": 100.0,
+          "kind": "torque_off",
+          "detail": "confirmed (gravity policy pending on site)"
+        },
+        {
+          "t": 100.0,
+          "kind": "cleanup_complete",
+          "detail": "attempt 1; resources={'open': 'closed', 'bridge': 'off'}; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "disconnect",
+          "detail": "from armed; caches/seed/session cleared; torque=known_off"
+        },
+        {
+          "t": 100.0,
+          "kind": "flush",
+          "detail": "connect"
+        },
+        {
+          "t": 100.0,
+          "kind": "connect",
+          "detail": "session=5c6c3bb77508:3; epoch=3; torque=known_off (not touched); attribution: flush before every request"
+        },
+        {
+          "t": 100.01,
+          "kind": "flush",
+          "detail": "before request"
+        },
+        {
+          "t": 100.01,
+          "kind": "disconnect_deferred",
+          "detail": "transport call 'enable' outstanding: permission withdrawn now, cleanup runs when it returns"
+        },
+        {
+          "t": 100.01,
+          "kind": "deferred_disconnect_running",
+          "detail": "outstanding enable returned; running the cleanup requested during it"
+        },
+        {
+          "t": 100.01,
+          "kind": "cleanup_complete",
+          "detail": "attempt 2; resources={'open': 'closed', 'bridge': 'off'}; torque=known_off"
+        },
+        {
+          "t": 100.01,
+          "kind": "disconnect",
+          "detail": "from connected; caches/seed/session cleared; torque=known_off"
+        },
+        {
+          "t": 100.01,
+          "kind": "io_error_in_isolation",
+          "detail": "enable_torque_io_error:OSError after a boundary; state disconnected kept"
+        }
+      ]
+    }
+  },
+  "scope": "No real device. Submitted strict fake bus and public wrapper calls only. Real I/O ordering remains unverified."
+}

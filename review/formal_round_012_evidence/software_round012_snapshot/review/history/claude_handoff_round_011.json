@@ -1,0 +1,115 @@
+{
+  "stage": "Round 11 (CAD checker fix, non-blocking FR9-01): symmetry_check resolves configured names to the actual variant instances (cam_angle_block -> cam_angle_block_75deg etc.), fails on a configured-but-missing instance, runs for all three pitch variants, and has two real-function negative controls (angle block shaved 15 mm on one side -> fraction 0.664 -> checker fails; instance removed -> checker fails). Geometry unchanged (27 STL byte-identical to round 9 except nothing: no part touched). Stop-height note corrected (0.2 x heel - 7.6). Software round 10 (FR8-01..04) was delivered in commit 81e283e.",
+  "date": "2026-11-29",
+  "round": 11,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_009.json + supervisor_to_claude_round_009.md (round 9 accepted for limited offline geometry; FR9-01 P3 non-blocking; reviewer answers: 190 mm T-head may stay, single/pair stop pins both acceptable; per-variant axis hits 173.4/232.4/288.3 are the real numbers)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
+  "git_commit": "bee463947a140460a1795eda1c3af597bd5d7f25",
+  "git_note": "round 11 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_010.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 11 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "cad/camera_stand/stand_parameters.json",
+      "cad/camera_stand/build_camera_stand.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_010.json"
+    ],
+    "regenerated_outputs": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/bom.json",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/mesh_report.json",
+      "cad/camera_stand/out/parts_manifest.json",
+      "cad/camera_stand/out/step/assembly_camera_stand.step"
+    ],
+    "untouched_by_design": [
+      "all part geometry (same STL hashes as round 9)",
+      "src/",
+      "tests/",
+      "scripts/"
+    ]
+  },
+  "file_sha256": {
+    "cad/camera_stand/stand_parameters.json": "df7d1a2fc094a4bc7580a7466f8b0d481c3148a759b9913070469c613b66ea8b",
+    "cad/camera_stand/build_camera_stand.py": "1cb015344ebed16f7fd272439540a0b32273ebc648707577ae263419ee607f14",
+    "cad/camera_stand/out/assembly_manifest.json": "d5dd2abb49bada2d253c62f95712831352b9ebb548ecbc44eb2ca39b613d79a5",
+    "cad/camera_stand/out/bom.json": "a14703b497f97bbf398cbacf6519dc35f624a1e822a9dd91dd6a23b3e922a88c",
+    "cad/camera_stand/out/interference_report.json": "851eab341a7b5e77b985710ad1b121babb7bcad083b013913a6ad1ef5f2aa8ee",
+    "cad/camera_stand/out/mesh_report.json": "df67883809a87863a48a53f5e4f54b4ce7ac054dac71156830a433a7d3aed349",
+    "cad/camera_stand/out/parts_manifest.json": "86f533704bcb01e2ad89f42d3e43514ef631d86be1699d83f51e77ad53471983",
+    "cad/camera_stand/out/step/assembly_camera_stand.step": "842c35c772ff82199045852d44dcd3906376c9c07f781f161ed1aa578c0b7f87",
+    "stl": {
+      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
+      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
+      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
+      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
+      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "0d0d5d7138c52a54ea9ba155255d6b558966dfe63d341eb9454c4c8459412d68",
+      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
+      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
+      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
+      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
+      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
+      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
+      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
+      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
+      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
+      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
+      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
+      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
+      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
+      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
+      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "exit_code": 0,
+      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
+      "result": "stand pass; symmetry pass for the default scene (cam_angle_block_75deg fraction 1.0) and for the 65/70/75 variants ([('65deg', True), ('70deg', True), ('75deg', True)]); negative controls: mutated angle block fraction 0.66442 -> checker False; missing instance -> checker False; 23.6 s"
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none",
+  "issues_addressed": [
+    {
+      "id": "FR9-01",
+      "status": "closed_offline",
+      "evidence": "cad/camera_stand/out/interference_report.json stand.symmetry.instances[*].resolved, stand.negative_controls.symmetry_check_detects_mutated_angle_block / symmetry_check_fails_on_missing_instance, pitch_variants[*].symmetry_pass"
+    }
+  ],
+  "verified_results": [
+    "generator exit 0 with the same 27 parts; symmetry checked on the real variant instances in all three pitch scenes; both new negative controls detected"
+  ],
+  "unverified_claims": [
+    "unchanged from round 9: nothing printed, sliced or load-tested; snap/clamp/vibration/arm-sweep untested"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "M3 offline tooling (fake-device capture manager + LeRobot dataset schema / episode-split checker), then whatever the round 10 software review returns.",
+  "questions_for_reviewer": []
+}

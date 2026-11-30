@@ -1,0 +1,256 @@
+{
+  "review_round": 8,
+  "reviewed_utc": "2026-11-29T06:19:15.840411+00:00",
+  "review_type": "independent_frozen_software_offline_fault_audit",
+  "summary": "冻结副本287项pytest通过，旧的过期回复、停止期间使能/写入、flush缺失/失败、无限读预算、巨大整数/异常迭代器直接反例已改善。仍确认4项生命周期缺陷：旧I/O错误可解除cleanup_pending隔离；关闭通道后无法完成依赖该通道的清理重试；使能尚未结束时过早报告断开完成；连接尚未结束时断开请求被忽略。不能接受FR6-01/03整体关闭。M0文件与Round6逐字节相同，本轮未重复模型重放。",
+  "verdict": {
+    "status": "changes_required_offline",
+    "blocking_findings": [
+      "FR8-01",
+      "FR8-02",
+      "FR8-03",
+      "FR8-04"
+    ],
+    "may_continue": "可以继续离线软件整改和独立的Round9对称ZED支架设计；M3纯假设备/数据schema工具可独立准备，但不得将M2故障闭环标记通过或据此接硬件。",
+    "hardware_or_training_acceptance": false,
+    "scope_limit": "全部I/O由假总线实现；没有串口、相机、机器人动作、模型推理、安装或下载。"
+  },
+  "baseline": {
+    "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "8c7613fd69bc20614dc9fc91f0e4188f54efe424",
+    "head_at_freeze": "872eb124d3efabc72793df6587fd58b2786845fd",
+    "handoff_sha256": "4ecb967b945a4f60c7aca4f57e251a58058197e2ecd7c3050f0960f1ce07ee6a",
+    "snapshot_manifest": "review/formal_round_008_evidence/software_round008_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "77635216e6238873cd4fc32b95c903bf4ef4f1a6901cfc864dff6b0f607054dd",
+    "snapshot_files": 29,
+    "snapshot_bytes": 438000,
+    "captured_start_utc": "2026-11-29T06:09:26.495012+00:00",
+    "captured_end_utc": "2026-11-29T06:09:26.726656+00:00",
+    "implementation_diff_empty": true,
+    "handoff_hash_matches": {
+      "src/nexarm_transfer/guarded_follower.py": true,
+      "src/nexarm_transfer/command_guard.py": true,
+      "src/nexarm_transfer/fake_bus.py": true,
+      "tests/test_guarded_follower.py": true,
+      "scripts/m2_fault_injection_log.py": true,
+      "review/history/claude_handoff_round_007.json": true
+    },
+    "evidence_hash_matches": {
+      "outputs/m0/pytest_round8.txt": true,
+      "outputs/m2/fault_injection_round8.json": true
+    },
+    "note": "源文件/测试/脚本/配置/交接/作者日志全部复制固定；工作树有root文档、simulation等变更，完整status保存在manifest中，未把它们混入本轮软件实现。只使用冻结src路径。"
+  },
+  "findings": [
+    {
+      "id": "FR8-01",
+      "severity": "P1",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "161-166,320-330,350-357,416-419,469-471"
+        },
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "336-343,394-398,447-452"
+        }
+      ],
+      "issue": "_fault无条件把任何状态改成fault。已在旧read/enable/write期间执行的disconnect若清理失败，原本的cleanup_pending隔离可被随后旧I/O异常覆盖；clear_stop只看state，不看cleanup_pending/resources，因而可重新arm和写位置。旧回复被丢弃后的flush异常也有同一缺陷。",
+      "reproduction": {
+        "evidence": "review/formal_round_008_evidence/software_round008_fault_results.json",
+        "sections": [
+          "pending_cleanup_clobbered_by_discard_flush_fault",
+          "old_io_failure_overrides_cleanup",
+          "discard_flush_after_successful_disconnect",
+          "disconnect_during_pre_request_flush"
+        ],
+        "steps": [
+          "正常connect/read/arm，初始6关节2000。",
+          "在request_positions完成回调中注入torque_off、exit_bridge、close各一次before异常并调用disconnect；得到cleanup_pending，resources均unknown，实际假总线仍open/bridge on。",
+          "让丢弃旧回复后的flush再失败；状态变fault，但三项cleanup_pending仍存在。",
+          "clear_stop(True)，新read2000，arm(True)，command([2050]*6)。"
+        ],
+        "observed": "arm成功，真实wrapper经严格假总线写出[2050]*6并commit，writes=1；同时三项cleanup_pending和unknown资源仍未清理。read/enable/write在teardown后各自抛错的三个变体也都复现重新armed。",
+        "related_state_corruption": "成功disconnect后丢弃旧回复又flush已关闭端口，flush抛错把disconnected改fault；clear_stop随后把资源closed的对象标connected。pre-request flush内disconnect后也仍继续发request。",
+        "not_claimed": "未发生真实机器人写入；证据是离线wrapper状态和假总线调用。"
+      },
+      "requested_change": "建立不能被旧操作错误覆盖的生命周期/清理隔离状态；每个I/O返回及异常分支都核对其epoch/session并尊重新状态。clear_stop/read/arm/command还应验证无pending清理且资源状态符合操作，而不是只比较state字符串。关闭或正在清理的旧会话不应被善后flush重新激活为普通fault。",
+      "closure_conditions": [
+        "上述丢弃flush和read/enable/write异常四条路径保持cleanup_pending或明确等价隔离状态，clear_stop不能绕过。",
+        "所有pending完成前arm拒绝、零位置写入，且不能在closed资源上虚报connected。",
+        "覆盖pre-request、after-discard、after-timeout/late/error各flush阶段的边界变化，旧结果不发布到新epoch。",
+        "完成清理并重新connect/fresh read/arm之后正常首命令仍按新seed限幅；负对照移除隔离检查应被新测试捕获。"
+      ]
+    },
+    {
+      "id": "FR8-02",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "217-251,288-309"
+        },
+        {
+          "file": "src/nexarm_transfer/fake_bus.py",
+          "lines": "125-129,158-162"
+        },
+        {
+          "file": "tests/test_guarded_follower.py",
+          "lines": "541-575"
+        }
+      ],
+      "issue": "清理顺序不保留重试依赖：torque_off或exit_bridge失败后仍exit/close成功，后续disconnect只重试未完成的命令，却不恢复它所需的open/bridge资源。作者FakeFrameBus允许关闭端口后的torque/exit操作，掩盖了这个死路。",
+      "reproduction": {
+        "evidence": "review/formal_round_008_evidence/software_round008_fault_results.json",
+        "sections": [
+          "cleanup_retry_after_close",
+          "all_cleanup_failed_then_retry_control"
+        ],
+        "method": "独立假总线拒绝关闭端口的新I/O，并要求torque/position操作处于bridge；close本身可幂等。",
+        "observed": "torque_off或exit_bridge单项before/after失败的4种情况，close成功后连续3次disconnect仍cleanup_pending；第二次起出现refused_closed_or_no_bridge，不能恢复。torque_off-before时模拟设备仍on。",
+        "positive_control": "三项全部before失败时端口仍开且bridge仍on；第二次disconnect可按原顺序成功，证明检测并非把任何故障都判失败。"
+      },
+      "requested_change": "定义依赖资源的可重试清理策略：保留必要通道直到依赖步骤确认，或提供明确、禁止正常运动的受控重开/重入桥接清理路径。不能依赖关闭端口上继续发送命令；若某阶段无法自动恢复，应进入明确需人工处理状态并说明，而非承诺再disconnect即可恢复。",
+      "closure_conditions": [
+        "使用会拒绝closed/no-bridge I/O的假总线覆盖每个清理步骤before/after失败，close成功与失败分别测试。",
+        "一次性故障解除后，支持的自动恢复路径确实完成清理；不支持的路径明确保持隔离并给出可执行恢复要求。",
+        "清理完成以前不得允许connect/arm/command，resources/torque/pending与实际调用证据一致。"
+      ]
+    },
+    {
+      "id": "FR8-03",
+      "severity": "P1",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "217-251,288-309,412-425"
+        },
+        {
+          "file": "tests/test_guarded_follower.py",
+          "lines": "487-494"
+        },
+        {
+          "file": "src/nexarm_transfer/fake_bus.py",
+          "lines": "158-162"
+        }
+      ],
+      "issue": "disconnect可在已有torque-enable尚未完成时返回True/cleanup_complete。迟到enable随后仅把torque改unknown，仍保留disconnected及空pending；下一次disconnect直接True无操作，无法重新确认已请求的torque-off清理。",
+      "reproduction": {
+        "evidence": "review/formal_round_008_evidence/software_round008_fault_results.json",
+        "section": "outstanding_enable_after_disconnect",
+        "second_evidence": "review/formal_round_008_evidence/software_round008_authorbus_results.json#enable_before_disconnect",
+        "steps": [
+          "connect、fresh read后调用arm。",
+          "在已进入set_torque(True)的before-effect回调调用disconnect()；内层torque-off/exit/close完成，返回True。",
+          "原enable继续施加假设备on效果并返回；外层arm拒绝，但状态仍disconnected、torque unknown、pending为空。",
+          "再次disconnect返回True，bus调用增加0。"
+        ],
+        "observed": "独立总线与作者原装FakeFrameBus均复现，模拟设备最终on；作者现有测试只覆盖after-effect断开，并只断言unknown，没有验证清理重试/迟到作用。",
+        "evidence_boundary": "这里只确认接口允许的回调顺序和状态机行为；未断言真实固件/串口一定以此顺序执行，也未将未知物理状态说成实机已通电。"
+      },
+      "requested_change": "把在途副作用计入清理完成条件。尚有可能改变torque的旧操作时不能报告最终清理完成；待其结束后重新确认/补偿清理，或保留明确的cleanup_pending/人工恢复状态。与FR8-02一并设计通道关闭时机，不能仅把unknown文字保留后立即返回True。",
+      "closure_conditions": [
+        "用作者FakeFrameBus及严格总线分别覆盖enable-before-effect/after-effect期间disconnect和connect切换。",
+        "内层disconnect不得在未决enable仍可能改变状态时给出最终已完成承诺，或其结果必须显式pending并在完成回调后兑现。",
+        "迟到enable之后无seed、不能写位置，torque状态/清理pending真实；重试不会无操作假成功。",
+        "正常无在途I/O断开仍可完成，重复disconnect幂等。"
+      ]
+    },
+    {
+      "id": "FR8-04",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "254-285,288-292,311-315"
+        }
+      ],
+      "issue": "connect在open/enter_bridge/flush完成前一直保留disconnected状态。期间disconnect的快速返回只看该state和pending为空，忽略open已发生和_io_depth；取消请求返回True但不推进epoch，外层connect继续连接成功。",
+      "reproduction": {
+        "evidence": "review/formal_round_008_evidence/software_round008_fault_results.json",
+        "section": "disconnect_during_connect",
+        "second_evidence": "review/formal_round_008_evidence/software_round008_authorbus_results.json#disconnect_during_connect",
+        "observed": "在open-after回调中disconnect=True，实际is_open=True、resources.open=unknown、cleanup_attempts=0、epoch保持1；外层最终connected/open/bridge on。独立与作者假总线一致。"
+      },
+      "requested_change": "为连接过程定义可取消的进行中状态/epoch；disconnect必须考虑在途连接和已取得资源，connect在每步返回后确认未被取消，再决定继续enter_bridge/flush或清理。",
+      "closure_conditions": [
+        "open、enter_bridge、connect-flush各before/after回调触发disconnect，不能在取消成功后最终connected。",
+        "资源取得和失败发生的每个位置都有明确清理结果；cancelled/pending/complete语义一致。",
+        "正常connect及失败后受控retry的正控仍通过。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR6-01",
+      "status": "partially_fixed_not_closed",
+      "evidence": "原stop+clear/disconnect+reconnect旧read均返回None且不发布旧样本；enable-after-stop不armed；write-after-stop返回cancelled_after_write、unconfirmed=1、零commit。FR8-01/03/04暴露更完整的边界/资源组合，不能据此整体关闭。"
+    },
+    {
+      "id": "FR6-02",
+      "status": "closed_offline_for_declared_contract_checks",
+      "evidence": "无flush构造拒绝；无隔离声明拒绝；flush抛错或运行期丢失时不读取/seed；timeout/late后的flush失败不入cache；inf/nan/0/负数/bool/string预算拒绝。成功flush残留1234被清掉，seed2000。",
+      "limitation": "声明isolated_request_response本身只被记录，不证明真实传输归属；错误处理跨生命周期的漏洞归FR8-01，真实adapter仍未验证。"
+    },
+    {
+      "id": "FR6-03",
+      "status": "partially_fixed_not_closed",
+      "evidence": "新增pending和资源记录有价值，全部清理同时失败、仍保留通道的重试正控成功；FR8-01/02/03表明隔离、依赖重试和在途完成尚未闭环。"
+    },
+    {
+      "id": "FR6-04",
+      "status": "closed_offline",
+      "evidence": "[10**400]*6及抛RuntimeError的迭代器各连续3次都结构化拒绝，计数到3停止，零write、seed失效；未有异常逃出。"
+    }
+  ],
+  "verified_scope": [
+    "完整读取并固定Round8交接、src/tests/scripts及证据，6项作者文件SHA、2项日志SHA均匹配；与实现commit的软件diff为空。",
+    "独立在冻结副本运行项目.venv python -m pytest tests -q -p no:cacheprovider，exit 0；日志四行通过点72+72+72+71=287。HF离线变量启用；测试中的脚本子进程为evaluate-only。",
+    "新独立Bus运行raw strict-checksum帧→真实StateValidator→CommandGuard→GuardedFollower实际公共调用链，含成功正控、失败前/后、在途边界和资源依赖。完整结果包含事件/总线调用/epoch/session/reference/pending。",
+    "两个生命周期反例另用冻结的作者FakeFrameBus复现并assert，避免仅依赖审查者的总线实现。",
+    "作者fault_injection_round8.json记录n_scenarios=32、all_ok=True，文件SHA匹配；本轮未覆盖/重写该原日志。",
+    "protocol/state_validity/contracts/offline_acceptance及全部m0脚本与Round6逐字节一致（8文件）；沿用Round6实际本地模型短重放与统计篡改负对照证据，不声称本轮再次重放。"
+  ],
+  "reviewer_answers": [
+    {
+      "question": "停止期间完成的写入是否必须再latch fault？",
+      "answer": "若stop留下的状态仍是stopped且禁止arm/command、seed失效、恢复须clear_stop+返回后fresh read+arm，并如实报告bytes_sent/unconfirmed，则不必仅为换标签再覆盖成fault。关键是保留较强的停止/清理状态和未确认副作用；FR8-01恰说明无条件fault可能削弱隔离。若期间已clear/reconnect，也不能把旧候选commit或用返回前的旧读取恢复权限。实机hold/torque-off/重力策略另行决定。"
+    },
+    {
+      "question": "isolated_request_response属性声明能否保留？",
+      "answer": "可以作为明确标注未验证的离线FakeBus/未来adapter接口，不能当作真实硬件等价归属证据。当前handoff对此的限制表述正确。后续实际adapter必须给出可审查的输入清理/请求隔离、超时残留、取消与重连实现及故障测试，实际启用应绑定已验证adapter与配置；单独字符串不能作为硬件验收依据。现阶段不必为删除该扩展点阻塞纯离线开发。"
+    }
+  ],
+  "scope_updates": {
+    "mechanical_authority": "review/codex_to_claude_013.md：仅紧凑、左右对称ZED Mini支架；Round7单侧方案为历史候选。",
+    "review_sequence": "Round7正式报告已完成；主对话已确认Claude开始Round9对称T形头和FR7接口整改。只接收完整交接后固定并审查，不对生成中CAD给通过/失败判断。",
+    "handoff_stale_next_step": "Round8 next_step中CAD等待Round7的文字不覆盖最新013要求和已交付的Round7正式审查。"
+  },
+  "not_verified": [
+    "真实串口adapter、固件回复、OS多线程同步、排队字节取消/到达顺序、物理torque状态和停止/重力策略。回调调度反例不是实机故障测量。",
+    "真实关节限位/标定、相机流模式/时间同步/外参、真实数据采集、任务训练、跨本体成功率或硬件部署。",
+    "Round8未集成M3；handoff下一步提案不计为已完成。",
+    "Round9 CAD尚在实施，本轮未审查其几何、打印、承重、镜头视场；旧范围取消不记为问题修复。",
+    "未修改Claude实现/测试/脚本/CAD/handoff或root simulation/experiments/Word；仅新增审查证据和报告。"
+  ],
+  "next_acceptance": [
+    "优先FR8-01不可绕过的cleanup隔离，再统一FR8-02/03/04的资源依赖、在途操作和取消协议；不建议只增加state字符串特判而不定义状态不变量。",
+    "完整新软件handoff列出实际修改、绑定SHA和依赖严格资源前提的正/负故障测试，再独立冻结复核。未改动的M0无需重复下载或跑模型。",
+    "对称CAD可继续独立离线实施；完整交接后另轮审查并通知root导入候选显示。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_software_changed_since_freeze": [],
+    "live_handoff_sha256": "4ecb967b945a4f60c7aca4f57e251a58058197e2ecd7c3050f0960f1ce07ee6a",
+    "review_basis": "仅以上冻结内容；即便后续live改动也不混入结论。"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_008_evidence/evidence_manifest.json",
+    "sha256": "729cfbe9b062da4ca40af3514fa628ed757fa6bf8e104e7e9103956161b2bd3a",
+    "files": 37
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "review_round": 23,
+  "reviewed_utc": "2026-11-29T08:47:45.467015+00:00",
+  "review_type": "independent_capture_acceptance_and_metadata_trace_intermediate_stage_review",
+  "summary": "冻结35文件/16声明SHA匹配，独立463 pytest。独立四假源的24行state/action及相机引用能逐行追踪到实际bundle；停流6个incomplete未入库，确认中间门控与数值/metadata链确实接通。但完整checker对“声明trace被删除”和“trace时间字段内部矛盾/NaN”仍CLI0，列FR23-01/02 P2。无图像/视频存储、无M2关节来源，不能称图像/状态/动作完整导出。丢帧后的0.35s真实间隔压为0.05s，仅作本轮诊断，不可直接视作可训练时间序列。",
+  "verdict": {
+    "status": "intermediate_scope_partly_verified_two_checker_changes_required",
+    "blocking_findings": [
+      "FR23-01",
+      "FR23-02"
+    ],
+    "acceptance_gate_and_deterministic_vector_to_row_path_observed": true,
+    "complete_image_state_action_export_verified": false,
+    "can_continue_offline": true,
+    "training_ready_dataset": false,
+    "real_capture_or_hardware_acceptance": false
+  },
+  "baseline": {
+    "implementation_commit": "2a3102a6b908d61c5bb3f3ea4bc6fd900034e3b2",
+    "head_at_freeze": "99e3e3572b0c1042ffe3460479eeecea88a50967",
+    "handoff_sha256": "b18b89de629f9f551b4b2f5847e0babed58740cc0fbac9f9ee45d2643769b1c0",
+    "snapshot_manifest": "review/formal_round_023_evidence/software_round023_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "54dfdf17261bb7a54491e0c74b4d98c3a7039fd17324b6596da78258cac6b16c",
+    "frozen_files": 35,
+    "declared_hash_count": 16,
+    "declared_hashes_all_match": true,
+    "other_software_unchanged_count": 26,
+    "CAD_unchanged_hash_count": 80,
+    "captured_start_utc": "2026-11-29T08:41:41.442337+00:00",
+    "captured_end_utc": "2026-11-29T08:41:41.669342+00:00",
+    "implementation_diff_empty": true
+  },
+  "findings": [
+    {
+      "id": "FR23-01",
+      "severity": "P2",
+      "status": "confirmed_declared_trace_deletion_bypasses_required_checks",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/bundle_recorder.py",
+          "lines": "203-206,224-249"
+        },
+        {
+          "file": "src/nexarm_transfer/dataset_check.py",
+          "lines": "366-375"
+        }
+      ],
+      "issue": "verify_capture_trace在读取info之前，见不到固定trace文件就返回空checks。对已声明nexarm_rehearsal.trace/rejections的导出目录，这把必需的链路证据缺失降级为legacy optional，整个check_dataset仍通过。stats record当前也不绑定trace/ledger，无法补上这道门。",
+      "reproduction": {
+        "evidence": "review/formal_round_023_evidence/software_round023_independent_results.json#cases.declared_trace_deleted and CLI.declared_trace_deleted",
+        "steps": [
+          "用真实CaptureManager+独立FakeFrameSource生成两episode共24行，完整checker通过。",
+          "复制到独立case，仅删除meta/nexarm_capture_trace.parquet；info中nexarm_rehearsal/trace声明和其他文件原封不动。",
+          "check_dataset返回passed=True、failures=[]、capture_trace=absent，CLI exit0。"
+        ],
+        "controls": "无rehearsal声明的旧synthetic dataset仍允许无trace，这个legacy正控应保留；trace存在而删除ledger时正确失败/CLI1。"
+      },
+      "requested_change": "先读取当前dataset声明，区分“从未声明采集trace的legacy数据”和“已声明该trace为本阶段产物”。后者缺失/不可读必须产生明确失败，不能返回空检查通过。可把trace/ledger加入相应完整性清单，但声明驱动的必需性不能仅靠可选文件存在与否决定。",
+      "closure_conditions": [
+        "保持info与其他文件不变，删除已声明trace必须整体失败/CLI非0，错误信息明确指出缺失。",
+        "声明的trace/ledger不可读或缺失都不可被降级为未启用功能；原无rehearsal的legacy无trace正控继续通过。",
+        "正常24行trace与停流拒绝控制保持正确。"
+      ]
+    },
+    {
+      "id": "FR23-02",
+      "severity": "P2",
+      "status": "confirmed_trace_timestamp_consistency_not_checked",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/bundle_recorder.py",
+          "lines": "139-140,158-163,282-311"
+        }
+      ],
+      "issue": "checker仅检查相机host stamp有限、声明age有限且在阈值内，没有验证age==tick_now_s-host_monotonic_s，也完全不验证trace中的state_sample_time_s。于是逻辑上不可能的“新鲜帧”或NaN状态时间仍被称作有效采集链。",
+      "reproduction": {
+        "evidence": "review/formal_round_023_evidence/software_round023_independent_results.json#cases.camera_stamp_inconsistent / cases.state_sample_nan",
+        "inconsistent_camera": {
+          "trace_tick_now_s": 100.02,
+          "rewritten_host_monotonic_s": 1.0,
+          "declared_age_s_approximately": 0.02,
+          "age_from_times_s": 99.02,
+          "declared_max_age_s": 0.06,
+          "observed_passed": true,
+          "CLI": 0
+        },
+        "invalid_state_time": "仅把首条trace.state_sample_time_s改为Parquet NaN，其他数据/metadata/stats不动，仍passed=True、CLI0。",
+        "controls": "把声明age本身改成99.02会正确capture_trace_cameras_recorded失败/CLI1；数据action改值也触发row hash/stats record失败。错误集中在跨时间字段关系和漏检的状态时间。"
+      },
+      "requested_change": "对trace记录的时钟字段实施有限性与一致性检查：max_age有效，tick/host差值不能负且应与声明age在明确数值容差内一致，并满足max_age；state_sample_time_s给出时必须有限，None的合法情况保留。不能靠仍然相信原age值来判新鲜。当前只有自述trace，这里验证的是字段间一致性，不宣称历史真实性。",
+      "closure_conditions": [
+        "tick100.02/host1/age0.02必须整体失败/CLI非0；正常一致的时间正控仍过。",
+        "state_sample_time_s=NaN/Inf必须失败，正常有限值与允许的None保持兼容。",
+        "未来时间/负年龄与已有stale/unverified缺失role门控不放宽。"
+      ]
+    }
+  ],
+  "verified_intermediate_scope": {
+    "baseline": {
+      "offered": 24,
+      "accepted_rows": 24,
+      "sessions": [
+        1,
+        2
+      ],
+      "state_action_dimension": 12,
+      "row_values_hash_and_camera_reference_match_actual_offered_bundle": true
+    },
+    "stalled": {
+      "offered": 24,
+      "rejected_incomplete_ticks": 6,
+      "accepted_rows": 18,
+      "actual_max_tick_gap_s": 0.3499999999999943,
+      "stored_max_row_timestamp_step_s": 0.050000000000000044
+    },
+    "method": "自己构造4源20Hz schedules、一个CaptureManager跨两session、每tick确定性state/action；逐行比较写入值、row hash、session、tick时间以及camera identity/seq/host stamp。没有借另一个随机writer填充替代输入数据。",
+    "scope_limit": "假源payload=None；只验证camera引用metadata，未保存任何图像像素或视频。state/action是本次loop的确定性数组，不是GuardedFollower.read_state或实际发送动作。",
+    "evidence": "review/formal_round_023_evidence/software_round023_independent_results.json#baseline_chain and stalled_chain"
+  },
+  "remaining_design_and_scope": [
+    {
+      "status": "not_delivered_not_counted_as_defect_closure",
+      "item": "实际保存合成图像，绑定同一accepted bundle的role/session/seq/time与对应数据行，并检查媒体文件/内容；不能用camera feature声明代替保存图像。"
+    },
+    {
+      "status": "not_delivered",
+      "item": "随后把M2假总线的issuer/session/seq状态和动作来源接入，不把目前任意传入的12维数组当作已经验证了关节来源。"
+    },
+    {
+      "status": "training_boundary_open",
+      "item": "真实丢帧间隙不能静默压缩成固定fps轨迹用于训练；保留采集时刻或实施明确重采样/分段，并防止训练动作块穿过未处理的时间断点。当前仅metadata诊断，不假装已完成锁定LeRobot reader兼容。"
+    }
+  ],
+  "reviewer_answers": [
+    {
+      "question": "For a real capture, should a rejected tick leave a gap in the LeRobot timestamps (frame_index advancing, timestamp = tick time) instead of the current contiguous frame_index / fps rows with the gap only in the trace? The checker's timestamp-step rule would then need a declared tolerance for dropped ticks.",
+      "answer": "真实采集应保留真实采样时间/时间差；连续frame_index可以只是已存行号，不要求它代表没有丢tick。不能在拒绝若干tick后直接用frame_index/fps把0.35s压成0.05s交给策略训练。若下游锁定reader/模型要求固定fps，应显式重采样（保留原时钟、缺失/插值标记）或按连续片段拆episode，并限制跨断点action chunk；不是简单放宽timestamp tolerance后就称训练就绪。锁定LeRobot版本的具体reader兼容性留待后续定向检查。本轮已如实保留gap到trace，作为中间诊断可以说明，但不予训练数据验收。"
+    }
+  ],
+  "test_run": {
+    "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round023_snapshot",
+    "argv": [
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "env": {
+      "PYTHONPATH": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round023_snapshot\\src",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code_observed": 0,
+    "exec_session_id": 10010,
+    "passed": 463,
+    "log_sha256": "0919b8a70476e157138f710668e897509eae72bc5ba89f127dcdcb78eb9ee842",
+    "count_note": "double-q output: 6x72+31 passing dots, 100%, process exit0"
+  },
+  "verified_scope": [
+    "独立463pytest退出0；完整handoff、334行recorder/trace verifier及实际dataset_check接入已读。",
+    "8个小型case和6次CLI；正常/停流、声明trace缺失、相机时间矛盾、状态时间NaN、已有stale/ledger/data-tamper负控及legacy无trace正控。",
+    "26其他软件与80CAD哈希不变；没有硬件、模型、训练、下载或主线渲染。"
+  ],
+  "not_verified": [
+    "真实相机曝光/SDK缓冲、真实机器人状态或发送动作；无图像/视频存储，完整图像+关节链尚未交付。",
+    "跨多个CaptureManager的全局唯一session，或从自述ledger恢复真实历史拒绝事件；作者已明确局限。",
+    "可训练的时间轴处理、LeRobot loader的具体兼容或policy时间语义；当前压缩行时间仅中间诊断。",
+    "目标NexArm迁移、任务成功、机械打印/装配/承重及动态避碰。公开SO100复核保持独立，不用于关闭这些项。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [
+      "src/nexarm_transfer/bundle_recorder.py",
+      "tests/test_bundle_recorder.py"
+    ],
+    "review_basis": "完整Round23冻结交付"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_023_evidence/evidence_manifest.json",
+    "sha256": "70f18deb8ef4345361028f3dceb77c1d25f574649dcd95d8743decafe6ec3d4f",
+    "files": 120
+  }
+}

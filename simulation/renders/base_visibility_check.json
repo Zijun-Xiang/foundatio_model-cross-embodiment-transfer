@@ -1,0 +1,51 @@
+{
+  "scene_sha256": "8dce806ba164b6606d4060778b8c1349c23b8fc4b0060b5838ffa11eeb1a052c",
+  "method": "Single-sample object masks. Each target compared with the same camera and pose while every other geometry is hidden.",
+  "limits": "Occlusion includes the robot mounted on its own baseplate; the whole plate cannot be visually exposed with the robot attached. Not a stability/collision check.",
+  "eyes": {
+    "zed_left": {
+      "official_baseplate_left": {
+        "visible_pixels": 1938,
+        "pixels_without_other_geometry": 6626,
+        "visible_fraction_of_isolated_projection": 0.2924841533353456
+      },
+      "official_baseplate_right": {
+        "visible_pixels": 1657,
+        "pixels_without_other_geometry": 6646,
+        "visible_fraction_of_isolated_projection": 0.24932290099307855
+      },
+      "follower_left_base_link_visual": {
+        "visible_pixels": 2521,
+        "pixels_without_other_geometry": 6073,
+        "visible_fraction_of_isolated_projection": 0.4151160876008563
+      },
+      "follower_right_base_link_visual": {
+        "visible_pixels": 2451,
+        "pixels_without_other_geometry": 6235,
+        "visible_fraction_of_isolated_projection": 0.3931034482758621
+      }
+    },
+    "zed_right": {
+      "official_baseplate_left": {
+        "visible_pixels": 1655,
+        "pixels_without_other_geometry": 6646,
+        "visible_fraction_of_isolated_projection": 0.24902196810111346
+      },
+      "official_baseplate_right": {
+        "visible_pixels": 1940,
+        "pixels_without_other_geometry": 6626,
+        "visible_fraction_of_isolated_projection": 0.29278599456685783
+      },
+      "follower_left_base_link_visual": {
+        "visible_pixels": 2457,
+        "pixels_without_other_geometry": 6235,
+        "visible_fraction_of_isolated_projection": 0.394065757818765
+      },
+      "follower_right_base_link_visual": {
+        "visible_pixels": 2518,
+        "pixels_without_other_geometry": 6074,
+        "visible_fraction_of_isolated_projection": 0.41455383602239054
+      }
+    }
+  }
+}

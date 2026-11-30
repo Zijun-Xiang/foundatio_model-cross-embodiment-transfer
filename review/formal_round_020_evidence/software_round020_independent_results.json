@@ -1,0 +1,3789 @@
+{
+  "scope": "Finite Round20 record binding review, synthetic 4x10 rows only; no model/device/network.",
+  "imported_module": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round020_snapshot\\src\\nexarm_transfer\\stats_record.py",
+  "module_sha256": "37542cb3c0b18dc6f562c4d2f0eb0b1c32e1c192d42d71bda427d52881e8ce58",
+  "cases": {
+    "baseline": {
+      "returned": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "train_only_bound_record_recomputed",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 359.1485702514651
+            }
+          },
+          "stats_provenance_note": "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures.",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "changed_data_control": {
+      "returned": {
+        "passed": false,
+        "failures": [
+          "stats_numeric_match_train_only",
+          "stats_record_data_files_bound",
+          "stats_record_recomputed_matches"
+        ],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": false,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": false,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": false
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.817,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.169,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "record_binding_failed:stats_record_data_files_bound,stats_record_recomputed_matches",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.03333333333353039,
+              "all_episodes_max_abs_diff": 359.17357025146475
+            }
+          },
+          "stats_provenance_note": "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [
+            "sha256_mismatch:data/chunk-000/file-000.parquet"
+          ],
+          "stats_record_recomputed_max_abs_diff": {}
+        },
+        "notes": [
+          "stats generation record present but its bindings FAIL (stats_record_data_files_bound, stats_record_recomputed_matches): the record does not describe this dataset",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "changed_stats_control": {
+      "returned": {
+        "passed": false,
+        "failures": [
+          "stats_numeric_match_train_only",
+          "stats_record_stats_file_bound",
+          "stats_record_recomputed_matches"
+        ],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": false,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": false,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": false
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "record_binding_failed:stats_record_stats_file_bound,stats_record_recomputed_matches",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 5.0,
+              "all_episodes_max_abs_diff": 354.1485702514651
+            }
+          },
+          "stats_provenance_note": "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 5.0
+          }
+        },
+        "notes": [
+          "stats generation record present but its bindings FAIL (stats_record_stats_file_bound, stats_record_recomputed_matches): the record does not describe this dataset",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "count_missing": {
+      "returned": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "train_only_bound_record_recomputed",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 359.1485702514651
+            }
+          },
+          "stats_provenance_note": "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures.",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "honest_all_control": {
+      "returned": {
+        "passed": false,
+        "failures": [
+          "stats_numeric_match_train_only",
+          "stats_all_episode_contamination_not_detected",
+          "stats_record_split_matches_info"
+        ],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": false,
+          "stats_all_episode_contamination_not_detected": false,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": false,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "record_binding_failed:stats_record_split_matches_info",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 364.8158223470052,
+              "all_episodes_max_abs_diff": 0.0
+            },
+            "action": {
+              "train_only_max_abs_diff": 359.1485702514651,
+              "all_episodes_max_abs_diff": 0.0
+            }
+          },
+          "stats_provenance_note": "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "all",
+            "episodes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "stats generation record present but its bindings FAIL (stats_record_split_matches_info): the record does not describe this dataset",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "identical_values_relabelled_train": {
+      "returned": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              2272.763,
+              1431.013,
+              841.615,
+              802.344,
+              2714.766,
+              2942.689,
+              2231.394,
+              2538.687,
+              2072.909,
+              3030.864,
+              2707.376,
+              782.138
+            ],
+            "max": [
+              2357.766,
+              1473.134,
+              927.301,
+              883.413,
+              2772.367,
+              3007.561,
+              2275.599,
+              2629.988,
+              2121.004,
+              3104.178,
+              2762.342,
+              828.541
+            ],
+            "mean": [
+              2315.322,
+              1445.836,
+              879.595,
+              825.541,
+              2744.016,
+              2988.503,
+              2251.453,
+              2575.107,
+              2096.869,
+              3059.296,
+              2738.168,
+              807.927
+            ],
+            "std": [
+              24.473,
+              14.126,
+              24.342,
+              24.486,
+              15.897,
+              20.006,
+              13.357,
+              25.035,
+              13.416,
+              21.312,
+              17.622,
+              14.46
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              2254.75,
+              1405.893,
+              811.972,
+              766.548,
+              2702.971,
+              2982.457,
+              2173.278,
+              2519.728,
+              2047.402,
+              3007.106,
+              2658.769,
+              744.961
+            ],
+            "max": [
+              2346.855,
+              1494.806,
+              945.231,
+              858.568,
+              2777.673,
+              3049.644,
+              2273.699,
+              2688.633,
+              2156.529,
+              3080.082,
+              2798.792,
+              862.686
+            ],
+            "mean": [
+              2308.415,
+              1439.556,
+              885.107,
+              822.87,
+              2743.473,
+              3007.63,
+              2246.486,
+              2597.041,
+              2099.703,
+              3050.637,
+              2730.041,
+              811.691
+            ],
+            "std": [
+              27.818,
+              22.97,
+              42.373,
+              24.827,
+              23.874,
+              19.009,
+              28.98,
+              46.408,
+              31.067,
+              22.34,
+              37.946,
+              34.528
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1
+            ],
+            "S2": [
+              2,
+              3
+            ]
+          },
+          "stats_provenance": "train_only_bound_record_recomputed",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 3.552713678800501e-15
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 7.105427357601002e-15
+            }
+          },
+          "stats_provenance_note": "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures.",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1
+            ],
+            "info_train_episodes": [
+              0,
+              1
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats generation record bound to the split would be needed",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "missing_record": {
+      "returned": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "train_only_numeric_match_contamination_not_detected",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 359.1485702514651
+            }
+          },
+          "stats_provenance_note": "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown",
+          "stats_record": "absent"
+        },
+        "notes": [
+          "no meta/nexarm_stats_record.json: stats provenance stays numeric-only (unknown generation process)",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "wrong_count_control": {
+      "returned": {
+        "passed": false,
+        "failures": [
+          "stats_record_recomputed_matches"
+        ],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": false
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "record_binding_failed:stats_record_recomputed_matches",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 359.1485702514651
+            }
+          },
+          "stats_provenance_note": "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "stats generation record present but its bindings FAIL (stats_record_recomputed_matches): the record does not describe this dataset",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "wrong_generator_declaration": {
+      "returned": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "train_only_bound_record_recomputed",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 359.1485702514651
+            }
+          },
+          "stats_provenance_note": "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures.",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "wrong_inventory": {
+      "returned": {
+        "passed": true,
+        "failures": [],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": true,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              773.53,
+              797.413,
+              841.615,
+              802.344,
+              1448.641,
+              2515.613,
+              1820.993,
+              2538.687,
+              1727.703,
+              1742.359,
+              1387.962,
+              782.138
+            ],
+            "max": [
+              3192.21,
+              2619.784,
+              2861.246,
+              1621.841,
+              2772.367,
+              3007.561,
+              3184.321,
+              2979.474,
+              2249.358,
+              3174.533,
+              3141.811,
+              2805.737
+            ],
+            "mean": [
+              2073.861,
+              1770.392,
+              1986.733,
+              1183.051,
+              2120.504,
+              2791.361,
+              2352.6,
+              2819.411,
+              1995.525,
+              2444.899,
+              2204.545,
+              1736.026
+            ],
+            "std": [
+              848.563,
+              684.39,
+              763.728,
+              276.685,
+              510.927,
+              170.018,
+              482.834,
+              151.373,
+              171.058,
+              662.855,
+              740.438,
+              734.198
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              756.306,
+              777.841,
+              811.972,
+              766.548,
+              1423.932,
+              2493.73,
+              1816.545,
+              2519.728,
+              1744.927,
+              1722.201,
+              1342.199,
+              744.961
+            ],
+            "max": [
+              3184.871,
+              2653.969,
+              2871.704,
+              1627.761,
+              2777.673,
+              3049.644,
+              3221.191,
+              3026.586,
+              2272.756,
+              3171.993,
+              3190.592,
+              2810.672
+            ],
+            "mean": [
+              2071.792,
+              1772.796,
+              1986.767,
+              1177.118,
+              2120.455,
+              2796.246,
+              2348.971,
+              2829.067,
+              1996.504,
+              2439.31,
+              2199.456,
+              1736.428
+            ],
+            "std": [
+              835.163,
+              690.261,
+              760.651,
+              276.687,
+              514.945,
+              177.884,
+              481.81,
+              147.183,
+              171.501,
+              662.57,
+              738.695,
+              732.122
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1,
+              2
+            ],
+            "S2": [
+              3
+            ]
+          },
+          "stats_provenance": "train_only_bound_record_recomputed",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 364.8158223470052
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 359.1485702514651
+            }
+          },
+          "stats_provenance_note": "meta/nexarm_stats_record.json present and every binding recomputed: split episodes, data file sha256, stats.json sha256, key order/dims, conventions, generator; statistics recomputed over the recorded episodes match. Still synthetic/offline unless the data files themselves are real captures.",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "train",
+            "episodes": [
+              0,
+              1,
+              2
+            ],
+            "info_train_episodes": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    }
+  },
+  "cli": {
+    "baseline": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 50, \"notes\": [\"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "wrong_inventory": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 50, \"notes\": [\"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "count_missing": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 50, \"notes\": [\"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "wrong_count_control": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"stats_record_recomputed_matches\"], \"n_checks\": 50, \"notes\": [\"stats generation record present but its bindings FAIL (stats_record_recomputed_matches): the record does not describe this dataset\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "changed_data_control": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"stats_numeric_match_train_only\", \"stats_record_data_files_bound\", \"stats_record_recomputed_matches\"], \"n_checks\": 50, \"notes\": [\"stats generation record present but its bindings FAIL (stats_record_data_files_bound, stats_record_recomputed_matches): the record does not describe this dataset\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "identical_values_relabelled_train": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 50, \"notes\": [\"train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats generation record bound to the split would be needed\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    }
+  },
+  "identical_history_control": {
+    "actual_call": "independent numpy float64 stats over episode_index in [2,3]; all four episodes have identical vector values",
+    "honest_validation_report": {
+      "returned": {
+        "passed": false,
+        "failures": [
+          "stats_record_split_matches_info"
+        ],
+        "checks": {
+          "info_present": true,
+          "info_codebase_v3": true,
+          "info_fps_matches": true,
+          "state_feature_shape_and_names": true,
+          "action_feature_shape_and_names": true,
+          "camera_features_present": true,
+          "tasks_present_nonempty": true,
+          "task_index_contiguous": true,
+          "episodes_table_present": true,
+          "episode_index_contiguous_from_zero": true,
+          "episode_lengths_positive": true,
+          "episode_frame_ranges_consistent": true,
+          "info_total_episodes_matches": true,
+          "data_table_present": true,
+          "data_required_columns": true,
+          "info_total_frames_matches": true,
+          "global_index_contiguous": true,
+          "timestamps_finite": true,
+          "episode_rows_bound_to_metadata_ranges": true,
+          "episode_rows_in_declared_file": true,
+          "frame_index_per_episode": true,
+          "timestamps_start_at_zero": true,
+          "timestamps_strictly_increasing": true,
+          "timestamp_step_matches_fps": true,
+          "episode_rows_match_lengths": true,
+          "task_index_values_known": true,
+          "state_dim_12": true,
+          "state_finite": true,
+          "state_saturation_below_warn": true,
+          "action_dim_12": true,
+          "action_finite": true,
+          "action_saturation_below_warn": true,
+          "splits_declared": true,
+          "splits_are_episode_ranges_non_overlapping": true,
+          "splits_cover_all_episodes": true,
+          "sessions_cover_all_episodes": true,
+          "no_session_spans_two_splits": true,
+          "stats_present_for_state_and_action": true,
+          "stats_values_finite_and_shaped": true,
+          "stats_numeric_match_train_only": true,
+          "stats_all_episode_contamination_not_detected": true,
+          "stats_record_readable": true,
+          "stats_record_version_supported": true,
+          "stats_record_split_matches_info": false,
+          "stats_record_data_files_bound": true,
+          "stats_record_stats_file_bound": true,
+          "stats_record_keys_bound": true,
+          "stats_record_generator_declared": true,
+          "stats_record_conventions_declared": true,
+          "stats_record_recomputed_matches": true
+        },
+        "metrics": {
+          "camera_features": {
+            "observation.images.zed_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_left": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ],
+            "observation.images.wrist_right": [
+              "video",
+              [
+                3,
+                480,
+                640
+              ]
+            ]
+          },
+          "tasks": [
+            "pick the cube"
+          ],
+          "episodes": {
+            "n": 4,
+            "lengths": [
+              10,
+              10,
+              10,
+              10
+            ]
+          },
+          "metadata_range_conflicts": [],
+          "timestamp_step_violations": 0,
+          "rows_per_episode": {
+            "0": 10,
+            "1": 10,
+            "2": 10,
+            "3": 10
+          },
+          "state": {
+            "min": [
+              2272.763,
+              1431.013,
+              841.615,
+              802.344,
+              2714.766,
+              2942.689,
+              2231.394,
+              2538.687,
+              2072.909,
+              3030.864,
+              2707.376,
+              782.138
+            ],
+            "max": [
+              2357.766,
+              1473.134,
+              927.301,
+              883.413,
+              2772.367,
+              3007.561,
+              2275.599,
+              2629.988,
+              2121.004,
+              3104.178,
+              2762.342,
+              828.541
+            ],
+            "mean": [
+              2315.322,
+              1445.836,
+              879.595,
+              825.541,
+              2744.016,
+              2988.503,
+              2251.453,
+              2575.107,
+              2096.869,
+              3059.296,
+              2738.168,
+              807.927
+            ],
+            "std": [
+              24.473,
+              14.126,
+              24.342,
+              24.486,
+              15.897,
+              20.006,
+              13.357,
+              25.035,
+              13.416,
+              21.312,
+              17.622,
+              14.46
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "action": {
+            "min": [
+              2254.75,
+              1405.893,
+              811.972,
+              766.548,
+              2702.971,
+              2982.457,
+              2173.278,
+              2519.728,
+              2047.402,
+              3007.106,
+              2658.769,
+              744.961
+            ],
+            "max": [
+              2346.855,
+              1494.806,
+              945.231,
+              858.568,
+              2777.673,
+              3049.644,
+              2273.699,
+              2688.633,
+              2156.529,
+              3080.082,
+              2798.792,
+              862.686
+            ],
+            "mean": [
+              2308.415,
+              1439.556,
+              885.107,
+              822.87,
+              2743.473,
+              3007.63,
+              2246.486,
+              2597.041,
+              2099.703,
+              3050.637,
+              2730.041,
+              811.691
+            ],
+            "std": [
+              27.818,
+              22.97,
+              42.373,
+              24.827,
+              23.874,
+              19.009,
+              28.98,
+              46.408,
+              31.067,
+              22.34,
+              37.946,
+              34.528
+            ],
+            "saturation_ratio_at_raw_limits": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "joints": [
+              "left_shoulder_pan.pos",
+              "left_shoulder_lift.pos",
+              "left_elbow_flex.pos",
+              "left_wrist_flex.pos",
+              "left_wrist_roll.pos",
+              "left_gripper.pos",
+              "right_shoulder_pan.pos",
+              "right_shoulder_lift.pos",
+              "right_elbow_flex.pos",
+              "right_wrist_flex.pos",
+              "right_wrist_roll.pos",
+              "right_gripper.pos"
+            ]
+          },
+          "session_split_leaks": {},
+          "sessions": {
+            "S1": [
+              0,
+              1
+            ],
+            "S2": [
+              2,
+              3
+            ]
+          },
+          "stats_provenance": "record_binding_failed:stats_record_split_matches_info",
+          "stats_vs_recomputed": {
+            "observation.state": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 3.552713678800501e-15
+            },
+            "action": {
+              "train_only_max_abs_diff": 0.0,
+              "all_episodes_max_abs_diff": 7.105427357601002e-15
+            }
+          },
+          "stats_provenance_note": "numeric consistency only: a generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be needed to PROVE provenance; absent record -> unknown",
+          "stats_record": "present",
+          "stats_record_split": {
+            "name": "val",
+            "episodes": [
+              2,
+              3
+            ],
+            "info_train_episodes": [
+              0,
+              1
+            ]
+          },
+          "stats_record_file_problems": [],
+          "stats_record_recomputed_max_abs_diff": {
+            "observation.state": 0.0,
+            "action": 0.0
+          }
+        },
+        "notes": [
+          "train-only and all-episode statistics coincide within tolerance: the numeric check passes but the provenance of stats.json is UNKNOWN (identical values cannot prove a train-only generation); a stats generation record bound to the split would be needed",
+          "stats generation record present but its bindings FAIL (stats_record_split_matches_info): the record does not describe this dataset",
+          "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+        ]
+      }
+    },
+    "honest_record": {
+      "record_version": 1,
+      "purpose": "binds meta/stats.json to the exact split, data files, keys and generator that produced it; self-described, verified by nexarm_transfer.dataset_check (recomputation) - NOT evidence of real-data origin",
+      "split": {
+        "name": "val",
+        "episodes": [
+          2,
+          3
+        ],
+        "declared_in": "meta/info.json splits"
+      },
+      "data_files": [
+        {
+          "path": "data/chunk-000/file-000.parquet",
+          "sha256": "913aaa5bd62d0be507fcdec1419649e53a0bd58fe30f5da9e6469f36b9a8ff19",
+          "rows": 40,
+          "episodes_present": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows_contributing": 20,
+          "contributes": true
+        }
+      ],
+      "stats_file": {
+        "path": "meta/stats.json",
+        "sha256": "6ef17f19a4708bdd76de317677cb630722ee56f8c0ada99537f439f7cd7f445d"
+      },
+      "keys": [
+        {
+          "key": "observation.state",
+          "order": 0,
+          "dims": [
+            12
+          ],
+          "names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ],
+          "dtype": "float32"
+        },
+        {
+          "key": "action",
+          "order": 1,
+          "dims": [
+            12
+          ],
+          "names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "numeric_conventions": {
+        "mean": "arithmetic mean over rows",
+        "std": "population standard deviation (ddof=0)",
+        "min_max": "elementwise over rows",
+        "count": "number of rows that contributed",
+        "accumulation_dtype": "float64",
+        "non_finite_policy": "not allowed (checker fails on NaN/Inf)"
+      },
+      "generator": {
+        "name": "independent_heldout_statistics",
+        "module_sha256": null,
+        "git_commit": "unknown",
+        "parameters": {
+          "actual_episodes": [
+            2,
+            3
+          ],
+          "synthetic": true
+        }
+      }
+    },
+    "data_and_stats_before": {
+      "meta/stats.json": "6ef17f19a4708bdd76de317677cb630722ee56f8c0ada99537f439f7cd7f445d",
+      "data/chunk-000/file-000.parquet": "913aaa5bd62d0be507fcdec1419649e53a0bd58fe30f5da9e6469f36b9a8ff19"
+    },
+    "data_and_stats_after": {
+      "meta/stats.json": "6ef17f19a4708bdd76de317677cb630722ee56f8c0ada99537f439f7cd7f445d",
+      "data/chunk-000/file-000.parquet": "913aaa5bd62d0be507fcdec1419649e53a0bd58fe30f5da9e6469f36b9a8ff19"
+    },
+    "unchanged": true,
+    "rewritten_record": {
+      "record_version": 1,
+      "purpose": "binds meta/stats.json to the exact split, data files, keys and generator that produced it; self-described, verified by nexarm_transfer.dataset_check (recomputation) - NOT evidence of real-data origin",
+      "split": {
+        "name": "train",
+        "episodes": [
+          0,
+          1
+        ],
+        "declared_in": "meta/info.json splits"
+      },
+      "data_files": [
+        {
+          "path": "data/chunk-000/file-000.parquet",
+          "sha256": "913aaa5bd62d0be507fcdec1419649e53a0bd58fe30f5da9e6469f36b9a8ff19",
+          "rows": 40,
+          "episodes_present": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows_contributing": 20,
+          "contributes": true
+        }
+      ],
+      "stats_file": {
+        "path": "meta/stats.json",
+        "sha256": "6ef17f19a4708bdd76de317677cb630722ee56f8c0ada99537f439f7cd7f445d"
+      },
+      "keys": [
+        {
+          "key": "observation.state",
+          "order": 0,
+          "dims": [
+            12
+          ],
+          "names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ],
+          "dtype": "float32"
+        },
+        {
+          "key": "action",
+          "order": 1,
+          "dims": [
+            12
+          ],
+          "names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ],
+          "dtype": "float32"
+        }
+      ],
+      "numeric_conventions": {
+        "mean": "arithmetic mean over rows",
+        "std": "population standard deviation (ddof=0)",
+        "min_max": "elementwise over rows",
+        "count": "number of rows that contributed",
+        "accumulation_dtype": "float64",
+        "non_finite_policy": "not allowed (checker fails on NaN/Inf)"
+      },
+      "generator": {
+        "name": "independent_review_record_only",
+        "module_sha256": null,
+        "git_commit": "unknown",
+        "parameters": {
+          "actual_stats_computation": "validation episodes2/3 20 rows",
+          "record_claim": "train episodes0/1 20 rows",
+          "synthetic": true
+        }
+      }
+    }
+  }
+}

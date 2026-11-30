@@ -1,0 +1,194 @@
+{
+  "stage": "Round 18 (software, M3 capture boundaries per supervisor_formal_round_015.json): FR15-01 - the owned clock now keeps a single monotonic high-water mark over EVERY attribution read (open, every poll, every ingest, every selection); any rollback below it raises and nothing is re-labelled fresh. FR15-02 - each src.read() is bound to the session (generation) it STARTED in and re-checked when it returns (a read that crosses close or close+reopen is discarded and the poll stops), a driver stamp earlier than the session's open time is rejected as a pre-session frame, and unstamped frames are attributable only through a traceable queue-isolation contract (flush() called at open, logged) - otherwise they carry queue_isolation='unverified', are counted, and can never make a selection complete. FR12-05 - provenance labels renamed to what the numbers prove. FR16-01 - robot_layout.base_orientation wording aligned with the 370 mm user source. Round 17 documentation follow-up - the bar/pad insertion notes now state that pad pre-compression starts as the pad enters the ear notch (~0.2 mm) and reaches 0.5 mm over the camera top; generator re-run only to keep the output notes consistent (every STL byte-identical, 0 interference unchanged).",
+  "date": "2026-11-29",
+  "round": 18,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json",
+    "review/history/claude_handoff_round_015.json",
+    "review/history/claude_handoff_round_016.json",
+    "review/history/claude_handoff_round_017.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_015.json + supervisor_to_claude_round_015.md (FR15-01 P2, FR15-02 P2 blocking M3 boundary changes; FR12-05 P3 naming; FR12-03/04 closed offline; FR12-01/02 original cases fixed with the new boundaries open; reviewer answer on a future stats record)",
+    "review/supervisor_formal_round_016.json + supervisor_to_claude_round_016.md (370 mm layout values accepted; FR16-01 P3 wording; FR14-01 carried open at that baseline, Round 17 to be re-reviewed separately)",
+    "review/supervisor_formal_round_017.json + supervisor_to_claude_round_017.md (FR14-01 CLOSED in limited offline nominal geometry; no new blocking geometry finding; documentation follow-up on where pre-compression starts; no rib required; print/load/vibration NOT released)",
+    "review/codex_to_claude_020.md (root separated the displayed arm poses to +/-15 deg in simulation; 370 mm / 45 deg / 800 x 25 / 2 mm kept; no CAD rework for Claude; continue FR15-01/02 + FR16-01 wording - done in this round)",
+    "review/codex_to_claude_019.md (priorities: fix FR15 after the formal report, do not self-close; CAD frozen pending FR14-01 re-review; training preparation is root's)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12, torch 2.11.0+cu128 unused by these tests)",
+  "git_commit": "9508322717f4fff0a78d4129766aa95190f46a12",
+  "git_note": "round 18 commit stages only Claude-owned paths (src/nexarm_transfer/capture.py, dataset_check.py, tests/test_capture.py, tests/test_dataset_check.py, cad/design_parameters.json, review/claude_handoff.json, review/history/claude_handoff_round_017.json, 02_交流与审查记录.md). No root-owned path touched; no CAD rebuild (STL hashes unchanged from round 17).",
+  "human_readable_report": "02_交流与审查记录.md (第 18 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/capture.py",
+      "src/nexarm_transfer/dataset_check.py",
+      "tests/test_capture.py",
+      "tests/test_dataset_check.py",
+      "cad/design_parameters.json",
+      "cad/build_cad.py",
+      "cad/camera_stand/build_camera_stand.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_017.json"
+    ],
+    "regenerated_cad_outputs": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/assembly_sequence.json",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/parts_manifest.json",
+      "cad/camera_stand/out/bom.json",
+      "cad/camera_stand/out/step/* (STEP headers carry the export timestamp; geometry unchanged)"
+    ],
+    "stl_status_vs_previous_commit": [
+      "(no STL changed)"
+    ],
+    "untouched_by_design": [
+      "all stand/cradle geometry (FR14-01 closed by round 17 review; no rib added per reviewer answer)",
+      "guarded_follower / command_guard / state_validity / fake_bus / offline_acceptance (M2/M0 core unchanged, hashes below)"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/capture.py": "848fb32d22a991fffd79d7e7076341cc4295d584248f54b94cbe1067d0118d22",
+    "src/nexarm_transfer/dataset_check.py": "9cbc83f377162104c58352e17bb49bce33052284dab374d5a387fabbc03e30af",
+    "tests/test_capture.py": "723a6604869c828d3bc1676818b1e5305478bfa510e744ddb1d455314d3e1973",
+    "tests/test_dataset_check.py": "52fa857083ccd37b90c3d24408b7486fe03d87518b4bd0431c4a2de5f7799093",
+    "cad/design_parameters.json": "113fc47fe5d9e6c49b4197a2683370ed6736e0e487b9610bbb25756a83f71587",
+    "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
+    "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a",
+    "cad/camera_stand/out/assembly_manifest.json": "88637e6e26e57780da8166b2b62308957739bd31805f856cda0bd1f24337002e",
+    "cad/camera_stand/out/assembly_sequence.json": "0c041df2a3a567d4b0f049e8c82dd8ae12f60925cc3fe2179e966503fd9bf39e",
+    "cad/camera_stand/out/interference_report.json": "290b39416c17c1e476f3ccaf8f56dfc039a6f606049f9b9f2680e21d125732e5",
+    "cad/camera_stand/out/parts_manifest.json": "83e668c4e2aeb356b67b9b48d0d83b895a40ac2a6cf005ffd595a55b65319918",
+    "cad/camera_stand/out/bom.json": "20a7456c7b3640b34165b9ed20c50a33ed0344280ed605fcfe61df22ec3af435",
+    "stl": {
+      "cad/camera_stand/out/stl/angle_block_45deg.stl": "a0c16971a7ff5698fbd0981257b608154d3aaa394acbbd587264aa9e50cd3a66",
+      "cad/camera_stand/out/stl/angle_block_60deg.stl": "5e527f58613f9cf2907c09d5939872326e2e33014876e6b753ea02166664af8e",
+      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
+      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
+      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
+      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
+      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "c532377bf387db5b8634caecb8b2489f03eb890b8c11726f91d002df7b3ef813",
+      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
+      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
+      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
+      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
+      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
+      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
+      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
+      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
+      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
+      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
+      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
+      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
+      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
+      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "9706f0617e8045e2c7f5ce65aff6190e7670c032e45d7786358e2c877d882b1f",
+      "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl": "8f1ced8a40c732346384bca2b59ae9c67aa4b569ed5894865bfd55802a479a85",
+      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    },
+    "unchanged_core": {
+      "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+      "src/nexarm_transfer/command_guard.py": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498",
+      "src/nexarm_transfer/state_validity.py": "f944ad0e625ba67f805509c339df4af5a29788f7d4521d811d5a416cbdd679f6",
+      "src/nexarm_transfer/fake_bus.py": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1",
+      "src/nexarm_transfer/offline_acceptance.py": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060",
+      "src/nexarm_transfer/synthetic_dataset.py": "d9199bcea0a5b9a6c62f302888cc69cdeaca776789e58c6576f4dcf372ac221b",
+      "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round18.txt",
+      "result": "402 passed (7 new FR15 capture tests + the 1 extended rollback test; 0 failed; no hardware, no network)"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "exit_code": 0,
+      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
+      "result": "notes-only re-run: 30 parts, stand_pass=True, 345 pairs 0 interference, 23.7 s; STL status vs previous commit: unchanged"
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none (no serial port, camera, torque or motion; no model download; no training)",
+  "fr15_01": {
+    "change": "CaptureManager._hwm: every owned-clock read used for attribution goes through _now(), which refuses a finite value below the high-water mark and commits the new value; open_all records session_open_t through it; poll() reads the clock at entry (frames or not) and _ingest() per frame; select_for_tick() per call. The former _last_tick_t-only comparison is gone.",
+    "closure_evidence": {
+      "poll_then_rollback_before_first_select": "tests/test_capture.py::test_clock_rollback_between_poll_and_first_selection_is_refused (reviewer's reproduction: open at 98, stamp 99 polled at 100, select at 99.01 -> RuntimeError; latest unchanged; at the true time 100 the frame is stale (control); a new frame at 100.01 recovers complete)",
+      "poll_between_two_selects_then_rollback_multi_source": "tests/test_capture.py::test_clock_rollback_between_two_selections_seen_only_by_a_poll_is_refused (4-source rig: select at 100.0, poll at 100.4, select and poll at 100.2 both refused)",
+      "forward_progress_control": "every pre-existing capture test (normal advancing clock) still passes; max_age values untouched"
+    }
+  },
+  "fr15_02": {
+    "change": [
+      "poll(): gen0 = session_id captured BEFORE src.read(); if the session changed or the manager is no longer active when the read returns, the frame is discarded (counter cross_session_read_discarded, event logged) and the poll returns what it had accepted before the boundary (the next poll serves the new session). ReceivedFrame.session_id is gen0, not the current id at ingest.",
+      "_ingest(): a driver host stamp earlier than the session's open time (owned clock at open_all) is rejected (pre_session_stamp_rejected, event logged) - the queued-in-old-session frame of the reviewer's reproduction is never published in session 2.",
+      "queue isolation contract: after a successful src.open(), open_all() calls src.flush() when the source provides one (event queue_flushed_on_open) - the FakeFrameSource.flush() drops every frame queued strictly before that instant; a source without flush() is logged queue_isolation_unverified and its UNSTAMPED frames are ingested with ReceivedFrame.queue_isolation='unverified' (counter unverified_queue_frames), reported in the selection entry with reason unverified_queue_attribution and complete=False. Stamped frames are verified by the stamp-vs-open-time rule instead.",
+      "select_for_tick() bundle gains session_open_t; report() gains the three counters per source."
+    ],
+    "closure_evidence": {
+      "queued_old_session_frame": "tests/test_capture.py::test_frame_queued_in_the_old_session_is_not_relabelled_after_reopen (no-flush source; stamp 100 vs session 2 open 100.01 -> pre_session_stamp_rejected=1; only the new frame selected)",
+      "flush_contract": "tests/test_capture.py::test_source_with_flush_drops_the_old_queue_at_open (unstamped old frame dropped by flush at reopen; nothing published; 'flush' visible in the source call log)",
+      "no_flush_unstamped": "tests/test_capture.py::test_unstamped_frames_without_a_flush_contract_never_complete_a_selection (queue_isolation='unverified', complete=False, event queue_isolation_unverified)",
+      "inflight_close_reopen": "tests/test_capture.py::test_in_flight_read_across_close_and_reopen_is_discarded (read_hook performs close_all + open_all inside read: frame discarded, latest None, cross_session_read_discarded=1, bundle session_id=2 incomplete; a genuine session-2 frame then recovers)",
+      "inflight_close_only_multi_source": "tests/test_capture.py::test_close_only_mid_stream_in_a_multi_source_rig_discards_the_outstanding_read (4 sources; close_all inside the second source's read: nothing published, poll stops, selection refused)",
+      "new_session_seq0_control": "tests/test_capture.py::test_close_revokes_selection_and_reopen_accepts_seq_zero_never_old_frames (pre-existing, still passing)"
+    },
+    "attribution_basis_traceability": "per frame: ReceivedFrame.session_id (generation at read start), time_provenance (driver|poll), queue_isolation (verified|unverified); per session: events opened / queue_flushed_on_open / queue_isolation_unverified / pre_session_stamp_rejected / cross_session_read_discarded; per source: counters in report().",
+    "test_adjustments": [
+      "test_missing_driver_stamp_is_poll_attributed_and_labelled: the unstamped frame is now scheduled AT the open instant (100.0) instead of 0.05 s before it - a frame queued before open is, by the new contract, flushed; assertions unchanged (poll provenance, age 0.0)",
+      "test_partial_open_failure_rolls_back_and_reports_unclosed: the successfully opened source now shows ['enumerate','open','flush','close']; the failed one ['enumerate','open','close']"
+    ]
+  },
+  "fr12_05": {
+    "change": "dataset_check.py: stats_provenance label 'train_only_confirmed' -> 'train_only_numeric_match_contamination_not_detected'; boolean check 'stats_not_from_all_episodes' -> 'stats_all_episode_contamination_not_detected'; new metrics.stats_provenance_note stating that numeric consistency does not prove the generation process and that a bound generation record (split episodes, data/stats SHA, key order, generator + parameters) recomputed by the checker would be required. Unknown cases keep 'undetermined_*'.",
+    "tests": "tests/test_dataset_check.py two assertions renamed; all 19 injected faults + FR12 cases pass"
+  },
+  "fr14_01_round17_followup": {
+    "status_per_reviewer": "closed (limited offline nominal geometry); print fit, load, vibration, TPU force/friction NOT released",
+    "doc_change": "cad/build_cad.py bar_pad_insertion_policy.flexible_step and cad/camera_stand/build_camera_stand.py assembly step 9 now say the pre-compression starts as the pad enters the ear notch (~0.2 mm nominal) and reaches the full 0.5 mm over the camera top; no geometry change, no rib added (reviewer answer: pocket registration sufficient; keep the verified clearance)"
+  },
+  "fr16_01": {
+    "change": "cad/design_parameters.json robot_layout.base_orientation now says the 370 mm centre spacing is user-reported (codex_018) and that only the 75 mm y offset and the absolute x placement remain display assumptions; center_spacing_source unchanged; no CAD regeneration (STL/manifests untouched)."
+  },
+  "verified_results": [
+    "pytest 402 passed, exit 0 (outputs/m0/pytest_round18.txt)",
+    "all seven reviewer-shaped counterexamples are now failing-closed in tests (rollback before first select, rollback between selects via poll, queued old-session frame, in-flight read across close+reopen, close-only mid-stream multi-source, unstamped frames without flush) with the normal-progress controls still passing",
+    "M2/M0 core module hashes unchanged (listed)"
+  ],
+  "unverified_claims": [
+    "real camera SDK queue semantics (whether a flush() really empties the driver queue, whether stamps are arrival stamps) are NOT verified - the contract is declared and logged, not proven on hardware",
+    "thread safety / concurrent read-close interleavings beyond the single-threaded read_hook model are untested",
+    "dataset provenance is still numeric-only; no generation record exists yet",
+    "no real LeRobot video loading, no real data, no training"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "Await the FR15-01/02 re-review and the Round 17 FR14-01 re-review; if accepted, next software item is the dataset generation record (meta/nexarm_stats_record.json) per the reviewer's answer, written by the (future) export tool and recomputed by the checker.",
+  "questions_for_reviewer": [
+    "For a real driver that offers neither arrival stamps nor a flush(), should the manager REFUSE to open the source (fail-closed) rather than ingesting unverified frames that can never complete a tick? Current behaviour is ingest-and-mark so the operator can see the frames while the tick stays incomplete."
+  ]
+}

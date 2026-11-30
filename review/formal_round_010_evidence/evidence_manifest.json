@@ -1,0 +1,187 @@
+[
+  {
+    "path": "review/formal_round_010_evidence/software_round010_authorbus_control.log",
+    "bytes": 324,
+    "sha256": "32422dc8e4d4995093910a22c2d7dc047d4fa784d11532b5814bdd88f542b59f"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_authorbus_control.py",
+    "bytes": 2859,
+    "sha256": "b114ec07a4f281af9c948bb63c5bd9026519f0a31a9bd607ecf087aa70f07661"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_authorbus_results.json",
+    "bytes": 10713,
+    "sha256": "76482cf0c2c35a2e7c11272c5761d07832d23a283fbce308afdc59915065ac64"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_fault_probe.log",
+    "bytes": 1726,
+    "sha256": "c2824671982cd90f5e90383e5785febc423d7552ef7b8ba3cb1fceb6a29a508e"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_fault_probe.py",
+    "bytes": 18896,
+    "sha256": "e94a4c63e3faeb5220b39f08e4eb93dfd0ec99475ca0013d3cee0db6b08d0d93"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_fault_results.json",
+    "bytes": 431860,
+    "sha256": "72b0191ec8b0dcda41603e6e6757ae7defb03a4a8cd0ab92268f3486f9684e87"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_pytest.log",
+    "bytes": 405,
+    "sha256": "0ed9319c78099ab5662265257b7952b05a260a1a81508ffd274c4f938591989d"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/CLAUDE.md",
+    "bytes": 5897,
+    "sha256": "b8b816d53a273d048415b9c35bd8628aca85b6d9443a8fa2e6b544d19b675a88"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/configs/project_scope.json",
+    "bytes": 1951,
+    "sha256": "71e63958cce6a86baae3990fd1f5db524820a3401ce6ae94ff3aa1aac72b5aac"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/outputs/m0/pytest_round10.txt",
+    "bytes": 405,
+    "sha256": "0ed9319c78099ab5662265257b7952b05a260a1a81508ffd274c4f938591989d"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/outputs/m2/fault_injection_round10.json",
+    "bytes": 131818,
+    "sha256": "5e92f1da344d16dd80a3030580f629fa87edb09f0f8b297ed124664fa1c4ac7a"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/pyproject.toml",
+    "bytes": 352,
+    "sha256": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/references/source_manifest.json",
+    "bytes": 2301,
+    "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/review/claude_handoff.json",
+    "bytes": 10065,
+    "sha256": "3fad5b93ec05324042c8a185ae4b406e4e7190b7c6c2ba33c1976a1d67c7a2d1"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/review/codex_to_claude_013.md",
+    "bytes": 2009,
+    "sha256": "ad965a2c41bcfca170287cd3a726965e734e6fcde059131f228983405ed4afaf"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/review/history/claude_handoff_round_009.json",
+    "bytes": 32857,
+    "sha256": "84c7284656779556323099839085c66680834a8fd678fee8fab59f492f7444e1"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/review/supervisor_formal_round_008.json",
+    "bytes": 18740,
+    "sha256": "e092295055dc3bf4f1b20bc2efb59d79697bec7a65913787d1caa5042917c683"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/scripts/m0_artifact_binding_negative_control.py",
+    "bytes": 7631,
+    "sha256": "0d995a1b6c6a392339844cddbdbfb4a5a322ce9cc44683de96eff01be1b5cd61"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/scripts/m0_environment_audit.py",
+    "bytes": 12310,
+    "sha256": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/scripts/m0_interface_audit.py",
+    "bytes": 18370,
+    "sha256": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/scripts/m0_offline_smolvla_check.py",
+    "bytes": 26047,
+    "sha256": "f275d17189ea462eb64c00a6d7f32ed0749e3b87f1f52fcc2dc9d88511ede273"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/scripts/m2_fault_injection_log.py",
+    "bytes": 27058,
+    "sha256": "c9b5b85bd2f191eb2f3286004c51b40c3746426e4cafbb3628083eddd073edc0"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/__init__.py",
+    "bytes": 1299,
+    "sha256": "cfc32b70f9c9b09fd6cdc047f9e89720910650914af23fc6c5110fe5c4263b9e"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/command_guard.py",
+    "bytes": 13583,
+    "sha256": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/contracts.py",
+    "bytes": 6414,
+    "sha256": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/fake_bus.py",
+    "bytes": 7617,
+    "sha256": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/guarded_follower.py",
+    "bytes": 36373,
+    "sha256": "c8384bb09b70affdcab3d0b82960af6e1e8c24b4763ebb2fd4edccfe1935ed8e"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/offline_acceptance.py",
+    "bytes": 12226,
+    "sha256": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/protocol.py",
+    "bytes": 12197,
+    "sha256": "66fd3a8d1053828c3f29ba5de5997b9cc6790ae7a5f877ff15c2e79aad69c95c"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/src/nexarm_transfer/state_validity.py",
+    "bytes": 12979,
+    "sha256": "f944ad0e625ba67f805509c339df4af5a29788f7d4521d811d5a416cbdd679f6"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/tests/test_artifact_binding.py",
+    "bytes": 6106,
+    "sha256": "dc17cbf19eaea9768ea79d884d5083281394181bd59b50c1d33535f7e7ef0c44"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/tests/test_contracts.py",
+    "bytes": 13471,
+    "sha256": "81a8d906b9366f44996606f9455d11da81fe89a338251ab16f1007e3bb008e07"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/tests/test_guarded_follower.py",
+    "bytes": 41932,
+    "sha256": "18054922452ebec292511e4f2d9ca89c58a38ab7fafbc44e98b3598437a97afc"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/tests/test_offline_acceptance.py",
+    "bytes": 18448,
+    "sha256": "0b5456eb2f5b05de286d1eabc6a59940f18333dd8bd6c243296a23f86155041f"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/tests/test_protocol.py",
+    "bytes": 11247,
+    "sha256": "0952e9a5fa0d9ce7bfb2ae7042355cede4891c002c704f56894c56bb034bfec1"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot/tests/test_state_validity.py",
+    "bytes": 9852,
+    "sha256": "caea3d08d7315568940975853b531d73f86aaf8583e30aa23321df2df3bbdefa"
+  },
+  {
+    "path": "review/formal_round_010_evidence/software_round010_snapshot_manifest.json",
+    "bytes": 14493,
+    "sha256": "8581a1ed7eabaed03cb07d7fbdd2320165bb3aa827c4503807344c9b39d1e05f"
+  }
+]

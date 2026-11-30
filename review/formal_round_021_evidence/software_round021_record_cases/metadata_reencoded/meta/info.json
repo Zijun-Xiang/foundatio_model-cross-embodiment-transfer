@@ -1,0 +1,126 @@
+{
+   "codebase_version": "v3.0",
+   "robot_type": "nexarm_dual_synthetic",
+   "fps": 20,
+   "total_episodes": 4,
+   "total_frames": 40,
+   "total_tasks": 1,
+   "chunks_size": 1000,
+   "data_path": "data/chunk-{chunk_index:03d}/file-{file_index:03d}.parquet",
+   "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
+   "splits": {
+      "train": "0:3",
+      "val": "3:4"
+   },
+   "features": {
+      "observation.state": {
+         "dtype": "float32",
+         "shape": [
+            12
+         ],
+         "names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+         ]
+      },
+      "action": {
+         "dtype": "float32",
+         "shape": [
+            12
+         ],
+         "names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+         ]
+      },
+      "observation.images.zed_left": {
+         "dtype": "video",
+         "shape": [
+            3,
+            480,
+            640
+         ],
+         "names": [
+            "channels",
+            "height",
+            "width"
+         ]
+      },
+      "observation.images.wrist_left": {
+         "dtype": "video",
+         "shape": [
+            3,
+            480,
+            640
+         ],
+         "names": [
+            "channels",
+            "height",
+            "width"
+         ]
+      },
+      "observation.images.wrist_right": {
+         "dtype": "video",
+         "shape": [
+            3,
+            480,
+            640
+         ],
+         "names": [
+            "channels",
+            "height",
+            "width"
+         ]
+      },
+      "timestamp": {
+         "dtype": "float32",
+         "shape": [
+            1
+         ]
+      },
+      "frame_index": {
+         "dtype": "int64",
+         "shape": [
+            1
+         ]
+      },
+      "episode_index": {
+         "dtype": "int64",
+         "shape": [
+            1
+         ]
+      },
+      "index": {
+         "dtype": "int64",
+         "shape": [
+            1
+         ]
+      },
+      "task_index": {
+         "dtype": "int64",
+         "shape": [
+            1
+         ]
+      }
+   }
+}

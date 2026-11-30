@@ -1,0 +1,72 @@
+{
+ "policy": {
+  "policy": "one LeRobot episode per contiguous segment of accepted ticks; a new segment starts when the owned-clock gap exceeds period + segment_gap_tol_s or the in-segment jitter exceeds tick_jitter_tol_s; timestamp = frame_index / fps is faithful to real time inside a segment; the real gap between segments is recorded, never compressed; no action is fabricated; the locked reader clamps action chunks at episode boundaries",
+  "period_s": 0.05,
+  "segment_gap_tol_s": NaN,
+  "tick_jitter_tol_s": NaN,
+  "segments": "meta/nexarm_segments.json",
+  "split_rule": "train = every segment of the train CAPTURE episodes (leading range); every segment keeps its capture session in nexarm_splits.json so no session spans two splits; statistics from the train split only"
+ },
+ "capture_episodes": [
+  {
+   "capture_episode": 0,
+   "session_id": 1,
+   "accepted_rows": 4,
+   "lerobot_episodes": [
+    0
+   ],
+   "n_segments": 1
+  },
+  {
+   "capture_episode": 1,
+   "session_id": 2,
+   "accepted_rows": 3,
+   "lerobot_episodes": [
+    1
+   ],
+   "n_segments": 1
+  }
+ ],
+ "segments": [
+  {
+   "lerobot_episode": 0,
+   "capture_episode": 0,
+   "capture_session": 1,
+   "segment_index": 0,
+   "row_from": 0,
+   "row_to": 4,
+   "n_rows": 4,
+   "capture_rows": [
+    0,
+    4
+   ],
+   "tick_start_s": 100.02,
+   "tick_end_s": 100.47,
+   "gap_before_s": null,
+   "break_reason": null
+  },
+  {
+   "lerobot_episode": 1,
+   "capture_episode": 1,
+   "capture_session": 2,
+   "segment_index": 0,
+   "row_from": 4,
+   "row_to": 7,
+   "n_rows": 3,
+   "capture_rows": [
+    0,
+    3
+   ],
+   "tick_start_s": 200.02,
+   "tick_end_s": 200.12,
+   "gap_before_s": null,
+   "break_reason": null
+  }
+ ],
+ "train_capture_episodes": [
+  0
+ ],
+ "train_lerobot_episodes": [
+  0
+ ]
+}

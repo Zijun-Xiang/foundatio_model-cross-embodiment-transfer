@@ -13,8 +13,11 @@ from cad_assembly import load as load_cad, add as add_cad
 from official_robot import add_robot, quat
 
 
-def build():
+def build(pitch=None):
     snapshot, cad_base, manifest, cfg = load_cad(ROOT)
+    options=json.loads((ROOT/'simulation/layout_options.json').read_text(encoding='utf-8'))
+    if pitch is None:
+        pitch=options['zed_pitch_down_deg']
     directory = snapshot.get('output_dir')
     if directory != 'cad/camera_stand/out':
         raise ValueError('Freeze a complete compact-camera handoff before rebuilding')
@@ -22,7 +25,41 @@ def build():
     layout = json.loads((cad_base/'cad/design_parameters.json').read_text(encoding='utf-8'))['robot_layout']
     parts = json.loads((cad_base/directory/'parts_manifest.json').read_text(encoding='utf-8'))
     bom = json.loads((cad_base/directory/'bom.json').read_text(encoding='utf-8'))
-    width, depth, thickness = np.array([cfg['desk'][k] for k in ['width_x','depth_y','thickness_nominal']])*0.001
+    geometry_base = cad_base
+    angle_derivation = None
+    if pitch is not None and pitch != cfg['camera']['pitch_default_deg']:
+        derivation_path = ROOT/'simulation/angle_candidates/provenance.json'
+        derivation = json.loads(derivation_path.read_text(encoding='utf-8'))
+        if derivation['source_snapshot'] != snapshot['path']:
+            raise ValueError('Angle derivation belongs to a different frozen CAD source')
+        for name, expected in derivation['files_sha256'].items():
+            if hashlib.sha256((ROOT/name).read_bytes()).hexdigest() != expected:
+                raise ValueError(f'Angle derivation changed: {name}')
+        manifest = json.loads((ROOT/derivation['candidates'][str(pitch)]).read_text(encoding='utf-8'))
+        parts = json.loads((ROOT/'simulation/angle_candidates/parts_manifest.json').read_text(encoding='utf-8'))
+        geometry_base = ROOT
+        angle_derivation = {'pitch_deg':pitch, 'provenance':derivation_path.relative_to(ROOT).as_posix(),
+                            'provenance_sha256':hashlib.sha256(derivation_path.read_bytes()).hexdigest(),
+                            'status':'Actual angle-block geometry derived from frozen source; formal manufacturing default not yet updated'}
+    source_desk_mm = [cfg['desk'][k] for k in ['width_x','depth_y','thickness_nominal']]
+    measurement_path = ROOT/'references/user_measurements/desk_20261129.json'
+    measurement = json.loads(measurement_path.read_text(encoding='utf-8'))
+    width_mm = measurement['width_x_mm'] or source_desk_mm[0]
+    depth_mm, thickness_mm = measurement['depth_y_mm'], measurement['thickness_mm']
+    # Moving the whole stand to a measured rear edge preserves its interfaces.
+    # A different desk thickness would require a newly fitted CAD assembly.
+    if thickness_mm != source_desk_mm[2]:
+        raise ValueError('Measured thickness differs from frozen clamp setup; update CAD before importing')
+    delta_mm = np.array([(width_mm-source_desk_mm[0])/2, depth_mm-source_desk_mm[1], 0.0])
+    source_transforms = {e['instance']:e['translation_mm'][:] for e in manifest['instances']}
+    for entry in manifest['instances']:
+        if entry['instance'] != 'desk_nominal_reference':
+            entry['translation_mm'] = (np.asarray(entry['translation_mm'])+delta_mm).tolist()
+    width, depth, thickness = np.array([width_mm, depth_mm, thickness_mm])*0.001
+    spacing_mm=options['follower_base_center_spacing_mm']
+    front_y_mm=options['follower_base_y_from_front_edge_provisional_mm']
+    for side,sign in [('left',-1),('right',1)]:
+        layout[side+'_base_center_from_front_left']=[width_mm/2+sign*spacing_mm/2,front_y_mm]
     if not np.isfinite([width,depth,thickness]).all() or min(width,depth,thickness)<=0:
         raise ValueError('Invalid nominal desk dimensions')
     root=ET.Element('mujoco',model='NexArm two followers and compact ZED stand - candidate')
@@ -46,7 +83,7 @@ def build():
     for x in [.05,width-.05]:
         for y in [.05,depth-.05]:
             el(world,'geom',type='box',pos=[x,y,(-.8-thickness)/2],size=[.025,.025,(.8-thickness)/2],rgba=[.16,.19,.22,1])
-    inventory, skipped=add_cad(el,world,asset,ASSETS,cad_base,manifest)
+    inventory, skipped=add_cad(el,world,asset,ASSETS,geometry_base,manifest)
     camera_entry=next(e for e in manifest['instances'] if e['part']=='camera_envelope_nominal')
     zed=el(world,'body',name='zed_optics_nominal',pos=np.asarray(camera_entry['translation_mm'])*.001,quat=quat(np.radians(camera_entry['rotation_deg_xyz'])))
     for name,x in [('zed_left',-.0315),('zed_right',.0315)]:
@@ -72,7 +109,8 @@ def build():
         raise ValueError('Official baseplate reference mesh changed')
     el(asset,'mesh',name='official_baseplate',file=plate.name,scale=[.001]*3)
     actuator=el(root,'actuator'); pose=[]; robots=[]; centers=[]
-    for side,joint1 in [('left',55),('right',-55)]:
+    for side in ['left','right']:
+        joint1=options['initial_joint1_deg_provisional'][side]
         center=layout[side+'_base_center_from_front_left']; centers.append(center)
         x,y=np.asarray(center)*.001
         el(world,'geom',name='official_baseplate_'+side,type='mesh',mesh='official_baseplate',pos=[x,y,0],rgba=[.10,.12,.14,1],contype=0,conaffinity=0)
@@ -82,6 +120,11 @@ def build():
                 el(world,'geom',type='box',pos=pos,size=size,rgba=[.12,.14,.17,1],contype=0,conaffinity=0)
             el(world,'geom',type='cylinder',pos=[x+dx,.036,-thickness-.007],size=[.004,.007],rgba=[.6,.65,.67,1],contype=0,conaffinity=0)
         robots.append(add_robot(el,world,asset,actuator,pose,ROOT,ASSETS,'follower_'+side,x,y,.005,90,False,initial_joint1_deg=joint1))
+    # Keep group 1 exclusive to the stand so visibility counterfactuals do not
+    # accidentally remove robot meshes imported with the same default group.
+    for geom in world.iter('geom'):
+        if geom.get('name','').startswith('follower_'):
+            geom.set('group','2')
     for i,(x,y,c) in enumerate([(.39,.30,[.94,.31,.23,1]),(.48,.27,[.96,.71,.22,1]),(.56,.33,[.24,.68,.48,1])]):
         b=el(world,'body',name=f'block_{i}',pos=[x,y,.024]); el(b,'freejoint'); pose.extend([x,y,.024,1,0,0,0])
         el(b,'geom',type='box',size=[.021]*3,rgba=c,mass=.04)
@@ -89,8 +132,8 @@ def build():
         el(world,'geom',type='box',pos=[x,.40,.002],size=[.07,.065,.002],rgba=[.18,.26,.32,1],contype=0,conaffinity=0)
     optical_center=instance_point(camera_entry,[0,-21,13.25])
     support_mid=[px,py-.04,optical_center[2]/2+.035]
-    camera(world,'overview',[1.28,-1.05,1.12],[width/2,.29,.26],43)
-    camera(world,'front',[width/2,-1.35,.88],[width/2,.30,.27],40)
+    camera(world,'overview',[1.36,-1.15,1.20],[width/2,depth/2,.25],43)
+    camera(world,'front',[width/2,-1.40,.92],[width/2,depth/2,.27],40)
     camera(world,'top',[width/2,depth/2,1.4],[width/2,depth/2,0],46)
     camera(world,'mount_close',optical_center+[.26,-.29,.24],optical_center,37)
     camera(world,'support_close',[px-.52,py-.55,.48],support_mid,48)
@@ -110,12 +153,20 @@ def build():
       'symmetry_requirement':'Left-right symmetric main structure, centered camera, post and clamp; one-sided USB permitted',
       'symmetry_design_metadata':cfg.get('symmetry',{}),
       'source_layout':snapshot['path']+'/'+directory+'/assembly_manifest.json',
+      'angle_derivation':angle_derivation,
+      'scene_layout_adjustment':{'source_desk_width_depth_thickness_mm':source_desk_mm,
+          'user_measurement':measurement_path.relative_to(ROOT).as_posix(),
+          'user_measurement_sha256':hashlib.sha256(measurement_path.read_bytes()).hexdigest(),
+          'stand_rigid_translation_mm':delta_mm.tolist(),
+          'frozen_instance_source_translations_mm':source_transforms,
+          'rule':'Every imported stand/camera/cable-clip instance translated rigidly to the measured rear edge; meshes, rotations and stand-relative geometry unchanged. Desk reference replaced analytically; follower and task positions remain front-referenced.',
+          'review_boundary':'Frozen reviews concern source CAD; current view coverage is separately checked after this layout adjustment. No dynamic/physical validation.'},
       'cad_snapshot':snapshot,'cad_imports':inventory,'skipped_cad_instances':skipped,
       'robot_geometry':robots,'robot_instances':['follower_left','follower_right'],
-      'user_layout_update':{'leaders_in_simulation':False,'base_centers_mm':centers,'spacing_mm':float(np.linalg.norm(np.subtract(*centers))),'fixed_base_yaw_deg':90,'initial_joint1_deg':{'left':55,'right':-55},'measurement_source':'references/user_measurements/measurements.json','dimensions':'provisional positions; user base outer footprint approximately 170-180 x 120 mm','reference_baseplate':'official 168 x 120 x 5 mm mesh retained unscaled; physical variant unconfirmed','baseplate_mesh_sha256':plate_sha},
+      'user_layout_update':{'leaders_in_simulation':False,'base_centers_mm':centers,'spacing_mm':float(np.linalg.norm(np.subtract(*centers))),'spacing_source':options['follower_base_center_spacing_source'],'measured_spacing_mm':options['follower_base_center_spacing_measured_mm'],'fixed_base_yaw_deg':90,'initial_joint1_deg':options['initial_joint1_deg_provisional'],'pose_note':options['pose_note'],'measurement_source':'references/user_measurements/measurements.json','dimensions':f'User-reported spacing {spacing_mm} mm. Front offset 75 mm and desk X width 900 mm remain provisional. Base footprint approximately 170-180 x 120 mm','reference_baseplate':'official 168 x 120 x 5 mm mesh retained unscaled; physical variant unconfirmed','baseplate_mesh_sha256':plate_sha},
       'mechanical_scope':'Only compact ZED stand is new printed hardware; desk and OEM follower baseplates/clamps retained; no printed platform or robot base modules',
-      'manufacturing':{'bom':snapshot['path']+'/'+directory+'/bom.json','printed_instances':bom['printed_instances'],'distinct_printed_parts':bom['distinct_printed_parts'],'longest_piece_mm':max(p['max_edge_mm'] for p in bom['parts']),'solid_volume_mass_estimate_g':bom['total_mass_g_solid_estimate'],'mass_limit':'CAD solid-volume estimate, not slicer weight or print-time estimate'},
-      'analytic_support':{'nominal_desk_width_depth_thickness_mm':list(np.array([width,depth,thickness])*1000),'scope':'desk and free task blocks contact only; no printed tabletop'},
+      'manufacturing':{'bom':snapshot['path']+'/'+directory+'/bom.json','printed_instances':bom['printed_instances'],'distinct_printed_parts':bom['distinct_printed_parts'],'longest_piece_mm':max(p['max_edge_mm'] for p in bom['parts']),'source_bom_solid_volume_mass_estimate_g':bom['total_mass_g_solid_estimate'],'mass_limit':'Source 75-degree BOM estimate only; selected-angle manufacturing BOM pending. Not slicer weight or print-time estimate.','selected_angle_bom_matches_source':angle_derivation is None},
+      'analytic_support':{'nominal_desk_width_depth_thickness_mm':list(np.array([width,depth,thickness])*1000),'measured_axes':['depth_y','thickness'],'provisional_axes':['width_x'],'scope':'desk and free task blocks contact only; no printed tabletop'},
       'cameras':['zed_left','zed_right','follower_left_wrist','follower_right_wrist'],
       'optics':{'zed_optical_center_m':optical_center.tolist(),'zed_pitch_down_deg':camera_entry['rotation_deg_xyz'][0],'fov':'nominal 60 deg vertical; uncalibrated; no stereo depth simulation','wrist_reference':'references/robot_model_research/wrist_camera_research/source_manifest.json','wrist_geometry':'source URDF mesh retained and colored black; exact photographed bracket/lens shape and optical extrinsics unconfirmed','wrist_user_reported_megapixels':0.5},
       'cable_route':{'points_m':[list(p) for p in route],'scope':'illustrative only; bend radius, clearance and flexible dynamics not validated'},
@@ -138,4 +189,8 @@ def build():
     print(json.dumps({'scene':str(OUT/'scene.xml'),'cad_instances':len(inventory),'optical_center_m':optical_center.tolist(),'printing':report['manufacturing']},indent=2))
 
 
-if __name__=='__main__': build()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--pitch',type=int)
+    build(parser.parse_args().pitch)

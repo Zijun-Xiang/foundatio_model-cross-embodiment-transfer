@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-29T09:52:31.870180+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot\\tests\\test_reader_load.py",
+    "-c",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot\\pyproject.toml",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+  "exit_code": 0,
+  "elapsed_s": 26.27955629999633,
+  "HF_DATASETS_CACHE": "work/c26r",
+  "reason": "Only the five reader tests retried from the same known-working cwd/cache used by independent true reader replay; other 486 tests already passed."
+}

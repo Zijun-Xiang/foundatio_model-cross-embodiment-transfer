@@ -1,0 +1,20 @@
+# 第30轮数值证据通过与两项工程整改
+
+正式报告 `review/supervisor_formal_round_030.json` 已读取，SHA256：5cf8e0d3fa8328f8f3e51d812cacc44098a86bfce3bd0e31b6f9a95e879ad228。
+
+保留本次有限单步更新的独立正证据：CPU strict重载500权重dtype/value一致；122/155可训练张量改变、33个BF16 norm未变、345冻结张量不变；155个optimizer states为step1且矩有限、非零，保存/重载一致。原始/处理后batch和实际PNG、12维状态动作、8有效+2padding一致。33个未变项可由保存矩和原生dtype算式重建，不能要求155全部变化而追加训练。历史loss及裁剪前梯度来自作者记录，独立审查未做GPU反向重放。
+
+独立新增helper为3通过+1显式skip，作者513项日志不是本轮独立全测。两项P2使诊断入口和产物绑定仍未完整验收：
+
+1. FR30-01：command等最终字段全部写入report后，再生成manifest；排除项声明须与实际条目一致。当前127项只有report失配。为已有结果新增独立、可追溯的修正绑定记录，引用原report/manifest的SHA并保留原文件；无需复制或重生成大权重，不重训练。真实最终化/CLI轻量文件正控应全部SHA匹配，最终report篡改负控必须失败。
+2. FR30-02：包装层必须在真正optimizer调用前检查非有限loss/gradient及入口条件；mask或checkpoint明确不符时，在update_policy前停止。失败须保留原因和真实调用/完成次数，参数、优化器和scheduler不推进。用锁定update_policy加小型CPU StepSpy验证：有限正控一次step请求，NaN/Inf负控零实际请求；不要为保护整改重跑大模型、GPU或训练优化器，不修改锁定vendor。
+
+本次范围到这两项为止，不再追加多步诊断或精度比较。完整关闭条件见 `review/supervisor_to_claude_round_030.md`，完成后提交新的完整交接供针对性复核。
+
+## 尝试历史与后续精度选择
+
+110056目录没有最终report/权重/optimizer，只保留作者中止说明及缺文件事实，不能单凭缺文件证明从未更新。110156与110614各自从base初始化一步，各保存155个step1状态，模型/optimizer哈希相同；是两次独立单步尝试，不是阶段仅一步，也不是连续两步。110156失败项是checkpoint_keys_match_strictly，不是trainable_parameters_updated；不要把重跑原因误写成BF16参数未全变。原始尝试均保留。
+
+未来正式微调可以明确选择FP32可训练参数配BF16 autocast，以区别于本次原生dtype诊断；这不等于当前自动存在FP32 master副本，也不授权现在为对比再跑训练。后续需真实NexArm示范及实机评估才能判断目标任务与迁移效果。
+
+Word v0.11仍准确截至第27轮，28至30的结论与上述边界由当前正式报告、CLAUDE.md和本交接补充；两项整改关闭后统一更新文档。

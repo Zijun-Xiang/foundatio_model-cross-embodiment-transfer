@@ -1,0 +1,1 @@
+{"sessions": {"0": "capture_session_1", "1": "capture_session_2"}, "note": "episode -> CaptureManager session (one session per episode, enforced by the recorder); splits must not cut a session"}

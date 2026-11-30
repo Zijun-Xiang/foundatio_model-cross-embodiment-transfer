@@ -1,0 +1,23 @@
+{
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round019_snapshot",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+  "argv": [
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "env": {
+    "PYTHONPATH": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round019_snapshot\\src",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code_observed_from_exec_session": 0,
+  "session_id": 94524,
+  "passing_test_count": 407,
+  "count_note": "pyproject addopts=-q plus command -q suppresses the summary; log has 5x72 + 47 passing dots and 100%, process exit0.",
+  "log_sha256": "5af104055b14b2e15a498cb31ca4b310657efb38b56cdb2b16f2e84f6e480be8"
+}

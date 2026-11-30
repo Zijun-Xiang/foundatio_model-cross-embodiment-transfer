@@ -1,28 +1,34 @@
-当前说明 2026-11-29
+当前说明 2026-11-29  最新交接020
 
-当前 scene.xml 是第9轮左右对称 ZED Mini 支架候选，已按完整交接冻结导入。相机、分段立柱和桌夹居中，顶部左右等长；USB及线夹按设备结构保留局部偏置。第9轮正式报告已接受有限离线几何结果，FR7-01/02/03在该范围内关闭；非阻挡项FR9-01为检查器漏检角度块，实际零件已独立确认对称。报告见review/supervisor_formal_round_009.json。尚未切片或验证实物适配、材料强度、蠕变、振动保持和动态避碰。
+当前scene.xml为两个从臂及紧凑对称ZED Mini支架，无主臂、打印平台或机器人打印底座。
+用户选45度向下俯角；最新底座中心距370mm，左右各185mm，相机/支架在对面共同中线上。
+桌面前后Y深度800mm、厚25mm；总安装余量2mm，未夹紧通道至少27mm，楔块按25mm收紧。
+左右桌宽900mm、底座离前缘75mm仍暂定，因此显示坐标[265,75]/[635,75]mm并非额外实测。
+先前290mm报告及600mm预览均保留历史，018覆盖旧间距。020按用户要求消除交叠，第一关节展示姿态改为左+15度、右-15度；底座位置与其余关节保持。
 
-场景只包含两个从臂，不包括主臂。两从臂沿用原厂底板和示意夹具，摆在既有桌面前缘。大打印平台和机器人打印底座已取消。
-源装配27实例，导入26实例，参考桌面由解析桌体替代。BOM为24个打印件、18类零件，最长190mm。参考实体及负对照STL不是打印清单；软垫必须按BOM采用自由态制造文件。
+实体来源simulation/cad_snapshot/22483a644c088adf；45度角度块及托架真实变换由冻结代码在simulation/angle_candidates派生。
+新桌深通过整架+Y200mm平移应用，不缩放部件。来源见scene_manifest.json及angle_candidates/provenance.json。
+第17轮正式制造候选软垫通道通过有限几何复核，第16轮已确认370mm间距；当前预览主体仍来自上述冻结源，未把新托架内部通道改动冒称已导入。
+原75度BOM为来源参考，新角度制造清单以匹配的完整交接为准，不直接按旧BOM批量打印。
 
-冻结目录 simulation/cad_snapshot/22483a644c088adf
-来源实现 959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a
-场景来源、54项依赖哈希和限制见 simulation/scene_manifest.json。
-制造文件 cad/camera_stand/out/，按bom.json选择零件和数量；审核结论以匹配实现的正式报告为准。
+查看renders/overview.png、support_front.png、support_side.png、zed_left.png、top.png、workcell_orbit.mp4。
+base_visibility_debug.png仅诊断着色：浅蓝底板、橙色固定底座，不改变设计配色。
+交互：运行simulation/open_scene.ps1；旧窗口不自动刷新。1整体，2 ZED左眼，3/4左右腕部。
 
-查看 simulation/renders/overview.png、support_front.png、support_side.png、clamp_close.png 和 workcell_orbit.mp4。
-打开交互窗口：运行 simulation/open_scene.ps1。旧窗口不会自动刷新。1回到整体视图，2看ZED左眼，3/4看左右腕部；鼠标可旋转缩放。
-
-布局采用900×600×25mm的名义桌面，底座中心[150,75]/[750,75]mm及600mm间距待测。固定控制箱朝操作者，第一关节±55度仅供摆放。官方168×120×5mm底板未缩放；用户实物外形约170–180×120mm。
-相机当前向下75°，假定光学中心约距桌面540mm；不是实测外参。ZED双目渲染的垂直FOV为60°，960×600检查图对应水平约85.46°。三个任务方块在两眼均可见，移除CAD前后方块可见像素相同；支架仍出现在画面下沿。只验证此静态布局，未验证全工作区、运动范围或真实镜头覆盖。
-腕部使用官方URDF的camera_link网格黑色显示，并非照片中板载相机及金属支架的精确复原。用户报告0.5MP，官方外观参考配置0.3MP；实际视频模式和光学标定待核对。保留已有实物腕部支架。
-
-五个手臂铰链使用假定伺服增益，夹爪固定；机器人和CAD网格仅显示，只有桌体及物块参与基础接触。500步有限数值推进不证明抓取、承重、机器人真实动力学或迁移训练完成。没有串口、相机、力矩或策略接入。
+robot_framing_check.json确认当前姿态的两臂/底板网格均在两眼画幅内，不等于表面无遮挡。
+base_visibility_check.json：新姿态下固定底座约39–42%的独立投影可见，底板约25–29%，其余被本体等遮挡。
+robot_separation_check.json：当前完整左右机器人网格在世界X方向留124.3mm分离区，两眼投影横向约129.5像素间隙；只证明保存的静态姿态分离，不证明运动全过程或线缆避碰。
+nominal_view_check.json：三个任务方块未被支架额外遮挡；定量分割关闭多重采样，机器人组和支架组分开。
+假定垂直FOV60度，960x600画幅对应约85.46度水平FOV；没有读取真实相机或标定畸变。
+腕部camera_link来自官方URDF，并非实物小镜头/金属支架的精确复原；用户报告0.5MP，实际模式待核。
+机器人/CAD网格仅显示，夹爪固定；除上述单姿态左右网格分离外，未验证自碰撞、全运动范围、载荷或真实动力学。
 
 在仓库根目录运行：
-.venv-sim\Scripts\python.exe simulation\build_scene.py
-.venv-sim\Scripts\python.exe simulation\preview.py --video
-.venv-sim\Scripts\python.exe simulation\check_nominal_views.py
-仅在新完整CAD交接后冻结：.venv-sim\Scripts\python.exe simulation\cad_assembly.py --source-root <完整交接目录>
-
-历史场景：simulation/history/round005_before_compact 与 simulation/history/round007_before_symmetric；不作为当前设计。
+.venv-sim/Scripts/python.exe simulation/build_scene.py
+.venv-sim/Scripts/python.exe simulation/preview.py --video
+.venv-sim/Scripts/python.exe simulation/check_nominal_views.py
+.venv-sim/Scripts/python.exe simulation/check_robot_framing.py
+.venv-sim/Scripts/python.exe simulation/check_base_visibility.py
+.venv-sim/Scripts/python.exe simulation/check_robot_separation.py
+默认布局来自simulation/layout_options.json；派生实体重建用.venv-cad/Scripts/python.exe simulation/build_angle_candidates.py。
+500步有限推进只验证引擎可运行，没有串口、相机、力矩或策略接入。历史场景在simulation/history/。

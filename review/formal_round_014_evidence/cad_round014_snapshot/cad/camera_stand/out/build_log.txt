@@ -1,0 +1,49 @@
+built cradle
+built free_pads
+built angle_block_45
+built angle_block_60
+built angle_block_65
+built angle_block_70
+built angle_block_75
+built post
+built pins
+built cable_clip
+built desk_reference
+built clamp_base
+built t_head
+stand @ 45 deg: pairwise=True mount=True axis_hit=[450.0, 74.1, 0.0]
+stand @ 60 deg: pairwise=True mount=True axis_hit=[450.0, 311.6, 0.0]
+stand @ 65 deg: pairwise=True mount=True axis_hit=[450.0, 373.4, 0.0]
+stand @ 70 deg: pairwise=True mount=True axis_hit=[450.0, 432.4, 0.0]
+stand @ 75 deg: pairwise=True mount=True axis_hit=[450.0, 488.3, 0.0]
+stand: pairwise=True (345 pairs, 27 inst) sweeps=True retention=True wedge=True (33 thicknesses) symmetry=True neg=True view=True
+manifest rebuild: pass=True (345 pairs, 27 instances); pad BOM check pass=True
+{
+  "generated_at": "2026-11-29T02:00:09-0500",
+  "cadquery": "2.8.0",
+  "seconds": 26.9,
+  "scope": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+  "revision": "round 14: user-confirmed 45 deg pitch (codex_015) as the default printed block; 2 mm TOTAL installation clearance at the web verified against the exported clamp; desk 800 x 25 from round 13",
+  "parts_exported": 29,
+  "mesh_ok": 29,
+  "mesh_failed": [],
+  "printed_parts_over_200mm_goal": [],
+  "pitch_variants_pass": true,
+  "stand_pass": true,
+  "manifest_rebuild_pass": true,
+  "pad_bom_pass": true,
+  "wedge_pass": true,
+  "wedge_thicknesses_checked": 33,
+  "symmetry_pass": true,
+  "negative_controls_pass": true,
+  "camera_height_above_desk_mm": 571.12,
+  "instances": 27,
+  "bom": {
+    "distinct_printed_parts": 18,
+    "printed_instances": 24,
+    "total_mass_g_solid_estimate": 1595.1,
+    "parts_over_goal": []
+  },
+  "check_errors": [],
+  "build_errors": {}
+}

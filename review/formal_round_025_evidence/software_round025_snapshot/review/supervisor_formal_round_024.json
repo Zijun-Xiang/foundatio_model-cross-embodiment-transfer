@@ -1,0 +1,224 @@
+{
+  "review_round": 24,
+  "reviewed_utc": "2026-11-29T09:07:20.419733+00:00",
+  "review_type": "bounded_independent_synthetic_capture_image_and_M2_state_binding_review",
+  "verdict": "FR23-01/02已关闭；图像与双假总线状态链有独立正证据。新增状态时刻/名称语义仍有两项P2静默不一致，需修后继续分段及reader阶段。",
+  "summary": "固定35文件、17声明SHA、26其他软件及80CAD哈希；472pytest退出0。独立四假源+双GuardedFollower/FakeFrameBus产生24行72PNG，逐像素/逐值/逐来源核对通过；停流6个incomplete未落行或图。旧trace缺失/时间矛盾/NaN反例均CLI1，legacy及普通None状态时间正控CLI0。但合法接口允许显式时间覆盖StateSample真实时刻，也允许命名关节顺序不一致后按标准名存储；两组各24行全部checker通过/CLI0。动作仍为合成向量，丢帧时间轴和锁定reader尚未完成。",
+  "baseline": {
+    "implementation_commit": "afbb15cf9dbf097f8264dc5c8e9d0da5e5aa1cf4",
+    "HEAD": "4b72ff1e0a667d5f82c0802d16caad6d608cbb85",
+    "handoff_sha256": "78d05f22a5a183883c21cae99452b6908b3af2ea773d906cf6acc21e0ff9a80a",
+    "snapshot_manifest": "review/formal_round_024_evidence/software_round024_snapshot_manifest.json",
+    "frozen_files": 35,
+    "declared_hash_matches": 17,
+    "unchanged_other_software": 26,
+    "unchanged_CAD_hashes": 80,
+    "note": "代码依据完整Round24冻结快照；不混入之后修改。stats_record.py实际增加trace/ledger的metadata绑定，虽handoff changed_files中称其unchanged，审查按实际diff和匹配SHA记录该变更。"
+  },
+  "prior_findings": [
+    {
+      "id": "FR23-01",
+      "status": "closed_with_independent_controls",
+      "location": "src/nexarm_transfer/bundle_recorder.py:384-413; stats_record.py metadata_files binding",
+      "evidence": "新schema基线删除声明trace/ledger或写坏trace均CLI1；分别命中capture_trace_declared_files_present/readable或rejections_accounted，另有metadata SHA失败。不是依靠旧schema不兼容才失败。未声明且无trace的legacy仍CLI0。"
+    },
+    {
+      "id": "FR23-02",
+      "status": "closed_with_independent_controls",
+      "location": "src/nexarm_transfer/bundle_recorder.py:455-471,488-501",
+      "evidence": "新schema中host=1、future host=100.1、声明age=0.01与tick-host约0.02不一致，各命中capture_trace_cameras_recorded并CLI1；state_sample_time_s为NaN/+Inf/-Inf各命中capture_trace_state_sample_times_valid并CLI1。正常有限状态时刻与synthetic_vector的None均CLI0。"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FR24-01",
+      "severity": "P2",
+      "classification": "confirmed_defect",
+      "location": "src/nexarm_transfer/bundle_recorder.py:254-260,270-271,311,464-471,565-567",
+      "issue": "state_samples已经提供真实双臂采样时刻，显式state_sample_time_s仍可覆盖汇总时刻；checker只分别校验范围，未检查汇总==min(arms.t)。这使同一行的时间语义内部矛盾仍全绿。",
+      "reproduction": {
+        "case": "override_state_time",
+        "method": "未修改源/产物；与正常独立流水线相同，仅record_tick(...,state_samples=samples,state_sample_time_s=tick-0.04)。",
+        "first_row": {
+          "row": 0,
+          "stored": 99.97999999999999,
+          "min_source_arm_t": 100.012
+        },
+        "arm_times": {
+          "left": 100.012,
+          "right": 100.017
+        },
+        "inconsistent_rows": 24,
+        "all_rows_accepted": true,
+        "checker_passed": true,
+        "failures": [],
+        "CLI_exit_code": 0,
+        "evidence": "review/formal_round_024_evidence/software_round024_independent_results.json"
+      },
+      "requested_change": "samples路径以StateSample.t为来源：无条件派生汇总时刻，或对显式参数不一致作结构化拒绝，不能静默覆盖。离线checker交叉核对汇总时刻与两臂时刻的既定min语义及有限性；说明容差。保留无samples的synthetic_vector/None合法行为。",
+      "closure_conditions": [
+        "上述实际API反例不得再产出内部矛盾且CLI0的数据；可拒绝该tick且不落行/图，或输出正确派生时刻。",
+        "对已落盘trace单改汇总为范围内但与arms.t不符的值，校验必须因时间一致性失败；测试可重绑元数据SHA以隔离语义检查。",
+        "标准双臂有效样本和plain-vector None时刻保持正控。"
+      ]
+    },
+    {
+      "id": "FR24-02",
+      "severity": "P2",
+      "classification": "confirmed_defect",
+      "location": "src/nexarm_transfer/bundle_recorder.py:195-208,347,552-576; contracts.py:36-57",
+      "issue": "状态入口只拼接j.value并核对总维度，丢弃JointSample.name；输出仍宣称标准left六关节+right六关节名称。只要同样12个数，错序名称的有效M2样本也会被静默贴上另一组语义，现有trace没有保存名称供checker交叉核对。",
+      "reproduction": {
+        "case": "reversed_right_joint_names",
+        "method": "两臂均为实际GuardedFollower.read_state()返回，严格FakeFrameBus完整校验帧；右实例配置反序的六个唯一JOINT_NAMES，其余与正控相同。未事后修改数据/trace/record。",
+        "first_row": {
+          "row": 0,
+          "source_names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_gripper.pos",
+            "right_wrist_roll.pos",
+            "right_wrist_flex.pos",
+            "right_elbow_flex.pos",
+            "right_shoulder_lift.pos",
+            "right_shoulder_pan.pos"
+          ],
+          "declared_names": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ],
+          "values": [
+            1000.0,
+            1020.0,
+            1040.0,
+            1060.0,
+            1080.0,
+            1100.0,
+            1400.0,
+            1420.0,
+            1440.0,
+            1460.0,
+            1480.0,
+            1500.0
+          ]
+        },
+        "inconsistent_rows": 24,
+        "checker_passed": true,
+        "failures": [],
+        "CLI_exit_code": 0,
+        "evidence": "review/formal_round_024_evidence/software_round024_independent_results.json"
+      },
+      "requested_change": "每臂按明确的六个关节名称映射到输出契约，或在名称/顺序不匹配时明确拒绝。验证每臂数量、唯一性、缺失及未知名称；不得仅以总长12判断。保存可审计的源关节名/映射，使checker能核对feature names、左右臂及实际值排列关系。",
+      "closure_conditions": [
+        "上述反序样本必须被拒绝且不落行/图，或按名称正确重排后输出；不能把源right_gripper值静默标作right_shoulder_pan。",
+        "正常标准顺序、每臂六个不重复关节名继续通过；若支持重排，反序正控核对每一名称对应值。",
+        "重复/缺失/未知名称需结构化拒绝；落盘来源名称或映射与声明features不一致应CLI1，不只依靠文件SHA。"
+      ]
+    }
+  ],
+  "verified_progress": {
+    "normal_chain": {
+      "rows": 24,
+      "capture_sessions": 2,
+      "stored_image_roles": [
+        "zed_left",
+        "wrist_left",
+        "wrist_right"
+      ],
+      "PNG": 72,
+      "traced_but_not_stored": "zed_right",
+      "pixel_equality": "逐张PNG解码后整个数组SHA与当次选中bundle payload完全相等，并非只比嵌入码；逐行数值/row hash/capture session/tick/camera identity/seq/host/双臂issuer/session/seq/generation/t/integrity与实际输入一致。",
+      "source_names_standard_and_unique": true,
+      "state_time_equals_min_arm_t": true,
+      "commands_written": 0
+    },
+    "reject_chain": {
+      "stalled_incomplete_ticks": 6,
+      "accepted_rows": 18,
+      "PNG": 54,
+      "no_row_or_PNG_for_rejected_ticks": true,
+      "first_tick_negative_controls": [
+        "incomplete",
+        "late_left",
+        "missing_right"
+      ],
+      "all_controls_rejected_without_row_or_PNG_and_normal_tick_still_accepted": true
+    },
+    "image_negatives": {
+      "missing_file": "CLI1",
+      "swapped_image": "CLI1",
+      "wrong_content_with_updated_image_and_trace_SHA": "CLI1，仅capture_trace_images_bound失败；decoded seq1 != trace seq0，排除了仅校验SHA的假象。"
+    },
+    "timestamp_boundary": {
+      "stalled_actual_max_gap_s": 0.3499999999999943,
+      "stored_max_timestamp_step_s": 0.050000000000000044,
+      "status": "仍保留trace真实gap而row timestamp按frame_index/fps压缩，作者已明确这是中间诊断；本轮不称可训练时间轴。"
+    },
+    "metadata_record_scope": "对当前文件/数值一致性的核对；自述trace、ledger和generator record不能独立证明历史过程或外部硬件真实性。"
+  },
+  "questions_for_reviewer_answers": [
+    {
+      "question": "Is PNG-per-frame with the relative path in the image column acceptable as the rehearsal's image storage, or should the rehearsal already produce LeRobot v3 mp4 videos (needs an encoder dependency not in the locked environment)?",
+      "answer": "PNG逐帧存储可用于本轮有限合成图像绑定验证，当前证据支持这一层。主线已只读核对锁定vendor支持dtype=image及datasets.Image，下一阶段优先正确HF图像存储模式/路径解析的实际reader加载，不必强制MP4。当前裸相对路径的可移植性尚未验证；代码支持image不等于本产物兼容。还需验证连续片段、原session划分、动作chunk边界及图像/动作时序。已授权的本地合成编码/reader诊断无需再次征求用户批准。本轮不新增reader运行。"
+    }
+  ],
+  "next_offline_scope": "先闭合FR24-01/02，随后按主线既定范围做断点分段/明确重采样及锁定reader加载。分段仍关联原session，防止train/val跨同一session、动作chunk跨未处理断点；不能仅改timestamp或放宽tolerance。动作当前合成且仅row hash绑定，尚无leader或实际发出动作来源，保持边界。",
+  "test_run": {
+    "utc": "2026-11-29T09:04:05.900668+00:00",
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round024_snapshot",
+    "exit_code": 0,
+    "elapsed_s": 45.64680440000666,
+    "reason_for_second_run": "Initial completed log retained; initial tool output lost at context compaction, so exit status not recoverable. This run persists exit status directly.",
+    "passed": 472,
+    "log_sha256": "e0096fb5fac2903ede6bfaedfb5ed60f0e2796fc66b2193931cbf20f2a625f0c",
+    "count_note": "6x72+40 passing dots; persisted subprocess exit0"
+  },
+  "verified_scope": [
+    "完整冻结软件与变更调用链；472pytest退出0，35文件审查前后哈希不变。",
+    "独立16个case完整checker/CLI，另1个重绑SHA的图像内容负控及legacy CLI正控；不扩展硬件或模型检查矩阵。",
+    "26其他软件及80CAD仅比较哈希；未重新运行CAD、GPU、渲染或训练。"
+  ],
+  "not_verified": [
+    "真实相机曝光、相机SDK/硬件队列、真实串口与机器人位置/动作；本轮仅假源和假总线。",
+    "leader到实际发出动作的来源链；本轮action为声明合成向量。",
+    "断点分段/重采样、LeRobot reader训练兼容、真实任务训练、12D跨本体迁移与任务成功。",
+    "跨多个CaptureManager全局session、伪造记录的历史真实性、并发读写事务与新一轮机械/实物装配承重。"
+  ],
+  "reviewer_notes": [
+    "首次独立probe因期望hash把整数列表与实现写入float列表区别忽略而断言停止；已按实际FP32列表语义修正reviewer fixture，正式使用capture_cases_v2。初始目录不作为实现缺陷证据。",
+    "初始pytest日志已完成但工具输出在上下文切换丢失；为持久记录退出码执行一次明确复验，第二次472项/exit0已保存，不作后续重复运行。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [],
+    "review_basis": "完整Round24冻结交付"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_024_evidence/evidence_manifest.json",
+    "sha256": "fd9ab1708dda648167b7a97512bc1f3297218cba9e7e3af26d24dd91f085c962",
+    "files": 1410
+  }
+}

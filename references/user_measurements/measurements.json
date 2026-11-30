@@ -14,11 +14,23 @@
   "measured_scope": "one photographed follower base; other base not independently measured",
   "hole_pattern_mm": null,
   "plate_thickness_mm_measured": null,
-  "desk_thickness_mm": null,
+  "desk_thickness_mm": 25,
   "comparison": "Official reference STEP remains 168 x 120 x 5 mm, not resized and not confirmed identical to this physical part",
   "provisional_design_keepout_xy_mm": [
     180,
     120
   ],
-  "fit_clearance_note": "Keepout is a design choice accommodating the reported upper length, before separate adjustable clearance; fit not validated"
+  "fit_clearance_note": "Keepout is a design choice accommodating the reported upper length, before separate adjustable clearance; fit not validated",
+  "desk_depth_y_mm": 800,
+  "desk_measurement_update": "references/user_measurements/desk_20261129.json",
+  "follower_base_center_spacing_user_reported_mm": 370,
+  "follower_placement_user_statement": "两个机械臂底座中心距离为29cm，相机放在中间对面的位置；整体要对称",
+  "subsequent_preview_instruction": "回退，还是按刚才的来",
+  "active_preview_spacing_provisional_mm": null,
+  "rollback_record": "review/codex_to_claude_017.md",
+  "follower_spacing_latest_statement": "两个机械臂的底座中心间距为37调整一下",
+  "follower_spacing_interpreted_unit": "cm, continuing the preceding dimension discussion; stated as 37 cm in the reply",
+  "superseded_spacing_user_reported_mm": 290,
+  "active_preview_spacing_mm": 370,
+  "latest_layout_record": "review/codex_to_claude_018.md"
 }

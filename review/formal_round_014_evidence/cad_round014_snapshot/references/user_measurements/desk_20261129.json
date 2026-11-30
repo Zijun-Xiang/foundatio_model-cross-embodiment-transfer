@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-29",
+  "source": "Direct user statements in root conversation",
+  "statements": [
+    "我的桌子宽（80cm也就是相机那一侧到机械臂那一侧的距离）",
+    "厚度为2.5cm"
+  ],
+  "depth_y_mm": 800,
+  "thickness_mm": 25,
+  "width_x_mm": null,
+  "coordinate_definition": "Y runs from the follower/operator front edge to the opposite camera/rear edge; X runs left to right along the front edge; Z=0 is the tabletop upper surface",
+  "precision": "User-reported dimensions; measurement tolerance and desk-edge profile not supplied",
+  "rear_edge_access": "Rear-edge mounting is the planned layout; detailed underside/apron clearance not measured",
+  "not_measured": [
+    "Left-right desk width",
+    "Desk material",
+    "Edge bevel/radius and underside apron clearance",
+    "Follower base center spacing"
+  ],
+  "simulation_width_x_provisional_mm": 900,
+  "supersedes": "600 mm provisional front-to-back desk depth; does not supersede historical frozen CAD or review evidence",
+  "installation_clearance_user_statement": "可以把桌子厚度那留个0.2cm的冗余",
+  "installation_clearance_total_mm": 2,
+  "installation_opening_min_mm": 27,
+  "clearance_interpretation": "Total installation clearance, not per-side clearance or a running gap after wedge tightening"
+}

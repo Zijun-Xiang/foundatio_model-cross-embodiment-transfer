@@ -1,0 +1,115 @@
+{
+  "status": "nominal assembly path over instance names; fit not validated",
+  "steps": [
+    {
+      "step": 0,
+      "title": "reference: desk",
+      "instances": [
+        "desk_nominal_reference"
+      ],
+      "note": "existing desk; the robot bases keep their original clamps and are not part of this stand"
+    },
+    {
+      "step": 1,
+      "title": "clamp body over the rear desk edge (centreline)",
+      "instances": [
+        "clamp_base"
+      ],
+      "note": "top arm on the desk top, web against the edge; the inclined bottom arm under the desk"
+    },
+    {
+      "step": 2,
+      "title": "wedge",
+      "instances": [
+        "clamp_wedge"
+      ],
+      "note": "slide in thin-end-first from the arm tip toward the web, flanges over the arm sides, until it jams (position depends on desk thickness)"
+    },
+    {
+      "step": 3,
+      "title": "stop pin(s)",
+      "instances": [
+        "pin_stop_0",
+        "pin_stop_1"
+      ],
+      "note": "vertical snap pin(s) from below through the first free bore behind the heel (centre hole or the +-15 pair); tips stand above the arm face"
+    },
+    {
+      "step": 4,
+      "title": "post 1 + boss pin",
+      "instances": [
+        "post_1",
+        "pin_boss"
+      ],
+      "note": "socket end of post 1 into the boss pocket; snap pin from +Y through boss and post"
+    },
+    {
+      "step": 5,
+      "title": "posts 2..n + joint pins",
+      "instances": [
+        "post_2",
+        "post_3",
+        "pin_post_joint_1",
+        "pin_post_joint_2"
+      ],
+      "note": "plug up; snap pins from +Y"
+    },
+    {
+      "step": 6,
+      "title": "T-head + pin",
+      "instances": [
+        "t_head",
+        "pin_head_post"
+      ],
+      "note": "pocket over the top plug, bar toward the workspace; snap pin from +Y"
+    },
+    {
+      "step": 7,
+      "title": "camera angle block",
+      "instances": [
+        "cam_angle_block_45deg",
+        "cam_pin_block_crossbar"
+      ],
+      "note": "full-wrap saddle at the bar centre hole; snap pin from +Y"
+    },
+    {
+      "step": 8,
+      "title": "cradle + lock pin",
+      "instances": [
+        "cam_cradle",
+        "cam_pin_dovetail_lock"
+      ],
+      "note": "slide the cradle onto the dovetail (+X); lock pin from the EMPTY cavity"
+    },
+    {
+      "step": 9,
+      "title": "pads + camera + bar + ear pins",
+      "instances": [
+        "cam_soft_pad_floor",
+        "cam_soft_pad_rear",
+        "cam_camera_envelope_nominal",
+        "cam_soft_pad_top",
+        "cam_retention_bar",
+        "cam_pin_ear_left",
+        "cam_pin_ear_right",
+        "cam_usb_plug_envelope"
+      ],
+      "note": "FREE-state pads (soft_pad_*_free) compress 0.5 mm when the bar is slid in; snap the ear pins from above; USB plug on the +X side"
+    },
+    {
+      "step": 10,
+      "title": "cable clip + pin",
+      "instances": [
+        "cable_clip",
+        "pin_cable_clip"
+      ],
+      "note": "strain relief on the +X bar hole (declared local asymmetry); snap pin from +Y"
+    },
+    {
+      "step": 11,
+      "title": "unassigned (must be empty)",
+      "instances": [],
+      "note": ""
+    }
+  ]
+}

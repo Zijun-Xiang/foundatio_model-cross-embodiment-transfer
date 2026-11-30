@@ -1,0 +1,137 @@
+{
+  "review_round": 21,
+  "reviewed_utc": "2026-11-29T08:27:40.222232+00:00",
+  "review_type": "limited_FR20_closure_and_each_inventory_entry_validation",
+  "summary": "冻结33文件/14声明SHA匹配，独立446 pytest通过。FR20-01原单条inventory四字段及count缺失反例现在明确失败/CLI1；FR20-02历史来源措辞与同值同数正控已闭合。只剩一项重复路径遮盖：data_files同path两条，前错后对会被字典覆盖而CLI0，反序CLI1。FR21-01 P2应在归并前拒绝重复path；不需要扩大模型/CAD/采集检查。",
+  "verdict": {
+    "status": "single_duplicate_inventory_path_change_required",
+    "blocking_findings": [
+      "FR21-01"
+    ],
+    "FR20_01_original_cases_closed": true,
+    "FR20_02_closed": true,
+    "can_continue_offline": true,
+    "hardware_acceptance": false
+  },
+  "baseline": {
+    "implementation_commit": "682e701cb3106b147aee0a36d49adea8c5da7843",
+    "head_at_freeze": "7f6ab7a7359cd1d91d17d2250435af3cbb328b50",
+    "handoff_sha256": "8b12fb6593c32c231923badb26e358c48ea05b3e5a2531a64dda3071da6337ce",
+    "snapshot_manifest": "review/formal_round_021_evidence/software_round021_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "aae88ce50c9151ab78869796b7059109189ec3e23606bff78093fb1c46d7aedc",
+    "frozen_files": 33,
+    "declared_hash_count": 14,
+    "declared_hashes_all_match": true,
+    "other_software_unchanged_count": 24,
+    "CAD_unchanged_hash_count": 80,
+    "captured_start_utc": "2026-11-29T08:23:59.667833+00:00",
+    "captured_end_utc": "2026-11-29T08:23:59.973853+00:00",
+    "implementation_diff_empty": true
+  },
+  "findings": [
+    {
+      "id": "FR21-01",
+      "severity": "P2",
+      "status": "confirmed_duplicate_path_shadows_invalid_inventory_entry",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/stats_record.py",
+          "lines": "199-219,225-238"
+        }
+      ],
+      "issue": "data_files遍历时把path放入set，并用entries[path]=ent保存最后一条；随后只检查这个字典，前面的同路径inventory声明被静默丢弃。两条记录的path/SHA都有效即可使文件绑定通过，错误inventory若放在前面也全部通过；结果依赖列表顺序。",
+      "reproduction": {
+        "evidence": "review/formal_round_021_evidence/software_round021_independent_results.json#cases.duplicate_wrong_first / cases.duplicate_wrong_last",
+        "baseline": "新生成record_version2合成数据：1个data文件、40行、episodes0..3、train贡献30。不是靠旧v1版本失败来替代验证。",
+        "mutation": "data_files放两条同一path、同一正确SHA的记录。第一条rows9999/episodes_present[999]/rows_contributing0/contributesFalse；第二条保留真实40/[0,1,2,3]/30/True。其他数据、stats、metadata均不变。",
+        "observed": {
+          "bad_then_good_passed": true,
+          "bad_then_good_cli_exit": 0,
+          "good_then_bad_passed": false,
+          "good_then_bad_cli_exit": 1
+        },
+        "controls": "同一错误inventory作为单条时已正确拒绝；四个字段逐项错误也都拒绝。失败不是哈希或版本被改，也不是检查器对所有输入都失效。"
+      },
+      "requested_change": "在构造entries/去重set前识别重复path并产生明确失败项（推荐duplicate_path），不能让最后一条覆盖成为唯一接受依据。每个记录路径应唯一；至少不能接受任何被遮盖的错误声明。",
+      "closure_conditions": [
+        "同路径[错,对]及[对,错]都返回结构化失败并CLI非0；结果不能取决于列表顺序。",
+        "推荐同路径[对,对]也因清单不唯一拒绝；正常单条记录与多个不同文件记录仍通过。",
+        "保留原四字段/count/数据hash/metadata绑定与history_self_declared正负控；不扩大旧CAD、模型或采集矩阵。"
+      ]
+    }
+  ],
+  "closure_results": [
+    {
+      "id": "FR20-01",
+      "status": "original_cases_closed_duplicate_endpoint_open_as_FR21_01",
+      "result": "版本2单条record的rows/episodes_present/rows_contributing/contributes各自及组合错误均stats_record_inventory_bound=False；缺count及count29均失败，组合inventory与缺countCLI1；正确count30/clean仍通过。",
+      "evidence": "review/formal_round_021_evidence/software_round021_independent_results.json#cases and cli"
+    },
+    {
+      "id": "FR20-02",
+      "status": "closed_in_requested_evidence_scope",
+      "result": "保持实际由heldout2/3的20行计算，再仅改record声明train0/1：数据/stats SHA不变、数值仍通过；现在标签declared_train_subset_recomputed_consistent_history_self_declared，历史状态self_declared，说明明确cannot establish history。generator坏SHA/commit格式被拒，declared/verified区分符合要求。",
+      "evidence": "review/formal_round_021_evidence/software_round021_independent_results.json#history_control and cases.identical_values_relabelled_train"
+    },
+    {
+      "id": "Round20 metadata integrity suggestion",
+      "status": "implemented_within_current_file_integrity_scope",
+      "result": "record_version2绑定info/tasks/episodes/session文件；独立只重排info JSON空白即失败metadata SHA。缺session文件后重写record虽元数据绑定True，整体session检查仍False/CLI1，不因此假通过。"
+    },
+    {
+      "id": "Round19 capture and earlier M0/M2/CAD",
+      "status": "unchanged",
+      "result": "本轮24其他软件/80CAD哈希一致，完整pytest通过；没有重复GPU、旧总线/采集独立矩阵或几何。"
+    }
+  ],
+  "reviewer_answers": [
+    {
+      "question": "Should an absent meta/nexarm_splits.json be tolerated by the metadata binding when the dataset has no session file at all (today the writer lists only files that exist, and the checker's separate session checks already fail), or should the record require the session file explicitly?",
+      "answer": "当前组合检查足够，不必为这个问题新增阻断。独立删除session文件后按现有writer重绑，stats_record_metadata_files_bound=True，但sessions_cover_all_episodes/no_session_spans_two_splits失败，整体passed=False、CLI1。因此可把“现存文件清单绑定”和“该数据集必须具备session归属”分层；调用者必须使用完整check_dataset.passed，不把单个record子检查当成完整数据验收。如果以后导出器在写record前要求必需文件齐全，可加早期诊断，但无需把元数据绑定自身扩展为另一个数据集schema检查器。"
+    }
+  ],
+  "verified_scope": [
+    "完整handoff与冻结实际源码/差异；独立446 pytest，退出0。",
+    "15个40行级纯合成case和7次CLI；四字段/count原反例逐项、同值同数历史边界、元数据及session分层。",
+    "新反例仅在本次实际inventory归并链路内：重复path遮盖前项，反序负控证明因果；未扩大无关故障矩阵。"
+  ],
+  "test_run": {
+    "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round021_snapshot",
+    "argv": [
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "env": {
+      "PYTHONPATH": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round021_snapshot\\src",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code_observed": 0,
+    "exec_session_id": 62684,
+    "passed": 446,
+    "log_sha256": "85d7db060d68ce7472f273ba8022c6058bc56f90989a126d63bc024b4c1fea25",
+    "count_note": "double-q output: 6x72+14 passing dots, 100%, process exit0"
+  },
+  "not_verified": [
+    "真实采集、真实数据导出器、视频/硬件时序或机器人控制；下一capture bundle→writer集成仍未交付，不能认作完成。",
+    "生成器历史执行/数据真实来源；字段SHA和重算一致只验证当下文件。",
+    "主线公开SO100源域20步复核另见public_demo_smoke_review_001.json，不混入此合成统计模块验收。",
+    "机械切片/打印/承重/TPU压缩与动态避碰未新增验证。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [],
+    "review_basis": "完整Round21冻结交付"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_021_evidence/evidence_manifest.json",
+    "sha256": "1918d5c11059f554bf8792b1d90b43ea43eed4834d3f5c713c8c03cdd05c0503",
+    "files": 144
+  }
+}

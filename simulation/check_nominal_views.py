@@ -19,6 +19,7 @@ HERE = Path(__file__).resolve().parent
 
 def measure():
     model, data = load()
+    model.vis.quality.offsamples = 0
     scene = json.loads((HERE / 'scene_manifest.json').read_text(encoding='utf-8'))
     width, height = 960, 600
     normal = mujoco.MjvOption()
@@ -48,8 +49,12 @@ def measure():
         for camera_name in ['zed_left', 'zed_right']:
             cam_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_CAMERA, camera_name)
             renderer.update_scene(data, camera=camera_name, scene_option=normal)
+            renderer.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0
+            renderer.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = 0
             installed = renderer.render().copy()
             renderer.update_scene(data, camera=camera_name, scene_option=without_stand)
+            renderer.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 0
+            renderer.scene.flags[mujoco.mjtRndFlag.mjRND_REFLECTION] = 0
             removed = renderer.render().copy()
             is_geom = int(mujoco.mjtObj.mjOBJ_GEOM)
             measured = {}

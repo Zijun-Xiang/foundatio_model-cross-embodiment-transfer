@@ -1,0 +1,146 @@
+{
+  "stage": "Round 32 (software, FR31-01 P2 + FR31-02 P2 + FR31-03 P3 from supervisor_formal_round_031.json; codex_to_claude_031): no GPU, no SmolVLA, no real-model optimizer run. FR31-01: PreStepGuard now observes the gradient norm AT THE CLIP BOUNDARY - it wraps the accelerator's clip_grad_norm_ (instance attribute) and torch.nn.utils.clip_grad_norm_ for the duration of the step, scans the PRE-clip gradients in float64 (all-finite flag and fp64 norm) and records the norm the LOCKED clip actually returned; a non-finite returned norm (or non-finite pre-clip gradients) marks a norm problem that blocks the real optimizer.step and the scheduler step (NonFiniteBeforeStep), with the reason 'grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.73e30,...'. The reviewer's case (loss 14, three finite 1e30 gradients, FP32 norm inf, gradients zeroed) is reproduced on a tiny CPU model through the real update_policy: 1 request, 1 blocked, 0 real steps, parameters / optimizer / scheduler unchanged; the finite control still completes exactly one real step and records returned norm == fp64 pre-clip norm; the NaN/Inf controls still block. FR31-02: finalize_run writes STRICT JSON (allow_nan=False) after sanitize_non_finite() replaces every non-finite float recursively by an explicit marker {\"non_finite\": \"NaN\"|\"+Infinity\"|\"-Infinity\", \"value\": null}, preserving NaN vs +/-Inf and leaving finite numbers untouched; blocked-run reports with NaN loss, NaN gradients and the inf clip norm parse under a strict parser, keep passed=false and 0 completed steps, and remain bound by the manifest (tamper detected). FR31-03: the round-31 log is 520 passed + 1 skipped (my earlier 531 counted dots inside warning text); counts are now taken from pytest progress lines only, and the wording distinguishes the tiny CPU AdamW tests (which DO perform numerical steps on a 3-parameter model) from the SmolVLA diagnostic (not re-run).",
+  "date": "2026-11-29",
+  "round": 32,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json",
+    "review/history/claude_handoff_round_015.json",
+    "review/history/claude_handoff_round_016.json",
+    "review/history/claude_handoff_round_017.json",
+    "review/history/claude_handoff_round_018.json",
+    "review/history/claude_handoff_round_019.json",
+    "review/history/claude_handoff_round_020.json",
+    "review/history/claude_handoff_round_021.json",
+    "review/history/claude_handoff_round_022.json",
+    "review/history/claude_handoff_round_023.json",
+    "review/history/claude_handoff_round_024.json",
+    "review/history/claude_handoff_round_025.json",
+    "review/history/claude_handoff_round_026.json",
+    "review/history/claude_handoff_round_027.json",
+    "review/history/claude_handoff_round_028.json",
+    "review/history/claude_handoff_round_029.json",
+    "review/history/claude_handoff_round_030.json",
+    "review/history/claude_handoff_round_031.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_031.json + supervisor_to_claude_round_031.md (FR30-01 closed in the limited scope; FR30-02 direct NaN/Inf blocking confirmed; FR31-01 P2 clip-norm overflow not blocked; FR31-02 P2 failure report not strict JSON; FR31-03 P3 test count 520+1s and CPU AdamW wording; only small CPU/StepSpy and file checks, no model/GPU/multi-step)",
+    "review/codex_to_claude_031.md (same scope)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; accelerate for the CPU guard tests)",
+  "git_commit": "cc3311d0e2de199a7a13efa5f4a7b2251df4388c",
+  "git_note": "round 32 commit stages only Claude-owned paths (src/nexarm_transfer/train_step.py, tests/test_train_step_guards.py, review/claude_handoff.json, review/history/claude_handoff_round_031.json, 02_交流与审查记录.md). The round-30 run directories (reports, manifests, weights, optimizer states, correction records) are untouched.",
+  "human_readable_report": "02_交流与审查记录.md (第 32 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/train_step.py",
+      "tests/test_train_step_guards.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_031.json"
+    ],
+    "untouched_by_design": [
+      "scripts/m3_train_step_check.py (CLI unchanged)",
+      "rehearsal / mask_chain / bundle_recorder / reader_load / dataset_check / stats_record",
+      "vendor (locked)",
+      "outputs/m3/train_step_* (all runs)",
+      "cad/**",
+      "root paths"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/train_step.py": "0a65699b4da254e111312ddb97c23d5072126086113fc4d5e436c8db8ca2761a",
+    "tests/test_train_step_guards.py": "5661f0cf79fd4905f8453afb6b1241e261f66b25c4d608fe99ad52fdd6ee36f2",
+    "pytest_logs": {
+      "outputs/m0/pytest_round32.txt": "3cda2387e0a2ae45c7c47f800d54dafb5e9e217d290b337574c3fa033678adde",
+      "outputs/m0/pytest_round31.txt": "e00b5786340ad3582f25dae74bed489f180bb7d55b07077a6b468e0f810216dd"
+    },
+    "unchanged": {
+      "scripts/m3_train_step_check.py": "a9d842eb880087bd71e39cbb7e8b19df2b65dfed30688240dec563dd2540672f",
+      "src/nexarm_transfer/rehearsal.py": "3a20415213e6c6030538add48455a8304d974ee6179710d07f3c46451e78e2b1",
+      "src/nexarm_transfer/mask_chain.py": "826a633c0e0ce8d42acc3977c8f3ec7927ffb3932d4a4403a95c845d0134cc4c",
+      "src/nexarm_transfer/bundle_recorder.py": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+      "src/nexarm_transfer/reader_load.py": "db5309d1e7a43dfb828839a22e0eb7f520218c2823f6c35c6bc0c6d86c0cb1d4",
+      "src/nexarm_transfer/dataset_check.py": "df6a647f30f13e0b6a5c5fd2ea9a7ed16425284c1b5367f448d9400c4953399e",
+      "src/nexarm_transfer/stats_record.py": "405927361d1b1fe579ff297c3a488a05b773636382d5abb6a5fc72f5a2661c8b",
+      "tests/test_train_step_helpers.py": "e429fdfcb6f0e47bd1d8544276f19f9e84618a72a16d3e6311157f63bcbb3b7a",
+      "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
+      "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round32.txt",
+      "result": {
+        "counted_from_progress_lines": {
+          "passed": 525,
+          "skipped": 1,
+          "failed": 0,
+          "errors": 0,
+          "xfailed": 0,
+          "xpassed": 0
+        },
+        "note": "includes the tiny-CPU AdamW guard tests (numerical steps on a 3-parameter TinyPolicy through the real update_policy) and the CPU mask-chain stage-C test (SmolVLA forward only, no update); the SmolVLA one-step diagnostic was NOT re-run"
+      }
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none (CPU tests only; the tiny AdamW steps act on a 3-parameter test model, not on SmolVLA)",
+  "fr31_01": {
+    "change": "PreStepGuard(policy, optimizer, lr_scheduler, accelerator): wraps accelerator.clip_grad_norm_ (instance attribute; accelerate's non-distributed path goes through _clip_grad_norm_dtensor_aware, so torch.nn.utils is NOT reached from there) and torch.nn.utils.clip_grad_norm_ (lerobot_train's direct path when grad_clip_norm == 0). The outermost clip call scans the pre-clip gradients (float64 norm, all-finite flag), then calls the locked clip and records the norm it returned. A non-finite returned norm or non-finite pre-clip gradients set norm_problem, which guarded_step adds to the block reasons BEFORE the real optimizer.step; the raise propagates out of update_policy so lr_scheduler.step is not reached. Both wrappers are restored afterwards.",
+    "closure_evidence": {
+      "reviewer_case": "tests/test_train_step_guards.py::test_finite_elementwise_gradients_with_overflowing_clip_norm_are_blocked_before_the_real_step (TinyPolicy 'huge_grad': loss finite, gradients 1e30 elementwise finite; locked clip returns inf; pre_clip_fp64 = 1.7320508e30; 1 request / 1 blocked / 0 completed; parameters bitwise unchanged, scheduler state unchanged, optimizer state empty; reason grad_norm_not_finite_at_clip)",
+      "controls": "::test_guard_restores_clip_functions_and_finite_control_records_the_real_norm (finite: 1 completed real AdamW step on the tiny model, returned norm == fp64 pre-clip norm, torch.nn.utils.clip_grad_norm_ restored) and the round-31 nan_loss / nan_grad blocks unchanged",
+      "not_done": "no SmolVLA / GPU / real-model optimizer re-run, vendor unmodified"
+    }
+  },
+  "fr31_02": {
+    "change": "sanitize_non_finite() recursively maps NaN -> {non_finite: 'NaN', value: null}, +inf -> {non_finite: '+Infinity', value: null}, -inf -> {non_finite: '-Infinity', value: null}; finite ints/floats/bools/None/str untouched; numpy scalars unwrapped; finalize_run writes the report with strict_json_dumps (allow_nan=False) BEFORE the manifest; the manifest and correction records contain no floats",
+    "closure_evidence": "tests/test_train_step_guards.py::test_blocked_summaries_finalize_to_strict_json_with_markers[nan_loss|nan_grad|huge_grad] (real guard.summary of a real block -> finalize_run -> parsed with json.loads(parse_constant=reject) i.e. bare NaN/Infinity rejected; passed=false and 0 completed steps preserved; NaN loss and inf clip norm appear as markers; +Inf / -Inf distinguishable; finite 1.5 and ints unchanged; manifest verifies; tampering the report detected)"
+  },
+  "fr31_03": {
+    "correction": {
+      "round_31_log_recounted": {
+        "passed": 520,
+        "skipped": 1,
+        "failed": 0,
+        "errors": 0,
+        "xfailed": 0,
+        "xpassed": 0
+      },
+      "earlier_claim_withdrawn": "531 passed (dots counted inside warning text)",
+      "method_now": "progress-line characters only"
+    },
+    "wording": "the guard tests execute real AdamW steps on a 3-parameter CPU TinyPolicy through the locked update_policy (numerical updates of that tiny model); the SmolVLA one-step diagnostic of round 30 was not re-run in rounds 31-32"
+  },
+  "verified_results": [
+    "pytest 525 passed, 1 skipped, 0 failed (outputs/m0/pytest_round32.txt, counted from progress lines)",
+    "clip-norm overflow is blocked before the real step with the pre-clip fp64 norm and the locked clip's returned inf recorded",
+    "blocked-run reports are strict JSON with explicit non-finite markers and stay bound by the manifest"
+  ],
+  "unverified_claims": [
+    "the round-30 SmolVLA numerical evidence is unchanged and was not re-run; no new GPU/model/optimizer execution",
+    "distributed / AMP / scaler / FSDP clip paths untested (accelerate's non-distributed path is what this configuration uses)",
+    "no multi-step training, precision comparison, real data or hardware"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "Await the targeted review of the three corrections. No further step planned here.",
+  "questions_for_reviewer": []
+}

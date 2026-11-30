@@ -1,0 +1,343 @@
+{
+  "review_round": 17,
+  "reviewed_utc": "2026-11-29T07:33:31.653203+00:00",
+  "review_type": "independent_targeted_bar_pad_channel_closure",
+  "summary": "FR14-01在有限名义几何范围内关闭。新托架真实导出件通过压条+安装态顶垫共同滑入/退出检查；独立使用真正的Round14旧件作为负对照，仍命中135.8549 mm³，并让作者实际scene_pass=False。28个旧STL及全部27实例变换不变，仅托架开通道。耳销/锁销捕获和6处垫接触保留。自由态TPU仍需进入耳槽约0.2 mm、最终0.5 mm压缩；这属于已声明柔性装配步骤，力、摩擦、承托强度和打印未验证。",
+  "verdict": {
+    "status": "accepted_limited_offline_geometry",
+    "closed_findings": [
+      "FR14-01"
+    ],
+    "new_blocking_geometry_findings": [],
+    "can_import_candidate_for_display": true,
+    "requires_whole_stand_rebuild_for_review": false,
+    "print_fit_release": false,
+    "load_vibration_acceptance": false,
+    "software_M3_status": "FR15-01/02仍待后续完整软件交接；本CAD通过不改变软件边界"
+  },
+  "baseline": {
+    "implementation_commit": "9487b41aab19cd22d2ff6635169edf7ed1bdd690",
+    "head_at_freeze": "1771cf89959cf9e36e4d768c2cfc8ee34155760b",
+    "handoff_sha256": "2d6fbfbda3631188620c437c647f818172049c6e9ba17e79198783676ee0742b",
+    "snapshot_manifest": "review/formal_round_017_evidence/cad_round017_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "d37049fd0ceb73d4d17e3b4760ac1c724b7326e33dcfdcc82d7e2593680b7154",
+    "captured_start_utc": "2026-11-29T07:21:38.031039+00:00",
+    "captured_end_utc": "2026-11-29T07:21:38.297593+00:00",
+    "files": 89,
+    "bytes": 9564918,
+    "declared_hash_count": 38,
+    "hashes_all_match": true,
+    "implementation_CAD_diff_empty": true,
+    "assembly_manifest_sha256": "83be13f84d56305f98a117f4f3d2ced82f1f2dce618d8e22088bdf90a505089a"
+  },
+  "findings": [],
+  "prior_findings": [
+    {
+      "id": "FR14-01",
+      "status": "closed_offline_nominal_geometry_and_checker_failure_gate",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "lines": "242-252,739-766"
+        },
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "327-328"
+        }
+      ],
+      "result": "托架两侧槽下移/加深，耳顶部给顶垫让道；checker新增顶垫运动体并接入scene_pass。实际移动压条+安装态顶垫而非排除它，0..160 mm/0.5 mm采样与连续保守垫包络均清楚；真实旧件在相同检查仍失败。",
+      "evidence": [
+        "review/formal_round_017_evidence/cad_round017_targeted_results.json",
+        "review/formal_round_017_evidence/cad_round017_checker_results.json"
+      ],
+      "boundary": "只关闭遗漏的名义几何通道与检查器门控；保留0.5 mm柔性预压和窄支承面的物理验证。"
+    },
+    {
+      "id": "FR16-01",
+      "severity": "P3",
+      "status": "open_nonblocking_documentation",
+      "result": "本轮未改cad/design_parameters.json旧base_orientation说明；当前370 mm数值/来源正确，spacing provisional文字可随下次文档修正，不要求重建CAD。"
+    },
+    {
+      "id": "FR7-01/02/03, FR5-02, FR9-01",
+      "status": "remains_closed_in_prior_limited_scope",
+      "result": "夹具/楔块/止挡/主体/自由态垫/检查器主体未变，沿用已固定证据；不扩大成承重或打印验收。"
+    }
+  ],
+  "verified_results": {
+    "STL_unchanged_count": 28,
+    "STL_changed": [
+      "zed_cradle.stl"
+    ],
+    "STL_added": [
+      "zed_cradle_NO_PAD_CHANNEL_negative_control.stl"
+    ],
+    "all27_transforms_same": true,
+    "new_meshes": {
+      "zed_cradle": {
+        "STEP_valid": true,
+        "STEP_solids": 1,
+        "watertight": true,
+        "winding_consistent": true,
+        "mesh_bodies": 1,
+        "extents_mm": [
+          155.10000610351562,
+          39.29999923706055,
+          47.099998474121094
+        ],
+        "relative_volume_error": 1.3553826212179485e-05
+      },
+      "zed_cradle_NO_PAD_CHANNEL_negative_control": {
+        "STEP_valid": true,
+        "STEP_solids": 1,
+        "watertight": true,
+        "winding_consistent": true,
+        "mesh_bodies": 1,
+        "extents_mm": [
+          155.10000610351562,
+          39.29999923706055,
+          41.099998474121094
+        ],
+        "relative_volume_error": 1.2802761337733405e-05
+      }
+    },
+    "material_change": {
+      "old_mm3": 58299.732423359485,
+      "new_mm3": 57888.84073441429,
+      "removed_mm3": 410.891688945092,
+      "added_mm3": 0.0
+    },
+    "removed_material_symmetry": {
+      "removed_material_mm3": 410.89168894507833,
+      "removed_material_mirror_fraction": 1.0000000000000002,
+      "note": "Removed channels are symmetric about local X=0; existing declared +X USB opening remains the local asymmetry."
+    },
+    "static_changed_cradle_pairs_checked": 26,
+    "static_changed_cradle_max_overlap_mm3": 0.0,
+    "group_sampled_sweep": {
+      "moving_parts": [
+        "cam_retention_bar",
+        "cam_soft_pad_top"
+      ],
+      "travel_mm": [
+        0,
+        160
+      ],
+      "step_mm": 0.5,
+      "positive": [],
+      "note": "耳销和USB按声明顺序稍后安装；反向平移对应释放路径。"
+    },
+    "continuous_pad_sweep_positive": {},
+    "actual_old_cradle_negative_control_mm3": 135.8548703937782,
+    "actual_author_checker": {
+      "scope": "Exercise the actual submitted mount checker with the actual frozen old cradle.",
+      "new_scene_pass": true,
+      "old_scene_pass": false,
+      "new_pad_sweep": {
+        "check": "top pad (installed thickness, seated in the bar pocket) slides with the bar through the ear notches and wall slots; sliding contact with the camera top is coplanar (0 volume)",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [],
+        "errors": [],
+        "pass": true
+      },
+      "old_pad_sweep": {
+        "check": "top pad (installed thickness, seated in the bar pocket) slides with the bar through the ear notches and wall slots; sliding contact with the camera top is coplanar (0 volume)",
+        "excluded": [
+          "pin_ear_left",
+          "pin_ear_right",
+          "retention_bar",
+          "soft_pad_top",
+          "usb_plug_envelope"
+        ],
+        "blocked": [
+          {
+            "blocked_by": "cradle",
+            "volume_mm3": 135.855
+          }
+        ],
+        "errors": [],
+        "pass": false
+      },
+      "old_static_pairwise_pass": true,
+      "author_negative_control": {
+        "pad_sweep_hits_round5_cradle_mm3": 133.455,
+        "pass": true,
+        "note": "the round-5 slot (bar only) must block the pad: proves the group sweep sees the pad"
+      }
+    },
+    "free_pad_entry": {
+      "free_pad_mm": 2.5,
+      "installed_pad_mm": 2.0,
+      "declared_precompression_mm": 0.5,
+      "free_sweep_overlap": {
+        "cam_cradle": 12.67398271916908,
+        "cam_camera_envelope_nominal": 497.19999999992075
+      },
+      "note": "Free material compresses during entry; this is a geometric envelope, not a TPU force model.",
+      "extra_allowed_before_cradle_hit_mm": 0.3000005120411515,
+      "minimum_free_pad_entry_compression_estimate_mm": 0.19999948795884848
+    },
+    "ledge_contact": {
+      "faces": [
+        {
+          "area_mm2": 7.6999999999996795,
+          "bounds": [
+            -77.55,
+            13.45,
+            33.5,
+            -66.55,
+            14.14999999999997,
+            33.50000000000003
+          ]
+        },
+        {
+          "area_mm2": 7.700000000000324,
+          "bounds": [
+            -77.55,
+            4.14999999999997,
+            33.5,
+            -66.55,
+            4.85,
+            33.50000000000003
+          ]
+        },
+        {
+          "area_mm2": 7.6999999999996795,
+          "bounds": [
+            66.55,
+            13.45,
+            33.5,
+            77.55,
+            14.14999999999997,
+            33.50000000000003
+          ]
+        },
+        {
+          "area_mm2": 7.700000000000324,
+          "bounds": [
+            66.55,
+            4.14999999999997,
+            33.5,
+            77.55,
+            4.85,
+            33.50000000000003
+          ]
+        }
+      ],
+      "area_mm2_total": 30.800000000000008,
+      "note": "Geometric contact area only. Narrow ledges require material/load validation; no strength calculation."
+    },
+    "pin_capture": {
+      "cam_pin_dovetail_lock": {
+        "snap": false,
+        "travel_local_Z_mm": 6.0,
+        "positive": {
+          "cam_soft_pad_floor": 29.452431127405553,
+          "cam_camera_envelope_nominal": 149.6183501272169
+        }
+      },
+      "cam_pin_ear_left": {
+        "snap": true,
+        "travel_local_Z_mm": 5.0,
+        "positive": {
+          "cam_cradle": 7.589644602099693
+        }
+      },
+      "cam_pin_ear_right": {
+        "snap": true,
+        "travel_local_Z_mm": 5.0,
+        "positive": {
+          "cam_cradle": 7.589644602099679
+        }
+      }
+    },
+    "six_pad_contacts": {
+      "cam_retention_bar|cam_soft_pad_top": {
+        "distance_mm": 0.0,
+        "volume_mm3": 0.0
+      },
+      "cam_soft_pad_top|cam_camera_envelope_nominal": {
+        "distance_mm": 0.0,
+        "volume_mm3": 0.0
+      },
+      "cam_camera_envelope_nominal|cam_soft_pad_floor": {
+        "distance_mm": 1.1368683772161603e-13,
+        "volume_mm3": 0.0
+      },
+      "cam_soft_pad_floor|cam_cradle": {
+        "distance_mm": 0.0,
+        "volume_mm3": 0.0
+      },
+      "cam_camera_envelope_nominal|cam_soft_pad_rear": {
+        "distance_mm": 0.0,
+        "volume_mm3": 0.0
+      },
+      "cam_soft_pad_rear|cam_cradle": {
+        "distance_mm": 0.0,
+        "volume_mm3": 0.0
+      }
+    },
+    "full_STEP_changed_cradle": {
+      "solids": 27,
+      "centre_delta_mm": 8.905388325531994e-12,
+      "bbox_delta_mm": 7.844391802791506e-12
+    }
+  },
+  "verified_scope": [
+    "89文件冻结，38作者SHA匹配，结束时冻结文件未变；仅针对changed cradle、移动组和受影响保持/接触接口。",
+    "28旧STL逐字节相同；唯一旧制造件变化zed_cradle，新加未打印负对照。27实例part/rotation/translation完全相同，角度和中线未漂移。",
+    "新件是旧托架的子集：去除410.8917 mm³，未加材料；新/负对照STEP单实体有效、STL单连通水密且方向一致。只检查新托架对26个其它实体，未重跑不变主体351对。",
+    "真实旧Round14托架与新通道的独立同一移动组对照：旧相交135.8549 mm³、新0；作者实际camera_mount_scene用新件True，换真实旧件后静态仍True而top-pad sweep和scene_pass均False。作者自造round5负对照133.455 mm³不是旧件逐字节副本，本轮另用了真实旧件。",
+    "顶垫制造2.5 mm、安装2.0 mm保持；新刚体槽允许额外下伸约0.3 mm，所以自由态进入耳槽前约需0.2 mm压缩，最终压至2.0 mm仍为0.5 mm。没有要求以前约1.5 mm额外压缩，未把几何裁切当材料模拟。",
+    "两耳销回抽5 mm仍各与托架相交7.5896 mm³；plain lock pin回抽6 mm仍被floor pad/camera挡住；6处pad接触零距离/零体积穿透，整装STEP中的新托架位置匹配。",
+    "新承托接触为四个约11×0.7 mm面，总30.8 mm²；这是几何接触量，不是承重计算。参数所写每侧2.7 mm是耳自身剩余边带宽，实际与较窄压条重叠只有约0.7 mm，二者不可混作承托面积。",
+    "新托架只去材料且其它几何/姿态相同，因此既有27 mm夹体通道、USB直线净空和未改主体的无干涉证据保持；没有因只改托架而重跑夹具厚度扫描、仿真或渲染。"
+  ],
+  "reviewer_answers": [
+    {
+      "question": "Should the ear-top notch be mirrored into the bar as a matching rib (keying the pad position) or is the pocket registration sufficient for the nominal design?",
+      "answer": "名义几何中现有口袋已定位顶垫，本轮不要求再加匹配肋。先保留已通过的净空，不能因额外肋重新侵占通道。实际TPU滑动是否移位、是否需更深口袋或约束肋，应由装配摩擦/保持测试决定；若后续改定位，复查运动组和自由/压缩状态。耳支承实际接触宽约0.7 mm也需物理验证，不能凭口袋定位推导承重合格。"
+    }
+  ],
+  "documentation_followup": [
+    {
+      "priority": "nonblocking_clarification",
+      "location": "cad/build_cad.py bar_pad_insertion_policy.flexible_step / assembly sequence step9",
+      "text": "说明应写清预压从进入耳槽时就开始（名义约0.2 mm），不只是越过相机顶面才发生；最终0.5 mm预压及力/摩擦未测边界保持。不需要为这项文字说明重建主体。"
+    }
+  ],
+  "current_scope": {
+    "source": "review/codex_to_claude_018.md",
+    "base_center_spacing_mm": 370,
+    "camera_pitch_deg": 45,
+    "desk_depth_Y_mm": 800,
+    "desk_thickness_mm": 25,
+    "installation_clearance_total_mm": 2,
+    "symmetry": "相机/托架/柱/夹位于两底座共同中线对面；900 mm桌宽/X450/Y75/关节展示姿态仍暂定"
+  },
+  "not_verified": [
+    "TPU自由态到安装态的压缩力、摩擦、鼓胀、滑入时是否脱出口袋、磨损、蠕变及重复拆装寿命。",
+    "窄支承边带/耳销/托架材料强度、打印方向/层间强度、桌夹保持力、支架刚度/振动或整机承重。",
+    "切片/打印、实际桌沿轮廓/裙板空间、USB真实线材弯曲半径/应力释放、手指/工具空间。",
+    "真实镜头标定、曝光同步、全机器人运动扫掠/任务成功；未改root simulation/experiments/Word，未重复其已核对画面。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_CAD_changed_since_freeze": [
+      "cad/design_parameters.json"
+    ],
+    "live_handoff_round": 17,
+    "review_basis": "仅完整Round17冻结CAD；所有软件变化排除"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_017_evidence/evidence_manifest.json",
+    "sha256": "bae5687e0b23fed3dd4be5d2296919cdd31c7f0236891b7254bf4fe7f6925012",
+    "files": 99
+  }
+}

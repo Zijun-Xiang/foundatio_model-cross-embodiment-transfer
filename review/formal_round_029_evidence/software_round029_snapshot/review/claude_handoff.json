@@ -1,0 +1,240 @@
+{
+  "stage": "Round 29 (software, FR28-01 P3 + FR28-02 P3 from supervisor_formal_round_028.json): reporting and configuration corrections to the mask-chain check, no change to the mask conclusion. FR28-01: the report now records the loaded checkpoint's dtype histogram from the real state_dict (this run: FP32 and BF16 tensors, see below) and states that only the loss reduction is float32; the forward counts come from real call counters on policy.forward and policy.model.forward (6 policy-level, 8 core calls = 6 via the policy + 2 direct per-element recomputations), not from len(variants). The 'CPU fp32 only' wording of round 28 is withdrawn. FR28-02: the visual PolicyFeature shapes are derived from the dataset feature's axis NAMES (height/width/channels -> (C, H, W)); for this non-square 24x32 dataset the three features are now [3, 24, 32] and the loader stage fails if a declared visual shape differs from the tensor tail. The mask-chain CLI was re-run once on CPU (light, ~40 s) only to regenerate the report with the corrected fields; the reviewer's round-28 evidence stands.",
+  "date": "2026-11-29",
+  "round": 29,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json",
+    "review/history/claude_handoff_round_015.json",
+    "review/history/claude_handoff_round_016.json",
+    "review/history/claude_handoff_round_017.json",
+    "review/history/claude_handoff_round_018.json",
+    "review/history/claude_handoff_round_019.json",
+    "review/history/claude_handoff_round_020.json",
+    "review/history/claude_handoff_round_021.json",
+    "review/history/claude_handoff_round_022.json",
+    "review/history/claude_handoff_round_023.json",
+    "review/history/claude_handoff_round_024.json",
+    "review/history/claude_handoff_round_025.json",
+    "review/history/claude_handoff_round_026.json",
+    "review/history/claude_handoff_round_027.json",
+    "review/history/claude_handoff_round_028.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_028.json + supervisor_to_claude_round_028.md (mask propagation and real forward loss usage pass in the limited scope; FR28-01 P3 dtype/forward-count reporting; FR28-02 P3 HWC->CWH visual shape; no gradient check needed this round; train/update_policy/backward/optimizer belong to the bounded training diagnostic decided by root)",
+    "review/codex_to_claude_028.md (fix the two P3 first; then root's decision: a bounded single parameter-update diagnostic through the real update_policy of the locked lerobot_train.py with Accelerator/optimizer, one optimizer.step, batch size 1 with padding, local RTX4060 allowed, record dtypes/autocast/scaler/hyperparameters, finite loss and gradients, trainable updated / frozen unchanged, outputs/m3/train_step_<id>/ with states, inputs, logs and hashes; original caches and reviewed outputs untouched) - this is the NEXT round, not part of this one"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12; vendored lerobot; HF_HUB_OFFLINE=1)",
+  "git_commit": "3666e7b32a3cee5409dd007d56cc36e01239fa71",
+  "git_note": "round 29 commit stages only Claude-owned paths (src/nexarm_transfer/mask_chain.py, tests/test_mask_chain.py, review/claude_handoff.json, review/history/claude_handoff_round_028.json, 02_交流与审查记录.md). Round-28 frozen outputs are not rewritten; the regenerated report is a new file state in git-ignored outputs/ with its hash below.",
+  "human_readable_report": "02_交流与审查记录.md (第 29 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/mask_chain.py",
+      "tests/test_mask_chain.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_028.json"
+    ],
+    "untouched_by_design": [
+      "scripts/m3_mask_chain_check.py (CLI unchanged)",
+      "all other sources",
+      "vendor",
+      "cad/**",
+      "root paths"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/mask_chain.py": "826a633c0e0ce8d42acc3977c8f3ec7927ffb3932d4a4403a95c845d0134cc4c",
+    "tests/test_mask_chain.py": "a3c8f2660baf7357b0b21620ec85197c8990526e84cfc54be826691a4833abc3",
+    "git_ignored_outputs": {
+      "outputs/m3/rehearsal_round27_mask_chain.json": "8cac33af175bbfb5a6e6934882749e4fc634175f63afe71a9d388e3e5bd0d8cb",
+      "outputs/m0/pytest_round29.txt": "f3ea5d0524a4bce6e37ea77148d9ae074f55cf4e506b0190536d64b4fcf247c7"
+    },
+    "unchanged": {
+      "scripts/m3_mask_chain_check.py": "61e8c627b14454e5c77e6f5123310a1edbbf443db57a7269f1d2c013160f4a6a",
+      "src/nexarm_transfer/bundle_recorder.py": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+      "src/nexarm_transfer/reader_load.py": "db5309d1e7a43dfb828839a22e0eb7f520218c2823f6c35c6bc0c6d86c0cb1d4",
+      "src/nexarm_transfer/dataset_check.py": "df6a647f30f13e0b6a5c5fd2ea9a7ed16425284c1b5367f448d9400c4953399e",
+      "src/nexarm_transfer/stats_record.py": "405927361d1b1fe579ff297c3a488a05b773636382d5abb6a5fc72f5a2661c8b",
+      "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
+      "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+      "tests/test_bundle_recorder.py": "d3c7412d8f1638e5e1c44c72189ce693af3acf16d53e6003f65ba493ace7cc65",
+      "tests/test_reader_load.py": "135f2a606419600d09912979d0913c207dc4a1c82076212e1e8566428021e09e",
+      "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
+      "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round29.txt",
+      "result": "510 passed in one run in the author's environment (the stage-C model test included; the reviewer may skip it with NEXARM_SKIP_MODEL_TESTS=1 as in round 28)"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe scripts/m3_mask_chain_check.py --root outputs/m3/rehearsal_round27 --chunk 10 --batch-size 2 --max-batches 3 --out outputs/m3/rehearsal_round27_mask_chain.json",
+      "exit_code": 0,
+      "result": {
+        "passed": true,
+        "checks": {
+          "A_mask_present_bool_shaped_and_segment_consistent": true,
+          "A_padding_exercised": true,
+          "B_mask_survives_processor_unchanged": true,
+          "C_loss_is_the_masked_reduction": true,
+          "C_mask_actually_changes_the_loss": true,
+          "C_all_padded_gives_zero_loss": true,
+          "C_valid_action_sensitivity": true
+        },
+        "config": {
+          "input_features": {
+            "observation.state": [
+              12
+            ],
+            "observation.images.zed_left": [
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_left": [
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_right": [
+              3,
+              24,
+              32
+            ]
+          },
+          "output_features": {
+            "action": [
+              12
+            ]
+          },
+          "chunk_size": 10,
+          "device": "cpu",
+          "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"
+        },
+        "model_dtypes": {
+          "tensors_by_dtype": {
+            "float32": 225,
+            "bfloat16": 275
+          },
+          "numel_by_dtype": {
+            "float32": 148811856,
+            "bfloat16": 301234320
+          }
+        },
+        "forward_counts": {
+          "policy_forward_calls": 6,
+          "core_model_forward_calls_total": 8,
+          "core_model_forward_calls_direct": 2,
+          "note": "every policy.forward calls policy.model.forward once; the direct core calls are the per-element loss recomputations (FR28-01: real counters)",
+          "seconds": 17.8
+        },
+        "loss_reduction_dtype": "float32 (per-element losses are returned as float32; GPU / autocast / gradients untested)"
+      }
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none (CPU only; cached checkpoint; no optimizer)",
+  "fr28_01": {
+    "change": "mask_chain.dtype_histogram(policy) over the real state_dict -> environment.model_dtypes; environment.loss_reduction_dtype states float32 for the loss reduction only; CallCounter wraps policy.forward and policy.model.forward during stage C -> metrics.C.policy_forward_calls / core_model_forward_calls_total / core_model_forward_calls_direct; stage C mode text names the native dtypes; handoff wording corrected (no 'pure FP32')",
+    "evidence": {
+      "model_dtypes_this_run": {
+        "tensors_by_dtype": {
+          "float32": 225,
+          "bfloat16": 275
+        },
+        "numel_by_dtype": {
+          "float32": 148811856,
+          "bfloat16": 301234320
+        }
+      },
+      "forward_counts_this_run": {
+        "policy_forward_calls": 6,
+        "core_model_forward_calls_total": 8,
+        "core_model_forward_calls_direct": 2
+      },
+      "tests": "tests/test_mask_chain.py::test_call_counter_and_dtype_histogram (counter counts and restores; histogram on a FP32+BF16 toy module) and the stage-C test asserting bfloat16 present and counts 6 / 8 / 2"
+    }
+  },
+  "fr28_02": {
+    "change": "mask_chain.chw_from_feature(feature): maps the dataset image feature's [H, W, C] with names height/width/channels to the PolicyFeature (C, H, W) explicitly by axis name (positional (H, W, C) fallback only without names; non-3-D refused); stage A fails with '<key>:visual_feature_shape_..._differs_from_tensor_tail_...' if a declared visual shape differs from the batch tensor tail; stages.config records the declared shapes and the rule",
+    "evidence": {
+      "declared_visual_shapes_this_run": {
+        "observation.images.zed_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_right": [
+          3,
+          24,
+          32
+        ]
+      },
+      "actual_tensor_tails": {
+        "observation.images.zed_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_right": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.zed_left_is_pad": [
+          2,
+          1
+        ],
+        "observation.images.wrist_left_is_pad": [
+          2,
+          1
+        ],
+        "observation.images.wrist_right_is_pad": [
+          2,
+          1
+        ]
+      },
+      "tests": "tests/test_mask_chain.py::test_chw_from_feature_maps_by_axis_name_and_rejects_bad_shapes (24x32 -> (3, 24, 32); plain reversal (3, 32, 24) is the round-28 bug) and the stage A/B test asserting [3, 24, 32] == tensor tails"
+    }
+  },
+  "verified_results": [
+    "pytest 510 passed, exit 0 (outputs/m0/pytest_round29.txt)",
+    "regenerated mask-chain report: all checks true, declared visual shapes [3, 24, 32] equal the tensor tails, dtype histogram FP32 225 / BF16 275 tensors (matches the reviewer's independent count), forward counts 6 / 8 / 2"
+  ],
+  "unverified_claims": [
+    "unchanged from round 28: no backward / optimizer / GPU / autocast / train mode; synthetic data and action; the mask closure is limited to eval-mode forward loss usage"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "Round 30 (root's decision in codex_to_claude_028): bounded single parameter-update diagnostic through the locked update_policy with a real Accelerator/optimizer, exactly one optimizer.step on one padded batch (batch size 1), GPU allowed, recording dtypes / autocast / scaler / hyperparameters, finite loss and gradients, trainable-updated / frozen-unchanged, written to outputs/m3/train_step_<id>/ with a hash manifest. Not a training claim.",
+  "questions_for_reviewer": []
+}

@@ -1,0 +1,5962 @@
+{
+  "scope": "Finite offline Round27 targeted FR26 closure review using independent fake schedules, real frozen reader, and explicit boundary oracles.",
+  "chains": {
+    "baseline": {
+      "offered": [
+        {
+          "capture_episode": 0,
+          "tick_index": 0,
+          "time": 100.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "action": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 1,
+          "time": 100.07,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1201.0,
+            1221.0,
+            1241.0,
+            1261.0,
+            1281.0,
+            1301.0,
+            1601.0,
+            1621.0,
+            1641.0,
+            1661.0,
+            1681.0,
+            1701.0
+          ],
+          "action": [
+            1510.0,
+            1511.0,
+            1512.0,
+            1513.0,
+            1514.0,
+            1515.0,
+            1516.0,
+            1517.0,
+            1518.0,
+            1519.0,
+            1520.0,
+            1521.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 2,
+          "time": 100.11999999999999,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.0700>0.06"
+          ],
+          "state": [
+            1202.0,
+            1222.0,
+            1242.0,
+            1262.0,
+            1282.0,
+            1302.0,
+            1602.0,
+            1622.0,
+            1642.0,
+            1662.0,
+            1682.0,
+            1702.0
+          ],
+          "action": [
+            1520.0,
+            1521.0,
+            1522.0,
+            1523.0,
+            1524.0,
+            1525.0,
+            1526.0,
+            1527.0,
+            1528.0,
+            1529.0,
+            1530.0,
+            1531.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 3,
+          "time": 100.17,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.1200>0.06"
+          ],
+          "state": [
+            1203.0,
+            1223.0,
+            1243.0,
+            1263.0,
+            1283.0,
+            1303.0,
+            1603.0,
+            1623.0,
+            1643.0,
+            1663.0,
+            1683.0,
+            1703.0
+          ],
+          "action": [
+            1530.0,
+            1531.0,
+            1532.0,
+            1533.0,
+            1534.0,
+            1535.0,
+            1536.0,
+            1537.0,
+            1538.0,
+            1539.0,
+            1540.0,
+            1541.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 4,
+          "time": 100.22,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.1700>0.06"
+          ],
+          "state": [
+            1204.0,
+            1224.0,
+            1244.0,
+            1264.0,
+            1284.0,
+            1304.0,
+            1604.0,
+            1624.0,
+            1644.0,
+            1664.0,
+            1684.0,
+            1704.0
+          ],
+          "action": [
+            1540.0,
+            1541.0,
+            1542.0,
+            1543.0,
+            1544.0,
+            1545.0,
+            1546.0,
+            1547.0,
+            1548.0,
+            1549.0,
+            1550.0,
+            1551.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 5,
+          "time": 100.27,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.2200>0.06"
+          ],
+          "state": [
+            1205.0,
+            1225.0,
+            1245.0,
+            1265.0,
+            1285.0,
+            1305.0,
+            1605.0,
+            1625.0,
+            1645.0,
+            1665.0,
+            1685.0,
+            1705.0
+          ],
+          "action": [
+            1550.0,
+            1551.0,
+            1552.0,
+            1553.0,
+            1554.0,
+            1555.0,
+            1556.0,
+            1557.0,
+            1558.0,
+            1559.0,
+            1560.0,
+            1561.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 6,
+          "time": 100.32,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.2700>0.06"
+          ],
+          "state": [
+            1206.0,
+            1226.0,
+            1246.0,
+            1266.0,
+            1286.0,
+            1306.0,
+            1606.0,
+            1626.0,
+            1646.0,
+            1666.0,
+            1686.0,
+            1706.0
+          ],
+          "action": [
+            1560.0,
+            1561.0,
+            1562.0,
+            1563.0,
+            1564.0,
+            1565.0,
+            1566.0,
+            1567.0,
+            1568.0,
+            1569.0,
+            1570.0,
+            1571.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 7,
+          "time": 100.36999999999999,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.3200>0.06"
+          ],
+          "state": [
+            1207.0,
+            1227.0,
+            1247.0,
+            1267.0,
+            1287.0,
+            1307.0,
+            1607.0,
+            1627.0,
+            1647.0,
+            1667.0,
+            1687.0,
+            1707.0
+          ],
+          "action": [
+            1570.0,
+            1571.0,
+            1572.0,
+            1573.0,
+            1574.0,
+            1575.0,
+            1576.0,
+            1577.0,
+            1578.0,
+            1579.0,
+            1580.0,
+            1581.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 8,
+          "time": 100.42,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1208.0,
+            1228.0,
+            1248.0,
+            1268.0,
+            1288.0,
+            1308.0,
+            1608.0,
+            1628.0,
+            1648.0,
+            1668.0,
+            1688.0,
+            1708.0
+          ],
+          "action": [
+            1580.0,
+            1581.0,
+            1582.0,
+            1583.0,
+            1584.0,
+            1585.0,
+            1586.0,
+            1587.0,
+            1588.0,
+            1589.0,
+            1590.0,
+            1591.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "e05feff01799e096f4078756a98c204e167567c7483c7a54f97dab9faf9ec576",
+            "observation.images.wrist_left": "0faa207624aae94da13308ab0f469a610999bb60e307a017afe072d9cb17dc8d",
+            "observation.images.wrist_right": "11cc25f168cf09b3d17941a9eaf7a9765915300f42c204cbe35d83cae67ecb10"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 9,
+          "time": 100.47,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1209.0,
+            1229.0,
+            1249.0,
+            1269.0,
+            1289.0,
+            1309.0,
+            1609.0,
+            1629.0,
+            1649.0,
+            1669.0,
+            1689.0,
+            1709.0
+          ],
+          "action": [
+            1590.0,
+            1591.0,
+            1592.0,
+            1593.0,
+            1594.0,
+            1595.0,
+            1596.0,
+            1597.0,
+            1598.0,
+            1599.0,
+            1600.0,
+            1601.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "37c124fceae029515ae07579d886783bec065c966830fc732d41ecde9b3655e7",
+            "observation.images.wrist_left": "65f625745f89379842933bbb565987c0bf72a475d2c0154c06d9b35e14a8c4aa",
+            "observation.images.wrist_right": "f0a02b1b470874b223f5fab2c0c1574ba26f650e11bb9db7ff39e34bc7c5684f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 0,
+          "time": 200.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1210.0,
+            1230.0,
+            1250.0,
+            1270.0,
+            1290.0,
+            1310.0,
+            1610.0,
+            1630.0,
+            1650.0,
+            1670.0,
+            1690.0,
+            1710.0
+          ],
+          "action": [
+            1900.0,
+            1901.0,
+            1902.0,
+            1903.0,
+            1904.0,
+            1905.0,
+            1906.0,
+            1907.0,
+            1908.0,
+            1909.0,
+            1910.0,
+            1911.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 1,
+          "time": 200.07000000000002,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1211.0,
+            1231.0,
+            1251.0,
+            1271.0,
+            1291.0,
+            1311.0,
+            1611.0,
+            1631.0,
+            1651.0,
+            1671.0,
+            1691.0,
+            1711.0
+          ],
+          "action": [
+            1910.0,
+            1911.0,
+            1912.0,
+            1913.0,
+            1914.0,
+            1915.0,
+            1916.0,
+            1917.0,
+            1918.0,
+            1919.0,
+            1920.0,
+            1921.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 2,
+          "time": 200.12,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "action": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "17287034f14a77651d8bb339ecfd2c43c14248423d5e1be2f6402b69a4cb8e4d",
+            "observation.images.wrist_left": "4ea48254a88f1dc78d2572b4323a81a6149b84b13d21f310f968dddfaf41f5f9",
+            "observation.images.wrist_right": "01620510e0bc13e2f6abf3bdf345329fe177c1cb6e6312f8418cee0bdc46ce08"
+          }
+        }
+      ],
+      "accepted": [
+        {
+          "capture_episode": 0,
+          "tick_index": 0,
+          "time": 100.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "action": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 1,
+          "time": 100.07,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1201.0,
+            1221.0,
+            1241.0,
+            1261.0,
+            1281.0,
+            1301.0,
+            1601.0,
+            1621.0,
+            1641.0,
+            1661.0,
+            1681.0,
+            1701.0
+          ],
+          "action": [
+            1510.0,
+            1511.0,
+            1512.0,
+            1513.0,
+            1514.0,
+            1515.0,
+            1516.0,
+            1517.0,
+            1518.0,
+            1519.0,
+            1520.0,
+            1521.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 8,
+          "time": 100.42,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1208.0,
+            1228.0,
+            1248.0,
+            1268.0,
+            1288.0,
+            1308.0,
+            1608.0,
+            1628.0,
+            1648.0,
+            1668.0,
+            1688.0,
+            1708.0
+          ],
+          "action": [
+            1580.0,
+            1581.0,
+            1582.0,
+            1583.0,
+            1584.0,
+            1585.0,
+            1586.0,
+            1587.0,
+            1588.0,
+            1589.0,
+            1590.0,
+            1591.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "e05feff01799e096f4078756a98c204e167567c7483c7a54f97dab9faf9ec576",
+            "observation.images.wrist_left": "0faa207624aae94da13308ab0f469a610999bb60e307a017afe072d9cb17dc8d",
+            "observation.images.wrist_right": "11cc25f168cf09b3d17941a9eaf7a9765915300f42c204cbe35d83cae67ecb10"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 9,
+          "time": 100.47,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1209.0,
+            1229.0,
+            1249.0,
+            1269.0,
+            1289.0,
+            1309.0,
+            1609.0,
+            1629.0,
+            1649.0,
+            1669.0,
+            1689.0,
+            1709.0
+          ],
+          "action": [
+            1590.0,
+            1591.0,
+            1592.0,
+            1593.0,
+            1594.0,
+            1595.0,
+            1596.0,
+            1597.0,
+            1598.0,
+            1599.0,
+            1600.0,
+            1601.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "37c124fceae029515ae07579d886783bec065c966830fc732d41ecde9b3655e7",
+            "observation.images.wrist_left": "65f625745f89379842933bbb565987c0bf72a475d2c0154c06d9b35e14a8c4aa",
+            "observation.images.wrist_right": "f0a02b1b470874b223f5fab2c0c1574ba26f650e11bb9db7ff39e34bc7c5684f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 0,
+          "time": 200.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1210.0,
+            1230.0,
+            1250.0,
+            1270.0,
+            1290.0,
+            1310.0,
+            1610.0,
+            1630.0,
+            1650.0,
+            1670.0,
+            1690.0,
+            1710.0
+          ],
+          "action": [
+            1900.0,
+            1901.0,
+            1902.0,
+            1903.0,
+            1904.0,
+            1905.0,
+            1906.0,
+            1907.0,
+            1908.0,
+            1909.0,
+            1910.0,
+            1911.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 1,
+          "time": 200.07000000000002,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1211.0,
+            1231.0,
+            1251.0,
+            1271.0,
+            1291.0,
+            1311.0,
+            1611.0,
+            1631.0,
+            1651.0,
+            1671.0,
+            1691.0,
+            1711.0
+          ],
+          "action": [
+            1910.0,
+            1911.0,
+            1912.0,
+            1913.0,
+            1914.0,
+            1915.0,
+            1916.0,
+            1917.0,
+            1918.0,
+            1919.0,
+            1920.0,
+            1921.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 2,
+          "time": 200.12,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "action": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "17287034f14a77651d8bb339ecfd2c43c14248423d5e1be2f6402b69a4cb8e4d",
+            "observation.images.wrist_left": "4ea48254a88f1dc78d2572b4323a81a6149b84b13d21f310f968dddfaf41f5f9",
+            "observation.images.wrist_right": "01620510e0bc13e2f6abf3bdf345329fe177c1cb6e6312f8418cee0bdc46ce08"
+          }
+        }
+      ],
+      "segments": {
+        "policy": {
+          "policy": "one LeRobot episode per contiguous segment of accepted ticks; a new segment starts when the owned-clock gap exceeds period + segment_gap_tol_s or the in-segment jitter exceeds tick_jitter_tol_s; timestamp = frame_index / fps is faithful to real time inside a segment; the real gap between segments is recorded, never compressed; no action is fabricated; the locked reader clamps action chunks at episode boundaries",
+          "period_s": 0.05,
+          "segment_gap_tol_s": 0.025,
+          "tick_jitter_tol_s": 0.0125,
+          "segments": "meta/nexarm_segments.json",
+          "split_rule": "train = every segment of the train CAPTURE episodes (leading range); every segment keeps its capture session in nexarm_splits.json so no session spans two splits; statistics from the train split only"
+        },
+        "capture_episodes": [
+          {
+            "capture_episode": 0,
+            "session_id": 1,
+            "accepted_rows": 4,
+            "lerobot_episodes": [
+              0,
+              1
+            ],
+            "n_segments": 2
+          },
+          {
+            "capture_episode": 1,
+            "session_id": 2,
+            "accepted_rows": 3,
+            "lerobot_episodes": [
+              2
+            ],
+            "n_segments": 1
+          }
+        ],
+        "segments": [
+          {
+            "lerobot_episode": 0,
+            "capture_episode": 0,
+            "capture_session": 1,
+            "segment_index": 0,
+            "row_from": 0,
+            "row_to": 2,
+            "n_rows": 2,
+            "capture_rows": [
+              0,
+              2
+            ],
+            "tick_start_s": 100.02,
+            "tick_end_s": 100.07,
+            "gap_before_s": null,
+            "break_reason": null
+          },
+          {
+            "lerobot_episode": 1,
+            "capture_episode": 0,
+            "capture_session": 1,
+            "segment_index": 1,
+            "row_from": 2,
+            "row_to": 4,
+            "n_rows": 2,
+            "capture_rows": [
+              2,
+              4
+            ],
+            "tick_start_s": 100.42,
+            "tick_end_s": 100.47,
+            "gap_before_s": 0.3500000000000085,
+            "break_reason": "gap:0.350000s>0.075000s"
+          },
+          {
+            "lerobot_episode": 2,
+            "capture_episode": 1,
+            "capture_session": 2,
+            "segment_index": 0,
+            "row_from": 4,
+            "row_to": 7,
+            "n_rows": 3,
+            "capture_rows": [
+              0,
+              3
+            ],
+            "tick_start_s": 200.02,
+            "tick_end_s": 200.12,
+            "gap_before_s": null,
+            "break_reason": null
+          }
+        ],
+        "train_capture_episodes": [
+          0
+        ],
+        "train_lerobot_episodes": [
+          0,
+          1
+        ]
+      },
+      "chunks": [
+        {
+          "index": 0,
+          "source_indices": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "is_pad": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.02,
+            100.07,
+            100.07,
+            100.07,
+            100.07
+          ]
+        },
+        {
+          "index": 1,
+          "source_indices": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "is_pad": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.07,
+            100.07,
+            100.07,
+            100.07,
+            100.07
+          ]
+        },
+        {
+          "index": 2,
+          "source_indices": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "is_pad": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.42,
+            100.47,
+            100.47,
+            100.47,
+            100.47
+          ]
+        },
+        {
+          "index": 3,
+          "source_indices": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "is_pad": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.47,
+            100.47,
+            100.47,
+            100.47,
+            100.47
+          ]
+        },
+        {
+          "index": 4,
+          "source_indices": [
+            4,
+            5,
+            6,
+            6,
+            6
+          ],
+          "is_pad": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            200.02,
+            200.07000000000002,
+            200.12,
+            200.12,
+            200.12
+          ]
+        },
+        {
+          "index": 5,
+          "source_indices": [
+            5,
+            6,
+            6,
+            6,
+            6
+          ],
+          "is_pad": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            200.07000000000002,
+            200.12,
+            200.12,
+            200.12,
+            200.12
+          ]
+        },
+        {
+          "index": 6,
+          "source_indices": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "is_pad": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            200.12,
+            200.12,
+            200.12,
+            200.12,
+            200.12
+          ]
+        }
+      ],
+      "pixel_exact": 21,
+      "reader_source": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+      "padded_positions": 23,
+      "bus_write_count": 0
+    },
+    "finite_custom_policy": {
+      "offered": [
+        {
+          "capture_episode": 0,
+          "tick_index": 0,
+          "time": 100.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "action": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 1,
+          "time": 100.07,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1201.0,
+            1221.0,
+            1241.0,
+            1261.0,
+            1281.0,
+            1301.0,
+            1601.0,
+            1621.0,
+            1641.0,
+            1661.0,
+            1681.0,
+            1701.0
+          ],
+          "action": [
+            1510.0,
+            1511.0,
+            1512.0,
+            1513.0,
+            1514.0,
+            1515.0,
+            1516.0,
+            1517.0,
+            1518.0,
+            1519.0,
+            1520.0,
+            1521.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 2,
+          "time": 100.11999999999999,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.0700>0.06"
+          ],
+          "state": [
+            1202.0,
+            1222.0,
+            1242.0,
+            1262.0,
+            1282.0,
+            1302.0,
+            1602.0,
+            1622.0,
+            1642.0,
+            1662.0,
+            1682.0,
+            1702.0
+          ],
+          "action": [
+            1520.0,
+            1521.0,
+            1522.0,
+            1523.0,
+            1524.0,
+            1525.0,
+            1526.0,
+            1527.0,
+            1528.0,
+            1529.0,
+            1530.0,
+            1531.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 3,
+          "time": 100.17,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.1200>0.06"
+          ],
+          "state": [
+            1203.0,
+            1223.0,
+            1243.0,
+            1263.0,
+            1283.0,
+            1303.0,
+            1603.0,
+            1623.0,
+            1643.0,
+            1663.0,
+            1683.0,
+            1703.0
+          ],
+          "action": [
+            1530.0,
+            1531.0,
+            1532.0,
+            1533.0,
+            1534.0,
+            1535.0,
+            1536.0,
+            1537.0,
+            1538.0,
+            1539.0,
+            1540.0,
+            1541.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 4,
+          "time": 100.22,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.1700>0.06"
+          ],
+          "state": [
+            1204.0,
+            1224.0,
+            1244.0,
+            1264.0,
+            1284.0,
+            1304.0,
+            1604.0,
+            1624.0,
+            1644.0,
+            1664.0,
+            1684.0,
+            1704.0
+          ],
+          "action": [
+            1540.0,
+            1541.0,
+            1542.0,
+            1543.0,
+            1544.0,
+            1545.0,
+            1546.0,
+            1547.0,
+            1548.0,
+            1549.0,
+            1550.0,
+            1551.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 5,
+          "time": 100.27,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.2200>0.06"
+          ],
+          "state": [
+            1205.0,
+            1225.0,
+            1245.0,
+            1265.0,
+            1285.0,
+            1305.0,
+            1605.0,
+            1625.0,
+            1645.0,
+            1665.0,
+            1685.0,
+            1705.0
+          ],
+          "action": [
+            1550.0,
+            1551.0,
+            1552.0,
+            1553.0,
+            1554.0,
+            1555.0,
+            1556.0,
+            1557.0,
+            1558.0,
+            1559.0,
+            1560.0,
+            1561.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 6,
+          "time": 100.32,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.2700>0.06"
+          ],
+          "state": [
+            1206.0,
+            1226.0,
+            1246.0,
+            1266.0,
+            1286.0,
+            1306.0,
+            1606.0,
+            1626.0,
+            1646.0,
+            1666.0,
+            1686.0,
+            1706.0
+          ],
+          "action": [
+            1560.0,
+            1561.0,
+            1562.0,
+            1563.0,
+            1564.0,
+            1565.0,
+            1566.0,
+            1567.0,
+            1568.0,
+            1569.0,
+            1570.0,
+            1571.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 7,
+          "time": 100.36999999999999,
+          "complete": false,
+          "accepted": false,
+          "reasons": [
+            "bundle_incomplete",
+            "missing_frame:wrist_left:stale:age=0.3200>0.06"
+          ],
+          "state": [
+            1207.0,
+            1227.0,
+            1247.0,
+            1267.0,
+            1287.0,
+            1307.0,
+            1607.0,
+            1627.0,
+            1647.0,
+            1667.0,
+            1687.0,
+            1707.0
+          ],
+          "action": [
+            1570.0,
+            1571.0,
+            1572.0,
+            1573.0,
+            1574.0,
+            1575.0,
+            1576.0,
+            1577.0,
+            1578.0,
+            1579.0,
+            1580.0,
+            1581.0
+          ],
+          "capture_session": 1
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 8,
+          "time": 100.42,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1208.0,
+            1228.0,
+            1248.0,
+            1268.0,
+            1288.0,
+            1308.0,
+            1608.0,
+            1628.0,
+            1648.0,
+            1668.0,
+            1688.0,
+            1708.0
+          ],
+          "action": [
+            1580.0,
+            1581.0,
+            1582.0,
+            1583.0,
+            1584.0,
+            1585.0,
+            1586.0,
+            1587.0,
+            1588.0,
+            1589.0,
+            1590.0,
+            1591.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "e05feff01799e096f4078756a98c204e167567c7483c7a54f97dab9faf9ec576",
+            "observation.images.wrist_left": "0faa207624aae94da13308ab0f469a610999bb60e307a017afe072d9cb17dc8d",
+            "observation.images.wrist_right": "11cc25f168cf09b3d17941a9eaf7a9765915300f42c204cbe35d83cae67ecb10"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 9,
+          "time": 100.47,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1209.0,
+            1229.0,
+            1249.0,
+            1269.0,
+            1289.0,
+            1309.0,
+            1609.0,
+            1629.0,
+            1649.0,
+            1669.0,
+            1689.0,
+            1709.0
+          ],
+          "action": [
+            1590.0,
+            1591.0,
+            1592.0,
+            1593.0,
+            1594.0,
+            1595.0,
+            1596.0,
+            1597.0,
+            1598.0,
+            1599.0,
+            1600.0,
+            1601.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "37c124fceae029515ae07579d886783bec065c966830fc732d41ecde9b3655e7",
+            "observation.images.wrist_left": "65f625745f89379842933bbb565987c0bf72a475d2c0154c06d9b35e14a8c4aa",
+            "observation.images.wrist_right": "f0a02b1b470874b223f5fab2c0c1574ba26f650e11bb9db7ff39e34bc7c5684f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 0,
+          "time": 200.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1210.0,
+            1230.0,
+            1250.0,
+            1270.0,
+            1290.0,
+            1310.0,
+            1610.0,
+            1630.0,
+            1650.0,
+            1670.0,
+            1690.0,
+            1710.0
+          ],
+          "action": [
+            1900.0,
+            1901.0,
+            1902.0,
+            1903.0,
+            1904.0,
+            1905.0,
+            1906.0,
+            1907.0,
+            1908.0,
+            1909.0,
+            1910.0,
+            1911.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 1,
+          "time": 200.07000000000002,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1211.0,
+            1231.0,
+            1251.0,
+            1271.0,
+            1291.0,
+            1311.0,
+            1611.0,
+            1631.0,
+            1651.0,
+            1671.0,
+            1691.0,
+            1711.0
+          ],
+          "action": [
+            1910.0,
+            1911.0,
+            1912.0,
+            1913.0,
+            1914.0,
+            1915.0,
+            1916.0,
+            1917.0,
+            1918.0,
+            1919.0,
+            1920.0,
+            1921.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 2,
+          "time": 200.12,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "action": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "17287034f14a77651d8bb339ecfd2c43c14248423d5e1be2f6402b69a4cb8e4d",
+            "observation.images.wrist_left": "4ea48254a88f1dc78d2572b4323a81a6149b84b13d21f310f968dddfaf41f5f9",
+            "observation.images.wrist_right": "01620510e0bc13e2f6abf3bdf345329fe177c1cb6e6312f8418cee0bdc46ce08"
+          }
+        }
+      ],
+      "accepted": [
+        {
+          "capture_episode": 0,
+          "tick_index": 0,
+          "time": 100.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "action": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 1,
+          "time": 100.07,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1201.0,
+            1221.0,
+            1241.0,
+            1261.0,
+            1281.0,
+            1301.0,
+            1601.0,
+            1621.0,
+            1641.0,
+            1661.0,
+            1681.0,
+            1701.0
+          ],
+          "action": [
+            1510.0,
+            1511.0,
+            1512.0,
+            1513.0,
+            1514.0,
+            1515.0,
+            1516.0,
+            1517.0,
+            1518.0,
+            1519.0,
+            1520.0,
+            1521.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 8,
+          "time": 100.42,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1208.0,
+            1228.0,
+            1248.0,
+            1268.0,
+            1288.0,
+            1308.0,
+            1608.0,
+            1628.0,
+            1648.0,
+            1668.0,
+            1688.0,
+            1708.0
+          ],
+          "action": [
+            1580.0,
+            1581.0,
+            1582.0,
+            1583.0,
+            1584.0,
+            1585.0,
+            1586.0,
+            1587.0,
+            1588.0,
+            1589.0,
+            1590.0,
+            1591.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "e05feff01799e096f4078756a98c204e167567c7483c7a54f97dab9faf9ec576",
+            "observation.images.wrist_left": "0faa207624aae94da13308ab0f469a610999bb60e307a017afe072d9cb17dc8d",
+            "observation.images.wrist_right": "11cc25f168cf09b3d17941a9eaf7a9765915300f42c204cbe35d83cae67ecb10"
+          }
+        },
+        {
+          "capture_episode": 0,
+          "tick_index": 9,
+          "time": 100.47,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1209.0,
+            1229.0,
+            1249.0,
+            1269.0,
+            1289.0,
+            1309.0,
+            1609.0,
+            1629.0,
+            1649.0,
+            1669.0,
+            1689.0,
+            1709.0
+          ],
+          "action": [
+            1590.0,
+            1591.0,
+            1592.0,
+            1593.0,
+            1594.0,
+            1595.0,
+            1596.0,
+            1597.0,
+            1598.0,
+            1599.0,
+            1600.0,
+            1601.0
+          ],
+          "capture_session": 1,
+          "image_hashes": {
+            "observation.images.zed_left": "37c124fceae029515ae07579d886783bec065c966830fc732d41ecde9b3655e7",
+            "observation.images.wrist_left": "65f625745f89379842933bbb565987c0bf72a475d2c0154c06d9b35e14a8c4aa",
+            "observation.images.wrist_right": "f0a02b1b470874b223f5fab2c0c1574ba26f650e11bb9db7ff39e34bc7c5684f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 0,
+          "time": 200.02,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1210.0,
+            1230.0,
+            1250.0,
+            1270.0,
+            1290.0,
+            1310.0,
+            1610.0,
+            1630.0,
+            1650.0,
+            1670.0,
+            1690.0,
+            1710.0
+          ],
+          "action": [
+            1900.0,
+            1901.0,
+            1902.0,
+            1903.0,
+            1904.0,
+            1905.0,
+            1906.0,
+            1907.0,
+            1908.0,
+            1909.0,
+            1910.0,
+            1911.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "eff0e25247c2f90a07e21259df4aff86ba7f7e373980cab75aed876c38351885",
+            "observation.images.wrist_left": "2783f95a092e552b9a46db9daa4a4d32586ef5a5cd4ab1fbbc5bfe731fbeb920",
+            "observation.images.wrist_right": "248c2ef5236a5ef5ccccdad4fcc952efdf9127832f1ee92f7a0b7c43db98b891"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 1,
+          "time": 200.07000000000002,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1211.0,
+            1231.0,
+            1251.0,
+            1271.0,
+            1291.0,
+            1311.0,
+            1611.0,
+            1631.0,
+            1651.0,
+            1671.0,
+            1691.0,
+            1711.0
+          ],
+          "action": [
+            1910.0,
+            1911.0,
+            1912.0,
+            1913.0,
+            1914.0,
+            1915.0,
+            1916.0,
+            1917.0,
+            1918.0,
+            1919.0,
+            1920.0,
+            1921.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "49d69117a816db3828375a57450e0e9233382a4144d59ad300b6839211985831",
+            "observation.images.wrist_left": "d9e565e279af9c95ea62f725a0681fde43f782b2b84cf66c934a5be50013ed44",
+            "observation.images.wrist_right": "4a7163b02124ea318eb27a5231f1b5d1d2bfcf50f63f7d3c7a6d4d66b788535f"
+          }
+        },
+        {
+          "capture_episode": 1,
+          "tick_index": 2,
+          "time": 200.12,
+          "complete": true,
+          "accepted": true,
+          "reasons": [],
+          "state": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "action": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "capture_session": 2,
+          "image_hashes": {
+            "observation.images.zed_left": "17287034f14a77651d8bb339ecfd2c43c14248423d5e1be2f6402b69a4cb8e4d",
+            "observation.images.wrist_left": "4ea48254a88f1dc78d2572b4323a81a6149b84b13d21f310f968dddfaf41f5f9",
+            "observation.images.wrist_right": "01620510e0bc13e2f6abf3bdf345329fe177c1cb6e6312f8418cee0bdc46ce08"
+          }
+        }
+      ],
+      "segments": {
+        "policy": {
+          "policy": "one LeRobot episode per contiguous segment of accepted ticks; a new segment starts when the owned-clock gap exceeds period + segment_gap_tol_s or the in-segment jitter exceeds tick_jitter_tol_s; timestamp = frame_index / fps is faithful to real time inside a segment; the real gap between segments is recorded, never compressed; no action is fabricated; the locked reader clamps action chunks at episode boundaries",
+          "period_s": 0.05,
+          "segment_gap_tol_s": 0.02,
+          "tick_jitter_tol_s": 0.01,
+          "segments": "meta/nexarm_segments.json",
+          "split_rule": "train = every segment of the train CAPTURE episodes (leading range); every segment keeps its capture session in nexarm_splits.json so no session spans two splits; statistics from the train split only"
+        },
+        "capture_episodes": [
+          {
+            "capture_episode": 0,
+            "session_id": 1,
+            "accepted_rows": 4,
+            "lerobot_episodes": [
+              0,
+              1
+            ],
+            "n_segments": 2
+          },
+          {
+            "capture_episode": 1,
+            "session_id": 2,
+            "accepted_rows": 3,
+            "lerobot_episodes": [
+              2
+            ],
+            "n_segments": 1
+          }
+        ],
+        "segments": [
+          {
+            "lerobot_episode": 0,
+            "capture_episode": 0,
+            "capture_session": 1,
+            "segment_index": 0,
+            "row_from": 0,
+            "row_to": 2,
+            "n_rows": 2,
+            "capture_rows": [
+              0,
+              2
+            ],
+            "tick_start_s": 100.02,
+            "tick_end_s": 100.07,
+            "gap_before_s": null,
+            "break_reason": null
+          },
+          {
+            "lerobot_episode": 1,
+            "capture_episode": 0,
+            "capture_session": 1,
+            "segment_index": 1,
+            "row_from": 2,
+            "row_to": 4,
+            "n_rows": 2,
+            "capture_rows": [
+              2,
+              4
+            ],
+            "tick_start_s": 100.42,
+            "tick_end_s": 100.47,
+            "gap_before_s": 0.3500000000000085,
+            "break_reason": "gap:0.350000s>0.070000s"
+          },
+          {
+            "lerobot_episode": 2,
+            "capture_episode": 1,
+            "capture_session": 2,
+            "segment_index": 0,
+            "row_from": 4,
+            "row_to": 7,
+            "n_rows": 3,
+            "capture_rows": [
+              0,
+              3
+            ],
+            "tick_start_s": 200.02,
+            "tick_end_s": 200.12,
+            "gap_before_s": null,
+            "break_reason": null
+          }
+        ],
+        "train_capture_episodes": [
+          0
+        ],
+        "train_lerobot_episodes": [
+          0,
+          1
+        ]
+      },
+      "chunks": [
+        {
+          "index": 0,
+          "source_indices": [
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "is_pad": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.02,
+            100.07,
+            100.07,
+            100.07,
+            100.07
+          ]
+        },
+        {
+          "index": 1,
+          "source_indices": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "is_pad": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.07,
+            100.07,
+            100.07,
+            100.07,
+            100.07
+          ]
+        },
+        {
+          "index": 2,
+          "source_indices": [
+            2,
+            3,
+            3,
+            3,
+            3
+          ],
+          "is_pad": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.42,
+            100.47,
+            100.47,
+            100.47,
+            100.47
+          ]
+        },
+        {
+          "index": 3,
+          "source_indices": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "is_pad": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            100.47,
+            100.47,
+            100.47,
+            100.47,
+            100.47
+          ]
+        },
+        {
+          "index": 4,
+          "source_indices": [
+            4,
+            5,
+            6,
+            6,
+            6
+          ],
+          "is_pad": [
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            200.02,
+            200.07000000000002,
+            200.12,
+            200.12,
+            200.12
+          ]
+        },
+        {
+          "index": 5,
+          "source_indices": [
+            5,
+            6,
+            6,
+            6,
+            6
+          ],
+          "is_pad": [
+            false,
+            false,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            200.07000000000002,
+            200.12,
+            200.12,
+            200.12,
+            200.12
+          ]
+        },
+        {
+          "index": 6,
+          "source_indices": [
+            6,
+            6,
+            6,
+            6,
+            6
+          ],
+          "is_pad": [
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "source_owned_times": [
+            200.12,
+            200.12,
+            200.12,
+            200.12,
+            200.12
+          ]
+        }
+      ],
+      "pixel_exact": 21,
+      "reader_source": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+      "padded_positions": 23,
+      "bus_write_count": 0
+    }
+  },
+  "construction_controls": [
+    {
+      "label": "both_nan",
+      "rejected": true,
+      "error": "invalid segmentation policy (FR26-01): segment_gap_tol_s_not_finite:nan; tick_jitter_tol_s_not_finite:nan",
+      "no_output_created": true
+    },
+    {
+      "label": "gap_inf",
+      "rejected": true,
+      "error": "invalid segmentation policy (FR26-01): segment_gap_tol_s_not_finite:inf",
+      "no_output_created": true
+    },
+    {
+      "label": "gap_equal_period",
+      "rejected": true,
+      "error": "invalid segmentation policy (FR26-01): segment_gap_tol_out_of_range:0.05 (valid 0 <= tol < 0.05)",
+      "no_output_created": true
+    },
+    {
+      "label": "jitter_equal_half_period",
+      "rejected": true,
+      "error": "invalid segmentation policy (FR26-01): tick_jitter_tol_out_of_range:0.025 (valid 0 <= tol < 0.025)",
+      "no_output_created": true
+    }
+  ],
+  "dataset_checks": {
+    "baseline": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": true,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": true,
+        "capture_trace_task_consistent": true,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "independent synthetic task A"
+        ],
+        "episode_tasks_unknown": [],
+        "episodes": {
+          "n": 3,
+          "lengths": [
+            2,
+            2,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 2,
+          "1": 2,
+          "2": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0,
+            1
+          ],
+          "capture_session_2": [
+            2
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0,
+            1
+          ],
+          "info_train_episodes": [
+            0,
+            1
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "fps": 20,
+              "capture_episodes": 2,
+              "lerobot_episodes": 3,
+              "train": [
+                0,
+                1
+              ],
+              "synthetic": true,
+              "images_stored": true,
+              "state_source": "guarded_follower_samples",
+              "segmentation": true
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [],
+        "capture_trace_segments": {
+          "lerobot_episodes": 3,
+          "capture_episodes": 2,
+          "breaks": 1
+        },
+        "capture_trace_task_problems": [],
+        "capture_trace_task": "independent synthetic task A",
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "finite_custom_policy": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": true,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": true,
+        "capture_trace_task_consistent": true,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "independent synthetic task A"
+        ],
+        "episode_tasks_unknown": [],
+        "episodes": {
+          "n": 3,
+          "lengths": [
+            2,
+            2,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 2,
+          "1": 2,
+          "2": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0,
+            1
+          ],
+          "capture_session_2": [
+            2
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0,
+            1
+          ],
+          "info_train_episodes": [
+            0,
+            1
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "fps": 20,
+              "capture_episodes": 2,
+              "lerobot_episodes": 3,
+              "train": [
+                0,
+                1
+              ],
+              "synthetic": true,
+              "images_stored": true,
+              "state_source": "guarded_follower_samples",
+              "segmentation": true
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [],
+        "capture_trace_segments": {
+          "lerobot_episodes": 3,
+          "capture_episodes": 2,
+          "breaks": 1
+        },
+        "capture_trace_task_problems": [],
+        "capture_trace_task": "independent synthetic task A",
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "merged_break_valid_policy": {
+      "passed": false,
+      "failures": [
+        "capture_trace_segments_consistent"
+      ],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": true,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": false,
+        "capture_trace_task_consistent": true,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "independent synthetic task A"
+        ],
+        "episode_tasks_unknown": [],
+        "episodes": {
+          "n": 2,
+          "lengths": [
+            4,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 4,
+          "1": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0
+          ],
+          "capture_session_2": [
+            1
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0
+          ],
+          "info_train_episodes": [
+            0
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "review_negative_control": "merged_break_valid_policy"
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [
+          "episode0:unsplit_gap_inside_segment:0.350000",
+          "episode0:row_timestamp_unfaithful_to_owned_clock:frame=2",
+          "capture_episode0:segments_not_reproducible_from_policy:derived=[[0, 2], [2, 4]],declared=[[0, 4]]"
+        ],
+        "capture_trace_segments": {
+          "lerobot_episodes": 2,
+          "capture_episodes": 2,
+          "breaks": 0
+        },
+        "capture_trace_task_problems": [],
+        "capture_trace_task": "independent synthetic task A",
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "nan_policy_on_disk": {
+      "passed": false,
+      "failures": [
+        "capture_trace_declared_in_info",
+        "capture_trace_segments_consistent"
+      ],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": false,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": false,
+        "capture_trace_task_consistent": true,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "independent synthetic task A"
+        ],
+        "episode_tasks_unknown": [],
+        "episodes": {
+          "n": 3,
+          "lengths": [
+            2,
+            2,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 2,
+          "1": 2,
+          "2": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0,
+            1
+          ],
+          "capture_session_2": [
+            2
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0,
+            1
+          ],
+          "info_train_episodes": [
+            0,
+            1
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "fps": 20,
+              "capture_episodes": 2,
+              "lerobot_episodes": 3,
+              "train": [
+                0,
+                1
+              ],
+              "synthetic": true,
+              "images_stored": true,
+              "state_source": "guarded_follower_samples",
+              "segmentation": true
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [
+          "segment_gap_tol_s_not_finite:nan",
+          "tick_jitter_tol_s_not_finite:nan"
+        ],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [
+          "segmentation_policy_invalid:segment_gap_tol_s_not_finite:nan;tick_jitter_tol_s_not_finite:nan",
+          "segmentation_policy_not_declared"
+        ],
+        "capture_trace_segments": {
+          "lerobot_episodes": 3,
+          "capture_episodes": 2,
+          "breaks": 1
+        },
+        "capture_trace_task_problems": [],
+        "capture_trace_task": "independent synthetic task A",
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "period_mismatch": {
+      "passed": false,
+      "failures": [
+        "capture_trace_declared_in_info",
+        "capture_trace_segments_consistent"
+      ],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": false,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": false,
+        "capture_trace_task_consistent": true,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "independent synthetic task A"
+        ],
+        "episode_tasks_unknown": [],
+        "episodes": {
+          "n": 3,
+          "lengths": [
+            2,
+            2,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 2,
+          "1": 2,
+          "2": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0,
+            1
+          ],
+          "capture_session_2": [
+            2
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0,
+            1
+          ],
+          "info_train_episodes": [
+            0,
+            1
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "fps": 20,
+              "capture_episodes": 2,
+              "lerobot_episodes": 3,
+              "train": [
+                0,
+                1
+              ],
+              "synthetic": true,
+              "images_stored": true,
+              "state_source": "guarded_follower_samples",
+              "segmentation": true
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [
+          "period_mismatch:0.1!=1/20"
+        ],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [
+          "segmentation_policy_invalid:period_mismatch:0.1!=1/20",
+          "segmentation_policy_not_declared"
+        ],
+        "capture_trace_segments": {
+          "lerobot_episodes": 3,
+          "capture_episodes": 2,
+          "breaks": 1
+        },
+        "capture_trace_task_problems": [],
+        "capture_trace_task": "independent synthetic task A",
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "task_declaration_missing": {
+      "passed": false,
+      "failures": [
+        "capture_trace_declared_in_info",
+        "capture_trace_task_consistent"
+      ],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": false,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": true,
+        "capture_trace_task_consistent": false,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "independent synthetic task A"
+        ],
+        "episode_tasks_unknown": [],
+        "episodes": {
+          "n": 3,
+          "lengths": [
+            2,
+            2,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 2,
+          "1": 2,
+          "2": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0,
+            1
+          ],
+          "capture_session_2": [
+            2
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0,
+            1
+          ],
+          "info_train_episodes": [
+            0,
+            1
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "fps": 20,
+              "capture_episodes": 2,
+              "lerobot_episodes": 3,
+              "train": [
+                0,
+                1
+              ],
+              "synthetic": true,
+              "images_stored": true,
+              "state_source": "guarded_follower_samples",
+              "segmentation": true
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [],
+        "capture_trace_segments": {
+          "lerobot_episodes": 3,
+          "capture_episodes": 2,
+          "breaks": 1
+        },
+        "capture_trace_task_problems": [
+          "declared_task_missing_or_empty"
+        ],
+        "capture_trace_task": null,
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "task_metadata_disagrees": {
+      "passed": false,
+      "failures": [
+        "episode_tasks_in_task_table",
+        "capture_trace_task_consistent"
+      ],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episode_tasks_in_task_table": false,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "timestamps_finite": true,
+        "episode_rows_bound_to_metadata_ranges": true,
+        "episode_rows_in_declared_file": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_values_finite_and_shaped": true,
+        "stats_numeric_match_train_only": true,
+        "stats_all_episode_contamination_not_detected": true,
+        "stats_record_readable": true,
+        "stats_record_version_supported": true,
+        "stats_record_split_matches_info": true,
+        "stats_record_data_files_bound": true,
+        "stats_record_inventory_bound": true,
+        "stats_record_metadata_files_bound": true,
+        "stats_record_stats_file_bound": true,
+        "stats_record_keys_bound": true,
+        "stats_record_generator_declared": true,
+        "stats_record_generator_module_hash_verified": true,
+        "stats_record_conventions_declared": true,
+        "stats_record_recomputed_matches": true,
+        "stats_record_count_present_and_matches": true,
+        "capture_trace_declared_files_present": true,
+        "capture_trace_readable": true,
+        "capture_trace_declared_in_info": true,
+        "capture_trace_rows_one_to_one": true,
+        "capture_trace_row_hash_matches": true,
+        "capture_trace_all_complete": true,
+        "capture_trace_session_per_episode_matches_splits": true,
+        "capture_trace_tick_times_increasing": true,
+        "capture_trace_state_sample_times_valid": true,
+        "capture_trace_cameras_recorded": true,
+        "capture_trace_images_bound": true,
+        "capture_trace_state_provenance": true,
+        "capture_trace_segments_consistent": true,
+        "capture_trace_task_consistent": false,
+        "capture_trace_rejections_accounted": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "image",
+            [
+              24,
+              32,
+              3
+            ]
+          ]
+        },
+        "tasks": [
+          "DIFFERENT synthetic task B"
+        ],
+        "episode_tasks_unknown": [
+          "independent synthetic task A"
+        ],
+        "episodes": {
+          "n": 3,
+          "lengths": [
+            2,
+            2,
+            3
+          ]
+        },
+        "metadata_range_conflicts": [],
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 2,
+          "1": 2,
+          "2": 3
+        },
+        "state": {
+          "min": [
+            1200.0,
+            1220.0,
+            1240.0,
+            1260.0,
+            1280.0,
+            1300.0,
+            1600.0,
+            1620.0,
+            1640.0,
+            1660.0,
+            1680.0,
+            1700.0
+          ],
+          "max": [
+            1212.0,
+            1232.0,
+            1252.0,
+            1272.0,
+            1292.0,
+            1312.0,
+            1612.0,
+            1632.0,
+            1652.0,
+            1672.0,
+            1692.0,
+            1712.0
+          ],
+          "mean": [
+            1207.286,
+            1227.286,
+            1247.286,
+            1267.286,
+            1287.286,
+            1307.286,
+            1607.286,
+            1627.286,
+            1647.286,
+            1667.286,
+            1687.286,
+            1707.286
+          ],
+          "std": [
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463,
+            4.463
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            1500.0,
+            1501.0,
+            1502.0,
+            1503.0,
+            1504.0,
+            1505.0,
+            1506.0,
+            1507.0,
+            1508.0,
+            1509.0,
+            1510.0,
+            1511.0
+          ],
+          "max": [
+            1920.0,
+            1921.0,
+            1922.0,
+            1923.0,
+            1924.0,
+            1925.0,
+            1926.0,
+            1927.0,
+            1928.0,
+            1929.0,
+            1930.0,
+            1931.0
+          ],
+          "mean": [
+            1701.429,
+            1702.429,
+            1703.429,
+            1704.429,
+            1705.429,
+            1706.429,
+            1707.429,
+            1708.429,
+            1709.429,
+            1710.429,
+            1711.429,
+            1712.429
+          ],
+          "std": [
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258,
+            183.258
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "capture_session_1": [
+            0,
+            1
+          ],
+          "capture_session_2": [
+            2
+          ]
+        },
+        "stats_provenance": "declared_train_subset_recomputed_consistent_history_self_declared",
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 2.7857142857142208
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 156.42857142857133
+          }
+        },
+        "stats_provenance_note": "meta/nexarm_stats_record.json present: the data/metadata/stats files match the recorded sha256, the per-file inventory matches, the key order matches, and mean/std/min/max/count recomputed over the DECLARED train subset of the bound files equal stats.json. This is consistency of the present files with a self-declared subset; it does NOT establish how stats.json was historically produced (an equivalent input set with identical statistics cannot be excluded) and the generator block is declared, not verified to have run. Not evidence of real-data origin.",
+        "stats_record": "present",
+        "stats_record_generation_history": "self_declared (the record cannot establish how stats.json was historically produced; another input set with identical statistics cannot be excluded)",
+        "stats_record_split": {
+          "name": "train",
+          "episodes": [
+            0,
+            1
+          ],
+          "info_train_episodes": [
+            0,
+            1
+          ]
+        },
+        "stats_record_file_problems": [],
+        "stats_record_duplicate_paths": [],
+        "stats_record_inventory_problems": [],
+        "stats_record_metadata_problems": [],
+        "stats_record_generator": {
+          "declared": {
+            "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+            "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+            "git_commit": "unknown",
+            "parameters": {
+              "fps": 20,
+              "capture_episodes": 2,
+              "lerobot_episodes": 3,
+              "train": [
+                0,
+                1
+              ],
+              "synthetic": true,
+              "images_stored": true,
+              "state_source": "guarded_follower_samples",
+              "segmentation": true
+            }
+          },
+          "verified": {
+            "module_resolved_locally": true,
+            "module_sha256_matches_local_source": true,
+            "generator_execution_history": "unverifiable from the record"
+          }
+        },
+        "stats_record_recomputed_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "stats_record_count_problems": [],
+        "capture_trace_declared_files": {
+          "trace": "meta/nexarm_capture_trace.parquet",
+          "trace_present": true,
+          "rejections": "meta/nexarm_capture_rejections.json",
+          "rejections_present": true
+        },
+        "capture_trace": "present",
+        "capture_trace_segment_policy_problems": [],
+        "capture_trace_rows": {
+          "trace": 7,
+          "data": 7,
+          "trace_only": 0,
+          "data_only": 0
+        },
+        "capture_trace_row_hash_mismatches": [],
+        "capture_trace_sessions": {
+          "0": [
+            1
+          ],
+          "1": [
+            1
+          ],
+          "2": [
+            2
+          ]
+        },
+        "capture_trace_state_time_problems": [],
+        "capture_trace_camera_problems": [],
+        "capture_trace_image_problems": [],
+        "capture_trace_images": {
+          "stored": true,
+          "storage": "hf_image_struct_bytes_path_in_parquet_plus_png_file",
+          "rows_checked": 7,
+          "roles": [
+            "wrist_left",
+            "wrist_right",
+            "zed_left"
+          ]
+        },
+        "capture_trace_state_problems": [],
+        "capture_trace_state_source": "guarded_follower_samples",
+        "capture_trace_segment_problems": [],
+        "capture_trace_segments": {
+          "lerobot_episodes": 3,
+          "capture_episodes": 2,
+          "breaks": 1
+        },
+        "capture_trace_task_problems": [
+          "task_table_disagrees_with_declaration:['DIFFERENT synthetic task B']!=['independent synthetic task A']",
+          "rows_task_index_unresolved_or_not_declared_task:[0]"
+        ],
+        "capture_trace_task": "independent synthetic task A",
+        "capture_trace_rejections": {
+          "capture_episodes": 2,
+          "rejected_ticks": 6,
+          "accepted_rows": 7
+        }
+      },
+      "notes": [
+        "capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    }
+  },
+  "reader_checks": {
+    "baseline": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\baseline",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": true,
+        "segments_match_policy": true,
+        "task_declaration_consistent": true,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": true,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.056,
+        "num_frames": 7,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.049,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 23
+      },
+      "problems": {},
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:14:57Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "independent synthetic task A"
+      },
+      "passed": true
+    },
+    "finite_custom_policy": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\finite_custom_policy",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": true,
+        "segments_match_policy": true,
+        "task_declaration_consistent": true,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": true,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.039,
+        "num_frames": 7,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.043,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 23
+      },
+      "problems": {},
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:15:20Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "independent synthetic task A"
+      },
+      "passed": true
+    },
+    "merged_break_valid_policy": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\merged_break_valid_policy",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": true,
+        "segments_match_policy": false,
+        "task_declaration_consistent": true,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": true,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.073,
+        "num_frames": 7,
+        "num_episodes": 2,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.031,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 19
+      },
+      "problems": {
+        "segments_match_policy": [
+          "capture_episode0:derived=[[0, 2], [2, 4]],declared=[[0, 4]]"
+        ]
+      },
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:15:40Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "independent synthetic task A"
+      },
+      "passed": false
+    },
+    "nan_policy_on_disk": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\nan_policy_on_disk",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": false,
+        "segments_match_policy": false,
+        "task_declaration_consistent": true,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": true,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.103,
+        "num_frames": 7,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.026,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 23
+      },
+      "problems": {
+        "segment_policy_valid": [
+          "segment_gap_tol_s_not_finite:nan",
+          "tick_jitter_tol_s_not_finite:nan"
+        ]
+      },
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:15:59Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "independent synthetic task A"
+      },
+      "passed": false
+    },
+    "period_mismatch": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\period_mismatch",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": false,
+        "segments_match_policy": false,
+        "task_declaration_consistent": true,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": true,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.078,
+        "num_frames": 7,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.034,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 23
+      },
+      "problems": {
+        "segment_policy_valid": [
+          "period_mismatch:0.1!=1/20"
+        ]
+      },
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:16:17Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "independent synthetic task A"
+      },
+      "passed": false
+    },
+    "task_declaration_missing": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\task_declaration_missing",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": true,
+        "segments_match_policy": true,
+        "task_declaration_consistent": false,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": true,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.079,
+        "num_frames": 7,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.028,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 23
+      },
+      "problems": {
+        "task_declaration_consistent": "declared=None, table={0: 'independent synthetic task A'}"
+      },
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:16:36Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "independent synthetic task A"
+      },
+      "passed": false
+    },
+    "task_metadata_disagrees": {
+      "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_capture_cases\\task_metadata_disagrees",
+      "chunk": 5,
+      "repo_id": "local/nexarm_synthetic_rehearsal",
+      "checks": {
+        "segment_policy_valid": true,
+        "segments_match_policy": true,
+        "task_declaration_consistent": false,
+        "reader_loads": true,
+        "length_matches_data_rows": true,
+        "episodes_match_segments": true,
+        "items_accessible": true,
+        "indices_and_timestamps": true,
+        "images_decoded_pixel_exact": true,
+        "state_matches": true,
+        "action_chunks_within_segment": true,
+        "task_string": false,
+        "segment_boundary_exercised": true
+      },
+      "metrics": {
+        "construct_seconds": 0.091,
+        "num_frames": 7,
+        "num_episodes": 3,
+        "camera_keys_from_reader": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "image_keys_checked": [
+          "observation.images.wrist_left",
+          "observation.images.wrist_right",
+          "observation.images.zed_left"
+        ],
+        "iterate_seconds": 0.026,
+        "items_checked": 7,
+        "images_checked_pixel_exact": 21,
+        "action_chunks_checked": 7,
+        "padded_chunk_positions": 23
+      },
+      "problems": {
+        "task_declaration_consistent": "declared='independent synthetic task A', table={0: 'DIFFERENT synthetic task B'}",
+        "task_string": [
+          "item0:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item1:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item2:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item3:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item4:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item5:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'",
+          "item6:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'"
+        ]
+      },
+      "environment": {
+        "python": "3.12.2",
+        "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+        "lerobot_version": "0.6.1",
+        "source_manifest_present": true,
+        "datasets": "4.8.5",
+        "torch": "2.11.0+cu128",
+        "pyarrow": "26.0.1",
+        "pillow": "12.3.0",
+        "numpy": "2.2.6"
+      },
+      "started_utc": "2026-11-29T10:16:55Z",
+      "sample_item": {
+        "index": 0,
+        "episode_index": 0,
+        "frame_index": 0,
+        "timestamp": 0.0,
+        "state_first3": [
+          1200.0,
+          1220.0,
+          1240.0
+        ],
+        "action_chunk_shape": [
+          5,
+          12
+        ],
+        "action_is_pad": [
+          false,
+          false,
+          true,
+          true,
+          true
+        ],
+        "images": {
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ]
+        },
+        "task": "DIFFERENT synthetic task B"
+      },
+      "passed": false
+    }
+  },
+  "CLI": {
+    "baseline_dataset": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "baseline_reader": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"checks\": {\"segment_policy_valid\": true, \"segments_match_policy\": true, \"task_declaration_consistent\": true, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": true, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 3, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 23}, \"problems\": {}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    },
+    "finite_custom_policy_dataset": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "finite_custom_policy_reader": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"checks\": {\"segment_policy_valid\": true, \"segments_match_policy\": true, \"task_declaration_consistent\": true, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": true, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 3, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 23}, \"problems\": {}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    },
+    "merged_break_valid_policy_dataset": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"capture_trace_segments_consistent\"], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "merged_break_valid_policy_reader": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"checks\": {\"segment_policy_valid\": true, \"segments_match_policy\": false, \"task_declaration_consistent\": true, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": true, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 2, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 19}, \"problems\": {\"segments_match_policy\": [\"capture_episode0:derived=[[0, 2], [2, 4]],declared=[[0, 4]]\"]}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    },
+    "nan_policy_on_disk_dataset": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"capture_trace_declared_in_info\", \"capture_trace_segments_consistent\"], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "nan_policy_on_disk_reader": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"checks\": {\"segment_policy_valid\": false, \"segments_match_policy\": false, \"task_declaration_consistent\": true, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": true, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 3, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 23}, \"problems\": {\"segment_policy_valid\": [\"segment_gap_tol_s_not_finite:nan\", \"tick_jitter_tol_s_not_finite:nan\"]}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    },
+    "period_mismatch_dataset": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"capture_trace_declared_in_info\", \"capture_trace_segments_consistent\"], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "period_mismatch_reader": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"checks\": {\"segment_policy_valid\": false, \"segments_match_policy\": false, \"task_declaration_consistent\": true, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": true, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 3, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 23}, \"problems\": {\"segment_policy_valid\": [\"period_mismatch:0.1!=1/20\"]}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    },
+    "task_declaration_missing_dataset": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"capture_trace_declared_in_info\", \"capture_trace_task_consistent\"], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "task_declaration_missing_reader": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"checks\": {\"segment_policy_valid\": true, \"segments_match_policy\": true, \"task_declaration_consistent\": false, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": true, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 3, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 23}, \"problems\": {\"task_declaration_consistent\": \"declared=None, table={0: 'independent synthetic task A'}\"}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    },
+    "task_metadata_disagrees_dataset": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"failures\": [\"episode_tasks_in_task_table\", \"capture_trace_task_consistent\"], \"n_checks\": 70, \"notes\": [\"capture trace present: rows are bound to COMPLETE fake-source bundles (synthetic rehearsal; image storage per info.nexarm_rehearsal; no real camera)\", \"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "task_metadata_disagrees_reader": {
+      "exit_code": 1,
+      "stdout": "{\"passed\": false, \"checks\": {\"segment_policy_valid\": true, \"segments_match_policy\": true, \"task_declaration_consistent\": false, \"reader_loads\": true, \"length_matches_data_rows\": true, \"episodes_match_segments\": true, \"items_accessible\": true, \"indices_and_timestamps\": true, \"images_decoded_pixel_exact\": true, \"state_matches\": true, \"action_chunks_within_segment\": true, \"task_string\": false, \"segment_boundary_exercised\": true}, \"metrics\": {\"num_frames\": 7, \"num_episodes\": 3, \"images_checked_pixel_exact\": 21, \"action_chunks_checked\": 7, \"padded_chunk_positions\": 23}, \"problems\": {\"task_declaration_consistent\": \"declared='independent synthetic task A', table={0: 'DIFFERENT synthetic task B'}\", \"task_string\": [\"item0:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\", \"item1:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\", \"item2:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\", \"item3:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\", \"item4:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\", \"item5:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\", \"item6:task_text_disagrees_with_declaration:'DIFFERENT synthetic task B'!='independent synthetic task A'\"]}}\n",
+      "stderr": "WARNING:lerobot.datasets.utils:Unknown fields in DatasetInfo: ['nexarm_rehearsal']. These will be ignored.\n"
+    }
+  },
+  "assertions_passed": true
+}

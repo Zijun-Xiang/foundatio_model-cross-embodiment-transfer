@@ -1,0 +1,21 @@
+{
+  "scope": "Geometric-only additional top-pad compression requirement, no material simulation.",
+  "installed_pad_thickness_mm": 2.0,
+  "free_pad_thickness_mm": 2.5,
+  "documented_free_to_installed_compression_mm": 0.5,
+  "additional_lower_face_raise_clearance_threshold_mm": 1.4999994878945913,
+  "remaining_thickness_at_threshold_mm": 0.5000005121054087,
+  "total_free_to_clearance_reduction_mm": 1.9999994878945913,
+  "overlap_by_extra_lower_face_raise_mm": {
+    "0.0": 135.8548703937782,
+    "0.25": 112.01239199480702,
+    "0.5": 88.16991359584583,
+    "0.75": 64.32743519689056,
+    "0.89": 50.97564729346103,
+    "0.9": 50.021948157506195,
+    "0.91": 49.06824902154506,
+    "1.0": 40.48495679792277,
+    "1.2": 21.410974078755384
+  },
+  "caveat": "Solid clipping keeps the pad top registered but discards volume; real TPU bulging/force/friction/release are unverified. This estimates the missing geometric clearance, not a safe compression design."
+}

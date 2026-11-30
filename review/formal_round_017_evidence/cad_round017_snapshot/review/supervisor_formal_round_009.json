@@ -1,0 +1,217 @@
+{
+  "review_round": 9,
+  "reviewed_utc": "2026-11-29T06:33:04.704808+00:00",
+  "review_type": "independent_frozen_symmetric_camera_stand_CAD",
+  "summary": "本轮对称ZED Mini支架通过有限离线几何复核，可作为下一步切片/样件计划及仿真显示的候选。27零件网格/STEP、27实例全部351对（不排除软垫接触）、楔块侧向保持、封闭孔止挡销及19–27mm厚度条件通过。FR7-01/02/03在限定刚性几何范围内关闭，FR5-02继续关闭。发现1项P3回归检查遗漏：角度块名称不匹配被自动对称检查静默跳过；当前实际导出角度块经独立镜像检查对称，因此不阻挡本候选。仍未切片、打印、实物装配/承重或动态避碰验收。",
+  "verdict": {
+    "status": "accepted_for_limited_offline_geometry_with_nonblocking_finding",
+    "blocking_geometry_findings": [],
+    "nonblocking_findings": [
+      "FR9-01"
+    ],
+    "can_import_candidate_for_display": true,
+    "can_continue_offline_design_or_slicing_preparation": true,
+    "print_fit_or_load_release": false,
+    "hardware_acceptance": false,
+    "boundary": "接受的是以下明确路径/实例/名义尺寸的几何结果，不是所有三维退出方式、弹性装配力、摩擦夹紧能力、疲劳、全运动扫掠或实际光学效果。"
+  },
+  "baseline": {
+    "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a",
+    "head_at_freeze": "ec8fcef6f5dfdb2f1729177341489434c0cf4030",
+    "handoff_sha256": "84c7284656779556323099839085c66680834a8fd678fee8fab59f492f7444e1",
+    "assembly_manifest_sha256": "22483a644c088adfbd7b7bb2fb66460a360b2d3f366812405c8d92bf028400ce",
+    "snapshot_manifest": "review/formal_round_009_evidence/cad_round009_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "cc73d204af956763a463eada8d22b329a6f944467bd5256c436bbeb2edf76ec7",
+    "captured_start_utc": "2026-11-29T06:23:42.362995+00:00",
+    "captured_end_utc": "2026-11-29T06:23:42.685158+00:00",
+    "files": 83,
+    "bytes": 9005422,
+    "declared_hashes": 39,
+    "all_declared_hashes_match": true,
+    "implementation_diff_empty": true,
+    "note": "固定当前源码、旧build_cad依赖、参数、全部导出STL/STEP/manifest/报告/预览和完整交接；未把Round10软件进行中内容混入本轮。"
+  },
+  "findings": [
+    {
+      "id": "FR9-01",
+      "severity": "P3",
+      "status": "confirmed_defect_nonblocking_current_geometry",
+      "location": [
+        {
+          "file": "cad/camera_stand/stand_parameters.json",
+          "lines": "79"
+        },
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "lines": "502-521"
+        }
+      ],
+      "issue": "main_structure_instances配置cam_angle_block，但装配实例实际名为cam_angle_block_75deg（其他角度也有后缀）。symmetry_check遇到不存在的名字直接continue，因而始终漏查角度块实体；仅检查它的translation.x不能替代镜像几何检查。",
+      "reproduction": {
+        "evidence": "review/formal_round_009_evidence/cad_round009_symmetry_control.json",
+        "method": "读冻结STEP搭建内存Scene，调用实际symmetry_check；仅从实际角度块一侧切去15mm条带，保持实例变换不变。",
+        "baseline_checked_angle_block": false,
+        "mutant_symmetric_fraction": 0.6647234559518898,
+        "mutant_checker_pass": true,
+        "current_delivered_geometry": "独立检查cam_angle_block_75deg的实际STEP镜像相交体积分数约1.0，中心x=450；因此当前候选不是不对称零件。"
+      },
+      "requested_change": "解析实际角度块实例名/显式类型选择；对必须存在的结构项缺失给出失败或明确参数化排除理由，不能静默略过。对真实checker加入角度块非对称突变负对照。",
+      "closure_conditions": [
+        "当前65/70/75三个角度实例按各自实际名字被计入对称检查。",
+        "删掉应存在实例或对角度块做单侧几何突变时checker失败；正常导出仍通过。",
+        "修改检查器无需无原因改变已通过的主体形状。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR7-01",
+      "status": "closed_offline_geometry",
+      "evidence": "review/formal_round_009_evidence/cad_round009_geometry_results.json#nominal_wedge_capture",
+      "result": "独立重建三段楔块的精确连续X扫掠与导出楔块体积一致；±2mm扫掠分别与夹体相交1020mm3，±80mm约33761.709mm3，原自由侧抽路径被实际侧缘阻挡。名义后退路径被两止挡销各约149.831mm3阻挡；移除止挡销后完整100mm楔块进出扫掠对其余24实例含桌体零相交。",
+      "limits": "不是关于任意旋转/弹性变形路径的完备证明；夹紧摩擦/预紧力和振动退楔仍须样件。"
+    },
+    {
+      "id": "FR7-02",
+      "status": "closed_offline_geometry",
+      "evidence": "review/formal_round_009_evidence/cad_round009_geometry_results.json#nominal_stop_pin_capture",
+      "result": "新销轴为竖直方向、穿封闭孔；名义两销分别±X/±Y平移2mm与实际夹体相交至少92.153mm3，向上2mm由头部阻挡51.271mm3，向下12.3mm由卡肩阻挡7.590mm3。原+Z抬起后侧移的自由路径已消失。11个销的阶段进近走廊无阻挡，10个snap销实际刚性回抽均碰到对应配合件。",
+      "limits": "刚性保持≠卡叉可安全压缩的力/疲劳证据；止挡销用手/工具捏合与拔出空间仍待样件，未把卡销压缩路径假装为完全刚性无碰撞装入。"
+    },
+    {
+      "id": "FR7-03",
+      "status": "closed_offline_geometry",
+      "evidence": "review/formal_round_009_evidence/cad_round009_geometry_results.json#thickness_range_independent",
+      "result": "独立推导19.8..26.8的8个切换厚度，8017个点（含阈值±1e-7）无失败；有效孔距5mm给出0.2<=游隙<5.2mm，止挡高度为0.2*heel-7.6，在19–27mm内4.4..12.4mm。边界/19.5等9组实际实体检查均无初始干涉且后退被阻挡。",
+      "old_counterexample": "19.5mm现用y=67、x=±15双销；游隙1.7mm、止挡高度4.9mm。独立实体检查通过。",
+      "limits": "范围是设计输入19–27mm；真实桌厚、边缘倒角/圆角、贴面和接触压缩未测量。"
+    },
+    {
+      "id": "FR5-02",
+      "status": "remains_closed_offline",
+      "evidence": "review/formal_round_009_evidence/cad_round009_geometry_results.json#pad_manufacturing",
+      "result": "BOM仍绑定自由态TPU STL 2/2.5/2.5mm，装配参考1.5/2/2mm，差值均0.5mm；制造态printed=true、压缩参考printed=false。六对接触距离约0、无体积穿透。"
+    },
+    {
+      "id": "FR5-03",
+      "status": "scope_cancelled_not_fixed",
+      "result": "旧平台脚座接口已退出用户范围，本轮不恢复、不登记为修复。"
+    },
+    {
+      "id": "user_symmetry_013",
+      "status": "verified_in_nominal_geometry",
+      "result": "夹体、楔块、三段柱、T头、实际角度块和压条镜像体积分数约1，几何包围中心均x=450。托架0.970681来自既有单侧USB开口；线夹/USB/销头的局部不对称已声明，主体左右等长居中。正/侧预览已目视核对。"
+    }
+  ],
+  "verified_scope": {
+    "exported_parts": {
+      "count": 27,
+      "STEP_valid_single_solids": 27,
+      "STL_watertight_single_body_consistent_winding": 27,
+      "STL_STEP_volume_relative_error_max": 0.00041439751843290283,
+      "printed_parts_max_extent_mm": 190.0
+    },
+    "assembly": {
+      "instances": 27,
+      "manifest_pairs_checked": 351,
+      "whole_STEP_pairs_checked": 351,
+      "excluded_pairs": 0,
+      "intersections_above_1e_5_mm3": 0,
+      "boolean_errors": [],
+      "manifest_vs_whole_STEP_max_centre_delta_mm": 1.2299738989820315e-11
+    },
+    "rebuild": {
+      "directory": "work/cad_round009_rebuilt",
+      "command": ".venv-cad/Scripts/python.exe work/cad_round009_rebuild.py",
+      "exit_code": 0,
+      "seconds": 19.4,
+      "STL_files_byte_identical": 27,
+      "STL_differences": [],
+      "all_three_pitch_variants_pass": true,
+      "author_33_thickness_cases_rerun_pass": true,
+      "negative_controls_rerun_pass": true,
+      "check_errors": [],
+      "build_errors": {}
+    },
+    "mount_paths": {
+      "evidence": "review/formal_round_009_evidence/cad_round009_mount_paths.json",
+      "continuous_conservative_paths": "托架/压条从+X160mm进出、USB沿+X100mm拔出：保守盒扫掠对新T头/柱/夹具等分别13/13/15实例零交集；托架/压条阶段排除了之后才安装的线夹。",
+      "sampled_paths": "T头及角度块从上方0..50mm按0.5mm采样，与各自之前安装的11/13实例零交集；有限采样，不声称连续全空间证明。",
+      "pins": "11个外部进近走廊无阻挡；10个snap刚性回抽有实际配合件阻挡。dovetail锁销为另有设计保持说明的非snap销，不并入10个卡肩结论。"
+    },
+    "BOM": {
+      "printed_instances": 24,
+      "distinct_printed_parts": 18,
+      "largest_part": "t_head",
+      "largest_extent_mm": 190,
+      "solid_volume_mass_upper_bound_g": 1592.7,
+      "mass_is_sliced_actual": false,
+      "scope": "没有机器人打印底座/整台面；27导出零件包括非打印参考与负对照，不能把27当作实际打印数量。"
+    },
+    "nominal_camera": {
+      "centre_mm": [
+        450,
+        438.457,
+        560.502
+      ],
+      "forward_offset_mm": 60,
+      "default_pitch_deg": 75,
+      "is_calibrated": false
+    }
+  },
+  "reviewer_answers": [
+    {
+      "question": "190mm T横梁是否符合不做长空梁，还是缩到130mm？",
+      "answer": "当前190mm最大件、155.1mm托架、±75mm受力支点和线夹形成紧凑功能布局，几何上符合013的居中短T支撑方向，可保留候选，不要求为任意130mm数字重做。缩短时必须同时重排支点/角度块/USB线夹并重查装配，不能只缩bar_length。最终外观取舍由用户判断；目前无须新增用户确认来继续离线整改。"
+    },
+    {
+      "question": "厚度不同用中心单销或左右镜像双销是否可接受？",
+      "answer": "两种配置都对x=450镜像对称，实装集合和固定孔阵列也保持对称；可以按已验证厚度选择，不要求所有厚度强行双销。单/双销承受力与释放手感必须分别样件验证；对称几何不能证明两者同等承载。"
+    }
+  ],
+  "minor_documentation_corrections": [
+    {
+      "location": "cad/camera_stand/stand_parameters.json:70",
+      "status": "confirmed_text_mismatch",
+      "issue": "文字写stop height=0.2*heel-7，按实际z_tip=-34.6及arm_face=-27-0.2*heel应为0.2*heel-7.6。实际代码/几何及最小值4.4正确；修正文案即可。"
+    },
+    {
+      "location": "review/claude_handoff.json design_summary.view_check_axis_hit_and_visibility / verified_results",
+      "status": "confirmed_summary_scope_mismatch",
+      "issue": "177.1/234.5来自固定75度相机中心下换射线方向；真正65/70变体相机中心也改变，pitch_variants给173.4/232.4。默认75度288.3一致。后续摘要宜直接引用对应pitch_variants，不把固定中心的假设姿态表当作三个实际变体。名义FOV始终不等于标定或遮挡验证。"
+    }
+  ],
+  "remaining_offline_design_or_manufacturing_work": [
+    "修FR9-01检查器实例选择并同步两处小文案；不要求为这些问题改主体CAD。",
+    "切片前确认各零件实际放置方向、支撑与材料；当前BOM支持标志来自文字，并非切片结果。圆头销横放时头半径4mm、轴半径2.5mm，轴距床面1.5mm，仍需处理浮空/支撑/平面或可行朝向，不能据supports=no直接放行。",
+    "制作夹具、止挡销、接头与TPU小样计划，覆盖最薄/最厚桌厚、单/双销、孔切换边界、打印间隙与拆装；不重复验证已通过的相同网格消耗时间。",
+    "柱和60mm悬臂的刚度/振动/保持力尚未设计验证；可继续做离线计算或试验计划，但不得把CAD无干涉写成承重通过。"
+  ],
+  "requires_site_evidence": [
+    "桌厚是否19–27mm、后沿可达空间、桌边形状/贴面、夹具接触面与实际摩擦。",
+    "ZED Mini实际外轮廓/光窗/USB插头和线缆弯曲空间，两个从臂的实际高度及全作业范围；不要只凭静态3块物体图下结论。",
+    "卡销插拔力/挤压行程/疲劳、桌夹预紧与滑移、TPU压缩/蠕变、相机载荷下振动和位姿漂移。"
+  ],
+  "not_verified": [
+    "未切片、打印、连接相机/机械臂或运行实机；名义19–27mm及主体强度不等于现场适配。",
+    "未穷举任意组合旋转/弹性退出路径；未验证工具/手指完整实体包络。报告仅列明实际检查的路径。",
+    "未重复主对话simulation/Word/有限渲染、相机对象ID遮挡测试；本轮不改变其范围声明。",
+    "FR8-01..04软件仍开放，由Claude下一完整软件轮次处理；Round9 CAD交付不能替代软件关闭。"
+  ],
+  "next_acceptance": [
+    "允许root保留/更新对称候选显示，状态写有限离线几何通过、实物/打印待验证。",
+    "Claude按已排队Round10先处理软件4项生命周期问题，机械P3可在下一机械/检查器轮次修补，不打断当前软件工作。",
+    "保持有界监督，只复核完整新handoff；达到实物边界时报告真实待测项。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_CAD_files_changed_since_freeze": [],
+    "live_handoff_sha256": "84c7284656779556323099839085c66680834a8fd678fee8fab59f492f7444e1"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_009_evidence/evidence_manifest.json",
+    "sha256": "d218c0de14fa46e22f62be24bea4df09e7a84e5292347b412a010d0605cc169d",
+    "files": 97
+  }
+}

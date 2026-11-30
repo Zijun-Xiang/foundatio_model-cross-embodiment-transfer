@@ -1,9 +1,16 @@
 """Update the existing Word guidance from verified layout and offline evidence."""
 from pathlib import Path
 import shutil
+import json
 from docx import Document
 from docx.shared import Inches
 from build_guides import ROOT, ART, guide, page, head, p, table
+
+if not (ROOT/'review/supervisor_formal_round_032.json').is_file() or not (ROOT/'review/public_demo_smoke_review_001.json').is_file():
+    raise RuntimeError('Formal Round32 and independent public demo review are required before publishing v0.12')
+real_demo_report=json.loads((ROOT/'outputs/public_demo_smoke/so100_002/report.json').read_text(encoding='utf-8'))
+if real_demo_report.get('ok') is not True or len(real_demo_report.get('logged_steps',[])) != 20:
+    raise RuntimeError('The documented real-demonstration diagnostic is incomplete')
 
 history=ROOT/'review/history/document_v01'
 history.mkdir(parents=True,exist_ok=True)
@@ -17,14 +24,14 @@ for paragraph in d.paragraphs:
         paragraph.text='初始用户决定 历史'
     if 'v0.1  |  初始审查台账' in paragraph.text:
         for run in paragraph.runs:
-            run.text=run.text.replace('v0.1  |  初始审查台账','v0.6  |  历史台账与当前要求').replace('2026年11月28日','2026年11月29日')
+            run.text=run.text.replace('v0.1  |  初始审查台账','v0.12  |  历史台账与当前要求').replace('2026年11月28日','2026年11月29日')
     if paragraph.text.startswith('本文件用于用户、Claude'):
-        paragraph.runs[0].text='本文件记录用户、Claude和监督者的交接。当前目标为紧凑且左右对称的ZED支架；旧大平台已取消。前九页保留历史台账，后续依序记录第6至第9轮结果。第9轮对称候选已通过有限几何复核，尚未实测；历史建议不覆盖新指令。'
+        paragraph.runs[0].text='本文件记录用户、Claude和监督者的交接。当前为紧凑对称ZED支架，采用45°俯角、370mm底座中心距、800mm桌深、25mm桌厚及总计2mm安装余量。末尾更新至第32轮：合成数据的前向掩码、单步更新保存核验和相关工程整改已有限通过；实机训练及打印验收仍未完成。前文保留历史。'
         for run in paragraph.runs[1:]: run.text=''
 for section in d.sections:
     for paragraph in section.footer.paragraphs:
         for run in paragraph.runs:
-            run.text=run.text.replace('v0.1','v0.6').replace('2026年11月28日','2026年11月29日')
+            run.text=run.text.replace('v0.1','v0.12').replace('2026年11月28日','2026年11月29日')
 
 page(d,'历史布局与仿真')
 p(d,'更新日期 2026年11月29日  第5轮CAD候选导入记录',bold=True,size=10)
@@ -125,12 +132,100 @@ p(d,'Claude已在第9轮交接中把FR8-01至04列为第10轮软件任务，随�
 
 page(d,'第九轮对称支架与场景交付')
 p(d,'候选实现959d48a2，装配清单SHA前缀22483a644c088adf。完整交接后root冻结54项依赖，将27个源实例中的26个导入场景；桌面参考由解析桌体替代。已通过有限离线几何复核。',bold=True,size=10)
-d.add_picture(str(ROOT/'simulation/renders/support_front.png'),width=Inches(6.8))
+d.add_picture(str(ROOT/'simulation/history/round009_before_measured_desk/renders/support_front.png'),width=Inches(6.8))
 p(d,'图 4  第9轮实际CAD导入的正视场景。两从臂与原厂底板保留，主臂不进入仿真；相机、立柱和桌夹居中，USB局部偏置按设备结构保留。',size=9)
 p(d,'BOM为24个打印件、18类零件，最长190mm。65°、70°、75°为候选角度，场景采用75°。每件STL和STEP、BOM及装配顺序位于cad/camera_stand/out；其中负对照和参考实体不是打印清单。',size=10)
 p(d,'场景编译与500步有限数值推进通过；两只模拟ZED眼都能看到三个方块，移除CAD前后方块可见像素相同。该检查仅覆盖当前姿态和假定60°垂直视场，不能证明真实相机视野或全运动范围无遮挡。',size=10)
 p(d,'独立报告supervisor_formal_round_009.json关闭FR7-01至03：27实例全部351对无干涉，限定退出路径与19–27mm桌厚覆盖通过。FR9-01（P3）为角度块漏检，实际几何对称；修正检查器后补负对照。',size=10)
 p(d,'尚未切片或实测。桌厚、材料/喷嘴、装配力、夹紧、蠕变和抗振仍须验证；CAD实心质量不能当作用料。',size=10)
+
+page(d,'用户确认的桌面尺寸与相机角度')
+p(d,'用户已选45°向下俯角，最新底座中心距370mm。桌深800mm、厚度25mm；桌夹装入时留总计2mm余量，夹紧后收紧。两个底座居中对称，相机在对面中线上。详见codex_to_claude_018.md。',bold=True,size=10)
+d.add_picture(str(ROOT/'simulation/renders/zed_left.png'),width=Inches(6.8))
+p(d,'图 5  45°俯角、370mm底座中心距的模拟ZED左眼画面。角度沿用用户此前选择，间距按最新修正。',size=9)
+p(d,'用户要求消除交叠后，第一关节改为±15°对称展示姿态；左右完整网格在X方向留124.3mm静态间隙，两眼投影横向间隔约129.5像素。两臂与两底板入镜，顶部约留102/600像素。固定底座约39–42%、底板约25–29%的独立投影可见，仍有自身遮挡。视场未标定。',size=10)
+p(d,'桌夹最窄开口27mm，满足25+2mm安装余量；装入后收紧。370mm覆盖旧290mm报告和600mm预览。桌宽900mm、离前缘75mm仍暂定。新姿态仅用于静态展示，不是实机启动命令或全运动避碰证明；详见codex_to_claude_020.md。',size=10)
+p(d,'本图为冻结源派生的45°预览；第17轮制造件另修正托架内部软垫通道，全部实例姿态保持。后续不擅自更改用户所选角度和间距；底座可见性须结合姿态与遮挡说明，不能将画幅检查称为实物或运动验收。',size=10)
+
+page(d,'第十至第十二轮正式审查更新')
+p(d,'第12轮正式结果已交付：370项测试通过，FR10-01和FR8-03遗留时序问题在假总线上关闭。M2仅完成对应离线验证，M3仍有整改项，未连接实机。',bold=True)
+table(d,['轮次','正式结论','后续要求'],[
+    ['第10轮 软件','313项测试通过；FR8-01、02、04关闭。发现FR10-01：使能生效后报错，延迟断开可能沿用旧known_off而漏掉去力矩。','第12轮已独立关闭此反例；新使能前撤销旧确认，保留后续清理的off确认。'],
+    ['第11轮 CAD检查器','FR9-01关闭：实际角度名正常解析，单侧削除、实例缺失与歧义负对照均失败。27网格和原变换与第9轮一致。','沿用第9轮有限几何结论，不提升为承重或实机验收；新45°交接按变更范围复核。'],
+    ['第12轮 M3','4项P2：非法时间可被当作新帧；关闭重开留旧缓存、部分开启未回滚；数据非有限值假绿；episode行范围与元数据不绑定。另有统计来源标志P3。','按supervisor_to_claude_round_012.md整改真实公共入口和CLI，不能仅提高测试数量；没有真实相机或数据。'],
+],[1.0,3.1,2.96])
+p(d,'正式证据为review/supervisor_formal_round_010.json、011.json、012.json。第12轮包含M3假相机采集与数据集检查器；用户硬件、真实示范与任务训练均未接入。')
+p(d,'用户新决定、尺寸依据与仿真记录分别位于review/codex_to_claude_015.md、references/user_measurements/desk_20261129.json、simulation/scene_manifest.json及renders/robot_framing_check.json。后续以新的完整制造交接和正式审查继续，不因视图获认可而宣称夹紧力或材料强度通过。')
+
+page(d,'第十四至第十七轮收尾审查')
+p(d,'机械装配通道已达到有限几何关闭条件；真实承重与打印配合仍待验证。软件采集仍有两项P2，不能将395项测试通过等同于全部验收。',bold=True)
+table(d,['轮次','正式结论','当前边界'],[
+    ['第14轮 CAD','45°静态装配、27mm通道、USB及销保持通过；FR14-01发现压条扫掠遗漏随行顶垫，实际滑入碰到托架。','第17轮新增真实通道并验证运动组后，才关闭此问题。'],
+    ['第15轮 软件','395项独立测试通过。原非有限数据、episode区间假绿及常规缓存/资源回滚反例修复。','FR15-01时钟回退、FR15-02旧帧跨会话归属两项P2仍开放；统计来源语义P3保留。'],
+    ['第16轮 布局','确认底座中心距370mm与共同中线；几何和姿态未变化，无需重做主体。','FR16-01 P3：旧方向文案仍将已报告的间距称为暂定；下一次文案更新纠正。'],
+    ['第17轮 CAD','仅托架通道改变。压条和安装态顶垫的联合滑入通过；换回真实旧托架的负对照被正确拦截。','FR14-01仅在几何范围关闭；不代表打印、插入力、强度或振动通过。'],
+],[1.05,3.15,2.86])
+p(d,'自由态顶垫2.5mm，进入耳槽前约需先压缩0.2mm，越过相机时达到声明的0.5mm压缩。尚无摩擦、操作力和疲劳实测。压条承托实际为四条约0.7×11mm窄面，总接触面积约30.8mm²；几何接触不能证明承重。',size=10)
+head(d,'真实示范训练的下一步',2)
+p(d,'先核对公开机器人示范的许可、下载体积、图像/状态/动作语义，做小规模源域训练验证。再固定当前相机与双臂布局，由用户遥操作录制目标任务，微调并作独立实机评估。相机视角或机械臂布局不同的数据可以用于迁移研究，但不能直接证明本机可用，也不能拼接任意单臂轨迹冒充双臂协作。',size=10)
+p(d,'现有本地与Colab仍只有五步合成短测。正式依据：review/supervisor_formal_round_014.json、015.json、016.json、017.json；实施优先级见codex_to_claude_019.md。M2沿用有限离线结论，未连接真实设备。',size=9)
+
+page(d,'第十九轮软件通过与真实示范短测')
+p(d,'第19轮407项独立测试通过，FR18-01与已知单所有者FR15-02路径在有限离线范围关闭，当前无阻断项。另已在RTX4060完成公开SO100真实示范20步训练诊断；这不是NexArm任务训练完成或跨本体成功。',bold=True)
+head(d,'采集软件的关闭范围',2)
+p(d,'第18轮已关闭时钟高水位、统计来源语义与布局文案问题，但等时刻关闭/重开仍可误用旧帧。第19轮正负对照确认：旧帧不再发布，真正清队列后新增的帧即使同一时刻仍可接收；无需把非递减时钟改成严格递增。真实SDK和并发调度尚未验。')
+head(d,'公开真实示范的实际运行',2)
+table(d,['项目','结果与边界'],[
+    ['数据来源','lerobot/svla_so100_pickplace，Apache 2.0；固定v2.1提交87169e50。只下载episode0、1、10和元数据，13文件共31,230,730字节，逐个校验长度与哈希。'],
+    ['训练与留出','episode0/1共922行计算mean/std；episode10仅作本次诊断留出。20个训练样本，6维状态/动作、50步动作块、俯视和腕部真实RGB；动作块不跨episode，视频帧数与PTS核对。'],
+    ['优化与保存','20步AdamW；155个可训练张量全部更新，冻结参数未变。500个保存张量dtype/value逐个一致；权重、处理器、优化器、随机状态、固定评估噪声及数据计划已存。'],
+    ['评估边界','留出三帧固定噪声loss：0.085→0.146、0.474→0.635、1.198→0.685。有升有降，不据此断言任务能力提高；不保证该数据未出现在基础模型预训练中。'],
+],[1.2,5.86])
+p(d,'峰值显存约2661MiB；20步优化循环约4.12秒，不含数据与模型加载、评估或保存。运行位置outputs/public_demo_smoke/so100_002，交接codex_public_demo_handoff_001.json。随后独立数据、统计与保存恢复复核已通过有限范围，详见下一页。',size=10)
+head(d,'后续推进',2)
+p(d,'后续推进采集到数据集的离线集成。真实操作须用户在场核对方向、限位、停止与相机模式，再录制当前布局的NexArm示范。公开6维源数据不能直接当作双臂12维控制指令。',size=10)
+p(d,'原so100_001因缓存清单检查失败而未训练，证据保留；本轮未上传数据或操作设备。正式软件结论见第19轮报告。',size=9)
+
+page(d,'第二十二轮关闭结果与当前证据边界')
+p(d,'第22轮451项独立测试通过，统计生成记录的已知问题在有限离线范围关闭；第19轮采集结论保持。公开SO100真实示范短测也已通过独立保存恢复复核。真实设备接入与目标NexArm训练仍待完成。',bold=True)
+table(d,['范围','独立证据','未证明的事项'],[
+    ['统计记录 20至22轮','实际文件行数、episode清单、贡献与count核对；重复path两种顺序和正确重复均CLI1；正常单条与两个不同文件CLI0。FR20/21已知问题闭合。','自述生成记录加重算证明当前文件与数字一致，不独立证明历史生成过程。'],
+    ['源数据与时间','13文件31,230,730字节核对；922行train统计精确重算；6路视频PTS对表最大误差4.45e-7秒；23个50帧动作块均在单episode内。','视频PTS与表格对齐不代表真实曝光延迟标定；episode10仅从本次微调留出，预训练成员未知。'],
+    ['模型与恢复','先恢复155个可训练张量FP32再strict重载：500权重精确，155组optimizer及465状态张量恢复step20，参数名顺序和shape一致。3个固定噪声loss重算差0。','独立复核新增优化步数为0；留出loss两升一降，不是任务成功率或双臂迁移证据。'],
+],[1.15,3.25,2.66])
+p(d,'监督者比较初始化基线：155个可训练张量改变、345个冻结张量不变；处理器6维统计正确。原产物首尾SHA不变。正式报告为review/public_demo_smoke_review_001.json和supervisor_formal_round_022.json，完整大权重副本保留在监督work，不重复堆入仓库。',size=10)
+head(d,'下一步只验证尚未串通的链路',2)
+p(d,'合成相机与假设备的capture bundle必须真正进入dataset导出；逐行绑定session、序号、时间、图像、状态和动作。不完整或过期的选择不得落行。再检查导出的轨迹、episode划分、train统计记录和重算结果，不能以另一个无关随机writer代替集成。')
+p(d,'这一步无需用户操作设备。之后的现场步骤需要用户协助：核对实机方向和停止，确认相机视频模式与视野，打印小样试配支架，遥操作录制目标示范。现有37cm底座间距、45°俯角和分开的对称展示姿态保持。',size=10)
+
+page(d,'第23至27轮采集与读取验收')
+p(d,'第27轮完整504项测试一次运行通过。追踪文件、状态时间与关节名称、分段策略和任务文字的已确认问题在有限离线范围关闭；实际LeRobot读取器已加载合成产物。训练入口的padding传递与使用尚未验收。',bold=True)
+table(d,['范围','累积独立证据','适用边界'],[
+    ['采集与图像','第24轮24行、72张PNG逐像素对应选中帧；6个不完整tick未写行或图。缺失必需trace或时间矛盾均拒绝。','假相机与假总线；图像身份和行绑定成立，不是真实相机同步标定。'],
+    ['双臂状态','第25轮按真实双臂样本min派生时刻，按关节名称映射数值；冲突、重复、未知及缺失输入不落行或图。','双GuardedFollower使用FakeFrameBus；动作仍是合成向量。'],
+    ['分段与读取','第26轮真实锁定reader重放36行、108图、36动作块和134个padding位置；独立7行分为2/2/3三段，23个padding位置正确。','保留原采集session分组。短片段可供诊断，不凭读取成功宣称可训练。'],
+    ['策略与任务','第27轮NaN、Inf、错误period、合并真实断点、错误任务文字及缺失声明负控，在重绑SHA后两个CLI仍失败。','正常有限默认及自定义容差、正确任务保持通过；不只依靠文件哈希判定。'],
+],[1.05,3.3,2.71])
+p(d,'第26轮测试为486项通过，加修正审查缓存路径后另5项reader测试通过；第27轮才是完整504项一次退出0。保留正常读取的证据，不将审查环境路径问题计为实现缺陷。',size=10)
+head(d,'接下来验证训练输入',2)
+p(d,'从实际读取结果组成batch，经DataLoader/collate和processor传入训练入口，核对action_is_pad没有丢失或错位，并验证loss按约定处理padding。锁定SmolVLA.forward的静态mask逻辑已检查，实际输入链尚未验证；之后再决定有界合成训练检查。')
+p(d,'保留短段原始记录、原始时刻和原session分组，不编造缺失动作，不让动作块跨过未处理断点。同一次采集的片段不得分散进入训练集与留出集，仅训练集参与统计。PNG原生image存储可继续使用，无需先转换MP4。',size=10)
+p(d,'本阶段未新增GPU训练、实机操作或机械验证。公开SO100的20步源域诊断与独立恢复结论保持；NexArm目标示范、真实任务训练及跨本体效果仍未完成。当前离线步骤不需要用户操作设备。',size=10)
+p(d,'正式依据：review/supervisor_formal_round_023.json至027.json；当前执行说明见CLAUDE.md与codex_to_claude_027.md。已验证的图像、状态和读取路径无需随未变内容反复重跑。',size=9)
+
+page(d,'第28至32轮训练诊断与离线收尾')
+p(d,'实际训练输入中的padding标记已验证传递并用于前向损失；合成数据的单步参数更新保存物已独立核验。第31至32轮修复报告绑定、更新前异常保护与严格JSON，当前已确认问题在对应有限范围关闭。真实NexArm任务仍未训练或评估。',bold=True)
+table(d,['范围','验证结果','结论边界'],[
+    ['输入与前向','三批六样本的bool[2,10]补齐标记经processor保持。真实模型loss与独立掩码归约相符；CHW配置及6次policy、8次core调用记录纠正。','CPU含FP32与BF16权重；前向通过不等于已经做反向。'],
+    ['单步保存物','500权重严格重载一致；155个optimizer states为step1。122个可训练张量改变，33个BF16 norm因舍入未变，345个冻结张量不变。','独立审查用CPU文件与状态核对，没有再次做GPU反向或优化器更新。'],
+    ['记录与保护','最终report写完后绑定；两份历史修正sidecar各127项匹配且原文件保留。实际裁剪范数溢出、NaN/Inf在底层step前阻断，失败报告严格可解析。','旧失配清单仍保留原貌；修正记录不改写历史，也不证明所有异常或实机通过。'],
+],[1.05,3.3,2.71])
+p(d,'两份完整尝试各自从基础权重初始化一步，模型与optimizer哈希相同，不能称为连续两步训练。更早一次未出最终报告的尝试仅保留作者中止说明，更新次数未独立证实。历史loss约2.458585和裁剪前梯度范数约30.3252来自作者运行日志，独立复核未重新执行该GPU反向。',size=10)
+p(d,'第32轮独立10项定向测试通过、2项真实AdamW正控未选，另以9个CPU StepSpy对照核验调用顺序和失败记录；不是完整模型训练。作者日志为525通过加1显式skip，和独立复核范围分开记录。',size=10)
+head(d,'下一阶段需要现场协助',2)
+p(d,'接下来核实真实设备角色、关节方向、限位和停止，再确认三路相机的视频模式、画面与时间对应。保留37cm底座间距和45°名义俯角，实际视野仍须现场核对。随后遥操作录制当前布局的NexArm目标示范，按采集会话划分训练与留出，才能评估真实任务及跨本体迁移。')
+p(d,'打印方面先确认耗材与喷嘴，打印小样核对配合、夹持和稳定性；现有CAD仍只有有限几何证据，没有实物承重结论。当前不追加合成训练轮次或精度比较，已有输出和历史尝试保持。',size=10)
+p(d,'正式依据：review/supervisor_formal_round_028.json至032.json；单步原始输出outputs/m3/train_step_20261129T110614_be5a284e，完整尝试历史见第30轮报告。当前交接见codex_to_claude_032.md。',size=9)
 
 d.save(ROOT/'02_交流与审查记录.docx')
 # Keep the shared text copy synchronized with the actual generated document.

@@ -1,0 +1,1340 @@
+{
+  "scope": "Round19: replay only FR18-01 causal controls and the adjacent fixed clock/read boundaries; no devices.",
+  "imported_capture": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round019_snapshot\\src\\nexarm_transfer\\capture.py",
+  "capture_sha256": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
+  "python": "3.12.2 (tags/v3.12.2:6abddd9, Feb  6 2024, 21:26:36) [MSC v.1937 64 bit (AMD64)]",
+  "equal_boundary": {
+    "no_flush_stamped": {
+      "clock": 100.0,
+      "poll": {
+        "camera": null
+      },
+      "latest": {
+        "camera": null
+      },
+      "selection": {
+        "now_s": 100.0,
+        "session_id": 2,
+        "session_open_t": 100.0,
+        "complete": false,
+        "sources": {
+          "camera": {
+            "frame": null,
+            "reason": "no_frame_received_in_this_session"
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "stats": {
+        "camera": {
+          "identity": "independent-camera",
+          "role": "camera",
+          "sync_group": "solo",
+          "frames": 0,
+          "drops": 0,
+          "duplicates_or_out_of_order_rejected": 0,
+          "invalid_driver_stamp_rejected": 0,
+          "pre_session_stamp_rejected": 1,
+          "cross_session_read_discarded": 0,
+          "unverified_queue_frames": 0,
+          "poll_attributed_frames": 0,
+          "device_time_non_monotonic": 0,
+          "effective_fps": null,
+          "age_p50_s": null,
+          "age_p95_s": null,
+          "age_max_s": null,
+          "image_state_skew_p50_s": null,
+          "image_state_skew_p95_s": null,
+          "device_to_host_offset_estimate_s": null,
+          "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+          "stale_selections": 0,
+          "missing_selections": 1
+        }
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 1,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 1
+        },
+        {
+          "t": 100.0,
+          "kind": "closed",
+          "role": "camera"
+        },
+        {
+          "t": 100.0,
+          "kind": "session_closed",
+          "session_id": 1,
+          "unclosed": {}
+        },
+        {
+          "t": 100.0,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 2,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 2
+        },
+        {
+          "t": 100.0,
+          "kind": "pre_session_stamp_rejected",
+          "role": "camera",
+          "seq": "0",
+          "stamp": 100.0,
+          "session_open_t": 100.0,
+          "flushed": false
+        }
+      ]
+    },
+    "no_flush_strictly_later_control": {
+      "clock": 100.01,
+      "poll": {
+        "camera": {
+          "role": "camera",
+          "identity": "independent-camera",
+          "session_id": 2,
+          "seq": 0,
+          "device_time_s": 100.01,
+          "host_monotonic_s": 100.01,
+          "host_wall_s": 1000.0,
+          "time_provenance": "driver",
+          "queue_isolation": "verified",
+          "payload": "after-open"
+        }
+      },
+      "latest": {
+        "camera": {
+          "role": "camera",
+          "identity": "independent-camera",
+          "session_id": 2,
+          "seq": 0,
+          "device_time_s": 100.01,
+          "host_monotonic_s": 100.01,
+          "host_wall_s": 1000.0,
+          "time_provenance": "driver",
+          "queue_isolation": "verified",
+          "payload": "after-open"
+        }
+      },
+      "selection": {
+        "now_s": 100.01,
+        "session_id": 2,
+        "session_open_t": 100.0,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "independent-camera",
+              "session_id": 2,
+              "seq": 0,
+              "device_time_s": 100.01,
+              "host_monotonic_s": 100.01,
+              "host_wall_s": 1000.0,
+              "time_provenance": "driver",
+              "queue_isolation": "verified",
+              "payload": "after-open"
+            },
+            "age_s": 0.0,
+            "seq": 0,
+            "sync_group": "solo",
+            "time_provenance": "driver",
+            "queue_isolation": "verified",
+            "age_basis": "driver arrival stamp (host monotonic)",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "stats": {
+        "camera": {
+          "identity": "independent-camera",
+          "role": "camera",
+          "sync_group": "solo",
+          "frames": 1,
+          "drops": 0,
+          "duplicates_or_out_of_order_rejected": 0,
+          "invalid_driver_stamp_rejected": 0,
+          "pre_session_stamp_rejected": 1,
+          "cross_session_read_discarded": 0,
+          "unverified_queue_frames": 0,
+          "poll_attributed_frames": 0,
+          "device_time_non_monotonic": 0,
+          "effective_fps": null,
+          "age_p50_s": 0.0,
+          "age_p95_s": 0.0,
+          "age_max_s": 0.0,
+          "image_state_skew_p50_s": 0.0,
+          "image_state_skew_p95_s": 0.0,
+          "device_to_host_offset_estimate_s": 0.0,
+          "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+          "stale_selections": 0,
+          "missing_selections": 1
+        }
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 1,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 1
+        },
+        {
+          "t": 100.0,
+          "kind": "closed",
+          "role": "camera"
+        },
+        {
+          "t": 100.0,
+          "kind": "session_closed",
+          "session_id": 1,
+          "unclosed": {}
+        },
+        {
+          "t": 100.0,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 2,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 2
+        },
+        {
+          "t": 100.0,
+          "kind": "pre_session_stamp_rejected",
+          "role": "camera",
+          "seq": "0",
+          "stamp": 100.0,
+          "session_open_t": 100.0,
+          "flushed": false
+        }
+      ]
+    },
+    "author_fake_driver_stamped": {
+      "old": {
+        "clock": 100.0,
+        "poll": {
+          "camera": null
+        },
+        "latest": {
+          "camera": null
+        },
+        "selection": {
+          "now_s": 100.0,
+          "session_id": 2,
+          "session_open_t": 100.0,
+          "complete": false,
+          "sources": {
+            "camera": {
+              "frame": null,
+              "reason": "no_frame_received_in_this_session"
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        },
+        "stats": {
+          "camera": {
+            "identity": "author-camera",
+            "role": "camera",
+            "sync_group": "solo",
+            "frames": 0,
+            "drops": 0,
+            "duplicates_or_out_of_order_rejected": 0,
+            "invalid_driver_stamp_rejected": 0,
+            "pre_session_stamp_rejected": 0,
+            "cross_session_read_discarded": 0,
+            "unverified_queue_frames": 0,
+            "poll_attributed_frames": 0,
+            "device_time_non_monotonic": 0,
+            "effective_fps": null,
+            "age_p50_s": null,
+            "age_p95_s": null,
+            "age_max_s": null,
+            "image_state_skew_p50_s": null,
+            "image_state_skew_p95_s": null,
+            "device_to_host_offset_estimate_s": null,
+            "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+            "stale_selections": 0,
+            "missing_selections": 1
+          }
+        },
+        "events": [
+          {
+            "t": 99.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 1
+          },
+          {
+            "t": 99.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "closed",
+            "role": "camera"
+          },
+          {
+            "t": 100.0,
+            "kind": "session_closed",
+            "session_id": 1,
+            "unclosed": {}
+          },
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 2
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 2
+          }
+        ]
+      },
+      "new": {
+        "clock": 100.0,
+        "poll": {
+          "camera": {
+            "role": "camera",
+            "identity": "author-camera",
+            "session_id": 2,
+            "seq": 0,
+            "device_time_s": 100.0,
+            "host_monotonic_s": 100.0,
+            "host_wall_s": 1000.0,
+            "time_provenance": "driver",
+            "queue_isolation": "verified",
+            "payload": "new-after-flush-at-same-clock"
+          }
+        },
+        "latest": {
+          "camera": {
+            "role": "camera",
+            "identity": "author-camera",
+            "session_id": 2,
+            "seq": 0,
+            "device_time_s": 100.0,
+            "host_monotonic_s": 100.0,
+            "host_wall_s": 1000.0,
+            "time_provenance": "driver",
+            "queue_isolation": "verified",
+            "payload": "new-after-flush-at-same-clock"
+          }
+        },
+        "selection": {
+          "now_s": 100.0,
+          "session_id": 2,
+          "session_open_t": 100.0,
+          "complete": true,
+          "sources": {
+            "camera": {
+              "frame": {
+                "role": "camera",
+                "identity": "author-camera",
+                "session_id": 2,
+                "seq": 0,
+                "device_time_s": 100.0,
+                "host_monotonic_s": 100.0,
+                "host_wall_s": 1000.0,
+                "time_provenance": "driver",
+                "queue_isolation": "verified",
+                "payload": "new-after-flush-at-same-clock"
+              },
+              "age_s": 0.0,
+              "seq": 0,
+              "sync_group": "solo",
+              "time_provenance": "driver",
+              "queue_isolation": "verified",
+              "age_basis": "driver arrival stamp (host monotonic)",
+              "image_state_skew_s": 0.0
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        },
+        "stats": {
+          "camera": {
+            "identity": "author-camera",
+            "role": "camera",
+            "sync_group": "solo",
+            "frames": 1,
+            "drops": 0,
+            "duplicates_or_out_of_order_rejected": 0,
+            "invalid_driver_stamp_rejected": 0,
+            "pre_session_stamp_rejected": 0,
+            "cross_session_read_discarded": 0,
+            "unverified_queue_frames": 0,
+            "poll_attributed_frames": 0,
+            "device_time_non_monotonic": 0,
+            "effective_fps": null,
+            "age_p50_s": 0.0,
+            "age_p95_s": 0.0,
+            "age_max_s": 0.0,
+            "image_state_skew_p50_s": 0.0,
+            "image_state_skew_p95_s": 0.0,
+            "device_to_host_offset_estimate_s": 0.0,
+            "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+            "stale_selections": 0,
+            "missing_selections": 1
+          }
+        },
+        "events": [
+          {
+            "t": 99.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 1
+          },
+          {
+            "t": 99.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "closed",
+            "role": "camera"
+          },
+          {
+            "t": 100.0,
+            "kind": "session_closed",
+            "session_id": 1,
+            "unclosed": {}
+          },
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 2
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 2
+          }
+        ]
+      },
+      "calls": [
+        "enumerate",
+        "open",
+        "flush",
+        "close",
+        "enumerate",
+        "open",
+        "flush"
+      ]
+    },
+    "author_fake_unstamped": {
+      "old": {
+        "clock": 100.0,
+        "poll": {
+          "camera": null
+        },
+        "latest": {
+          "camera": null
+        },
+        "selection": {
+          "now_s": 100.0,
+          "session_id": 2,
+          "session_open_t": 100.0,
+          "complete": false,
+          "sources": {
+            "camera": {
+              "frame": null,
+              "reason": "no_frame_received_in_this_session"
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        },
+        "stats": {
+          "camera": {
+            "identity": "author-camera",
+            "role": "camera",
+            "sync_group": "solo",
+            "frames": 0,
+            "drops": 0,
+            "duplicates_or_out_of_order_rejected": 0,
+            "invalid_driver_stamp_rejected": 0,
+            "pre_session_stamp_rejected": 0,
+            "cross_session_read_discarded": 0,
+            "unverified_queue_frames": 0,
+            "poll_attributed_frames": 0,
+            "device_time_non_monotonic": 0,
+            "effective_fps": null,
+            "age_p50_s": null,
+            "age_p95_s": null,
+            "age_max_s": null,
+            "image_state_skew_p50_s": null,
+            "image_state_skew_p95_s": null,
+            "device_to_host_offset_estimate_s": null,
+            "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+            "stale_selections": 0,
+            "missing_selections": 1
+          }
+        },
+        "events": [
+          {
+            "t": 99.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 1
+          },
+          {
+            "t": 99.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "closed",
+            "role": "camera"
+          },
+          {
+            "t": 100.0,
+            "kind": "session_closed",
+            "session_id": 1,
+            "unclosed": {}
+          },
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 2
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 2
+          }
+        ]
+      },
+      "new": {
+        "clock": 100.0,
+        "poll": {
+          "camera": {
+            "role": "camera",
+            "identity": "author-camera",
+            "session_id": 2,
+            "seq": 0,
+            "device_time_s": 100.0,
+            "host_monotonic_s": 100.0,
+            "host_wall_s": 1000.0,
+            "time_provenance": "poll",
+            "queue_isolation": "verified",
+            "payload": "new-after-flush-at-same-clock"
+          }
+        },
+        "latest": {
+          "camera": {
+            "role": "camera",
+            "identity": "author-camera",
+            "session_id": 2,
+            "seq": 0,
+            "device_time_s": 100.0,
+            "host_monotonic_s": 100.0,
+            "host_wall_s": 1000.0,
+            "time_provenance": "poll",
+            "queue_isolation": "verified",
+            "payload": "new-after-flush-at-same-clock"
+          }
+        },
+        "selection": {
+          "now_s": 100.0,
+          "session_id": 2,
+          "session_open_t": 100.0,
+          "complete": true,
+          "sources": {
+            "camera": {
+              "frame": {
+                "role": "camera",
+                "identity": "author-camera",
+                "session_id": 2,
+                "seq": 0,
+                "device_time_s": 100.0,
+                "host_monotonic_s": 100.0,
+                "host_wall_s": 1000.0,
+                "time_provenance": "poll",
+                "queue_isolation": "verified",
+                "payload": "new-after-flush-at-same-clock"
+              },
+              "age_s": 0.0,
+              "seq": 0,
+              "sync_group": "solo",
+              "time_provenance": "poll",
+              "queue_isolation": "verified",
+              "age_basis": "poll time: queue latency unknown, NOT exposure freshness",
+              "image_state_skew_s": 0.0
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        },
+        "stats": {
+          "camera": {
+            "identity": "author-camera",
+            "role": "camera",
+            "sync_group": "solo",
+            "frames": 1,
+            "drops": 0,
+            "duplicates_or_out_of_order_rejected": 0,
+            "invalid_driver_stamp_rejected": 0,
+            "pre_session_stamp_rejected": 0,
+            "cross_session_read_discarded": 0,
+            "unverified_queue_frames": 0,
+            "poll_attributed_frames": 1,
+            "device_time_non_monotonic": 0,
+            "effective_fps": null,
+            "age_p50_s": 0.0,
+            "age_p95_s": 0.0,
+            "age_max_s": 0.0,
+            "image_state_skew_p50_s": 0.0,
+            "image_state_skew_p95_s": 0.0,
+            "device_to_host_offset_estimate_s": 0.0,
+            "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+            "stale_selections": 0,
+            "missing_selections": 1
+          }
+        },
+        "events": [
+          {
+            "t": 99.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 1
+          },
+          {
+            "t": 99.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "closed",
+            "role": "camera"
+          },
+          {
+            "t": 100.0,
+            "kind": "session_closed",
+            "session_id": 1,
+            "unclosed": {}
+          },
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 2
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "author-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 2
+          }
+        ]
+      },
+      "calls": [
+        "enumerate",
+        "open",
+        "flush",
+        "close",
+        "enumerate",
+        "open",
+        "flush"
+      ]
+    },
+    "independent_actual_drain": {
+      "old": {
+        "clock": 100.0,
+        "poll": {
+          "camera": null
+        },
+        "latest": {
+          "camera": null
+        },
+        "selection": {
+          "now_s": 100.0,
+          "session_id": 2,
+          "session_open_t": 100.0,
+          "complete": false,
+          "sources": {
+            "camera": {
+              "frame": null,
+              "reason": "no_frame_received_in_this_session"
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        },
+        "stats": {
+          "camera": {
+            "identity": "independent-camera",
+            "role": "camera",
+            "sync_group": "solo",
+            "frames": 0,
+            "drops": 0,
+            "duplicates_or_out_of_order_rejected": 0,
+            "invalid_driver_stamp_rejected": 0,
+            "pre_session_stamp_rejected": 0,
+            "cross_session_read_discarded": 0,
+            "unverified_queue_frames": 0,
+            "poll_attributed_frames": 0,
+            "device_time_non_monotonic": 0,
+            "effective_fps": null,
+            "age_p50_s": null,
+            "age_p95_s": null,
+            "age_max_s": null,
+            "image_state_skew_p50_s": null,
+            "image_state_skew_p95_s": null,
+            "device_to_host_offset_estimate_s": null,
+            "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+            "stale_selections": 0,
+            "missing_selections": 1
+          }
+        },
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "independent-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "closed",
+            "role": "camera"
+          },
+          {
+            "t": 100.0,
+            "kind": "session_closed",
+            "session_id": 1,
+            "unclosed": {}
+          },
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 2
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "independent-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 2
+          }
+        ]
+      },
+      "new": {
+        "clock": 100.0,
+        "poll": {
+          "camera": {
+            "role": "camera",
+            "identity": "independent-camera",
+            "session_id": 2,
+            "seq": 0,
+            "device_time_s": null,
+            "host_monotonic_s": 100.0,
+            "host_wall_s": 1000.0,
+            "time_provenance": "poll",
+            "queue_isolation": "verified",
+            "payload": "new-after-flush"
+          }
+        },
+        "latest": {
+          "camera": {
+            "role": "camera",
+            "identity": "independent-camera",
+            "session_id": 2,
+            "seq": 0,
+            "device_time_s": null,
+            "host_monotonic_s": 100.0,
+            "host_wall_s": 1000.0,
+            "time_provenance": "poll",
+            "queue_isolation": "verified",
+            "payload": "new-after-flush"
+          }
+        },
+        "selection": {
+          "now_s": 100.0,
+          "session_id": 2,
+          "session_open_t": 100.0,
+          "complete": true,
+          "sources": {
+            "camera": {
+              "frame": {
+                "role": "camera",
+                "identity": "independent-camera",
+                "session_id": 2,
+                "seq": 0,
+                "device_time_s": null,
+                "host_monotonic_s": 100.0,
+                "host_wall_s": 1000.0,
+                "time_provenance": "poll",
+                "queue_isolation": "verified",
+                "payload": "new-after-flush"
+              },
+              "age_s": 0.0,
+              "seq": 0,
+              "sync_group": "solo",
+              "time_provenance": "poll",
+              "queue_isolation": "verified",
+              "age_basis": "poll time: queue latency unknown, NOT exposure freshness",
+              "image_state_skew_s": 0.0
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        },
+        "stats": {
+          "camera": {
+            "identity": "independent-camera",
+            "role": "camera",
+            "sync_group": "solo",
+            "frames": 1,
+            "drops": 0,
+            "duplicates_or_out_of_order_rejected": 0,
+            "invalid_driver_stamp_rejected": 0,
+            "pre_session_stamp_rejected": 0,
+            "cross_session_read_discarded": 0,
+            "unverified_queue_frames": 0,
+            "poll_attributed_frames": 1,
+            "device_time_non_monotonic": 0,
+            "effective_fps": null,
+            "age_p50_s": 0.0,
+            "age_p95_s": 0.0,
+            "age_max_s": 0.0,
+            "image_state_skew_p50_s": 0.0,
+            "image_state_skew_p95_s": 0.0,
+            "device_to_host_offset_estimate_s": null,
+            "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+            "stale_selections": 0,
+            "missing_selections": 1
+          }
+        },
+        "events": [
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "independent-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 1
+          },
+          {
+            "t": 100.0,
+            "kind": "closed",
+            "role": "camera"
+          },
+          {
+            "t": 100.0,
+            "kind": "session_closed",
+            "session_id": 1,
+            "unclosed": {}
+          },
+          {
+            "t": 100.0,
+            "kind": "queue_flushed_on_open",
+            "role": "camera",
+            "session_id": 2
+          },
+          {
+            "t": 100.0,
+            "kind": "opened",
+            "role": "camera",
+            "identity": "independent-camera",
+            "mode": {
+              "width": 640,
+              "height": 480,
+              "fps": 20,
+              "pixel_format": "rgb8"
+            },
+            "session_id": 2
+          }
+        ]
+      },
+      "calls": [
+        "enumerate",
+        "open",
+        "flush",
+        "close",
+        "enumerate",
+        "open",
+        "flush",
+        "read",
+        "read",
+        "read"
+      ]
+    },
+    "no_flush_unstamped": {
+      "clock": 100.0,
+      "poll": {
+        "camera": {
+          "role": "camera",
+          "identity": "independent-camera",
+          "session_id": 1,
+          "seq": 0,
+          "device_time_s": null,
+          "host_monotonic_s": 100.0,
+          "host_wall_s": 1000.0,
+          "time_provenance": "poll",
+          "queue_isolation": "unverified",
+          "payload": "diagnostic-only"
+        }
+      },
+      "latest": {
+        "camera": {
+          "role": "camera",
+          "identity": "independent-camera",
+          "session_id": 1,
+          "seq": 0,
+          "device_time_s": null,
+          "host_monotonic_s": 100.0,
+          "host_wall_s": 1000.0,
+          "time_provenance": "poll",
+          "queue_isolation": "unverified",
+          "payload": "diagnostic-only"
+        }
+      },
+      "selection": {
+        "now_s": 100.0,
+        "session_id": 1,
+        "session_open_t": 100.0,
+        "complete": false,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "independent-camera",
+              "session_id": 1,
+              "seq": 0,
+              "device_time_s": null,
+              "host_monotonic_s": 100.0,
+              "host_wall_s": 1000.0,
+              "time_provenance": "poll",
+              "queue_isolation": "unverified",
+              "payload": "diagnostic-only"
+            },
+            "age_s": 0.0,
+            "seq": 0,
+            "sync_group": "solo",
+            "time_provenance": "poll",
+            "queue_isolation": "unverified",
+            "age_basis": "poll time: queue latency unknown, NOT exposure freshness",
+            "reason": "unverified_queue_attribution: no driver stamp and the source declared no flush(); frame may predate this session",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "stats": {
+        "camera": {
+          "identity": "independent-camera",
+          "role": "camera",
+          "sync_group": "solo",
+          "frames": 1,
+          "drops": 0,
+          "duplicates_or_out_of_order_rejected": 0,
+          "invalid_driver_stamp_rejected": 0,
+          "pre_session_stamp_rejected": 0,
+          "cross_session_read_discarded": 0,
+          "unverified_queue_frames": 1,
+          "poll_attributed_frames": 1,
+          "device_time_non_monotonic": 0,
+          "effective_fps": null,
+          "age_p50_s": 0.0,
+          "age_p95_s": 0.0,
+          "age_max_s": 0.0,
+          "image_state_skew_p50_s": 0.0,
+          "image_state_skew_p95_s": 0.0,
+          "device_to_host_offset_estimate_s": null,
+          "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+          "stale_selections": 0,
+          "missing_selections": 0
+        }
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 1,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 1
+        }
+      ]
+    },
+    "below_equal_above": {
+      "at100": null,
+      "at100_01": {
+        "seq": 2,
+        "payload": "above",
+        "device_time_s": null,
+        "host_time_s": 100.01
+      },
+      "after_last": null
+    }
+  },
+  "adjacent_regressions": {
+    "rollback": {
+      "exception": "RuntimeError",
+      "message": "owned clock went backwards: 99.01 < high-water mark 100.0"
+    },
+    "cross_session_read": {
+      "clock": 100.01,
+      "poll": {
+        "camera": null
+      },
+      "latest": {
+        "camera": null
+      },
+      "selection": {
+        "now_s": 100.01,
+        "session_id": 2,
+        "session_open_t": 100.01,
+        "complete": false,
+        "sources": {
+          "camera": {
+            "frame": null,
+            "reason": "no_frame_received_in_this_session"
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "stats": {
+        "camera": {
+          "identity": "independent-camera",
+          "role": "camera",
+          "sync_group": "solo",
+          "frames": 0,
+          "drops": 0,
+          "duplicates_or_out_of_order_rejected": 0,
+          "invalid_driver_stamp_rejected": 0,
+          "pre_session_stamp_rejected": 0,
+          "cross_session_read_discarded": 1,
+          "unverified_queue_frames": 0,
+          "poll_attributed_frames": 0,
+          "device_time_non_monotonic": 0,
+          "effective_fps": null,
+          "age_p50_s": null,
+          "age_p95_s": null,
+          "age_max_s": null,
+          "image_state_skew_p50_s": null,
+          "image_state_skew_p95_s": null,
+          "device_to_host_offset_estimate_s": null,
+          "offset_note": "median(host_receive - device_time); an ESTIMATE of the clock-domain offset, not proof of exposure synchronisation",
+          "stale_selections": 0,
+          "missing_selections": 1
+        }
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 1,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 1
+        },
+        {
+          "t": 100.0,
+          "kind": "closed",
+          "role": "camera"
+        },
+        {
+          "t": 100.0,
+          "kind": "session_closed",
+          "session_id": 1,
+          "unclosed": {}
+        },
+        {
+          "t": 100.01,
+          "kind": "queue_isolation_unverified",
+          "role": "camera",
+          "session_id": 2,
+          "note": "source offers no flush(): unstamped frames stay unverified"
+        },
+        {
+          "t": 100.01,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "independent-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          },
+          "session_id": 2
+        },
+        {
+          "t": 100.01,
+          "kind": "cross_session_read_discarded",
+          "role": "camera",
+          "started_in_session": 1,
+          "now_session": 2,
+          "active": true
+        }
+      ]
+    }
+  },
+  "assertions_passed": true
+}

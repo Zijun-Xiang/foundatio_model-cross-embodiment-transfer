@@ -1,0 +1,104 @@
+{
+  "stage": "Round 22 (software, FR21-01 P2 from supervisor_formal_round_021.json): record paths must be unique. verify_stats_record() now detects duplicate `path` values in data_files (and metadata_files) BEFORE building its per-path map: every duplicate path is reported as 'duplicate_path:<path>', none of the duplicate entries is accepted as that file's inventory, the file-binding check fails and therefore the inventory check cannot pass. The result no longer depends on list order ([bad,good], [good,bad] and [good,good] all fail, CLI exit 1). Single-entry and multi-file records still pass. Nothing else changed.",
+  "date": "2026-11-29",
+  "round": 22,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json",
+    "review/history/claude_handoff_round_013.json",
+    "review/history/claude_handoff_round_014.json",
+    "review/history/claude_handoff_round_015.json",
+    "review/history/claude_handoff_round_016.json",
+    "review/history/claude_handoff_round_017.json",
+    "review/history/claude_handoff_round_018.json",
+    "review/history/claude_handoff_round_019.json",
+    "review/history/claude_handoff_round_020.json",
+    "review/history/claude_handoff_round_021.json"
+  ],
+  "acknowledged": [
+    "review/supervisor_formal_round_021.json + supervisor_to_claude_round_021.md (FR20-01 original cases and FR20-02 closed; FR21-01 P2: duplicate path shadows an invalid inventory entry; answer: an absent session file keeps the layered behaviour - metadata binding may pass while the session checks fail the dataset, callers must use the full passed flag)",
+    "review/public_demo_smoke_review_001.json + supervisor_public_demo_handoff_001.md (root's SO100 20-step smoke test accepted within a bounded scope; independent of and not mixed into Claude's M3 work)"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe (CPython 3.12)",
+  "git_commit": "eaf3d5b963bb7e75ea0171037b030ba1bb33e7d3",
+  "git_note": "round 22 commit stages only Claude-owned paths (src/nexarm_transfer/stats_record.py, tests/test_dataset_check.py, review/claude_handoff.json, review/history/claude_handoff_round_021.json, 02_交流与审查记录.md). dataset_check.py, synthetic_dataset.py, capture.py, M2/M0 core, scripts and cad/** untouched (geometry unchanged).",
+  "human_readable_report": "02_交流与审查记录.md (第 22 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "src/nexarm_transfer/stats_record.py",
+      "tests/test_dataset_check.py"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_021.json"
+    ],
+    "untouched_by_design": [
+      "dataset_check.py (labels and layering unchanged)",
+      "synthetic_dataset.py",
+      "capture.py",
+      "M2/M0 core",
+      "CLI",
+      "cad/**",
+      "root paths"
+    ]
+  },
+  "file_sha256": {
+    "src/nexarm_transfer/stats_record.py": "40cbe1cb12601adf4ff3a411ebb9d96d89b9f5aa8ba7c008c4dccb345e143cce",
+    "tests/test_dataset_check.py": "daed99bd0ac1f8ba6ef0131a649a0ba36d15f1aa17e171f2fda9c2a7265f8111",
+    "unchanged": {
+      "src/nexarm_transfer/dataset_check.py": "12a0a910dc51185b6b3eecbc7137fbb89ad103f5c78b4d29d6837846cc68a4de",
+      "src/nexarm_transfer/synthetic_dataset.py": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
+      "src/nexarm_transfer/capture.py": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
+      "src/nexarm_transfer/guarded_follower.py": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+      "src/nexarm_transfer/command_guard.py": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498",
+      "src/nexarm_transfer/state_validity.py": "f944ad0e625ba67f805509c339df4af5a29788f7d4521d811d5a416cbdd679f6",
+      "src/nexarm_transfer/fake_bus.py": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1",
+      "src/nexarm_transfer/offline_acceptance.py": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060",
+      "scripts/m3_dataset_check.py": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
+      "tests/test_capture.py": "4f4ab6d7fe43130a1c01e6723d799d53d9c3c89bc59f2b8d3459c08ae82207d0",
+      "cad/build_cad.py": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
+      "cad/camera_stand/build_camera_stand.py": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider",
+      "exit_code": 0,
+      "log": "outputs/m0/pytest_round22.txt",
+      "result": "451 passed, 0 failed (new: duplicate data path in three orders with CLI exit 1, duplicate metadata path, two-distinct-files positive control)"
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none",
+  "fr21_01": {
+    "change": "stats_record.verify_stats_record(): before the per-path map is built, the list of declared paths is scanned; any path that occurs more than once is appended to stats_record_file_problems as 'duplicate_path:<path>' and reported in metrics.stats_record_duplicate_paths; all entries with that path are skipped (no entry wins), so stats_record_data_files_bound is False and stats_record_inventory_bound reports 'not_evaluated:split_or_files_unbound'. The same rule applies to metadata_files (stats_record_metadata_files_bound).",
+    "closure_evidence": {
+      "orders": "tests/test_dataset_check.py::test_duplicate_data_file_paths_are_rejected_regardless_of_order[bad_then_good|good_then_bad|good_then_good] (reviewer's mutation: two entries with the same path and the same correct sha256, one carrying rows 9999 / episodes_present [999] / rows_contributing 0 / contributes False; every order fails the file binding with duplicate_path, the inventory check cannot pass, provenance names the failure, CLI exit 1; [good,good] is rejected too because the inventory is not unique)",
+      "metadata": "tests/test_dataset_check.py::test_duplicate_metadata_paths_are_rejected",
+      "positive_controls": "tests/test_dataset_check.py::test_distinct_file_entries_still_pass_as_positive_control (two different data files, rows_contributing 20 + 10, no duplicates, passes) plus the clean single-entry dataset and every earlier record test (four-field inventory, count, hashes, metadata, history self-declared) unchanged and passing"
+    }
+  },
+  "verified_results": [
+    "pytest 451 passed, exit 0 (outputs/m0/pytest_round22.txt)",
+    "duplicate paths fail in every order with CLI exit 1; distinct-file and single-entry records pass",
+    "only stats_record.py and its tests changed (hashes listed)"
+  ],
+  "unverified_claims": [
+    "unchanged from round 21: the record binds present files and recomputes consistency with a self-declared subset; it does not establish generation history or real-data origin; no real exporter, no real data, no hardware"
+  ],
+  "needs_user": [
+    "unchanged"
+  ],
+  "next_step": "Await the FR21-01 re-review. Next offline item when accepted: the synthetic end-to-end rehearsal that feeds CaptureManager bundles into the dataset writer (incomplete bundles never become rows), writing the stats record last and checked by m3_dataset_check.",
+  "questions_for_reviewer": []
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "report.json": "07ec87be83771700f5c8af97fb8c4372d9372cfae05e347809e0be1d04bed84e"
+  },
+  "excluded": [
+    "manifest.json"
+  ],
+  "report_included": true,
+  "note": "generated after the final report.json; verify with nexarm_transfer.train_step.verify_run_manifest"
+}

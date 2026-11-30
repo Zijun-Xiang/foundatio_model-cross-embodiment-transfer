@@ -1,0 +1,204 @@
+{
+  "review_round": 11,
+  "reviewed_utc": "2026-11-29T06:43:57.598917+00:00",
+  "review_type": "targeted_frozen_CAD_checker_and_documentation_followup",
+  "summary": "FR9-01已通过独立针对性复查并关闭：65/70/75角度块均按实际实例名被检查，单侧切去15mm、实例缺失和别名歧义三种负对照均被拒绝。27 STL、27实例变换、BOM和parts_manifest与Round9相同，未重复整套CAD重建/碰撞或root渲染。两处小文案已正确同步。仍沿用Round9有限离线几何候选状态，不提升为打印/承重/实机验收。",
+  "verdict": {
+    "status": "accepted_targeted_followup",
+    "new_findings": [],
+    "FR9_01_closed": true,
+    "geometry_acceptance_basis": "review/supervisor_formal_round_009.json",
+    "print_or_load_release": false,
+    "hardware_acceptance": false
+  },
+  "baseline": {
+    "implementation_commit": "bee463947a140460a1795eda1c3af597bd5d7f25",
+    "head_at_freeze": "6b20e5dcb15ef5749967bd04d41c7fcb33a4a2fb",
+    "handoff_sha256": "74d092fca062fdfe5be9d714a6a7c24a39acd218eb611384fbdba22dba9ef858",
+    "assembly_manifest_sha256": "d5dd2abb49bada2d253c62f95712831352b9ebb548ecbc44eb2ca39b613d79a5",
+    "snapshot_manifest": "review/formal_round_011_evidence/cad_round011_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "46f2aa66217aa279ac7829e284d9134038651823875e2a41c997522e6a5aa7f7",
+    "files": 83,
+    "captured_start_utc": "2026-11-29T06:41:45.417098+00:00",
+    "captured_end_utc": "2026-11-29T06:41:45.708443+00:00",
+    "declared_hashes": 35,
+    "all_declared_hashes_match": true,
+    "implementation_diff_empty": true,
+    "scope": "按主对话限定，只审查FR9-01及止挡高度/变体光轴落点小文案；未混入M3进行中或FR10软件修复。"
+  },
+  "findings": [],
+  "prior_findings": [
+    {
+      "id": "FR9-01",
+      "status": "closed_offline",
+      "location": [
+        {
+          "file": "cad/camera_stand/build_camera_stand.py",
+          "locator": "_resolve_instance / mirror_fraction / symmetry_check / main variants_pass"
+        }
+      ],
+      "evidence": "review/formal_round_011_evidence/cad_round011_targeted_results.json#variants",
+      "result": "独立装载导出STEP作为checker fixture，按各实际角度块名字分别调用真实symmetry_check。正常镜像分数1.0；15mm单侧削去后0.6648/0.66474/0.66472且False；配置要求的角度块缺失或唯一前缀变成歧义时False。",
+      "scope_boundary": "这里只测试checker的实例选择/几何判定/失败路径；变体fixture未被声称为新的完整机械装配验证。已有Round9机械结果通过不变证据承接。"
+    },
+    {
+      "id": "Round9_stop_height_note",
+      "status": "closed_documentation",
+      "result": "参数仅clamp.note改变为通式tip_z + thickness_range_design[1] + slope*heel；当前0.2*heel-7.6正确。"
+    },
+    {
+      "id": "Round9_variant_axis_summary",
+      "status": "closed_current_handoff_documentation",
+      "result": "当前handoff acknowledged明确173.4/232.4/288.3；实际输出pitch_variants同值且对应65/70/75实际名字。保留历史Round9交接，不反改旧证据。"
+    },
+    {
+      "id": "FR7-01/02/03 and FR5-02",
+      "status": "unchanged_from_round9_limited_offline_closure",
+      "result": "本轮不改造型或关键尺寸；承接Round9范围及实物待验证边界。"
+    },
+    {
+      "id": "FR10-01",
+      "status": "open_software_P1_out_of_this_targeted_scope",
+      "result": "软件报告与最小复现已交Claude；此CAD检查器通过不关闭软件时序缺陷。"
+    }
+  ],
+  "verified_scope": {
+    "command": ".venv-cad/Scripts/python.exe work/cad_round011_targeted_probe.py",
+    "exit_code": 0,
+    "variant_checker_results": {
+      "65": {
+        "normal_pass": true,
+        "resolved": "cam_angle_block_65deg",
+        "normal_fraction": 1.0,
+        "mutant_pass": false,
+        "mutant_fraction": 0.6648,
+        "missing_pass": false,
+        "missing_required": [
+          "cam_angle_block"
+        ],
+        "ambiguous_pass": false,
+        "ambiguous_missing": [
+          "cam_angle_block"
+        ]
+      },
+      "70": {
+        "normal_pass": true,
+        "resolved": "cam_angle_block_70deg",
+        "normal_fraction": 1.0,
+        "mutant_pass": false,
+        "mutant_fraction": 0.66474,
+        "missing_pass": false,
+        "missing_required": [
+          "cam_angle_block"
+        ],
+        "ambiguous_pass": false,
+        "ambiguous_missing": [
+          "cam_angle_block"
+        ]
+      },
+      "75": {
+        "normal_pass": true,
+        "resolved": "cam_angle_block_75deg",
+        "normal_fraction": 1.0,
+        "mutant_pass": false,
+        "mutant_fraction": 0.66472,
+        "missing_pass": false,
+        "missing_required": [
+          "cam_angle_block"
+        ],
+        "ambiguous_pass": false,
+        "ambiguous_missing": [
+          "cam_angle_block"
+        ]
+      }
+    },
+    "unchanged_geometry_evidence": {
+      "STLs": {
+        "angle_block_65deg.stl": true,
+        "angle_block_70deg.stl": true,
+        "angle_block_75deg.stl": true,
+        "cable_clip.stl": true,
+        "camera_envelope_nominal.stl": true,
+        "clamp_base.stl": true,
+        "clamp_wedge.stl": true,
+        "clamp_wedge_NO_FLANGE_negative_control.stl": true,
+        "desk_nominal_reference.stl": true,
+        "pin_conn_68.stl": true,
+        "pin_ear_43.stl": true,
+        "pin_foot_62.stl": true,
+        "pin_lock_14.stl": true,
+        "pin_long_60.stl": true,
+        "pin_stop_24.stl": true,
+        "pin_tube_52.stl": true,
+        "post_segment_150.stl": true,
+        "soft_pad_floor.stl": true,
+        "soft_pad_floor_free.stl": true,
+        "soft_pad_rear.stl": true,
+        "soft_pad_rear_free.stl": true,
+        "soft_pad_top.stl": true,
+        "soft_pad_top_free.stl": true,
+        "t_head.stl": true,
+        "usb_plug_envelope.stl": true,
+        "zed_cradle.stl": true,
+        "zed_retention_bar.stl": true
+      },
+      "assembly_instances_identical": true,
+      "BOM_identical": true,
+      "parts_manifest_identical": true,
+      "shared_builder_parameters_identical": {
+        "cad/build_cad.py": true,
+        "cad/detail_parameters.json": true,
+        "cad/design_parameters.json": true
+      }
+    },
+    "source_diff": {
+      "changed_functions_only": [
+        "negative_controls",
+        "_resolve_instance",
+        "mirror_fraction",
+        "symmetry_check",
+        "main"
+      ],
+      "only_parameter_change_is_note": true,
+      "interpretation": "主体生成函数与共用build_cad/detail/design参数未变；main只增加各变体对称结果和验收条件，negative_controls改为调用真实checker。"
+    },
+    "current_published_variant_values": {
+      "65deg": {
+        "symmetry_pass": true,
+        "resolved": "cam_angle_block_65deg",
+        "axis_hit_y": 173.4
+      },
+      "70deg": {
+        "symmetry_pass": true,
+        "resolved": "cam_angle_block_70deg",
+        "axis_hit_y": 232.4
+      },
+      "75deg": {
+        "symmetry_pass": true,
+        "resolved": "cam_angle_block_75deg",
+        "axis_hit_y": 288.3
+      }
+    },
+    "no_full_rebuild_or_render": true
+  },
+  "not_verified": [
+    "未重新执行全CAD生成、全部几何对检查或渲染；这些沿用Round9并以逐字节STL/实例等不变证据绑定。",
+    "未切片、打印、加载相机、连接机械臂、测试夹紧/插拔力/承重/振动、校准实际光学或扫描机器人全运动。",
+    "桌厚和后沿夹持空间仍等待主对话收集用户现场信息；本审查不重复询问或擅自改变机械范围。",
+    "角度仍是65/70/75度换块分档，并非连续可调铰链；本轮未改变结构功能。"
+  ],
+  "next_acceptance": [
+    "可将当前checker状态记为已修复；现有Round9仿真造型/渲染无需重跑。",
+    "Claude继续处理软件FR10-01和独立M3工作，完整交接后另行冻结复核。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_CAD_files_changed_since_freeze": [],
+    "live_handoff_sha256": "74d092fca062fdfe5be9d714a6a7c24a39acd218eb611384fbdba22dba9ef858"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_011_evidence/evidence_manifest.json",
+    "sha256": "33074341a5441cb4f387fc90c2463fc1ba3307711576acc09f56dd9017a66256",
+    "files": 88
+  }
+}

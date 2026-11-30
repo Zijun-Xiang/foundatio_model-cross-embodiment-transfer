@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-29T11:13:20.595813+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\tests\\test_train_step_helpers.py",
+    "-c",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\pyproject.toml",
+    "-o",
+    "addopts=",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+  "exit_code": 0,
+  "elapsed_s": 3.643690399985644,
+  "scope": "Only new helper tests; GPU placeholder explicitly skipped. No previous test matrix."
+}

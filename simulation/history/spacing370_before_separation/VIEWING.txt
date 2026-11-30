@@ -1,0 +1,32 @@
+当前说明 2026-11-29  最新交接018
+
+当前scene.xml为两个从臂及紧凑对称ZED Mini支架，无主臂、打印平台或机器人打印底座。
+用户选45度向下俯角；最新底座中心距370mm，左右各185mm，相机/支架在对面共同中线上。
+桌面前后Y深度800mm、厚25mm；总安装余量2mm，未夹紧通道至少27mm，楔块按25mm收紧。
+左右桌宽900mm、底座离前缘75mm仍暂定，因此显示坐标[265,75]/[635,75]mm并非额外实测。
+先前290mm报告及600mm预览均保留历史，当前018覆盖旧间距。第一关节±55度仅为保留的展示姿态。
+
+实体来源simulation/cad_snapshot/22483a644c088adf；45度角度块及托架真实变换由冻结代码在simulation/angle_candidates派生。
+新桌深通过整架+Y200mm平移应用，不缩放部件。来源见scene_manifest.json及angle_candidates/provenance.json。
+第14轮正式45度制造候选独立复核中，第16轮已确认370mm间距；未自动覆盖用户认可预览。
+原75度BOM为来源参考，新角度制造清单以匹配的完整交接为准，不直接按旧BOM批量打印。
+
+查看renders/overview.png、support_front.png、support_side.png、zed_left.png、top.png、workcell_orbit.mp4。
+base_visibility_debug.png仅诊断着色：浅蓝底板、橙色固定底座，不改变设计配色。
+交互：运行simulation/open_scene.ps1；旧窗口不自动刷新。1整体，2 ZED左眼，3/4左右腕部。
+
+robot_framing_check.json确认当前姿态的两臂/底板网格均在两眼画幅内，不等于表面无遮挡。
+base_visibility_check.json：固定底座约68%的独立投影可见，底板约24–33%，其余被本体等遮挡。
+nominal_view_check.json：三个任务方块未被支架额外遮挡；定量分割关闭多重采样，机器人组和支架组分开。
+假定垂直FOV60度，960x600画幅对应约85.46度水平FOV；没有读取真实相机或标定畸变。
+腕部camera_link来自官方URDF，并非实物小镜头/金属支架的精确复原；用户报告0.5MP，实际模式待核。
+机器人/CAD网格仅显示，夹爪固定；未验证相互碰撞、全运动范围、载荷或真实动力学。
+
+在仓库根目录运行：
+.venv-sim/Scripts/python.exe simulation/build_scene.py
+.venv-sim/Scripts/python.exe simulation/preview.py --video
+.venv-sim/Scripts/python.exe simulation/check_nominal_views.py
+.venv-sim/Scripts/python.exe simulation/check_robot_framing.py
+.venv-sim/Scripts/python.exe simulation/check_base_visibility.py
+默认布局来自simulation/layout_options.json；派生实体重建用.venv-cad/Scripts/python.exe simulation/build_angle_candidates.py。
+500步有限推进只验证引擎可运行，没有串口、相机、力矩或策略接入。历史场景在simulation/history/。

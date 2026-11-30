@@ -1,0 +1,40 @@
+{
+  "review_round": 13,
+  "recorded_utc": "2026-11-29T07:00:35.745776+00:00",
+  "review_type": "superseded_candidate_scope_record_not_geometry_acceptance",
+  "summary": "已记录完整Round13的800 mm布局/60度默认交接。用户随后已确认45度及总2 mm桌厚安装余量（015）；60度默认已被新范围替代。当前CAD产物已在继续更新，因此不以live中间文件混做Round13审查，也不为已替代默认角追加整套几何检查。",
+  "baseline": {
+    "implementation_commit": "be4dac5a2371b2a30e0a1616d92667e8f70f86c1",
+    "handoff_sha256": "248c4aa00bf404b8e10adb37c990194357cc62769871bee9ab4b7081131c40dd",
+    "saved_handoff": "review/formal_round_013_evidence/claude_handoff_round013.json"
+  },
+  "verdict": {
+    "status": "superseded_without_additional_geometry_acceptance",
+    "geometry_pass": null,
+    "geometry_failure": null,
+    "reason": "用户新选45度；不是判定作者Round13几何失败，也不是把取消范围记为修复"
+  },
+  "findings": [],
+  "verified_scope": [
+    "读取完整handoff并保留原始字节/SHA。",
+    "读取codex_to_claude_015.md和用户桌面测量记录；桌深Y800、厚25、未夹紧通道总余量2、默认俯角45。",
+    "观察到CAD导出产物已有后续工作树变更，仅作范围隔离记录。"
+  ],
+  "not_verified": [
+    "Round13新60度块、默认装配和800 mm视域的独立几何验收未执行。",
+    "后续45度正式CAD、BOM、锁止/释放/USB路径和27 mm安装通道尚待完整交接后针对性复核。",
+    "root simulation的45度图像证据由root维护，本记录不重复其视域测试或赋予实机效力。"
+  ],
+  "next": "等待完整45度CAD交接；核对新角度与相机实体姿态、保持/释放/USB、未装楔/止挡的实际27 mm插入通道，并复验共用部件哈希和相对变换。保留Round9/11主体有限几何结论及未切片/实物/承重边界。",
+  "observed_worktree_status": " M cad/camera_stand/build_camera_stand.py\n M cad/camera_stand/out/assembly_manifest.json\n M cad/camera_stand/out/assembly_sequence.json\n M cad/camera_stand/out/bom.json\n M cad/camera_stand/out/interference_report.json\n M cad/camera_stand/out/mesh_report.json\n M cad/camera_stand/out/parts_manifest.json\n M cad/camera_stand/out/step/angle_block_60deg.step\n M cad/camera_stand/out/step/angle_block_65deg.step\n M cad/camera_stand/out/step/angle_block_70deg.step\n M cad/camera_stand/out/step/angle_block_75deg.step\n M cad/camera_stand/out/step/assembly_camera_stand.step\n M cad/camera_stand/out/step/cable_clip.step\n M cad/camera_stand/out/step/camera_envelope_nominal.step\n M cad/camera_stand/out/step/clamp_base.step\n M cad/camera_stand/out/step/clamp_wedge.step\n M cad/camera_stand/out/step/clamp_wedge_NO_FLANGE_negative_control.step\n M cad/camera_stand/out/step/desk_nominal_reference.step\n M cad/camera_stand/out/step/pin_conn_68.step\n M cad/camera_stand/out/step/pin_ear_43.step\n M cad/camera_stand/out/step/pin_foot_62.step\n M cad/camera_stand/out/step/pin_lock_14.step\n M cad/camera_stand/out/step/pin_long_60.step\n M cad/camera_stand/out/step/pin_stop_24.step\n M cad/camera_stand/out/step/pin_tube_52.step\n M cad/camera_stand/out/step/post_segment_150.step\n M cad/camera_stand/out/step/soft_pad_floor.step\n M cad/camera_stand/out/step/soft_pad_floor_free.step\n M cad/camera_stand/out/step/soft_pad_rear.step\n M cad/camera_stand/out/step/soft_pad_rear_free.step\n M cad/camera_stand/out/step/soft_pad_top.step\n M cad/camera_stand/out/step/soft_pad_top_free.step\n M cad/camera_stand/out/step/t_head.step\n M cad/camera_stand/out/step/usb_plug_envelope.step\n M cad/camera_stand/out/step/zed_cradle.step\n M cad/camera_stand/out/step/zed_retention_bar.step\n M cad/camera_stand/stand_parameters.json\n?? cad/camera_stand/out/step/angle_block_45deg.step\n?? cad/camera_stand/out/stl/angle_block_45deg.stl\n",
+  "latest_scope_files": [
+    {
+      "path": "review/codex_to_claude_015.md",
+      "sha256": "ab58361b8af592691672a1f68263338440b949666ad15574f1c298815701b3fe"
+    },
+    {
+      "path": "references/user_measurements/desk_20261129.json",
+      "sha256": "9d39ed3fef7752e32249420456ec52e70e4a9632bf9b77c923f65cbf85708c34"
+    }
+  ]
+}

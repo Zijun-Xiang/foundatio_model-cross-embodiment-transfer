@@ -1,0 +1,76 @@
+{
+  "mujoco": "4.0.1",
+  "scene_sha256": "7387dfc3ef38f5d7be042e6d23b3b6b886b9464e5c77e12c2e9a799ca666d9d7",
+  "nq": 31,
+  "nv": 28,
+  "actuators": 10,
+  "cameras": 12,
+  "physics_steps": 500,
+  "elapsed_sim_s": 1.0000000000000007,
+  "finite": true,
+  "max_hold_error_mixed_rad_m": 4.267988563182804e-20,
+  "initial_contacts": [],
+  "settled_contacts": [
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713341114757504e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.7133406067728016e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713339558112445e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713340066097147e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713340881541479e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.7133407339127276e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713339761456531e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713339909085283e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713341116813586e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713340607295145e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.713339556032771e-05
+    },
+    {
+      "a": "existing_desk",
+      "b": null,
+      "distance_m": -5.7133400655512114e-05
+    }
+  ],
+  "scope": "Engine compilation, rendering and finite stepping only; official link geometry and frozen CAD are visual-only. Uncalibrated masses/actuators do not validate robot dynamics, collisions or structural safety."
+}

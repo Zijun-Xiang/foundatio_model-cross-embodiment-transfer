@@ -1,0 +1,231 @@
+{
+  "scope": "Only changed cradle + bar/pad path, real old-part negative control, retention/contact regression.",
+  "utc": "2026-11-29T07:27:45.963522+00:00",
+  "all_27_instance_transforms_unchanged": true,
+  "STL_same": [
+    "angle_block_45deg.stl",
+    "angle_block_60deg.stl",
+    "angle_block_65deg.stl",
+    "angle_block_70deg.stl",
+    "angle_block_75deg.stl",
+    "cable_clip.stl",
+    "camera_envelope_nominal.stl",
+    "clamp_base.stl",
+    "clamp_wedge.stl",
+    "clamp_wedge_NO_FLANGE_negative_control.stl",
+    "desk_nominal_reference.stl",
+    "pin_conn_68.stl",
+    "pin_ear_43.stl",
+    "pin_foot_62.stl",
+    "pin_lock_14.stl",
+    "pin_long_60.stl",
+    "pin_stop_24.stl",
+    "pin_tube_52.stl",
+    "post_segment_150.stl",
+    "soft_pad_floor.stl",
+    "soft_pad_floor_free.stl",
+    "soft_pad_rear.stl",
+    "soft_pad_rear_free.stl",
+    "soft_pad_top.stl",
+    "soft_pad_top_free.stl",
+    "t_head.stl",
+    "usb_plug_envelope.stl",
+    "zed_retention_bar.stl"
+  ],
+  "STL_changed": [
+    "zed_cradle.stl"
+  ],
+  "STL_added": [
+    "zed_cradle_NO_PAD_CHANNEL_negative_control.stl"
+  ],
+  "new_meshes": {
+    "zed_cradle": {
+      "STEP_valid": true,
+      "STEP_solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        155.10000610351562,
+        39.29999923706055,
+        47.099998474121094
+      ],
+      "relative_volume_error": 1.3553826212179485e-05
+    },
+    "zed_cradle_NO_PAD_CHANNEL_negative_control": {
+      "STEP_valid": true,
+      "STEP_solids": 1,
+      "watertight": true,
+      "winding_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        155.10000610351562,
+        39.29999923706055,
+        41.099998474121094
+      ],
+      "relative_volume_error": 1.2802761337733405e-05
+    }
+  },
+  "cradle_difference": {
+    "old_mm3": 58299.732423359485,
+    "new_mm3": 57888.84073441429,
+    "removed_mm3": 410.891688945092,
+    "added_mm3": 0.0
+  },
+  "changed_cradle_static_pairs": {
+    "desk_nominal_reference": 0.0,
+    "clamp_base": 0.0,
+    "clamp_wedge": 0.0,
+    "pin_stop_0": 0.0,
+    "pin_stop_1": 0.0,
+    "post_1": 0.0,
+    "post_2": 0.0,
+    "post_3": 0.0,
+    "pin_boss": 0.0,
+    "pin_post_joint_1": 0.0,
+    "pin_post_joint_2": 0.0,
+    "t_head": 0.0,
+    "pin_head_post": 0.0,
+    "cam_angle_block_45deg": 0.0,
+    "cam_pin_block_crossbar": 0.0,
+    "cam_pin_dovetail_lock": 0.0,
+    "cam_soft_pad_floor": 0.0,
+    "cam_soft_pad_rear": 0.0,
+    "cam_camera_envelope_nominal": 0.0,
+    "cam_soft_pad_top": 0.0,
+    "cam_retention_bar": 0.0,
+    "cam_pin_ear_left": 0.0,
+    "cam_pin_ear_right": 0.0,
+    "cam_usb_plug_envelope": 0.0,
+    "cable_clip": 0.0,
+    "pin_cable_clip": 0.0
+  },
+  "co_motion_samples": {
+    "step_mm": 0.5,
+    "range_mm": [
+      0,
+      160
+    ],
+    "positive": []
+  },
+  "installed_pad_continuous_sweep": {},
+  "actual_Round14_negative_control_mm3": 135.8548703937782,
+  "free_pad_clearance": {
+    "free_pad_mm": 2.5,
+    "installed_pad_mm": 2.0,
+    "declared_precompression_mm": 0.5,
+    "free_sweep_overlap": {
+      "cam_cradle": 12.67398271916908,
+      "cam_camera_envelope_nominal": 497.19999999992075
+    },
+    "note": "Free material compresses during entry; this is a geometric envelope, not a TPU force model.",
+    "extra_allowed_before_cradle_hit_mm": 0.3000005120411515,
+    "minimum_free_pad_entry_compression_estimate_mm": 0.19999948795884848
+  },
+  "bar_cradle_ledge_contact": {
+    "faces": [
+      {
+        "area_mm2": 7.6999999999996795,
+        "bounds": [
+          -77.55,
+          13.45,
+          33.5,
+          -66.55,
+          14.14999999999997,
+          33.50000000000003
+        ]
+      },
+      {
+        "area_mm2": 7.700000000000324,
+        "bounds": [
+          -77.55,
+          4.14999999999997,
+          33.5,
+          -66.55,
+          4.85,
+          33.50000000000003
+        ]
+      },
+      {
+        "area_mm2": 7.6999999999996795,
+        "bounds": [
+          66.55,
+          13.45,
+          33.5,
+          77.55,
+          14.14999999999997,
+          33.50000000000003
+        ]
+      },
+      {
+        "area_mm2": 7.700000000000324,
+        "bounds": [
+          66.55,
+          4.14999999999997,
+          33.5,
+          77.55,
+          4.85,
+          33.50000000000003
+        ]
+      }
+    ],
+    "area_mm2_total": 30.800000000000008,
+    "note": "Geometric contact area only. Narrow ledges require material/load validation; no strength calculation."
+  },
+  "pin_capture": {
+    "cam_pin_dovetail_lock": {
+      "snap": false,
+      "travel_local_Z_mm": 6.0,
+      "positive": {
+        "cam_soft_pad_floor": 29.452431127405553,
+        "cam_camera_envelope_nominal": 149.6183501272169
+      }
+    },
+    "cam_pin_ear_left": {
+      "snap": true,
+      "travel_local_Z_mm": 5.0,
+      "positive": {
+        "cam_cradle": 7.589644602099693
+      }
+    },
+    "cam_pin_ear_right": {
+      "snap": true,
+      "travel_local_Z_mm": 5.0,
+      "positive": {
+        "cam_cradle": 7.589644602099679
+      }
+    }
+  },
+  "pad_contacts": {
+    "cam_retention_bar|cam_soft_pad_top": {
+      "distance_mm": 0.0,
+      "volume_mm3": 0.0
+    },
+    "cam_soft_pad_top|cam_camera_envelope_nominal": {
+      "distance_mm": 0.0,
+      "volume_mm3": 0.0
+    },
+    "cam_camera_envelope_nominal|cam_soft_pad_floor": {
+      "distance_mm": 1.1368683772161603e-13,
+      "volume_mm3": 0.0
+    },
+    "cam_soft_pad_floor|cam_cradle": {
+      "distance_mm": 0.0,
+      "volume_mm3": 0.0
+    },
+    "cam_camera_envelope_nominal|cam_soft_pad_rear": {
+      "distance_mm": 0.0,
+      "volume_mm3": 0.0
+    },
+    "cam_soft_pad_rear|cam_cradle": {
+      "distance_mm": 0.0,
+      "volume_mm3": 0.0
+    }
+  },
+  "full_STEP_changed_cradle": {
+    "solids": 27,
+    "centre_delta_mm": 8.905388325531994e-12,
+    "bbox_delta_mm": 7.844391802791506e-12
+  },
+  "seconds": 5.166498799997498
+}

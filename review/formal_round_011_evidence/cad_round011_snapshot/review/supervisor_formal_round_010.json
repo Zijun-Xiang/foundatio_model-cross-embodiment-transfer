@@ -1,0 +1,184 @@
+{
+  "review_round": 10,
+  "reviewed_utc": "2026-11-29T06:40:50.979327+00:00",
+  "review_type": "independent_frozen_software_offline_fault_audit",
+  "summary": "冻结副本313项pytest通过。FR8-01清理隔离、FR8-02依赖通道重试、FR8-04连接取消在本轮复现范围内关闭；FR8-03正常返回的在途使能已修复，但重连后使能已生效再抛错仍能跳过torque-off并错误结束清理。新FR10-01 P1已由独立严格总线及作者strict FakeFrameBus双重复现。M0/状态/CommandGuard共9文件与Round8逐字节相同，本轮无模型重放、设备连接或训练。",
+  "verdict": {
+    "status": "changes_required_offline",
+    "blocking_findings": [
+      "FR10-01"
+    ],
+    "can_continue_M3_fake_device_or_schema_work": true,
+    "M2_failure_closure_accepted": false,
+    "hardware_acceptance": false,
+    "next": "先修在途使能的torque状态提交顺序并提供有限完整handoff；M3纯假设备/schema工作可独立准备，不能据313测试把M2硬件路径标为通过。"
+  },
+  "baseline": {
+    "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "81e283efee63e6808b5d50d264c75d58e7c9d69a",
+    "head_at_freeze": "792667780faff63d4fa4df92ae44246219691f30",
+    "handoff_sha256": "3fad5b93ec05324042c8a185ae4b406e4e7190b7c6c2ba33c1976a1d67c7a2d1",
+    "snapshot_manifest": "review/formal_round_010_evidence/software_round010_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "8581a1ed7eabaed03cb07d7fbdd2320165bb3aa827c4503807344c9b39d1e05f",
+    "captured_start_utc": "2026-11-29T06:34:44.201001+00:00",
+    "captured_end_utc": "2026-11-29T06:34:44.438007+00:00",
+    "files": 29,
+    "bytes": 501555,
+    "implementation_diff_empty": true,
+    "handoff_hash_matches": {
+      "src/nexarm_transfer/guarded_follower.py": true,
+      "src/nexarm_transfer/fake_bus.py": true,
+      "tests/test_guarded_follower.py": true,
+      "scripts/m2_fault_injection_log.py": true,
+      "review/history/claude_handoff_round_009.json": true
+    },
+    "evidence_hash_matches": {
+      "outputs/m0/pytest_round10.txt": true,
+      "outputs/m2/fault_injection_round10.json": true
+    },
+    "unchanged_from_round8": {
+      "src/nexarm_transfer/protocol.py": true,
+      "src/nexarm_transfer/state_validity.py": true,
+      "src/nexarm_transfer/command_guard.py": true,
+      "src/nexarm_transfer/contracts.py": true,
+      "src/nexarm_transfer/offline_acceptance.py": true,
+      "scripts/m0_artifact_binding_negative_control.py": true,
+      "scripts/m0_environment_audit.py": true,
+      "scripts/m0_interface_audit.py": true,
+      "scripts/m0_offline_smolvla_check.py": true
+    },
+    "scope": "仅固定完整Round10交付，不把后续M3、CAD或root文件变化混入。"
+  },
+  "findings": [
+    {
+      "id": "FR10-01",
+      "severity": "P1",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "193-210,245-265,389-397,555-570"
+        },
+        {
+          "file": "tests/test_guarded_follower.py",
+          "lines": "743-754"
+        }
+      ],
+      "issue": "新的enable开始前没有撤销旧known_off。enable已对设备生效但在返回前抛错时，_call的finally先执行延迟disconnect；_cleanup看到旧known_off，在249行跳过torque-off并exit/close。之后arm的except才把torque改unknown，已经无法补做清理；disconnected+空pending使下一disconnect无操作返回True。相反，在延迟清理确实成功off的路径，外层except又会把更晚的known_off确认覆盖成unknown。",
+      "reproduction": {
+        "evidence": "review/formal_round_010_evidence/software_round010_fault_results.json#enable_failure_with_deferred_cleanup.reconnected_known_off_after",
+        "independent_author_bus_evidence": "review/formal_round_010_evidence/software_round010_authorbus_results.json#reconnected_known_off",
+        "steps": [
+          "正常connect→fresh read→arm→disconnect，确认wrapper known_off、模拟设备off。",
+          "同对象reconnect→fresh read；开始新的arm，此时torque仍沿用known_off。",
+          "set_torque(True)产生模拟on效果后，在after回调调用disconnect()（返回False/pending），随后抛OSError。",
+          "_call finally执行延迟清理；旧known_off令torque_ok=True，未发新的torque-off，退出桥接并关闭。",
+          "arm捕获旧enable异常，把torque置unknown；状态disconnected、pending为空，模拟设备仍on。再次disconnect=True，新增总线调用0。"
+        ],
+        "observed": {
+          "state": "disconnected",
+          "wrapper_torque": "unknown",
+          "fake_device_torque": true,
+          "resources": {
+            "open": "closed",
+            "bridge": "off"
+          },
+          "cleanup_pending": {},
+          "retry_bus_calls": []
+        },
+        "controls": [
+          "首次unknown状态下同样的after-effect异常会实际发off，模拟设备最终off，但outer except仍错误覆盖成unknown。",
+          "重连known_off后仅enable失败、随后另一次独立disconnect的顺序正控会发off并正确得到known_off。",
+          "enable正常返回时before/after disconnect的旧FR8-03场景已实际off，说明剩余漏洞需要异常和旧状态组合。"
+        ],
+        "evidence_boundary": "全部为公开API和raw-frame假总线；作者strict FakeFrameBus也assert复现。未宣称真实固件一定呈现该时序或实机已通电。"
+      },
+      "requested_change": "在进入可能使能的I/O之前把旧torque确认标为本次在途/unknown，使延迟cleanup不能把旧known_off当本次完成依据；按实际发生顺序记录enable结果与后续cleanup确认。旧enable异常不能覆盖较晚成功的torque-off，也不能在未确认清理时留下可无操作报告完成的disconnected。",
+      "closure_conditions": [
+        "覆盖初态known_off（含重连）、known_on、unknown × enable before/after-effect异常 × disconnect期间触发；保留正常返回正控。",
+        "若cleanup的off成功，最终known_off且相应bus调用证据存在；若off失败或无法确认，应保持cleanup_pending/manual_recovery，不能disconnected无操作假成功。",
+        "把同一反例同时用于作者strict FakeBus和独立严格资源前提；检查下一条disconnect/arm/command以及实际writes/torque，而不只断言arm rejected。",
+        "read/write/flush/connect取消和清理隔离回归不退化；不需重复未改M0模型。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR8-01",
+      "status": "closed_offline_for_reproduced_isolation_paths",
+      "evidence": "review/formal_round_010_evidence/software_round010_fault_results.json",
+      "result": "旧丢弃flush、read/enable/write异常后cleanup_pending均保持；clear_stop不能绕过，旧反例后零新位置write。成功disconnect后旧flush不复活connected，pre-request/timeout/late flush期间disconnect不发布旧样本。"
+    },
+    {
+      "id": "FR8-02",
+      "status": "closed_offline_dependency_and_manual_recovery_paths",
+      "evidence": "review/formal_round_010_evidence/software_round010_fault_results.json#cleanup_retry_after_close / controlled_bridge_reentry / force_close_matrix",
+      "result": "torque_off和exit_bridge各before/after单步失败会保留通道，重试完成。三项一次性错误按依赖逐项耗尽需4次disconnect，最终完成；不再要求上一轮同时重试所有步骤。exit_bridge部分成功后需要torque-off的受控重入桥接正控成功。6个force_close组合（torque/bridge故障×close正常/before/after失败）均保持manual_recovery，connect/arm/command拒绝，False确认拒绝；True仅模拟现场确认后转disconnected。",
+      "limitation": "这些结果不证明真实adapter进入桥接无副作用或物理设备已核查；FR10-01说明若传入cleanup的torque状态本身过期，依赖链仍可被错误跳过。"
+    },
+    {
+      "id": "FR8-03",
+      "status": "partially_fixed_not_closed",
+      "result": "正常返回的在途enable不再早于操作完成清理，inner disconnect=False，最终设备off；取消write保留bytes_sent/unconfirmed且零commit。重连known_off+after-effect异常仍失败，见FR10-01。"
+    },
+    {
+      "id": "FR8-04",
+      "status": "closed_offline_for_reproduced_connect_paths",
+      "evidence": "review/formal_round_010_evidence/software_round010_fault_results.json#connect_cancellation_matrix",
+      "result": "open/enter_bridge/flush各before/after 6个回调中disconnect均返回False，完成后disconnected/closed/bridge off，随后新connect成功；不再取消后继续connected。"
+    },
+    {
+      "id": "FR6-02/FR6-04",
+      "status": "remains_closed_in_prior_offline_scope",
+      "result": "构造预算/flush检查、异常目标结构化拒绝等复现继续通过；真实隔离声明和硬件归属仍未验证。"
+    },
+    {
+      "id": "FR9-01",
+      "status": "open_nonblocking_CAD_checker",
+      "result": "本轮软件未改CAD；沿用Round9主体有限几何通过与P3检查器遗漏，不把其记为已修复。"
+    }
+  ],
+  "verified_scope": [
+    "29个文件固定；5项作者文件SHA和2项证据SHA匹配；实现commit的软件diff为空。",
+    "项目.venv在冻结目录运行python -m pytest tests -q -p no:cacheprovider，exit0，日志72×4+25=313个通过点。启用HF离线环境；测试脚本子进程为evaluate-only，没有加载模型。",
+    "独立旧Round8公共调用链复现，新增初始/重连torque状态、清理依赖、force_close/manual ack、全6个connect取消点及late/timeout善后flush取消。日志保留epoch、session、state、resource、pending、seed/reference和实际总线调用。",
+    "本轮单一P1另外使用作者原装strict FakeFrameBus复现并assert，含首次unknown正控。",
+    "作者fault_injection_round10.json文件SHA匹配，记录44场景、all_ok=True；未把它当作上述遗漏路径已覆盖。",
+    "9个M0/状态/CommandGuard文件与Round8相同；沿用Round6本地模型/统计负对照证据，本轮未重跑、未下载。"
+  ],
+  "reviewer_answers": [
+    {
+      "question": "cleanup中仅为torque-off重入bridge可接受，还是直接manual recovery？",
+      "answer": "作为离线控制流可以接受，本轮独立严格总线验证了exit_bridge部分成功后受控重入→off→exit→close；期间必须维持隔离、失败保留pending或manual_recovery。进入真实adapter前应验证enter_bridge的固件副作用和可重试语义，不能仅凭FakeBus把该路径当实机许可。FR10-01先修，因为当前是否需要off的状态依据可能过期。"
+    },
+    {
+      "question": "finally中同步执行已请求的deferred disconnect是否可接受？",
+      "answer": "可以。调用者已明确请求disconnect，返回False表示尚未完成；由当前I/O结束后完成该请求并不是未经请求的状态变化，无须强制再点一次。接口应保留pending→完成/人工恢复的可观察事件，并按因果顺序发布I/O结果与cleanup结果；本轮问题正是旧状态在finally前未撤销、旧异常在finally后覆盖新确认。实际多线程仍需明确单所有者/锁或事件循环约束，当前确定性回调不证明线程安全。"
+    }
+  ],
+  "not_verified": [
+    "真实固件、串口、线程调度/并发互斥、桥接模式副作用、关闭端口与待发字节取消、物理torque或重力策略。",
+    "manual_recovery(user_present=True)在探针中只是模拟调用，未让用户确认或实际检查设备，不构成实机复位记录。",
+    "M3尚未作为完整交付复核；真实数据、相机同步/标定、训练、任务成功和跨本体迁移不在本轮证据内。",
+    "未改src/tests/scripts/CAD/handoff或root simulation/experiments/Word，只写独立review证据及报告。"
+  ],
+  "next_acceptance": [
+    "修FR10-01，重点时序与最终资源状态；新完整软件handoff后有限复核。",
+    "允许继续M3假设备/schema等独立离线开发；不以正在准备的工作替代M2开放缺陷。",
+    "对称CAD仍沿用Round9有限几何通过，不因本软件缺陷重做已验证的几何或root渲染。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_existing_software_changed_since_freeze": [],
+    "new_live_software_paths_since_freeze": [
+      "src/nexarm_transfer/capture.py"
+    ],
+    "live_handoff_sha256": "74d092fca062fdfe5be9d714a6a7c24a39acd218eb611384fbdba22dba9ef858",
+    "review_basis": "仅冻结Round10"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_010_evidence/evidence_manifest.json",
+    "sha256": "e1a446c54e7b7cc881862e26249ae7a45533a9e2ed9184619d189e2fb2ede638",
+    "files": 37
+  }
+}

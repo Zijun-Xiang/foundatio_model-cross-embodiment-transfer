@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-29T10:15:26.831452+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\tests",
+    "-c",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round027_snapshot\\pyproject.toml",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+  "exit_code": 0,
+  "elapsed_s": 160.77156320000358,
+  "HF_DATASETS_CACHE": "work/c27r",
+  "reason": "One full frozen Round27 test run from the known-working own cwd and short relative cache; no downloads or installs."
+}

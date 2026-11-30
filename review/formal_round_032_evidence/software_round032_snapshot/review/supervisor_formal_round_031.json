@@ -1,0 +1,614 @@
+{
+  "review_round": 31,
+  "reviewed_utc": "2026-11-29T11:39:54.480348+00:00",
+  "review_type": "targeted_finalization_and_pre_step_guard_review_with_CPU_StepSpy_only",
+  "verdict": "FR30-01绑定问题有限关闭；FR30-02直接NaN/Inf保护已有进展，但裁剪范数溢出仍未在step前阻断。另确认失败报告非标准JSON及测试计数小项；不判完整关闭。",
+  "summary": "冻结595文件，19声明SHA、37其他软件/80CAD及Round30原始最终run128项全部核对。两个修正sidecar各127文件SHA匹配，原report/manifest保留；最终化及实际CLI早退报告正确绑定，篡改report/input和额外未列文件CLI均1。独立6针对性测试通过、1真实AdamW正控未选，另用真实锁定update_policy+小型CPU StepSpy补正常正控。NaN/Inf loss和gradient均阻断underlying step/scheduler。有限1e30梯度的FP32范数溢出Inf后被clip成零，guard看post-clip仍放行；NaN失败summary经真实finalize输出非标准JSON NaN。作者日志520通过+1skip，不是自报531。无SmolVLA加载/前向、GPU、真实optimizer更新或旧矩阵重复。",
+  "baseline": {
+    "implementation_commit": "114ad4ba0e64e36be292711214471791a1099cd3",
+    "HEAD": "e34becd0065d72a72a2ba94335b1ff9c9714d6a2",
+    "handoff_sha256": "a682438c584f0d9a35855999b4b92e71b19b11ab992c9e866a8c0d79ca7ecfc3",
+    "snapshot_manifest": "review/formal_round_031_evidence/software_round031_snapshot_manifest.json",
+    "frozen_files": 595,
+    "declared_hash_matches": 19,
+    "unchanged_other_software": 37,
+    "unchanged_CAD_hashes": 80,
+    "original_final_run_files_unchanged": 128,
+    "vendor_HEAD": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1"
+  },
+  "closure": [
+    {
+      "id": "FR30-01",
+      "status": "closed_limited",
+      "location": "src/nexarm_transfer/train_step.py:97-143; scripts/m3_train_step_check.py:31-48",
+      "evidence": "最终command在finalize前传入；真实finalizer+CLI verify正常为0、report/input篡改及unlisted文件为1。实际CLI的无效dataset早退exit1且report自带command，单独verify为0。两历史修正记录各127SHA重算一致并引用原错误manifest/report，原始128项未变。",
+      "scope": "原manifest仍应verify失败；sidecar修复的是可追溯绑定，不能把历史failed run改称训练通过。",
+      "corrections": [
+        {
+          "run": "outputs/m3/train_step_20261129T110156_d3ac91da",
+          "matched_entries": 127,
+          "all_match": true,
+          "correction_sha256": "83fa241786feb5c597424cdb27e6d767cd551d1711d2030b8c8f2610b8315414",
+          "original_manifest_sha256": "53b9ea53080e98b3417f9e661c21d6574b2281f05e7d2bf3a8554ae795fb184e",
+          "report_sha256": "e7f64ba9c70f601db009b116defec14a9e07b418f78b58c09d3cf53971b5b8e3",
+          "mismatches_preserved": [
+            "report.json"
+          ]
+        },
+        {
+          "run": "outputs/m3/train_step_20261129T110614_be5a284e",
+          "matched_entries": 127,
+          "all_match": true,
+          "correction_sha256": "f3f5b9877f18e867eedd9fd4853d718e8aee8329525f7c91098a7be8d7eb85a7",
+          "original_manifest_sha256": "b84e662aded96ba6885e6d24e666204d1e0c25145736ee9e079b2265bfb614a1",
+          "report_sha256": "21565c97dd938c3269419fa7cc1f0e3034ff9e05e6fc7a709715cd32d31298d5",
+          "mismatches_preserved": [
+            "report.json"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FR30-02",
+      "status": "partially_closed",
+      "evidence": "NaN/Inf loss（独立保持有限导数）与NaN/Inf gradient负控均为guard请求1、阻断1、底层step0/scheduler0；正常有限正控底层1/scheduler1。入口5条件缺失/false会被列出，mask失败和checkpoint失败的真实调用分支现有提前return，实际无效dataset也0步停止。",
+      "remaining": "FR31-01继续追踪pre-clip/global-norm溢出；FR31-02追踪阻断后的有效JSON记录。",
+      "evidence_file": "review/formal_round_031_evidence/software_round031_independent_results.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FR31-01",
+      "severity": "P2",
+      "classification": "confirmed_pre_step_norm_overflow_gap",
+      "continuation_of": "FR30-02",
+      "location": "src/nexarm_transfer/train_step.py:186-218,451-486; vendor/lerobot-nexarm/src/lerobot/scripts/lerobot_train.py:146-156",
+      "issue": "PreStepGuard只读取clip后的梯度，未观察实际裁剪返回的原范数。三个逐元素有限的FP32梯度1e30使锁定clip_grad_norm_计算norm=Inf，随后梯度被乘成[0,0,0]；loss=14有限、guard误认为梯度完全有效，放行底层step并推进scheduler。诊断仍要等update_policy返回后485-486才发现grad_norm不有限，未满足更新前失败保护。",
+      "evidence": {
+        "case": "finite_gradient_norm_overflow",
+        "raised": null,
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 0,
+          "real_optimizer_steps_completed": 1,
+          "block_reasons": [],
+          "last_loss": 14.0,
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": true,
+            "post_clip_global_norm": 0.0,
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 1,
+        "scheduler_calls": 1,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": true,
+        "before_clip_norm_float32": "inf",
+        "before_clip_norm_float64": 1.7320508336318533e+30,
+        "reported_grad_norm": "inf",
+        "post_clip_seen_by_underlying_step": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "file": "review/formal_round_031_evidence/software_round031_independent_results.json",
+        "probe_scope": "StepSpy只记录调用，不是数值优化器；guard的real_optimizer_steps_completed=1在此指被包裹spy调用返回1次，评审没有更新模型参数。"
+      },
+      "requested_change": "在实际clip/step边界捕获并校验原梯度及实际梯度范数，非有限范数必须在底层optimizer与scheduler之前失败。不要用post-clip零向量掩盖溢出，也不要仅把后置检查移除/放宽。",
+      "closure_conditions": [
+        "保留正常有限输入underlying step=1的CPU StepSpy正控。",
+        "有限大梯度产生非有限实际范数时底层step=0、scheduler=0、参数/optimizer状态不推进，并记录明确norm溢出原因。",
+        "既有NaN/Inf loss/gradient阻断仍通过；只需小型CPU边界测试，不重跑大模型/GPU或真实optimizer。"
+      ]
+    },
+    {
+      "id": "FR31-02",
+      "severity": "P2",
+      "classification": "confirmed_nonstandard_failure_JSON",
+      "location": "src/nexarm_transfer/train_step.py:100,181-183,211,229-230,475-481",
+      "issue": "guard摘要保留float NaN/Inf，阻断分支直接交给finalize_run。json.dumps(default=str)仍允许非有限float，实际生成report含裸NaN，strict JSON解析失败。此文件可以拥有正确SHA，但字节绑定成立不代表是可互操作的有效JSON；不能用Python默认宽松解析器掩盖。",
+      "evidence": {
+        "directory": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\nan_block_report",
+        "strict_json_error": "nonstandard JSON constant NaN",
+        "manifest_problems": [],
+        "report_sha256": "eb535eca74a5aca43565782b7501585efae5929af06d831497648ee56a6641b7",
+        "method": "actual finalize_run receives unmodified guard.summary, matching the diagnostic block-finalization path; no parameter optimizer executed",
+        "file": "review/formal_round_031_evidence/software_round031_independent_results.json",
+        "method_boundary": "真实guard.summary和真实finalize_run组合，与诊断阻断分支传值一致；未重跑整个SmolVLA诊断。"
+      },
+      "requested_change": "递归、显式地把非有限数值记录为null加状态/原因，或清楚标识的字符串，保留NaN/正负Inf区别；最终用allow_nan=False保证严格JSON。完整失败报告写完后再绑定，不把异常值静默改0或失败改成功。",
+      "closure_conditions": [
+        "NaN和正负Inf的真实guard阻断摘要经最终化后可被严格JSON解析，passed=false、失败原因和0完成step保留。",
+        "严格JSON失败记录的最终report和manifest仍逐项SHA一致；篡改负控保持拒绝。",
+        "正常有限数字类型/值与既有成功报告保持预期；无新的训练运行。"
+      ]
+    },
+    {
+      "id": "FR31-03",
+      "severity": "P3",
+      "classification": "confirmed_test_reporting_mismatch",
+      "location": "review/claude_handoff.json:commands_run[3].result,verified_results; outputs/m0/pytest_round31.txt; tests/test_train_step_guards.py:43-70",
+      "issue": "自报531 passed与锁定日志不符：日志可数520个通过点和1个skip。新增测试有一次tiny CPU AdamW正向step，不能笼统称本轮没有任何optimizer/model调用；应明确小型CPU测试与完整SmolVLA训练诊断的区别。",
+      "evidence": {
+        "frozen_log_sha256": "e00b5786340ad3582f25dae74bed489f180bb7d55b07077a6b468e0f810216dd",
+        "passed_dots": 520,
+        "skipped_s": 1,
+        "independent_targeted_tests": "6 passed, 1 deselected；正控由不更新参数的StepSpy补齐。"
+      },
+      "requested_change": "据已有日志更正为520通过+1显式skip，并准确标注CPU小模型/AdamW单测范围；不为更正统计重复测试或运行模型。",
+      "blocking_numerical_evidence": false
+    }
+  ],
+  "verified_progress": {
+    "file_controls": [
+      {
+        "case": "finite_positive",
+        "result": {
+          "argv": [
+            "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\scripts\\m3_train_step_check.py",
+            "--verify",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\finite_positive"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\finite_positive\", \"bound\": true, \"problems\": []}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "case": "tampered_report",
+        "result": {
+          "argv": [
+            "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\scripts\\m3_train_step_check.py",
+            "--verify",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\tampered_report"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\tampered_report\", \"bound\": false, \"problems\": [\"sha256_mismatch:report.json\"]}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "case": "tampered_input",
+        "result": {
+          "argv": [
+            "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\scripts\\m3_train_step_check.py",
+            "--verify",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\tampered_input"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\tampered_input\", \"bound\": false, \"problems\": [\"sha256_mismatch:input.bin\"]}\n",
+          "stderr": ""
+        }
+      },
+      {
+        "case": "unlisted_input",
+        "result": {
+          "argv": [
+            "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\scripts\\m3_train_step_check.py",
+            "--verify",
+            "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\unlisted_input"
+          ],
+          "exit_code": 1,
+          "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\unlisted_input\", \"bound\": false, \"problems\": [\"unlisted:extra.bin\"]}\n",
+          "stderr": ""
+        }
+      }
+    ],
+    "actual_cli_early_exit": {
+      "run": {
+        "argv": [
+          "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\scripts\\m3_train_step_check.py",
+          "--out-root",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\cli_runs",
+          "--device",
+          "cpu",
+          "--dataset-root",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\absent_dataset",
+          "--run-id",
+          "earlyexit"
+        ],
+        "exit_code": 1,
+        "stdout": "{\"passed\": false, \"out_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\cli_runs\\\\train_step_earlyexit\", \"update_count\": 0, \"optimizer_step_requests\": 0, \"optimizer_steps_blocked\": 0, \"optimizer_steps_completed\": 0, \"manifest_self_check\": [], \"checks\": {\"accelerate_importable\": true, \"dataset_checker_passed\": false, \"reader_load_passed\": false}, \"problems\": {\"dataset\": \"dataset verification raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\\\\\Users\\\\\\\\xiang\\\\\\\\Documents\\\\\\\\Codex\\\\\\\\2026-11-28\\\\\\\\smolvla-nexarm-supervision\\\\\\\\work\\\\\\\\software_round031_probe_cases\\\\\\\\absent_dataset\\\\\\\\meta\\\\\\\\info.json'; not training on unverified data\"}, \"update\": null, \"parameters_after\": {}}\n",
+        "stderr": ""
+      },
+      "verify": {
+        "argv": [
+          "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\scripts\\m3_train_step_check.py",
+          "--verify",
+          "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\cli_runs\\train_step_earlyexit"
+        ],
+        "exit_code": 0,
+        "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\cli_runs\\\\train_step_earlyexit\", \"bound\": true, \"problems\": []}\n",
+        "stderr": ""
+      },
+      "saved_report": {
+        "run_id": "earlyexit",
+        "started_utc": "2026-11-29T11:36:36Z",
+        "command": "python.exe m3_train_step_check.py --out-root C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\cli_runs --device cpu --dataset-root C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\absent_dataset --run-id earlyexit",
+        "requested_device": "cpu",
+        "chunk": 10,
+        "seed": 20261129,
+        "checks": {
+          "accelerate_importable": true,
+          "dataset_checker_passed": false,
+          "reader_load_passed": false
+        },
+        "metrics": {},
+        "problems": {
+          "dataset": "dataset verification raised FileNotFoundError: [Errno 2] No such file or directory: 'C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round031_probe_cases\\\\absent_dataset\\\\meta\\\\info.json'; not training on unverified data"
+        },
+        "stages": {
+          "dataset": {
+            "built_in_place": false,
+            "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\absent_dataset",
+            "dataset_checker_failures": [
+              "info_present",
+              "info_codebase_v3",
+              "info_fps_matches",
+              "state_feature_shape_and_names",
+              "action_feature_shape_and_names",
+              "camera_features_present",
+              "tasks_present_nonempty",
+              "episode_tasks_in_task_table",
+              "episodes_table_present",
+              "episode_index_contiguous_from_zero",
+              "episode_frame_ranges_consistent",
+              "info_total_episodes_matches",
+              "data_table_present",
+              "data_required_columns",
+              "info_total_frames_matches",
+              "global_index_contiguous",
+              "timestamps_finite",
+              "episode_rows_bound_to_metadata_ranges",
+              "episode_rows_in_declared_file",
+              "frame_index_per_episode",
+              "timestamps_start_at_zero",
+              "timestamps_strictly_increasing",
+              "timestamp_step_matches_fps",
+              "episode_rows_match_lengths",
+              "state_dim_12",
+              "state_finite",
+              "state_saturation_below_warn",
+              "action_dim_12",
+              "action_finite",
+              "action_saturation_below_warn",
+              "splits_declared",
+              "splits_are_episode_ranges_non_overlapping",
+              "splits_cover_all_episodes",
+              "sessions_cover_all_episodes",
+              "no_session_spans_two_splits",
+              "stats_present_for_state_and_action",
+              "stats_values_finite_and_shaped",
+              "stats_numeric_match_train_only",
+              "stats_all_episode_contamination_not_detected"
+            ]
+          }
+        },
+        "update_count": 0,
+        "optimizer_step_requests": 0,
+        "optimizer_steps_blocked": 0,
+        "optimizer_steps_completed": 0,
+        "passed": false,
+        "out_dir": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_probe_cases\\cli_runs\\train_step_earlyexit",
+        "environment": {
+          "python": "3.12.2",
+          "platform": "Windows-11-10.0.26300-SP0",
+          "torch": "2.11.0+cu128",
+          "torch_cuda": "12.8",
+          "cuda_available": true,
+          "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round031_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+          "lerobot_version": "0.6.1",
+          "hf_hub_offline": "1",
+          "model_id": "lerobot/smolvla_base",
+          "model_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+          "accelerate": "1.16.0"
+        },
+        "finished_utc": "2026-11-29T11:36:41Z"
+      }
+    },
+    "corrections": [
+      {
+        "run": "outputs/m3/train_step_20261129T110156_d3ac91da",
+        "matched_entries": 127,
+        "all_match": true,
+        "correction_sha256": "83fa241786feb5c597424cdb27e6d767cd551d1711d2030b8c8f2610b8315414",
+        "original_manifest_sha256": "53b9ea53080e98b3417f9e661c21d6574b2281f05e7d2bf3a8554ae795fb184e",
+        "report_sha256": "e7f64ba9c70f601db009b116defec14a9e07b418f78b58c09d3cf53971b5b8e3",
+        "mismatches_preserved": [
+          "report.json"
+        ]
+      },
+      {
+        "run": "outputs/m3/train_step_20261129T110614_be5a284e",
+        "matched_entries": 127,
+        "all_match": true,
+        "correction_sha256": "f3f5b9877f18e867eedd9fd4853d718e8aee8329525f7c91098a7be8d7eb85a7",
+        "original_manifest_sha256": "b84e662aded96ba6885e6d24e666204d1e0c25145736ee9e079b2265bfb614a1",
+        "report_sha256": "21565c97dd938c3269419fa7cc1f0e3034ff9e05e6fc7a709715cd32d31298d5",
+        "mismatches_preserved": [
+          "report.json"
+        ]
+      }
+    ],
+    "guard_controls": [
+      {
+        "case": "finite_positive",
+        "raised": null,
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 0,
+          "real_optimizer_steps_completed": 1,
+          "block_reasons": [],
+          "last_loss": 14.0,
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": true,
+            "post_clip_global_norm": 7.483314773547883,
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 1,
+        "scheduler_calls": 1,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": true,
+        "before_clip_norm_float32": 7.4833149909973145,
+        "before_clip_norm_float64": 7.483314773547883,
+        "reported_grad_norm": 7.4833149909973145,
+        "post_clip_seen_by_underlying_step": [
+          [
+            2.0,
+            4.0,
+            6.0
+          ]
+        ]
+      },
+      {
+        "case": "nan_loss",
+        "raised": "loss_not_finite:nan",
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 1,
+          "real_optimizer_steps_completed": 0,
+          "block_reasons": [
+            "loss_not_finite:nan"
+          ],
+          "last_loss": "nan",
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": true,
+            "post_clip_global_norm": 7.483314773547883,
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 0,
+        "scheduler_calls": 0,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": true,
+        "before_clip_norm_float32": 7.4833149909973145,
+        "before_clip_norm_float64": 7.483314773547883,
+        "reported_grad_norm": 0.0,
+        "post_clip_seen_by_underlying_step": []
+      },
+      {
+        "case": "inf_loss",
+        "raised": "loss_not_finite:inf",
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 1,
+          "real_optimizer_steps_completed": 0,
+          "block_reasons": [
+            "loss_not_finite:inf"
+          ],
+          "last_loss": "inf",
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": true,
+            "post_clip_global_norm": 7.483314773547883,
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 0,
+        "scheduler_calls": 0,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": true,
+        "before_clip_norm_float32": 7.4833149909973145,
+        "before_clip_norm_float64": 7.483314773547883,
+        "reported_grad_norm": 0.0,
+        "post_clip_seen_by_underlying_step": []
+      },
+      {
+        "case": "nan_gradient",
+        "raised": "grad_not_finite:weight",
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 1,
+          "real_optimizer_steps_completed": 0,
+          "block_reasons": [
+            "grad_not_finite:weight"
+          ],
+          "last_loss": 14.0,
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": false,
+            "post_clip_global_norm": "nan",
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 0,
+        "scheduler_calls": 0,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": false,
+        "before_clip_norm_float32": "nan",
+        "before_clip_norm_float64": "nan",
+        "reported_grad_norm": 0.0,
+        "post_clip_seen_by_underlying_step": []
+      },
+      {
+        "case": "inf_gradient",
+        "raised": "grad_not_finite:weight",
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 1,
+          "real_optimizer_steps_completed": 0,
+          "block_reasons": [
+            "grad_not_finite:weight"
+          ],
+          "last_loss": 14.0,
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": false,
+            "post_clip_global_norm": "nan",
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 0,
+        "scheduler_calls": 0,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": false,
+        "before_clip_norm_float32": "inf",
+        "before_clip_norm_float64": "inf",
+        "reported_grad_norm": 0.0,
+        "post_clip_seen_by_underlying_step": []
+      },
+      {
+        "case": "finite_gradient_norm_overflow",
+        "raised": null,
+        "guard": {
+          "step_requests_to_guard": 1,
+          "step_requests_blocked_before_real_optimizer": 0,
+          "real_optimizer_steps_completed": 1,
+          "block_reasons": [],
+          "last_loss": 14.0,
+          "gradients": {
+            "captured": "before optimizer.step",
+            "trainable_with_grad": 1,
+            "trainable_without_grad": 0,
+            "all_grads_finite": true,
+            "post_clip_global_norm": 0.0,
+            "grad_dtypes": {
+              "float32": 1
+            }
+          }
+        },
+        "underlying_step_calls": 1,
+        "scheduler_calls": 1,
+        "parameters_unchanged": true,
+        "optimizer_state_empty": true,
+        "before_clip_all_finite": true,
+        "before_clip_norm_float32": "inf",
+        "before_clip_norm_float64": 1.7320508336318533e+30,
+        "reported_grad_norm": "inf",
+        "post_clip_seen_by_underlying_step": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "entry_blockers": {
+      "positive": [],
+      "individual_false": {
+        "dataset_checker_passed": [
+          "dataset_checker_passed"
+        ],
+        "reader_load_passed": [
+          "reader_load_passed"
+        ],
+        "sample_with_valid_and_padding_found": [
+          "sample_with_valid_and_padding_found"
+        ],
+        "mask_survives_processor": [
+          "mask_survives_processor"
+        ],
+        "checkpoint_keys_and_shapes_match_strictly": [
+          "checkpoint_keys_and_shapes_match_strictly"
+        ]
+      }
+    },
+    "round30_preservation": "128个原始最终run文件（含大权重/optimizer）逐SHA保持；两份additive sidecar正确。Round30独立500权重/155step1状态及有限数值正证据不重跑、不抹去。"
+  },
+  "test_run": {
+    "independent_targeted_pytest": {
+      "passed": 6,
+      "deselected": 1,
+      "exit_code": 0,
+      "elapsed_s": 6.661587499998859,
+      "reason": "未选作者finite TinyPolicy AdamW实际更新用例，改用独立StepSpy正控避免数值optimizer调用。"
+    },
+    "author_suite_log": {
+      "passed": 520,
+      "skipped": 1,
+      "full_suite_independently_run": false
+    },
+    "independent_SmolVLA_loads": 0,
+    "independent_SmolVLA_forwards": 0,
+    "GPU_used": false,
+    "numerical_optimizer_steps": 0,
+    "tiny_CPU_forward_backward_controls": 6,
+    "real_locked_update_policy": "CPU真实函数；底层step/scheduler为可观察spy，仅统计调用，无数值参数更新。"
+  },
+  "questions_for_reviewer_answers": [],
+  "verified_scope": [
+    "最新595文件冻结、声明及历史产物SHA；原始和修正记录明确区分。",
+    "真实finalize/verify与CLI文件链，既有sidecar127+127哈希核对；无GPU/模型重放。",
+    "真实锁定update_policy在小型CPU的有限/非有限/范数溢出正负控；入口条件静态分支和早退路径。"
+  ],
+  "not_verified": [
+    "不重复Round30 GPU backward、SmolVLA forward、weights/optimizer重载或历史训练复演。",
+    "小型StepSpy未执行数值optimizer；正常训练参数变化仍引用Round30独立已核保存证据。",
+    "未扩展到多步、分布式、所有AMP/scaler或优化器异常分支；无实机、任务成功、CAD或打印结论。"
+  ],
+  "next_offline_scope": "仅修剩余norm前置阻断、失败记录严格JSON与自报统计文案；保留已关闭的FR30-01及直接NaN/Inf正证据。用小型CPU/StepSpy和最终文件检查收尾，不重复大模型/GPU/真实optimizer、旧reader/CAD或多步训练。",
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_vendor_changed_since_freeze": [],
+    "original_round30_final_run_changed": []
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_031_evidence/evidence_manifest.json",
+    "sha256": "73b1cf39684e6b0176dd14c91122051f66cb4bd59b0cab03b6d2d2c59aa1f84d",
+    "files": 622,
+    "intentional_invalid_JSON_fixture": "software_round031_probe_cases/nan_block_report/report.json保存错误输出原始字节供复现；本正式JSON为严格JSON。"
+  }
+}

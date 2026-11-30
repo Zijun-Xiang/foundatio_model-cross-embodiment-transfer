@@ -1,0 +1,134 @@
+{
+  "review_round": 22,
+  "reviewed_utc": "2026-11-29T08:33:27.327142+00:00",
+  "review_type": "limited_frozen_duplicate_record_path_closure",
+  "summary": "第22轮有限复核通过：33个冻结文件/14声明SHA匹配，独立451 pytest。复用未改的第21轮错前/错后原数据清单，两种顺序均duplicate_path失败/CLI1；新增对/对重复也失败，单条与两不同文件正控均通过。FR21-01关闭；FR20的字段/count及历史自述边界保持。可继续合成capture→dataset演练，未把未来集成或真实导出认作完成。",
+  "verdict": {
+    "status": "accepted_within_limited_offline_statistics_record_scope",
+    "blocking_findings": [],
+    "FR21_01_closed": true,
+    "FR20_01_closed": true,
+    "FR20_02_closed": true,
+    "can_continue_offline": true,
+    "real_capture_export_training_or_hardware_acceptance": false
+  },
+  "baseline": {
+    "implementation_commit": "eaf3d5b963bb7e75ea0171037b030ba1bb33e7d3",
+    "head_at_freeze": "9da0894800de699f9bcd87eef1a576b186096dfc",
+    "handoff_sha256": "8fcb6f6622b888698e62bbb1dee40ffc636210b0429f641c1262c6116bdb9e7c",
+    "snapshot_manifest": "review/formal_round_022_evidence/software_round022_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "c3eba693a76ab446552165711899e371fc2cdbe4dc3725b3b2d6f363b62ee89a",
+    "frozen_files": 33,
+    "declared_hash_count": 14,
+    "declared_hashes_all_match": true,
+    "other_software_unchanged_count": 25,
+    "CAD_unchanged_hash_count": 80,
+    "captured_start_utc": "2026-11-29T08:31:30.200751+00:00",
+    "captured_end_utc": "2026-11-29T08:31:30.423542+00:00",
+    "implementation_diff_empty": true
+  },
+  "findings": [],
+  "closure_results": [
+    {
+      "id": "FR21-01",
+      "prior_severity": "P2",
+      "status": "closed_offline",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/stats_record.py",
+          "lines": "205-226,272-274"
+        }
+      ],
+      "verified_change": "归并前计算重复path集合，任何重复均记duplicate_path；data_files的所有同名项跳过，后项不再覆盖为可接受inventory，file-binding/inventory失败。metadata同样拒重复。",
+      "evidence": "review/formal_round_022_evidence/software_round022_independent_results.json",
+      "independent_results": {
+        "wrong_then_correct": {
+          "passed": false,
+          "CLI": 1
+        },
+        "correct_then_wrong": {
+          "passed": false,
+          "CLI": 1
+        },
+        "correct_then_correct": {
+          "passed": false,
+          "CLI": 1
+        },
+        "one_unique_file": {
+          "passed": true,
+          "CLI": 0
+        },
+        "two_distinct_files": {
+          "passed": true,
+          "CLI": 0
+        },
+        "duplicate_metadata": {
+          "passed": false
+        }
+      },
+      "scope": "错前/错后使用原Round21数据集，不重新制造不同记录来代替旧反例；审查前后原文件SHA全部一致。两个不同文件正控贡献20+10行，正确更新episode file_index并重绑。"
+    },
+    {
+      "id": "FR20-01",
+      "status": "remains_closed_offline",
+      "result": "原单条错误inventory及count缺失仍分别失败；重复path端点本轮已关闭。"
+    },
+    {
+      "id": "FR20-02",
+      "status": "remains_closed_in_claim_scope",
+      "result": "原同值同数heldout20→train20重标仍数值通过，仍明确history_self_declared；无record仍仅numeric/unknown，没有改回历史来源已证实。"
+    },
+    {
+      "id": "Round19 capture / M0 / M2 / CAD",
+      "status": "unchanged",
+      "result": "25其他软件和80CAD哈希不变；没有另行重跑模型、相机、总线或机械矩阵。"
+    }
+  ],
+  "verified_scope": [
+    "完整handoff与实际源差异；本轮只有stats_record.py及测试发生软件修改，旧dataset_check标签与分层保持。",
+    "独立451 pytest退出0；10个限定数据case、5次CLI；复用7个Round21原case只读，另建3个小控制case。",
+    "闭合重复path的顺序依赖；无新增阻断，不追加无关故障矩阵。"
+  ],
+  "test_run": {
+    "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round022_snapshot",
+    "argv": [
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "env": {
+      "PYTHONPATH": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round022_snapshot\\src",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code_observed": 0,
+    "exec_session_id": 63033,
+    "passed": 451,
+    "log_sha256": "1c4156175e6dc19d3f5d1250bf4d9d29b4be7ed48d70316a52fc6cf632fb6134",
+    "count_note": "double-q output: 6x72+19 passing dots, 100%, process exit0"
+  },
+  "reviewer_answers": [],
+  "next_offline_scope": "可进入作者计划的合成CaptureManager bundle→dataset演练。应能追踪被接受bundle的session/seq/时间及state/action到实际写入行，complete=False不应写入；只触发另一个无关随机writer不能算已接通数据通路。仍须明确是假源、是否真正保存图像/视频、实际检查器覆盖到何处。等完整交接后有限复核，不提前认作真实相机导出完成。",
+  "not_verified": [
+    "真实相机SDK/时序/硬件；未来真实导出器、真实NexArm示范和跨本体迁移尚未验证。",
+    "生成历史和数据真实来源保持self-declared/unknown；当前文件绑定/数值一致不是历史证明。",
+    "主线公开SO10020步的有限独立恢复结论见public_demo_smoke_review_001.json，未在本轮重跑，不能替代目标12维训练。",
+    "机械切片、实物适配、承重、振动和真实运动避碰没有新增验收。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [],
+    "old_counterexample_fixtures_unchanged": true,
+    "review_basis": "完整Round22冻结交付"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_022_evidence/evidence_manifest.json",
+    "sha256": "ffe405b90ac651d6340541cd723259af4997714ca7c09cff185aaf9f7100b328",
+    "files": 111
+  }
+}

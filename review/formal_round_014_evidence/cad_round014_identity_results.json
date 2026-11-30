@@ -1,0 +1,492 @@
+{
+  "scope": "Identity and pose comparison only; not root rendering acceptance",
+  "stl_unchanged_vs_round11": [
+    "angle_block_65deg.stl",
+    "angle_block_70deg.stl",
+    "angle_block_75deg.stl",
+    "cable_clip.stl",
+    "camera_envelope_nominal.stl",
+    "clamp_base.stl",
+    "clamp_wedge.stl",
+    "clamp_wedge_NO_FLANGE_negative_control.stl",
+    "pin_conn_68.stl",
+    "pin_ear_43.stl",
+    "pin_foot_62.stl",
+    "pin_lock_14.stl",
+    "pin_long_60.stl",
+    "pin_stop_24.stl",
+    "pin_tube_52.stl",
+    "post_segment_150.stl",
+    "soft_pad_floor.stl",
+    "soft_pad_floor_free.stl",
+    "soft_pad_rear.stl",
+    "soft_pad_rear_free.stl",
+    "soft_pad_top.stl",
+    "soft_pad_top_free.stl",
+    "t_head.stl",
+    "usb_plug_envelope.stl",
+    "zed_cradle.stl",
+    "zed_retention_bar.stl"
+  ],
+  "stl_changed_vs_round11": [
+    "desk_nominal_reference.stl"
+  ],
+  "stl_added_vs_round11": [
+    "angle_block_45deg.stl",
+    "angle_block_60deg.stl"
+  ],
+  "shared_sources_unchanged": {
+    "cad/build_cad.py": true,
+    "cad/detail_parameters.json": true,
+    "cad/design_parameters.json": true
+  },
+  "parameter_differences": [
+    {
+      "path": ".camera.note",
+      "before": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column (reported, not assumed); the nominal 90 x 60 FOV covers the provisional shared workspace from well below 300 mm, so the column height is chosen for clearance above the arms, not for FOV",
+      "after": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column. Pitch is a printed-block choice, not a continuous axis: 45 deg is the USER-CONFIRMED default (review/codex_to_claude_015.md: both arms and bases in frame in root's simulated left-eye view); 60/65/70/75 remain built and checked as options. The nominal frustum check is not a calibration; occlusion by the arms is not modelled here (root's framing check covers the static pose)."
+    },
+    {
+      "path": ".camera.pitch_default_deg",
+      "before": 75,
+      "after": 45
+    },
+    {
+      "path": ".camera.pitch_options_deg",
+      "before": [
+        65,
+        70,
+        75
+      ],
+      "after": [
+        45,
+        60,
+        65,
+        70,
+        75
+      ]
+    },
+    {
+      "path": ".clamp.install_clearance_total_mm",
+      "before": null,
+      "after": 2.0
+    },
+    {
+      "path": ".clamp.install_note",
+      "before": null,
+      "after": "installation clearance is 2 mm TOTAL (not per side): with wedge and stop pins absent the vertical channel between the top arm underside (desk top) and the bottom arm face at the web is >= desk thickness + 2 mm = 27 mm (the arm face lies at -thickness_range_design[1] = -27 at the web and descends toward the tip); after installation the wedge tightens on the real 25 mm desk, no running play. Print shrinkage, measurement tolerance and the desk edge radius are NOT measured."
+    },
+    {
+      "path": ".desk.depth_y",
+      "before": 600,
+      "after": 800
+    },
+    {
+      "path": ".desk.note",
+      "before": "900 x 600 and 25 mm are placeholders (pending_measurement); the clamp hooks the REAR edge (y = depth_y) on the centreline x = camera.x. If the rear edge is against a wall a side-edge variant needs a longer forward reach (not designed).",
+      "after": "depth 800 and thickness 25 are USER-REPORTED (tolerance, edge profile and underside apron clearance not measured); width 900 is provisional. The clamp hooks the REAR edge (y = depth_y) on the centreline x = camera.x; moving the desk depth moves the whole stand in +Y, no part is rescaled. If the rear edge is against a wall a side-edge variant needs a longer forward reach (not designed)."
+    },
+    {
+      "path": ".desk.source",
+      "before": null,
+      "after": "references/user_measurements/desk_20261129.json (user: camera-side edge to arm-side edge 80 cm, board thickness 2.5 cm; left-right width NOT measured, 900 provisional)"
+    },
+    {
+      "path": ".revision",
+      "before": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
+      "after": "round 14: user-confirmed 45 deg pitch (codex_015) as the default printed block; 2 mm TOTAL installation clearance at the web verified against the exported clamp; desk 800 x 25 from round 13"
+    }
+  ],
+  "functions_changed": [
+    "main"
+  ],
+  "functions_added": [
+    "install_channel_check"
+  ],
+  "noncamera_transforms": {
+    "desk_nominal_reference": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        100.0,
+        0.0
+      ]
+    },
+    "clamp_base": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "clamp_wedge": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_stop_0": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_stop_1": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "post_1": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "post_2": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "post_3": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_boss": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_post_joint_1": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_post_joint_2": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "t_head": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_head_post": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "cable_clip": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        200.0,
+        0.0
+      ]
+    },
+    "pin_cable_clip": {
+      "part_same": true,
+      "rotation_same": true,
+      "delta_translation_mm": [
+        0.0,
+        199.99999999999994,
+        0.0
+      ]
+    }
+  },
+  "root_derived45_pose_comparison": {
+    "source_sha256": "fba1ef35f576086d73876f9b3de1c32211fa4cf73754070322667c565459bbf7",
+    "rows": {
+      "desk_nominal_reference": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          100.0,
+          0.0
+        ]
+      },
+      "clamp_base": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "clamp_wedge": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_stop_0": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_stop_1": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "post_1": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "post_2": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "post_3": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_boss": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_post_joint_1": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_post_joint_2": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "t_head": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_head_post": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "cam_angle_block_45deg": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "cam_pin_block_crossbar": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "cam_cradle": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.99999999999994,
+          0.0
+        ]
+      },
+      "cam_pin_dovetail_lock": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.9999999999999,
+          0.0
+        ]
+      },
+      "cam_soft_pad_floor": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.99999999999994,
+          0.0
+        ]
+      },
+      "cam_soft_pad_rear": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "cam_camera_envelope_nominal": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "cam_soft_pad_top": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.99999999999994,
+          0.0
+        ]
+      },
+      "cam_retention_bar": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.9999999999999,
+          0.0
+        ]
+      },
+      "cam_pin_ear_left": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.9999999999999,
+          0.0
+        ]
+      },
+      "cam_pin_ear_right": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.9999999999999,
+          0.0
+        ]
+      },
+      "cam_usb_plug_envelope": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.9999999999999,
+          0.0
+        ]
+      },
+      "cable_clip": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          200.0,
+          0.0
+        ]
+      },
+      "pin_cable_clip": {
+        "part_same": true,
+        "rotation_same": true,
+        "delta_translation_mm": [
+          0.0,
+          199.99999999999994,
+          0.0
+        ]
+      }
+    },
+    "note": "Root candidate is in its source 600 mm world frame; main applies +Y200 layout separately. Difference of geometric centre vs front optical plane is not a body pose change."
+  }
+}

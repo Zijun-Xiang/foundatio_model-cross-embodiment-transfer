@@ -1,0 +1,226 @@
+{
+  "review_round": 25,
+  "reviewed_utc": "2026-11-29T09:18:14.597540+00:00",
+  "review_type": "bounded_targeted_FR24_state_time_and_joint_name_closure",
+  "verdict": "有限离线通过：FR24-01/02关闭，可继续既定分段/reader阶段。",
+  "summary": "固定35文件、16声明SHA，27其他软件与80CAD哈希不变；独立481pytest退出0。原时间覆盖反例现在结构化拒绝且不落行/图；反序关节样本按名称正确重排。重复/未知/缺失名称拒绝后，原有效样本仍可接受。7个独立小型case的正常/反序/容差/普通None时间均CLI0；三个落盘语义负控在重绑trace SHA后只因capture_trace_state_provenance失败/CLI1。本轮没有新确认缺陷；不等于真实采集、训练可用时间轴或锁定reader已验收。",
+  "baseline": {
+    "implementation_commit": "79c8b651b6cfc7792c3e6fe1acb19d96de0ee9e7",
+    "HEAD": "89f8b2a5d5e5aa1cd45c5636b9572758e2b5facf",
+    "handoff_sha256": "00bd5eb044335dd34d7c674ada833b601ffa3490f4654604512a313ec72a5dda",
+    "snapshot_manifest": "review/formal_round_025_evidence/software_round025_snapshot_manifest.json",
+    "frozen_files": 35,
+    "declared_hash_matches": 16,
+    "unchanged_other_software": 27,
+    "unchanged_CAD_hashes": 80,
+    "changed_implementation": [
+      "src/nexarm_transfer/bundle_recorder.py",
+      "tests/test_bundle_recorder.py"
+    ]
+  },
+  "findings": [],
+  "prior_findings": [
+    {
+      "id": "FR24-01",
+      "status": "closed_with_independent_API_and_checker_controls",
+      "severity_at_discovery": "P2",
+      "location": "src/nexarm_transfer/bundle_recorder.py:318-329,630-636",
+      "verified_change": "samples路径派生min(arms.t)；有限显式值相差超过1e-6拒绝，None或容差内一致值存真正派生时刻。checker再核对汇总与两臂时刻关系。",
+      "evidence": {
+        "actual_source_times": {
+          "left": 100.012,
+          "right": 100.017
+        },
+        "conflicting_given": 99.98,
+        "gate": {
+          "label": "time_conflict",
+          "accepted": false,
+          "reasons": [
+            "state_sample_time_conflicts_with_samples:given=99.97999999999999,min_arm_t=100.012"
+          ],
+          "rows": 0,
+          "png_before": 0,
+          "png_after": 0
+        },
+        "positive_controls": "同一有效样本在前序拒绝后可接受；None派生，min+0.5us容差内输入仍保存精确min；普通synthetic_vector None仍合法。",
+        "on_disk_negative": "仅将汇总时刻改成min-1ms，仍有限且在max_state_age内；更新统计记录对trace的SHA，排除元数据哈希失败。",
+        "negative_failures": [
+          "capture_trace_state_provenance"
+        ],
+        "negative_messages": [
+          "row0:state_sample_time_not_min_arms_t:stored=100.011,min=100.012"
+        ],
+        "CLI_exit_code": 1,
+        "path": "review/formal_round_025_evidence/software_round025_independent_results.json"
+      }
+    },
+    {
+      "id": "FR24-02",
+      "status": "closed_with_independent_named_value_mapping_and_rejection_controls",
+      "severity_at_discovery": "P2",
+      "location": "src/nexarm_transfer/bundle_recorder.py:131-175,251-265,637-660",
+      "verified_change": "实际读取JointSample.name，按每臂契约名称映射值，保存source_names/source_values/mapping；checker从保存来源重新推导特征位置并核对。",
+      "evidence": {
+        "reversed_source": "右GuardedFollower配置反序六个唯一JOINT_NAMES；实际完整校验FakeFrameBus样本，不依靠作者测试helper。",
+        "first_output_state": [
+          1000.0,
+          1020.0,
+          1040.0,
+          1060.0,
+          1080.0,
+          1100.0,
+          1500.0,
+          1480.0,
+          1460.0,
+          1440.0,
+          1420.0,
+          1400.0
+        ],
+        "semantic_check": "源right gripper=1400保存到right_gripper.pos；源right shoulder_pan=1500保存到right_shoulder_pan.pos；四行每一名称和值均独立按字典推导核对。",
+        "gate_controls": [
+          {
+            "label": "duplicate_name",
+            "accepted": false,
+            "reasons": [
+              "state_joint_names_invalid:right:duplicate:shoulder_pan,missing:gripper"
+            ],
+            "rows": 0,
+            "png_before": 0,
+            "png_after": 0
+          },
+          {
+            "label": "unknown_name",
+            "accepted": false,
+            "reasons": [
+              "state_joint_names_invalid:right:unknown:unknown_joint,missing:gripper"
+            ],
+            "rows": 0,
+            "png_before": 0,
+            "png_after": 0
+          },
+          {
+            "label": "missing_joint",
+            "accepted": false,
+            "reasons": [
+              "state_joint_names_invalid:right:count:5!=6,missing:gripper"
+            ],
+            "rows": 0,
+            "png_before": 0,
+            "png_after": 0
+          }
+        ],
+        "standard_and_unique_names_positive": true,
+        "stored_trace_controls": {
+          "names_permuted_without_values": {
+            "failures": [
+              "capture_trace_state_provenance"
+            ],
+            "messages": [
+              "row0:right:joint_value_mismatch:right_shoulder_pan.pos"
+            ],
+            "CLI_exit_code": 1
+          },
+          "mapping_wrong": {
+            "failures": [
+              "capture_trace_state_provenance"
+            ],
+            "messages": [
+              "row0:right:joint_mapping_mismatch"
+            ],
+            "CLI_exit_code": 1
+          }
+        },
+        "negative_control_note": "两个落盘负控均更新trace元数据SHA；仅语义检查失败，不是文件哈希过期。",
+        "path": "review/formal_round_025_evidence/software_round025_independent_results.json"
+      }
+    }
+  ],
+  "test_run": {
+    "utc": "2026-11-29T09:16:00.117213+00:00",
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round025_snapshot",
+    "exit_code": 0,
+    "elapsed_s": 40.48980080000183,
+    "scope": "One frozen Round25 offline pytest run; exit status persisted directly.",
+    "passed": 481,
+    "log_sha256": "87c67428a868a2c0484b459bd3f90cd9d4e493b0892308d6206efcf141a37c51",
+    "count_note": "6x72+49 passing dots; persisted subprocess exit0"
+  },
+  "independent_cases": {
+    "agreeing_time_within_tolerance": {
+      "passed": true,
+      "failures": [],
+      "CLI_exit_code": 0
+    },
+    "baseline": {
+      "passed": true,
+      "failures": [],
+      "CLI_exit_code": 0
+    },
+    "mapping_wrong": {
+      "passed": false,
+      "failures": [
+        "capture_trace_state_provenance"
+      ],
+      "CLI_exit_code": 1
+    },
+    "names_permuted_without_values": {
+      "passed": false,
+      "failures": [
+        "capture_trace_state_provenance"
+      ],
+      "CLI_exit_code": 1
+    },
+    "reversed_right_joint_names": {
+      "passed": true,
+      "failures": [],
+      "CLI_exit_code": 0
+    },
+    "synthetic_vector_none_time": {
+      "passed": true,
+      "failures": [],
+      "CLI_exit_code": 0
+    },
+    "time_in_range_not_min": {
+      "passed": false,
+      "failures": [
+        "capture_trace_state_provenance"
+      ],
+      "CLI_exit_code": 1
+    }
+  },
+  "verified_scope": [
+    "仅FR24两项修复与实际调用链；正常、反序、容差内时间、plain vector None四种正控各4行12PNG。",
+    "独立源joint名/值/时间与输出逐项核对；少量PNG仍逐像素核对，未重复Round24完整故障矩阵。",
+    "重复/未知/缺失名字与时间冲突拒绝时无行/PNG，后续同一有效样本接受；三种重绑SHA的落盘语义不一致CLI1。",
+    "481pytest退出0；27其他软件和80CAD只作哈希比对。"
+  ],
+  "retained_progress": "Round24已验证24行72PNG与双假总线状态来源、6个停流incomplete拒绝的进展保留；本轮未重跑该全矩阵。新接口已闭合所发现时间/名称语义缺陷。",
+  "questions_for_reviewer_answers": [],
+  "next_offline_scope": "可以继续既定连续片段/明确重采样与锁定LeRobot reader实际加载。片段保留原session归属，同session不跨train/heldout；动作chunk不能跨未处理缺口，不制造缺失动作。优先验证已支持的image feature存储模式及相对路径解析，不要求强制MP4。已授权的本地合成编码/reader加载无须再问用户批准。只在完整交接后独立复核。",
+  "not_verified": [
+    "丢帧后的row timestamp仍是frame_index/fps，真实gap仅在trace；尚未完成时间分段/重采样，不能称可训练轨迹。",
+    "锁定LeRobot reader尚未实际加载当前PNG产物；可移植路径、图像/动作chunk时间对应尚待下一阶段。",
+    "action仍合成且仅通过row hash绑定；未实现leader或真正发送动作的来源链。",
+    "无真实相机/串口/机器人/训练/迁移成功，也没有新CAD、装配、承重、打印或动态避碰验收。",
+    "自述trace/ledger一致性不是对历史外部生成过程的独立认证；未扩大并发/进程崩溃恢复等范围。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [],
+    "review_basis": "完整Round25冻结交付"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_025_evidence/evidence_manifest.json",
+    "sha256": "0056a157d1c5086f027099469fc730d14779d50c789c4b6d1a8eea26b777ebfb",
+    "files": 191
+  }
+}

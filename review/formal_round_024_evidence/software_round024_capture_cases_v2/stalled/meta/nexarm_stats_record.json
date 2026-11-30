@@ -1,0 +1,125 @@
+{
+  "record_version": 2,
+  "purpose": "self-declared description binding meta/stats.json to the declared split subset, the data and metadata files (sha256), the key order and the declared generator; nexarm_transfer.dataset_check recomputes consistency on the present files. NOT evidence of the historical generation process and NOT evidence of real-data origin",
+  "split": {
+    "name": "train",
+    "episodes": [
+      0
+    ],
+    "declared_in": "meta/info.json splits",
+    "declared_by": "caller of write_stats_record (self-declared)"
+  },
+  "data_files": [
+    {
+      "path": "data/chunk-000/file-000.parquet",
+      "sha256": "f9bb22855b4b936a8e796b0e2bbdcc26839958f6c956ef068e02d9a26dce88ae",
+      "rows": 18,
+      "episodes_present": [
+        0,
+        1
+      ],
+      "rows_contributing": 6,
+      "contributes": true
+    }
+  ],
+  "metadata_files": [
+    {
+      "path": "meta/info.json",
+      "sha256": "98dd1aad994bdc8dfa166870936820174339b721f52c3b6f80381dc0e8fdc35f"
+    },
+    {
+      "path": "meta/tasks.parquet",
+      "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee"
+    },
+    {
+      "path": "meta/nexarm_splits.json",
+      "sha256": "316abd84d6ca29030467894d2cc7669b2a7aa2c004f63f95e55465d2ba953df1"
+    },
+    {
+      "path": "meta/nexarm_capture_trace.parquet",
+      "sha256": "838c9e5f893203c76f481943b4bed30f175fa9871ea08a1ed94df87ce7568e6a"
+    },
+    {
+      "path": "meta/nexarm_capture_rejections.json",
+      "sha256": "14a9cc8855eb09cdae4f09866220c2a8aeadcc0e24e2770478c4d8b581f4468e"
+    },
+    {
+      "path": "meta/episodes/chunk-000/file-000.parquet",
+      "sha256": "640668c9ac544554a6dcbfba7944c534dcbd8bd4c89c1f266d8f219b9dea72da"
+    }
+  ],
+  "stats_file": {
+    "path": "meta/stats.json",
+    "sha256": "19aca91d262d96b0917fc0148e3885d7ad53bfb18611bee3090ba571e68a6c45"
+  },
+  "keys": [
+    {
+      "key": "observation.state",
+      "order": 0,
+      "dims": [
+        12
+      ],
+      "names": [
+        "left_shoulder_pan.pos",
+        "left_shoulder_lift.pos",
+        "left_elbow_flex.pos",
+        "left_wrist_flex.pos",
+        "left_wrist_roll.pos",
+        "left_gripper.pos",
+        "right_shoulder_pan.pos",
+        "right_shoulder_lift.pos",
+        "right_elbow_flex.pos",
+        "right_wrist_flex.pos",
+        "right_wrist_roll.pos",
+        "right_gripper.pos"
+      ],
+      "dtype": "float32"
+    },
+    {
+      "key": "action",
+      "order": 1,
+      "dims": [
+        12
+      ],
+      "names": [
+        "left_shoulder_pan.pos",
+        "left_shoulder_lift.pos",
+        "left_elbow_flex.pos",
+        "left_wrist_flex.pos",
+        "left_wrist_roll.pos",
+        "left_gripper.pos",
+        "right_shoulder_pan.pos",
+        "right_shoulder_lift.pos",
+        "right_elbow_flex.pos",
+        "right_wrist_flex.pos",
+        "right_wrist_roll.pos",
+        "right_gripper.pos"
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "numeric_conventions": {
+    "mean": "arithmetic mean over rows",
+    "std": "population standard deviation (ddof=0)",
+    "min_max": "elementwise over rows",
+    "count": "number of rows that contributed (one-element list; REQUIRED in stats.json when a record exists)",
+    "accumulation_dtype": "float64",
+    "non_finite_policy": "not allowed (checker fails on NaN/Inf)"
+  },
+  "generator": {
+    "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+    "module_sha256": "b08d7a2b70462358d6542102319b48c454dcdf6bb45b6a075272ac9990d3fc01",
+    "git_commit": "unknown",
+    "parameters": {
+      "fps": 20,
+      "episodes": 2,
+      "train": [
+        0
+      ],
+      "synthetic": true,
+      "images_stored": true,
+      "state_source": "guarded_follower_samples"
+    },
+    "status": "self_declared: the checker verifies format and, for a locally resolvable nexarm_transfer module, the module hash; it cannot verify that this generator ran"
+  }
+}

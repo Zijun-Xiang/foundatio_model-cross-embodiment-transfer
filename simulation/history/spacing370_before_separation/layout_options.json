@@ -1,0 +1,18 @@
+{
+  "zed_pitch_down_deg": 45,
+  "follower_base_center_spacing_mm": 370,
+  "follower_base_center_spacing_source": "Latest user correction to 37 cm center-to-center, superseding the earlier 29 cm report",
+  "follower_base_center_spacing_measured_mm": 370,
+  "follower_base_y_from_front_edge_provisional_mm": 75,
+  "camera_centered_opposite_followers": true,
+  "initial_joint1_deg_provisional": {"left": 55, "right": -55},
+  "pose_note": "User requested spacing-only correction to 370 mm; retain restored +/-55-degree illustrative joint1 pose, not a measured pose or motion command",
+  "rollback_note": "Earlier rollback restored the accepted 45-degree preview. Latest user instruction now sets spacing to 37 cm while preserving that camera angle and display pose.",
+  "status": "User accepted the 45-degree preview on 2026-11-29; use the actual derived angle block pending Claude's manufacturing handoff",
+  "desk_measurement_source": "references/user_measurements/desk_20261129.json",
+  "desk_installation_clearance_total_mm": 2,
+  "desk_minimum_unclamped_opening_mm": 27,
+  "clamped_desk_thickness_mm": 25,
+  "handoff": "review/codex_to_claude_018.md",
+  "limits": "Static nominal-pose/FOV preview, not real camera calibration or physical fit/load validation"
+}

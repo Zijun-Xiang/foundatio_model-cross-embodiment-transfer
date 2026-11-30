@@ -1,7 +1,7 @@
 {
   "status": "camera-only candidate layout, not a calibrated digital twin",
   "units": "CAD mm scaled by .001; runtime m/rad",
-  "candidate_status": "Round 9 accepted for limited offline geometry with nonblocking FR9-01; slicing, print fit, load and dynamic clearance remain unverified",
+  "candidate_status": "Round 9 frozen compact stand; consult matching independent reviews; fit/load/vibration unverified",
   "superseded_by_symmetry_request": false,
   "symmetry_requirement": "Left-right symmetric main structure, centered camera, post and clamp; one-sided USB permitted",
   "symmetry_design_metadata": {
@@ -26,6 +26,165 @@
     "note": "each main structure instance is checked to coincide with its mirror image about the plane (volume of instance AND mirror(instance) == volume); the clamp centre, column axis, bar centre and camera centre are checked to lie on the plane. The cradle is listed although its USB window makes it slightly asymmetric: the check reports its actual symmetric fraction."
   },
   "source_layout": "simulation/cad_snapshot/22483a644c088adf/cad/camera_stand/out/assembly_manifest.json",
+  "angle_derivation": {
+    "pitch_deg": 45,
+    "provenance": "simulation/angle_candidates/provenance.json",
+    "provenance_sha256": "df0336114c6bd4c92b38f939227891a9c0dae83f7578db48f4bc8fe770efb4f9",
+    "status": "Actual angle-block geometry derived from frozen source; formal manufacturing default not yet updated"
+  },
+  "scene_layout_adjustment": {
+    "source_desk_width_depth_thickness_mm": [
+      900,
+      600,
+      25
+    ],
+    "user_measurement": "references/user_measurements/desk_20261129.json",
+    "user_measurement_sha256": "9d39ed3fef7752e32249420456ec52e70e4a9632bf9b77c923f65cbf85708c34",
+    "stand_rigid_translation_mm": [
+      0.0,
+      200.0,
+      0.0
+    ],
+    "frozen_instance_source_translations_mm": {
+      "desk_nominal_reference": [
+        450.0,
+        300.0,
+        -25.0
+      ],
+      "clamp_base": [
+        450.0,
+        600.0,
+        0.0
+      ],
+      "clamp_wedge": [
+        450.0,
+        570.0,
+        -25.0
+      ],
+      "pin_stop_0": [
+        465.0,
+        503.0,
+        -34.6
+      ],
+      "pin_stop_1": [
+        435.0,
+        503.0,
+        -34.6
+      ],
+      "post_1": [
+        450.0,
+        530.0,
+        89.0
+      ],
+      "post_2": [
+        450.0,
+        530.0,
+        239.0
+      ],
+      "post_3": [
+        450.0,
+        530.0,
+        389.0
+      ],
+      "pin_boss": [
+        450.0,
+        495.0,
+        24.0
+      ],
+      "pin_post_joint_1": [
+        450.0,
+        498.0,
+        174.0
+      ],
+      "pin_post_joint_2": [
+        450.0,
+        498.0,
+        324.0
+      ],
+      "t_head": [
+        450.0,
+        530.0,
+        464.0
+      ],
+      "pin_head_post": [
+        450.0,
+        492.0,
+        474.0
+      ],
+      "cam_angle_block_45deg": [
+        450.0,
+        470.0,
+        504.0
+      ],
+      "cam_pin_block_crossbar": [
+        450.0,
+        435.0,
+        519.0
+      ],
+      "cam_cradle": [
+        450.0,
+        458.5258405333407,
+        557.9374675043084
+      ],
+      "cam_pin_dovetail_lock": [
+        450.0,
+        467.0111219075793,
+        549.4521861300699
+      ],
+      "cam_soft_pad_floor": [
+        450.0,
+        456.0863221382471,
+        561.1548033587072
+      ],
+      "cam_soft_pad_rear": [
+        450.0,
+        466.05652775297744,
+        573.2463293169972
+      ],
+      "cam_camera_envelope_nominal": [
+        450.0,
+        454.56604255869604,
+        561.7558441227158
+      ],
+      "cam_soft_pad_top": [
+        450.0,
+        442.36845058322814,
+        587.0349115501349
+      ],
+      "cam_retention_bar": [
+        450.0,
+        441.3077904114483,
+        588.0955717219147
+      ],
+      "cam_pin_ear_left": [
+        378.45,
+        468.88495487772366,
+        560.5184072556393
+      ],
+      "cam_pin_ear_right": [
+        521.55,
+        468.88495487772366,
+        560.5184072556393
+      ],
+      "cam_usb_plug_envelope": [
+        527.25,
+        443.2523340597113,
+        564.2307178568686
+      ],
+      "cable_clip": [
+        500.0,
+        470.0,
+        504.0
+      ],
+      "pin_cable_clip": [
+        500.0,
+        428.3,
+        519.0
+      ]
+    },
+    "rule": "Every imported stand/camera/cable-clip instance translated rigidly to the measured rear edge; meshes, rotations and stand-relative geometry unchanged. Desk reference replaced analytically; follower and task positions remain front-referenced.",
+    "review_boundary": "Frozen reviews concern source CAD; current view coverage is separately checked after this layout adjustment. No dynamic/physical validation."
+  },
   "cad_snapshot": {
     "path": "simulation/cad_snapshot/22483a644c088adf",
     "files_sha256": {
@@ -97,7 +256,7 @@
       "part": "clamp_base",
       "pos_m": [
         0.45,
-        0.6,
+        0.8,
         0.0
       ],
       "quat_wxyz": [
@@ -116,7 +275,7 @@
       "part": "clamp_wedge",
       "pos_m": [
         0.45,
-        0.5700000000000001,
+        0.77,
         -0.025
       ],
       "quat_wxyz": [
@@ -135,7 +294,7 @@
       "part": "pin_stop_24",
       "pos_m": [
         0.465,
-        0.503,
+        0.7030000000000001,
         -0.0346
       ],
       "quat_wxyz": [
@@ -154,7 +313,7 @@
       "part": "pin_stop_24",
       "pos_m": [
         0.435,
-        0.503,
+        0.7030000000000001,
         -0.0346
       ],
       "quat_wxyz": [
@@ -173,7 +332,7 @@
       "part": "post_segment_150",
       "pos_m": [
         0.45,
-        0.53,
+        0.73,
         0.089
       ],
       "quat_wxyz": [
@@ -192,7 +351,7 @@
       "part": "post_segment_150",
       "pos_m": [
         0.45,
-        0.53,
+        0.73,
         0.23900000000000002
       ],
       "quat_wxyz": [
@@ -211,7 +370,7 @@
       "part": "post_segment_150",
       "pos_m": [
         0.45,
-        0.53,
+        0.73,
         0.389
       ],
       "quat_wxyz": [
@@ -230,7 +389,7 @@
       "part": "pin_foot_62",
       "pos_m": [
         0.45,
-        0.495,
+        0.6950000000000001,
         0.024
       ],
       "quat_wxyz": [
@@ -249,7 +408,7 @@
       "part": "pin_tube_52",
       "pos_m": [
         0.45,
-        0.498,
+        0.6980000000000001,
         0.17400000000000002
       ],
       "quat_wxyz": [
@@ -268,7 +427,7 @@
       "part": "pin_tube_52",
       "pos_m": [
         0.45,
-        0.498,
+        0.6980000000000001,
         0.324
       ],
       "quat_wxyz": [
@@ -287,7 +446,7 @@
       "part": "t_head",
       "pos_m": [
         0.45,
-        0.53,
+        0.73,
         0.464
       ],
       "quat_wxyz": [
@@ -306,7 +465,7 @@
       "part": "pin_conn_68",
       "pos_m": [
         0.45,
-        0.492,
+        0.6920000000000001,
         0.47400000000000003
       ],
       "quat_wxyz": [
@@ -321,11 +480,11 @@
       "is_print_part": true
     },
     {
-      "instance": "cam_angle_block_75deg",
-      "part": "angle_block_75deg",
+      "instance": "cam_angle_block_45deg",
+      "part": "angle_block_45deg",
       "pos_m": [
         0.45,
-        0.47000000000000003,
+        0.67,
         0.504
       ],
       "quat_wxyz": [
@@ -334,7 +493,7 @@
         0.0,
         0.0
       ],
-      "source_sha256": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "source_sha256": "a0c16971a7ff5698fbd0981257b608154d3aaa394acbbd587264aa9e50cd3a66",
       "collision": "visual only",
       "cad_status": "designed",
       "is_print_part": true
@@ -344,7 +503,7 @@
       "part": "pin_long_60",
       "pos_m": [
         0.45,
-        0.435,
+        0.635,
         0.519
       ],
       "quat_wxyz": [
@@ -363,12 +522,12 @@
       "part": "zed_cradle",
       "pos_m": [
         0.45,
-        0.4565939888807626,
-        0.5557457033134778
+        0.6585258405333407,
+        0.5579374675043084
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -382,12 +541,12 @@
       "part": "pin_lock_14",
       "pos_m": [
         0.45,
-        0.4681850987962314,
-        0.5526398747722476
+        0.6670111219075793,
+        0.5494521861300699
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -401,12 +560,12 @@
       "part": "soft_pad_floor",
       "pos_m": [
         0.45,
-        0.4528726360504127,
-        0.557312238698347
+        0.6560863221382471,
+        0.5611548033587073
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -420,12 +579,12 @@
       "part": "soft_pad_rear",
       "pos_m": [
         0.45,
-        0.45546132441457843,
-        0.5727689101561102
+        0.6660565277529774,
+        0.5732463293169971
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -439,12 +598,12 @@
       "part": "camera_envelope_nominal",
       "pos_m": [
         0.45,
-        0.45125551493166244,
-        0.5570726154789128
+        0.6545660425586961,
+        0.5617558441227157
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -458,12 +617,12 @@
       "part": "soft_pad_top",
       "pos_m": [
         0.45,
-        0.4280525567022005,
-        0.5728661340673035
+        0.6423684505832282,
+        0.5870349115501349
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -477,12 +636,12 @@
       "part": "zed_retention_bar",
       "pos_m": [
         0.45,
-        0.42660366796276683,
-        0.5732543626349573
+        0.6413077904114484,
+        0.5880955717219147
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -496,12 +655,12 @@
       "part": "pin_ear_43",
       "pos_m": [
         0.37845,
-        0.4642747751880405,
-        0.563160419875959
+        0.6688849548777237,
+        0.5605184072556393
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -515,12 +674,12 @@
       "part": "pin_ear_43",
       "pos_m": [
         0.52155,
-        0.4642747751880405,
-        0.563160419875959
+        0.6688849548777237,
+        0.5605184072556393
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -534,12 +693,12 @@
       "part": "usb_plug_envelope",
       "pos_m": [
         0.52725,
-        0.4402201190934533,
-        0.5535590647543558
+        0.6432523340597113,
+        0.5642307178568686
       ],
       "quat_wxyz": [
-        0.7933533402912352,
-        0.6087614290087207,
+        0.9238795325112867,
+        0.3826834323650898,
         0.0,
         0.0
       ],
@@ -553,7 +712,7 @@
       "part": "cable_clip",
       "pos_m": [
         0.5,
-        0.47000000000000003,
+        0.67,
         0.504
       ],
       "quat_wxyz": [
@@ -572,7 +731,7 @@
       "part": "pin_long_60",
       "pos_m": [
         0.5,
-        0.4283,
+        0.6283,
         0.519
       ],
       "quat_wxyz": [
@@ -605,7 +764,7 @@
       "contact": "mesh visual only; precise collision decomposition pending",
       "attachment": {
         "fixed_base_yaw_deg": 90,
-        "initial_joint1_deg": 55,
+        "initial_joint1_deg": 15,
         "joint1_axis_source": [
           0,
           0,
@@ -634,7 +793,7 @@
       "contact": "mesh visual only; precise collision decomposition pending",
       "attachment": {
         "fixed_base_yaw_deg": 90,
-        "initial_joint1_deg": -55,
+        "initial_joint1_deg": -15,
         "joint1_axis_source": [
           0,
           0,
@@ -658,22 +817,25 @@
     "leaders_in_simulation": false,
     "base_centers_mm": [
       [
-        150,
+        265.0,
         75
       ],
       [
-        750,
+        635.0,
         75
       ]
     ],
-    "spacing_mm": 600.0,
+    "spacing_mm": 370.0,
+    "spacing_source": "Latest user correction to 37 cm center-to-center, superseding the earlier 29 cm report",
+    "measured_spacing_mm": 370,
     "fixed_base_yaw_deg": 90,
     "initial_joint1_deg": {
-      "left": 55,
-      "right": -55
+      "left": 15,
+      "right": -15
     },
+    "pose_note": "User requested no arm overlap; symmetric nominal joint1 pose changed from +/-55 to +/-15 degrees while preserving measured 370 mm base spacing and selected 45-degree camera pitch. Static display only, not encoder calibration or hardware command.",
     "measurement_source": "references/user_measurements/measurements.json",
-    "dimensions": "provisional positions; user base outer footprint approximately 170-180 x 120 mm",
+    "dimensions": "User-reported spacing 370 mm. Front offset 75 mm and desk X width 900 mm remain provisional. Base footprint approximately 170-180 x 120 mm",
     "reference_baseplate": "official 168 x 120 x 5 mm mesh retained unscaled; physical variant unconfirmed",
     "baseplate_mesh_sha256": "f13feb8e2eed30c4a056bd64284484bb03d5e95c8620203285b3c7d203427d64"
   },
@@ -683,14 +845,22 @@
     "printed_instances": 24,
     "distinct_printed_parts": 18,
     "longest_piece_mm": 190.0,
-    "solid_volume_mass_estimate_g": 1592.7,
-    "mass_limit": "CAD solid-volume estimate, not slicer weight or print-time estimate"
+    "source_bom_solid_volume_mass_estimate_g": 1592.7,
+    "mass_limit": "Source 75-degree BOM estimate only; selected-angle manufacturing BOM pending. Not slicer weight or print-time estimate.",
+    "selected_angle_bom_matches_source": false
   },
   "analytic_support": {
     "nominal_desk_width_depth_thickness_mm": [
       900.0,
-      600.0,
+      800.0,
       25.0
+    ],
+    "measured_axes": [
+      "depth_y",
+      "thickness"
+    ],
+    "provisional_axes": [
+      "width_x"
     ],
     "scope": "desk and free task blocks contact only; no printed tabletop"
   },
@@ -703,10 +873,10 @@
   "optics": {
     "zed_optical_center_m": [
       0.45,
-      0.4330217977861794,
-      0.5402175254744508
+      0.6303476353030568,
+      0.55627576656852
     ],
-    "zed_pitch_down_deg": 75.0,
+    "zed_pitch_down_deg": 45.0,
     "fov": "nominal 60 deg vertical; uncalibrated; no stereo depth simulation",
     "wrist_reference": "references/robot_model_research/wrist_camera_research/source_manifest.json",
     "wrist_geometry": "source URDF mesh retained and colored black; exact photographed bracket/lens shape and optical extrinsics unconfirmed",
@@ -716,37 +886,37 @@
     "points_m": [
       [
         0.58225,
-        0.4368393787014416,
-        0.5544649314122146
+        0.6407774603255585,
+        0.5667055915910215
       ],
       [
         0.6072500000000001,
-        0.47183937870144166,
-        0.5794649314122147
+        0.6757774603255585,
+        0.5917055915910215
       ],
       [
         0.518,
-        0.47000000000000003,
+        0.67,
         0.5432899999999999
       ],
       [
         0.482,
-        0.47000000000000003,
+        0.67,
         0.5432899999999999
       ],
       [
         0.48,
-        0.56,
+        0.76,
         0.5432899999999999
       ],
       [
         0.48,
-        0.56,
+        0.76,
         0.04
       ],
       [
         0.48,
-        0.635,
+        0.8350000000000001,
         0.01
       ]
     ],
@@ -771,7 +941,7 @@
         "can_continue_offline_design_or_slicing_preparation": true,
         "print_fit_or_load_release": false,
         "hardware_acceptance": false,
-        "boundary": "接受的是以下明确路径/实例/名义尺寸的几何结果，不是所有三维退出方式、弹性装配力、摩擦夹紧能力、疲劳、全运动扫掠或实际光学效果。"
+        "boundary": "\u63a5\u53d7\u7684\u662f\u4ee5\u4e0b\u660e\u786e\u8def\u5f84/\u5b9e\u4f8b/\u540d\u4e49\u5c3a\u5bf8\u7684\u51e0\u4f55\u7ed3\u679c\uff0c\u4e0d\u662f\u6240\u6709\u4e09\u7ef4\u9000\u51fa\u65b9\u5f0f\u3001\u5f39\u6027\u88c5\u914d\u529b\u3001\u6469\u64e6\u5939\u7d27\u80fd\u529b\u3001\u75b2\u52b3\u3001\u5168\u8fd0\u52a8\u626b\u63a0\u6216\u5b9e\u9645\u5149\u5b66\u6548\u679c\u3002"
       },
       "finding_ids": [
         "FR9-01"

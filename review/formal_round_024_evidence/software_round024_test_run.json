@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-29T09:04:05.900668+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round024_snapshot",
+  "exit_code": 0,
+  "elapsed_s": 45.64680440000666,
+  "reason_for_second_run": "Initial completed log retained; initial tool output lost at context compaction, so exit status not recoverable. This run persists exit status directly."
+}

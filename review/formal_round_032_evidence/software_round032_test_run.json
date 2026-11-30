@@ -1,0 +1,18 @@
+{
+  "utc": "2026-11-29T11:49:57.656657+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_snapshot\\tests\\test_train_step_guards.py",
+    "-c",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_snapshot\\pyproject.toml",
+    "-o",
+    "addopts=",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "-k",
+    "not (test_finite_batch_completes_exactly_one_real_step_through_the_locked_update_policy or test_guard_restores_clip_functions_and_finite_control_records_the_real_norm)"
+  ],
+  "exit_code": 0,
+  "elapsed_s": 6.469664700009162,
+  "scope": "Only guard/file tests; the two positive AdamW-step tests deselected to avoid numerical optimizer execution. The independent probe provides finite StepSpy positive control. CUDA availability only is overridden false for CPU metric branch."
+}

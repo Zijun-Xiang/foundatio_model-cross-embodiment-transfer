@@ -1,0 +1,392 @@
+{
+  "utc": "2026-11-29T11:50:05.751796+00:00",
+  "scope": "Targeted norm/strict JSON closure. True locked update_policy on tiny CPU models with StepSpy. No SmolVLA/model checkpoint/GPU/numerical optimizer steps.",
+  "cases": [
+    {
+      "case": "finite_clip10",
+      "loss_mode": "finite",
+      "clip": 10,
+      "error": null,
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 0,
+        "real_optimizer_steps_completed": 1,
+        "block_reasons": [],
+        "last_loss": 14.0,
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 7.483314773547883,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": 7.4833149909973145,
+          "norm_problem": null
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": true,
+          "post_clip_global_norm": 7.483314773547883,
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 1,
+      "scheduler_calls": 1,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\finite_clip10\\report.json",
+      "strict_report_sha256": "1d7b30fd2d6ff0e26f818a165669e2737d5c61d997c49639428631a4910b9230",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "nan_loss_clip10",
+      "loss_mode": "nan_loss",
+      "clip": 10,
+      "error": "loss_not_finite:nan",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "loss_not_finite:nan"
+        ],
+        "last_loss": "nan",
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 7.483314773547883,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": 7.4833149909973145,
+          "norm_problem": null
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": true,
+          "post_clip_global_norm": 7.483314773547883,
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\nan_loss_clip10\\report.json",
+      "strict_report_sha256": "9711ee23ad3dffabe69a86b74ee7f983d2a0cccc528fe080a47b48f73fe287ad",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "inf_loss_clip10",
+      "loss_mode": "inf_loss",
+      "clip": 10,
+      "error": "loss_not_finite:inf",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "loss_not_finite:inf"
+        ],
+        "last_loss": "inf",
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 7.483314773547883,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": 7.4833149909973145,
+          "norm_problem": null
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": true,
+          "post_clip_global_norm": 7.483314773547883,
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\inf_loss_clip10\\report.json",
+      "strict_report_sha256": "73f73e5ef43e42cb8605b922f6eebec83c0b5943abbdbcd842d832a24be494b8",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "negative_inf_loss_clip10",
+      "loss_mode": "negative_inf_loss",
+      "clip": 10,
+      "error": "loss_not_finite:-inf",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "loss_not_finite:-inf"
+        ],
+        "last_loss": "-inf",
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 7.483314773547883,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": 7.4833149909973145,
+          "norm_problem": null
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": true,
+          "post_clip_global_norm": 7.483314773547883,
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\negative_inf_loss_clip10\\report.json",
+      "strict_report_sha256": "65657cb8ec4532a4c66b1ff49a4a98594927aea2c4612248fe10536308cffdf6",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "nan_gradient_clip10",
+      "loss_mode": "nan_gradient",
+      "clip": 10,
+      "error": "grad_not_finite:weight; grad_norm_not_finite_at_clip:returned=nan,pre_clip_fp64=nan,pre_clip_all_finite=False",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "grad_not_finite:weight",
+          "grad_norm_not_finite_at_clip:returned=nan,pre_clip_fp64=nan,pre_clip_all_finite=False"
+        ],
+        "last_loss": 14.0,
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": "nan",
+          "pre_clip_all_finite": false,
+          "norm_returned_by_locked_clip": "nan",
+          "norm_problem": "grad_norm_not_finite_at_clip:returned=nan,pre_clip_fp64=nan,pre_clip_all_finite=False"
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": false,
+          "post_clip_global_norm": "nan",
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\nan_gradient_clip10\\report.json",
+      "strict_report_sha256": "c7f31d22290f5b71833f2e9ea341be708662d602a55504c17e5085940478b59e",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "inf_gradient_clip10",
+      "loss_mode": "inf_gradient",
+      "clip": 10,
+      "error": "grad_not_finite:weight; grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=inf,pre_clip_all_finite=False",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "grad_not_finite:weight",
+          "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=inf,pre_clip_all_finite=False"
+        ],
+        "last_loss": 14.0,
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": "inf",
+          "pre_clip_all_finite": false,
+          "norm_returned_by_locked_clip": "inf",
+          "norm_problem": "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=inf,pre_clip_all_finite=False"
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": false,
+          "post_clip_global_norm": "nan",
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\inf_gradient_clip10\\report.json",
+      "strict_report_sha256": "07ec87be83771700f5c8af97fb8c4372d9372cfae05e347809e0be1d04bed84e",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "huge_gradient_clip10",
+      "loss_mode": "huge_gradient",
+      "clip": 10,
+      "error": "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.7320508336318533e+30,pre_clip_all_finite=True",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.7320508336318533e+30,pre_clip_all_finite=True"
+        ],
+        "last_loss": 14.0,
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 1.7320508336318533e+30,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": "inf",
+          "norm_problem": "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.7320508336318533e+30,pre_clip_all_finite=True"
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": true,
+          "post_clip_global_norm": 0.0,
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\huge_gradient_clip10\\report.json",
+      "strict_report_sha256": "f63d5152afd947eb023c7815508b85b5f64c30d1d64cf7db980b3efca0a7874d",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "finite_clip0",
+      "loss_mode": "finite",
+      "clip": 0,
+      "error": null,
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 0,
+        "real_optimizer_steps_completed": 1,
+        "block_reasons": [],
+        "last_loss": 14.0,
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 7.483314773547883,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": 7.4833149909973145,
+          "norm_problem": null
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": true,
+          "post_clip_global_norm": 7.483314773547883,
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 1,
+      "scheduler_calls": 1,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\finite_clip0\\report.json",
+      "strict_report_sha256": "1d7b30fd2d6ff0e26f818a165669e2737d5c61d997c49639428631a4910b9230",
+      "strict_JSON_and_final_binding_pass": true
+    },
+    {
+      "case": "huge_gradient_clip0",
+      "loss_mode": "huge_gradient",
+      "clip": 0,
+      "error": "grad_not_finite:weight; grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.7320508336318533e+30,pre_clip_all_finite=True",
+      "guard": {
+        "step_requests_to_guard": 1,
+        "step_requests_blocked_before_real_optimizer": 1,
+        "real_optimizer_steps_completed": 0,
+        "block_reasons": [
+          "grad_not_finite:weight",
+          "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.7320508336318533e+30,pre_clip_all_finite=True"
+        ],
+        "last_loss": 14.0,
+        "clip": {
+          "calls": 1,
+          "pre_clip_norm_fp64": 1.7320508336318533e+30,
+          "pre_clip_all_finite": true,
+          "norm_returned_by_locked_clip": "inf",
+          "norm_problem": "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=1.7320508336318533e+30,pre_clip_all_finite=True"
+        },
+        "gradients": {
+          "captured": "before optimizer.step",
+          "trainable_with_grad": 1,
+          "trainable_without_grad": 0,
+          "all_grads_finite": false,
+          "post_clip_global_norm": "nan",
+          "grad_dtypes": {
+            "float32": 1
+          }
+        }
+      },
+      "underlying_step_calls": 0,
+      "scheduler_calls": 0,
+      "parameter_values_unchanged_by_spy": true,
+      "optimizer_state_empty": true,
+      "torch_clip_and_accelerator_restored": true,
+      "strict_report": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\huge_gradient_clip0\\report.json",
+      "strict_report_sha256": "1f7bd878a5b74906aa05115135f67a6fe906fdbbe65b2adc0f99111596cba8c9",
+      "strict_JSON_and_final_binding_pass": true
+    }
+  ],
+  "verify_positive": {
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_snapshot\\scripts\\m3_train_step_check.py",
+      "--verify",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\huge_gradient_clip10"
+    ],
+    "exit_code": 0,
+    "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round032_probe_cases\\\\huge_gradient_clip10\", \"bound\": true, \"problems\": []}\n",
+    "stderr": ""
+  },
+  "verify_tampered": {
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_snapshot\\scripts\\m3_train_step_check.py",
+      "--verify",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round032_probe_cases\\tampered_strict_report"
+    ],
+    "exit_code": 1,
+    "stdout": "{\"run_dir\": \"C:\\\\Users\\\\xiang\\\\Documents\\\\Codex\\\\2026-11-28\\\\smolvla-nexarm-supervision\\\\work\\\\software_round032_probe_cases\\\\tampered_strict_report\", \"bound\": false, \"problems\": [\"sha256_mismatch:report.json\"]}\n",
+    "stderr": ""
+  },
+  "sidecar_files_unchanged": {
+    "outputs/m3/train_step_20261129T110156_d3ac91da/binding_correction_round31.json": true,
+    "outputs/m3/train_step_20261129T110614_be5a284e/binding_correction_round31.json": true
+  },
+  "assertions_passed": true
+}

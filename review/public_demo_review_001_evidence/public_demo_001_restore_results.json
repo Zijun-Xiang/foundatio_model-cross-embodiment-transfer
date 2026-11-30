@@ -1,0 +1,163 @@
+{
+  "scope": "Fresh-process FP32-before-strict-load restoration; three saved fixed-noise forwards, no new optimizer steps.",
+  "pid": 64024,
+  "ok": true,
+  "original_artifacts_read_only": true,
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "modeling_module": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\public_demo_001_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\policies\\smolvla\\modeling_smolvla.py",
+    "modeling_sha256": "9336135659cc035cdb40a71e7edd1b009572fcfc143c40e5c136082ffef0c23b",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "default_trainable_dtypes": {
+    "torch.bfloat16": 129,
+    "torch.float32": 26
+  },
+  "weights": {
+    "disk_count": 500,
+    "model_count": 500,
+    "strict_missing": [],
+    "strict_unexpected": [],
+    "all_dtypes_and_values_exact": true,
+    "trainable_tensors": 155,
+    "trainable_numel": 99880992,
+    "trainable_dtypes": {
+      "torch.float32": 155
+    },
+    "frozen_tensors": 345
+  },
+  "source_comparison": {
+    "path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6\\model.safetensors",
+    "sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+    "revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "changed_trainable": 155,
+    "changed_frozen": [],
+    "changed_other_state": [],
+    "comparison_rule": "cast original weights to constructor dtype, then saved dtype; matches initial strict base load followed by FP32 trainable promotion"
+  },
+  "optimizer": {
+    "step": 20,
+    "state_entries": 155,
+    "state_tensors_compared": 465,
+    "all_values_dtypes_exact": true,
+    "param_names_order_exact": true,
+    "state_shapes_match_parameters": true,
+    "step_values": [
+      20.0
+    ],
+    "loaded_lr": 1e-05,
+    "loaded_betas": [
+      0.9,
+      0.999
+    ],
+    "loaded_weight_decay": 0,
+    "cfg_default_lr": 0.0001,
+    "note": "actual saved optimizer settings restored; cfg defaults are not the effective training optimizer"
+  },
+  "scaler": {
+    "enabled": false,
+    "saved_state": {},
+    "restored_exact": true,
+    "note": "BF16 disabled scaler, not FP16 dynamic-scaling evidence"
+  },
+  "rng": {
+    "CPU_exact": true,
+    "CUDA_exact": true,
+    "CUDA_state_count": 1
+  },
+  "processors": {
+    "stats_keys": [
+      "action",
+      "observation.state"
+    ],
+    "all_stats_exact_float32_from_train922": true,
+    "input_checks": [
+      {
+        "state_shape": [
+          1,
+          6
+        ],
+        "action_shape": [
+          1,
+          50,
+          6
+        ],
+        "normalization_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "action_inverse_max_abs_diff": 2.384185791015625e-07
+      },
+      {
+        "state_shape": [
+          1,
+          6
+        ],
+        "action_shape": [
+          1,
+          50,
+          6
+        ],
+        "normalization_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "action_inverse_max_abs_diff": 0.0
+      },
+      {
+        "state_shape": [
+          1,
+          6
+        ],
+        "action_shape": [
+          1,
+          50,
+          6
+        ],
+        "normalization_max_abs_diff": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "action_inverse_max_abs_diff": 3.814697265625e-06
+      }
+    ]
+  },
+  "cached_tokenizer_files": {
+    "tokenizer.json": {
+      "path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct\\snapshots\\4cde9d208e19519c36917aa170fffc7e381aa0ad\\tokenizer.json",
+      "sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a"
+    },
+    "tokenizer_config.json": {
+      "path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct\\snapshots\\4cde9d208e19519c36917aa170fffc7e381aa0ad\\tokenizer_config.json",
+      "sha256": "8b262ec2acb7773caac7b1e59edf921671cdb4c7c815a9c714242540d3fcb531"
+    },
+    "special_tokens_map.json": {
+      "path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--HuggingFaceTB--SmolVLM2-500M-Video-Instruct\\snapshots\\4cde9d208e19519c36917aa170fffc7e381aa0ad\\special_tokens_map.json",
+      "sha256": "2dfea2a426162316ff1567c82bc6d36d9690cd9f90455f075c77daca78b45c60"
+    }
+  },
+  "fixed_evaluation": {
+    "fresh_process_values": [
+      0.146447092294693,
+      0.6348233819007874,
+      0.6846824288368225
+    ],
+    "recorded_after_values": [
+      0.146447092294693,
+      0.6348233819007874,
+      0.6846824288368225
+    ],
+    "abs_diffs": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "tolerance": 1e-06,
+    "match": true,
+    "same_saved_noise_and_time": true,
+    "optimizer_steps_executed_by_reviewer": 0
+  },
+  "peak_allocated_MiB": 2110.69873046875,
+  "elapsed_s": 21.814813600009074
+}

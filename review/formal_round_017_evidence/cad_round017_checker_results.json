@@ -1,0 +1,42 @@
+{
+  "scope": "Exercise the actual submitted mount checker with the actual frozen old cradle.",
+  "new_scene_pass": true,
+  "old_scene_pass": false,
+  "new_pad_sweep": {
+    "check": "top pad (installed thickness, seated in the bar pocket) slides with the bar through the ear notches and wall slots; sliding contact with the camera top is coplanar (0 volume)",
+    "excluded": [
+      "pin_ear_left",
+      "pin_ear_right",
+      "retention_bar",
+      "soft_pad_top",
+      "usb_plug_envelope"
+    ],
+    "blocked": [],
+    "errors": [],
+    "pass": true
+  },
+  "old_pad_sweep": {
+    "check": "top pad (installed thickness, seated in the bar pocket) slides with the bar through the ear notches and wall slots; sliding contact with the camera top is coplanar (0 volume)",
+    "excluded": [
+      "pin_ear_left",
+      "pin_ear_right",
+      "retention_bar",
+      "soft_pad_top",
+      "usb_plug_envelope"
+    ],
+    "blocked": [
+      {
+        "blocked_by": "cradle",
+        "volume_mm3": 135.855
+      }
+    ],
+    "errors": [],
+    "pass": false
+  },
+  "old_static_pairwise_pass": true,
+  "author_negative_control": {
+    "pad_sweep_hits_round5_cradle_mm3": 133.455,
+    "pass": true,
+    "note": "the round-5 slot (bar only) must block the pad: proves the group sweep sees the pad"
+  }
+}

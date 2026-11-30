@@ -1,0 +1,109 @@
+{
+  "repo_id": "lerobot/svla_so100_pickplace",
+  "revision": "87169e502b742f989b96c952bff7af55e248d467",
+  "license_from_pinned_card": "apache-2.0",
+  "source_url": "https://huggingface.co/datasets/lerobot/svla_so100_pickplace/tree/87169e502b742f989b96c952bff7af55e248d467",
+  "subset_root": "data/public/svla_so100_pickplace_v21_subset",
+  "upstream_total_bytes": 470860044,
+  "selected_expected_bytes": 31230730,
+  "actual_bytes": 31230730,
+  "episodes": [
+    0,
+    1,
+    10
+  ],
+  "train_episodes": [
+    0,
+    1
+  ],
+  "diagnostic_holdout_episodes": [
+    10
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3730,
+      "sha256": "923e4c260c7dce15f1d3ccccd06e1eb30dcb3675258790550fb4c0978e0c50cb",
+      "lfs_sha256": null
+    },
+    {
+      "path": "data/chunk-000/episode_000000.parquet",
+      "bytes": 24457,
+      "sha256": "35d98dcc0bf846749cf1b674011c0fcd4215510a197f7f9f3b3d1a08fec788e9",
+      "lfs_sha256": "35d98dcc0bf846749cf1b674011c0fcd4215510a197f7f9f3b3d1a08fec788e9"
+    },
+    {
+      "path": "data/chunk-000/episode_000001.parquet",
+      "bytes": 24946,
+      "sha256": "ca016bee6b4f527be9f2ae79bee8bec0796a745fb7239d874ca9cedac3fb881c",
+      "lfs_sha256": "ca016bee6b4f527be9f2ae79bee8bec0796a745fb7239d874ca9cedac3fb881c"
+    },
+    {
+      "path": "data/chunk-000/episode_000010.parquet",
+      "bytes": 22538,
+      "sha256": "f00b9837f0e8e5dbf07bd1ac5fcb0448bf480c4ea588419564cc49f718d9aefd",
+      "lfs_sha256": "f00b9837f0e8e5dbf07bd1ac5fcb0448bf480c4ea588419564cc49f718d9aefd"
+    },
+    {
+      "path": "meta/episodes.jsonl",
+      "bytes": 4640,
+      "sha256": "44c63b392e42d2375e65d4709c369be6296614b74263c5f770830b3b2e04c150",
+      "lfs_sha256": null
+    },
+    {
+      "path": "meta/info.json",
+      "bytes": 3230,
+      "sha256": "036cb7131c3764661aac7cc27f6629b0252384b3ccf0e058bba9ace8c0752ec9",
+      "lfs_sha256": null
+    },
+    {
+      "path": "meta/tasks.jsonl",
+      "bytes": 71,
+      "sha256": "04bb2067bf59f9f5f9b19ed5098558805df30afb3c59228d960d708e745313b7",
+      "lfs_sha256": null
+    },
+    {
+      "path": "videos/chunk-000/observation.images.top/episode_000000.mp4",
+      "bytes": 7428771,
+      "sha256": "0a2468d734b926fbd1ff39aa02eb9ffea263187b6c904c94284b70e6d485c321",
+      "lfs_sha256": "0a2468d734b926fbd1ff39aa02eb9ffea263187b6c904c94284b70e6d485c321"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.top/episode_000001.mp4",
+      "bytes": 7619387,
+      "sha256": "a13da11fde5e95d6e105050c9db51ec24c85997685f77197b017fc63bf127618",
+      "lfs_sha256": "a13da11fde5e95d6e105050c9db51ec24c85997685f77197b017fc63bf127618"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.top/episode_000010.mp4",
+      "bytes": 5686018,
+      "sha256": "f47de1e3458f6afb4e0d4eac99b9bfc7fbdb6479f6805cbcbdff352408d56a7b",
+      "lfs_sha256": "f47de1e3458f6afb4e0d4eac99b9bfc7fbdb6479f6805cbcbdff352408d56a7b"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.wrist/episode_000000.mp4",
+      "bytes": 4007198,
+      "sha256": "f0d96c607243383274d1871c043fd429343481e7c477b19169964fbad3b579ac",
+      "lfs_sha256": "f0d96c607243383274d1871c043fd429343481e7c477b19169964fbad3b579ac"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.wrist/episode_000001.mp4",
+      "bytes": 3870897,
+      "sha256": "40e7e5720602abf6024417e41bc7c9b3da8118729fc4c4233b2939038f2242cd",
+      "lfs_sha256": "40e7e5720602abf6024417e41bc7c9b3da8118729fc4c4233b2939038f2242cd"
+    },
+    {
+      "path": "videos/chunk-000/observation.images.wrist/episode_000010.mp4",
+      "bytes": 2534847,
+      "sha256": "21a78d8b6053018b5207974d88c021ff8d768736ceed37d1273e3fdbaa27725c",
+      "lfs_sha256": "21a78d8b6053018b5207974d88c021ff8d768736ceed37d1273e3fdbaa27725c"
+    }
+  ],
+  "statistics_policy": "Recompute state/action statistics from episodes 0 and 1 only; upstream aggregate statistics not downloaded or used.",
+  "limits": [
+    "SO100 six-dimensional source-domain demonstration subset, not NexArm data",
+    "No claim that this data is absent from base-model pretraining",
+    "Episode10 is held out from this diagnostic fine-tuning only; not a task benchmark",
+    "No source-native joint values mapped to physical NexArm commands"
+  ]
+}

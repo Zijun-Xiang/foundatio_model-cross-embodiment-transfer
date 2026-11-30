@@ -1,0 +1,157 @@
+{
+  "review_round": 29,
+  "reviewed_utc": "2026-11-29T10:58:38.095201+00:00",
+  "review_type": "P3_reporting_and_CHW_targeted_closure_no_model_replay",
+  "verdict": "有限通过；FR28-01/02关闭，无新增缺陷。第30轮一步训练仍为独立待交付阶段。",
+  "summary": "冻结703文件、15声明SHA匹配；33其他软件、80CAD及锁定vendor未变。本轮仅2项针对性pytest通过（4项未选），另以小型真实torch模块核对计数与dtype，并对冻结24×32图像作1批A/B尺寸正控及旧CWH错误注入负控。实际三路配置与tensor尾部均[3,24,32]；旧错误全部被拒绝。未重跑完整模型、旧reader矩阵或全测试集，没有GPU、backward或optimizer。",
+  "baseline": {
+    "implementation_commit": "3666e7b32a3cee5409dd007d56cc36e01239fa71",
+    "HEAD": "8b32554a2550d35a95b58784333a7dbf295ccc6c",
+    "handoff_sha256": "9275d3a1f2f8ad24b7bb8f42c3a5a8b087b83fbf59569d1b56a81967110d3e6b",
+    "snapshot_manifest": "review/formal_round_029_evidence/software_round029_snapshot_manifest.json",
+    "frozen_files": 703,
+    "declared_hash_matches": 15,
+    "unchanged_other_software": 33,
+    "unchanged_CAD_hashes": 80,
+    "vendor_HEAD": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1"
+  },
+  "findings": [],
+  "closure": [
+    {
+      "id": "FR28-01",
+      "previous_severity": "P3",
+      "status": "closed_limited",
+      "location": "src/nexarm_transfer/mask_chain.py:90-113,300-304,388-392; review/claude_handoff.json:fr28_01",
+      "evidence": "源码现从state_dict统计tensor与元素dtype，并真实包装policy/core方法计数。独立torch模块包含BF16参数及FP32参数/缓冲区，统计正确；6次policy通过Module.__call__、另2次直接core得到6/8/2，恢复方法后计数不再增长。作者新报告225 FP32+275 BF16及6/8/2，与第28轮独立实际模型观察一致。",
+      "independent_counter": {
+        "policy": 6,
+        "core_total": 8,
+        "core_direct": 2
+      },
+      "independent_toy_dtype": {
+        "tensors_by_dtype": {
+          "float32": 2,
+          "bfloat16": 1
+        },
+        "numel_by_dtype": {
+          "float32": 8,
+          "bfloat16": 12
+        }
+      },
+      "author_actual_model_report_dtypes": {
+        "tensors_by_dtype": {
+          "float32": 225,
+          "bfloat16": 275
+        },
+        "numel_by_dtype": {
+          "float32": 148811856,
+          "bfloat16": 301234320
+        }
+      },
+      "author_report_recomputed_by_reviewer_this_round": false,
+      "model_reference": "review/supervisor_formal_round_028.json；既有独立真实CPU模型结果，不把本轮toy模块当完整模型重放。",
+      "evidence_file": "review/formal_round_029_evidence/software_round029_light_results.json"
+    },
+    {
+      "id": "FR28-02",
+      "previous_severity": "P3",
+      "status": "closed_limited",
+      "location": "src/nexarm_transfer/mask_chain.py:73-87,219-222,259-268",
+      "evidence": "图像shape现按axis name映射CHW。独立枚举6种轴名排列均得到[3,24,32]。冻结数据的一个实际B2批经reader/collate/processor，3路配置均等于tensor尾部[3,24,32]且正常通过；仅在评审进程注入旧HWC[::-1]得到CWH，各相机均报visual_feature_shape差异，passed=false。未更改源码或数据。",
+      "positive_config": {
+        "input_features": {
+          "observation.state": [
+            12
+          ],
+          "observation.images.zed_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_left": [
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            3,
+            24,
+            32
+          ]
+        },
+        "output_features": {
+          "action": [
+            12
+          ]
+        },
+        "chunk_size": 10,
+        "device": "cpu",
+        "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"
+      },
+      "negative_problems": {
+        "A": [
+          "batch0:observation.images.zed_left:visual_feature_shape_[3, 32, 24]_differs_from_tensor_tail_[3, 24, 32]",
+          "batch0:observation.images.wrist_left:visual_feature_shape_[3, 32, 24]_differs_from_tensor_tail_[3, 24, 32]",
+          "batch0:observation.images.wrist_right:visual_feature_shape_[3, 32, 24]_differs_from_tensor_tail_[3, 24, 32]"
+        ]
+      },
+      "evidence_file": "review/formal_round_029_evidence/software_round029_light_results.json"
+    }
+  ],
+  "test_run": {
+    "independent_pytest": {
+      "passed": 2,
+      "deselected": 4,
+      "exit_code": 0,
+      "argv": [
+        "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\tests\\test_mask_chain.py",
+        "-c",
+        "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round029_snapshot\\pyproject.toml",
+        "-o",
+        "addopts=",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "-k",
+        "test_chw_from_feature_maps_by_axis_name_and_rejects_bad_shapes or test_call_counter_and_dtype_histogram"
+      ],
+      "log": "review/formal_round_029_evidence/software_round029_pytest.log"
+    },
+    "independent_probe_elapsed_seconds": 10.42078689999471,
+    "author_full_suite_claim": {
+      "passed": 510,
+      "exit_code": 0,
+      "scope": "作者交付日志与SHA核对；评审本轮未重跑全套510项。"
+    },
+    "independent_model_forwards": 0,
+    "independent_backward_steps": 0,
+    "independent_optimizer_steps": 0,
+    "GPU_used": false
+  },
+  "questions_for_reviewer_answers": [],
+  "verified_scope": [
+    "Round29相对Round28两处软件文件的变更及哈希。",
+    "真实方法包装计数与dtype统计（小型torch模块），非方形CHW配置和实际一批A/B链的正负控。",
+    "作者新报告字段与既有Round28独立模型证据一致；历史review冻结产物未修改。"
+  ],
+  "not_verified": [
+    "本轮未再次独立运行完整SmolVLA模型或完整pytest；第28轮真实前向证据保留原边界。",
+    "第30轮实际update_policy/backward/optimizer/GPU诊断尚未交付，不将计划写为执行或通过。",
+    "未检查泛化的任意损坏axis names等数据规范外输入，也不覆盖所有pretrained/resume processor分支。",
+    "无实机、真实任务训练成功、跨本体迁移、打印或承重结论。"
+  ],
+  "next_offline_scope": "可按root已授权安排继续第30轮：冻结完整交付后只审已验短段数据经实际reader/collate/processor/mask进入锁定lerobot_train.update_policy的一次batch1 optimizer.step；检查有限loss/梯度、可训练变化/冻结不变、dtype/autocast/scaler/超参与step。无需再申请许可，不重复旧reader/CAD矩阵，不用共享参数梯度全零作为mask条件。",
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_vendor_changed_since_freeze": [],
+    "review_basis": "仅完整Round29冻结文件；后续进行中源码不纳入。"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_029_evidence/evidence_manifest.json",
+    "sha256": "a28692597b9ab3f0d203c71ffe0dd342ca308d2d470c042a7191d0eee575a148",
+    "files": 710
+  }
+}

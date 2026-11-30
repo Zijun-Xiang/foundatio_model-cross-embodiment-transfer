@@ -1,0 +1,21 @@
+{
+  "zed_pitch_down_deg": 45,
+  "follower_base_center_spacing_mm": 370,
+  "follower_base_center_spacing_source": "Latest user correction to 37 cm center-to-center, superseding the earlier 29 cm report",
+  "follower_base_center_spacing_measured_mm": 370,
+  "follower_base_y_from_front_edge_provisional_mm": 75,
+  "camera_centered_opposite_followers": true,
+  "initial_joint1_deg_provisional": {
+    "left": 15,
+    "right": -15
+  },
+  "pose_note": "User requested no arm overlap; symmetric nominal joint1 pose changed from +/-55 to +/-15 degrees while preserving measured 370 mm base spacing and selected 45-degree camera pitch. Static display only, not encoder calibration or hardware command.",
+  "rollback_note": "Historical rollback concerned an earlier preview; latest explicit request to separate overlapping arms supersedes the old +/-55 display pose. Measured spacing remains 370 mm.",
+  "status": "45-degree and 370 mm layout retained; new symmetric separated-arm display pose selected under latest user instruction.",
+  "desk_measurement_source": "references/user_measurements/desk_20261129.json",
+  "desk_installation_clearance_total_mm": 2,
+  "desk_minimum_unclamped_opening_mm": 27,
+  "clamped_desk_thickness_mm": 25,
+  "handoff": "review/codex_to_claude_020.md",
+  "limits": "Static nominal-pose/FOV preview, not real camera calibration or physical fit/load validation"
+}

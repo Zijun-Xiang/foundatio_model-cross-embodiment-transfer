@@ -1,0 +1,487 @@
+{
+  "review_round": 14,
+  "reviewed_utc": "2026-11-29T07:14:40.173790+00:00",
+  "review_type": "independent_targeted_45_degree_exported_geometry_and_installation_audit",
+  "summary": "45度新角度块和800 mm布局的静态几何、对称、27 mm桌夹安装通道、相机销保持及USB路径通过本轮有限独立复核；26个旧STL相同，旧主体未重建。确认FR14-01 P2：压条滑入检查宣称顶软垫随行，却未扫软垫；按声明将两者一起移动，已压缩2 mm顶垫仍撞托架，最大135.8549 mm³。这是旧共用机构的路径漏验，本轮首次独立发现，不是45度角块引入。未证明TPU绝对不能装入，但现有0.5 mm压缩声明不能代替漏掉的装配通道证据。",
+  "verdict": {
+    "status": "static_geometry_pass_declared_pad_bar_assembly_path_changes_required",
+    "static_45_degree_geometry_accepted_limited": true,
+    "27mm_installation_channel_accepted_nominal_geometry": true,
+    "complete_assembly_path_accepted": false,
+    "blocking_findings": [
+      "FR14-01"
+    ],
+    "can_continue_offline_design": true,
+    "print_release": false,
+    "physical_fit_load_vibration_acceptance": false,
+    "next": "修正压条+顶垫真实装配/释放通道及检查器，提交完整CAD候选后针对该接口复核；无需重做已证实未变的主体。"
+  },
+  "baseline": {
+    "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "02de852031fa4d5e8f059f401cbdd997dd410fa3",
+    "head_at_freeze": "79cbfc8b35582fcf3b767ad83faf91ce28dcf99d",
+    "handoff_sha256": "3c066557bc80b90a7a5b0ee484ce5a2bc5cb7150fe9cf6ffb6842f44a48719fa",
+    "snapshot_manifest": "review/formal_round_014_evidence/cad_round014_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "95c70f0261ac4f5ee193bb436ac73aa5473d9819d43fb76b07ff0c6b1c767bd2",
+    "captured_start_utc": "2026-11-29T07:02:10.572067+00:00",
+    "captured_end_utc": "2026-11-29T07:02:10.893692+00:00",
+    "files": 87,
+    "bytes": 9284039,
+    "declared_hash_count": 41,
+    "declared_hashes_all_match": true,
+    "CAD_implementation_diff_empty": true,
+    "assembly_manifest_sha256": "ea2c1cddaaefb23300046499b106c5ff130f51d1926400a8963e5f466d4623a4"
+  },
+  "findings": [
+    {
+      "id": "FR14-01",
+      "severity": "P2",
+      "status": "confirmed_geometry_check_omission_and_unresolved_assembly_path",
+      "location": [
+        {
+          "file": "cad/build_cad.py",
+          "lines": "720-721,729-731"
+        },
+        {
+          "file": "cad/camera_stand/out/assembly_sequence.json",
+          "field": "steps[step=9].note"
+        },
+        {
+          "file": "cad/camera_stand/out/interference_report.json",
+          "field": "stand.camera_mount_checks.sweeps.retention_bar_slide_in_from_+X"
+        }
+      ],
+      "issue": "注释和装配说明要求top pad随retention bar从+X滑入，但bar_sweep只包含压条厚度包络；soft_pad_top被排除且没有作为运动组加入。最终无碰撞并不证明这一装配路径成立：按实际45度变换同时移动压条和顶垫，顶垫在进入/退出托架耳和侧部时产生实质几何穿透，而作者仍all_sweeps_pass=True。",
+      "reproduction": {
+        "evidence": [
+          "review/formal_round_014_evidence/cad_round014_bar_group_results.json",
+          "review/formal_round_014_evidence/cad_round014_pad_clearance_results.json"
+        ],
+        "steps": [
+          "读取冻结STEP与assembly_manifest，用独立刚体矩阵构造45度装配；静态351对检查无排除，零相交。",
+          "按作者声明把cam_retention_bar和cam_soft_pad_top作为共同移动组，移除尚未安装的两耳销与USB；其余实际实体作为障碍。",
+          "从装好位置沿+X反向退出0..160 mm，步长0.5 mm，代表滑入路径的逆向；分别求两个移动实体对所有障碍的布尔体积。",
+          "另对顶垫构造覆盖整个+X行程的连续保守盒扫掠，确认其与cam_cradle相交。"
+        ],
+        "observed": {
+          "sample_hits": 278,
+          "hit_travel_min_mm": 1.0,
+          "hit_travel_max_mm": 139.5,
+          "moving_part": "cam_soft_pad_top",
+          "blocker": "cam_cradle",
+          "max_intersection_mm3": 135.8548703937782,
+          "bar_itself_intersection_count": 0,
+          "installed_pad_thickness_mm": 2.0,
+          "manufacturing_free_pad_thickness_mm": 2.5,
+          "documented_free_to_installed_compression_mm": 0.5,
+          "additional_lower_face_raise_for_rectangular_sweep_clearance_mm": 1.4999994878945913,
+          "remaining_thickness_at_that_threshold_mm": 0.5000005121054087
+        },
+        "controls": [
+          "固定顶垫只移动压条会撞其口袋边缘；这是错误的运动分组诊断，不作为单独缺陷。按正确共同运动重测，压条本体不碰，顶垫仍碰托架。",
+          "当前最终位置、USB连续路径、角块和托架的采样插入路径均通过，故不是所有boolean或装配都失败。"
+        ],
+        "interpretation": "将顶垫上表面保持在压条口袋，仅提升下表面的矩形通道估算还需约1.5 mm额外空间，2 mm安装态只剩约0.5 mm；该裁切不是保体积TPU模型，不是建议将2.5 mm自由态强压至0.5 mm。真实弯折、鼓胀、压缩力和操作方式未验证，不能据刚体相交断言绝对不可装，也不能据柔性材料名称宣称路径已通过。",
+        "origin": "共用cad/build_cad.py及托架/垫/压条几何与Round11相同；Round9旧独立bar路径只验证其对新门架部件的保守包络，未证明本次完整bar+pad运动。"
+      },
+      "requested_change": "给出可检查的真实压条+顶垫装入和释放顺序：可修通道/定位几何、改变有证据的安装步骤，或明确设计并验证必要的柔性变形。检查器必须包含共同移动的实际垫体/相应制造与压缩状态，不能仅exclude软垫后返回全路径pass。BOM继续绑定自由态垫文件。",
+      "closure_conditions": [
+        "实际导出的压条、顶垫、托架在声明的共同运动/分步顺序下检查通道；明确耳销、USB、camera的安装先后，覆盖装入与释放。",
+        "若以刚性净空解决，实际运动组对所有已安装实体无非预期穿透；若依赖柔性，量化所需形变与可执行操作并保留未实测力/寿命边界，不把裁切体当材料模型。",
+        "加入能检测本轮反例的负对照：保留旧几何/路径时检查必须非pass，而非只变报告文字或排除碰撞对。",
+        "保留45度、中线对称、27 mm未夹紧通道、25 mm收紧、USB和销保持；只复核改变接口，未经改变主体无需重建。"
+      ]
+    }
+  ],
+  "verified_results": {
+    "identity": {
+      "old_STL_unchanged_count": 26,
+      "changed_existing_STL": [
+        "desk_nominal_reference.stl"
+      ],
+      "added_STL": [
+        "angle_block_45deg.stl",
+        "angle_block_60deg.stl"
+      ],
+      "shared_sources_unchanged": {
+        "cad/build_cad.py": true,
+        "cad/detail_parameters.json": true,
+        "cad/design_parameters.json": true
+      },
+      "functions_changed": [
+        "main"
+      ],
+      "functions_added": [
+        "install_channel_check"
+      ],
+      "old_STEP_compared": 19,
+      "old_STEP_max_symmetric_difference_mm3": 0.0,
+      "note": "桌参考深度600→800；共用打印主体不缩放。非camera主体只+Y200（桌参考中心+Y100），camera实体按45度实际装配。"
+    },
+    "new_meshes": {
+      "angle_block_45deg": {
+        "STEP_valid": true,
+        "STEP_solids": 1,
+        "mesh_watertight": true,
+        "mesh_consistent": true,
+        "mesh_bodies": 1,
+        "extents_mm": [
+          60.0,
+          50.0,
+          67.46331024169922
+        ],
+        "STEP_volume_mm3": 117526.91646228031,
+        "mesh_volume_mm3": 117527.18062075862,
+        "relative_volume_error": 2.2476423806889477e-06,
+        "pass": true
+      },
+      "angle_block_60deg": {
+        "STEP_valid": true,
+        "STEP_solids": 1,
+        "mesh_watertight": true,
+        "mesh_consistent": true,
+        "mesh_bodies": 1,
+        "extents_mm": [
+          60.0,
+          50.0,
+          69.68242645263672
+        ],
+        "STEP_volume_mm3": 126471.40341474858,
+        "mesh_volume_mm3": 126471.65910221958,
+        "relative_volume_error": 2.0217018558769867e-06,
+        "pass": true
+      },
+      "desk_nominal_reference": {
+        "STEP_valid": true,
+        "STEP_solids": 1,
+        "mesh_watertight": true,
+        "mesh_consistent": true,
+        "mesh_bodies": 1,
+        "extents_mm": [
+          900.0,
+          800.0,
+          25.0
+        ],
+        "STEP_volume_mm3": 18000000.0,
+        "mesh_volume_mm3": 18000000.0,
+        "relative_volume_error": 0.0,
+        "pass": true
+      }
+    },
+    "current45_pairwise": {
+      "pairs": 351,
+      "excluded_pairs": 0,
+      "above_0_01_mm3": [],
+      "positive_volumes_above_0_00001_mm3": [],
+      "errors": [],
+      "pass": true
+    },
+    "full_STEP": {
+      "solids": 27,
+      "unmatched": [],
+      "max_centre_delta_mm": 1.4123730902137405e-11,
+      "max_bbox_delta_mm": 9.322320693172514e-12
+    },
+    "angle45_mirror_fraction": 1.0000000000000004,
+    "pad_final_contacts": {
+      "cam_retention_bar|cam_soft_pad_top": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_soft_pad_top|cam_camera_envelope_nominal": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_camera_envelope_nominal|cam_soft_pad_floor": {
+        "distance_mm": 1.1368683772161603e-13,
+        "overlap_mm3": 0.0
+      },
+      "cam_soft_pad_floor|cam_cradle": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_camera_envelope_nominal|cam_soft_pad_rear": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      },
+      "cam_soft_pad_rear|cam_cradle": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "installation_channel": {
+      "required_mm": 27.0,
+      "nominal_board_mm": 25,
+      "total_allowance_mm": 2.0,
+      "wedge_and_stop_pins_absent": true,
+      "swept_local_Y_mm": [
+        0,
+        418
+      ],
+      "slab_tests": {
+        "25.0": {
+          "overlap_mm3": 0.0
+        },
+        "27.0": {
+          "overlap_mm3": 0.0
+        },
+        "27.5": {
+          "overlap_mm3": 37.50000000003821
+        }
+      }
+    },
+    "nominal_wedge_contacts": {
+      "clamp_base": {
+        "distance_mm": 3.9337381098409903e-13,
+        "overlap_mm3": 0.0
+      },
+      "desk_nominal_reference": {
+        "distance_mm": 0.0,
+        "overlap_mm3": 0.0
+      }
+    },
+    "camera_pin_approaches": {
+      "cam_pin_block_crossbar": {
+        "stage": 7,
+        "positive": {},
+        "checked": 14
+      },
+      "cam_pin_dovetail_lock": {
+        "stage": 8,
+        "positive": {},
+        "checked": 16
+      },
+      "cam_pin_ear_left": {
+        "stage": 9,
+        "positive": {},
+        "checked": 24
+      },
+      "cam_pin_ear_right": {
+        "stage": 9,
+        "positive": {},
+        "checked": 24
+      }
+    },
+    "camera_pin_rigid_capture": {
+      "cam_pin_block_crossbar": {
+        "snap": true,
+        "withdrawal_translation_local_Z_mm": 9.5,
+        "positive": {
+          "cam_angle_block_45deg": 7.589644602099997
+        },
+        "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+      },
+      "cam_pin_dovetail_lock": {
+        "snap": false,
+        "withdrawal_translation_local_Z_mm": 6.0,
+        "positive": {
+          "cam_soft_pad_floor": 29.452431127405553,
+          "cam_camera_envelope_nominal": 149.6183501272169
+        },
+        "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+      },
+      "cam_pin_ear_left": {
+        "snap": true,
+        "withdrawal_translation_local_Z_mm": 5.0,
+        "positive": {
+          "cam_cradle": 7.5896446020934505
+        },
+        "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+      },
+      "cam_pin_ear_right": {
+        "snap": true,
+        "withdrawal_translation_local_Z_mm": 5.0,
+        "positive": {
+          "cam_cradle": 7.58964460209342
+        },
+        "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+      }
+    },
+    "USB_continuous_withdrawal": {
+      "local_axis": "+X",
+      "global_axis": "+X",
+      "travel_mm": 100.0,
+      "positive": {},
+      "checked": 25,
+      "note": "Nominal straight rigid plug envelope only; cable bend radius and real connector dimensions unmeasured."
+    },
+    "sampled_assembly_paths": {
+      "cam_angle_block_45deg": {
+        "direction_from_installed": [
+          0,
+          0,
+          1
+        ],
+        "travel_mm": 50.0,
+        "sample_step_mm": 0.5,
+        "checked_per_sample": 13,
+        "positive": []
+      },
+      "cam_cradle": {
+        "direction_from_installed": [
+          1,
+          0,
+          0
+        ],
+        "travel_mm": 160.0,
+        "sample_step_mm": 1.0,
+        "checked_per_sample": 15,
+        "positive": []
+      }
+    },
+    "camera_reference_points": {
+      "geometry_centre_mm": [
+        450.0,
+        645.1968777079743,
+        571.1250089734375
+      ],
+      "root_nominal_optical_point_mm": [
+        450.0,
+        630.3476353030568,
+        556.27576656852
+      ],
+      "local_optical_point_mm": [
+        0,
+        -21,
+        13.25
+      ],
+      "delta_is_reference_definition_not_body_transform": true,
+      "note": "Root supplied local optical point; its real calibration is unverified. Identical body poses are separately established by identity_probe."
+    },
+    "BOM": {
+      "printed_types": 18,
+      "printed_quantity": 24,
+      "largest_edge_mm": 190.0,
+      "angle45_entry": {
+        "part": "angle_block_45deg",
+        "qty": 1,
+        "material": "PETG candidate",
+        "group": "gantry",
+        "stl": "cad/camera_stand/out/stl/angle_block_45deg.stl",
+        "step": "cad/camera_stand/out/step/angle_block_45deg.step",
+        "bbox_mm": [
+          60.0,
+          50.0,
+          67.46
+        ],
+        "max_edge_mm": 67.46,
+        "within_200mm_goal": true,
+        "volume_mm3_each": 117526.9,
+        "mass_g_each_solid_estimate": 149.3,
+        "mass_g_total_solid_estimate": 149.3,
+        "print_orientation": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
+        "supports": "yes",
+        "supports_note": "declared from the orientation text; not slicer-verified",
+        "assembly_step": [
+          7
+        ],
+        "instances": [
+          "cam_angle_block_45deg"
+        ]
+      },
+      "boundary": "supports=yes for angle block is a declaration; no slicing/print test. Solid-volume mass is not measured printed mass."
+    }
+  },
+  "verified_scope": [
+    "读取完整Round14并冻结87文件，41个作者SHA匹配；结束时冻结文件全部未变。",
+    "仅检查新增45/60块和变化桌参考的网格，26个旧STL继承已验证字节；实际使用的旧STEP与Round11独立几何对比，无体积/包络差异。未重跑全生成器、全角度或旧厚度扫描。",
+    "当前45度27实例全部351对（含软垫接触）零干涉，整装STEP与manifest逐实例匹配。",
+    "使用实际夹体和整幅直线扫过的板材包络：25/27 mm均零相交，27.5 mm相交37.5 mm³；没有安装楔块/止挡销。楔块名义接触桌底与夹体，2 mm是装入余量，不是夹紧后的游隙。",
+    "4根相机相关销的头部接近通道清楚，3根snap销刚体回抽实际受阻；plain dovetail lock在camera/pad装好后回抽6 mm与两者相交，未把它误作snap销。",
+    "USB+X100 mm连续保守扫掠对25个其它实体零相交；角块+Z0..50 mm/0.5步长、托架+X0..160 mm/1步长采样无阻。正确bar+pad共同滑入的额外检查暴露FR14-01。",
+    "Root原派生45度与本轮实体part/rotation完全相同，非桌体translation恰+Y200；几何中心[450,645.19688,571.12501]与root名义光学点[450,630.34764,556.27577]相差局部[0,-21,0]的旋转，仅参考点不同，未发现实体姿态分歧。"
+  ],
+  "prior_findings": [
+    {
+      "id": "FR7-01/FR7-02/FR7-03",
+      "status": "remains_closed_in_prior_limited_geometry_scope",
+      "result": "夹体/楔块/销及相对几何未改，沿用Round9横向捕获、闭合销孔和厚度19..27连续选择边界证据，本轮另查27 mm装入通道。未推断夹紧力或承重。"
+    },
+    {
+      "id": "FR5-02",
+      "status": "manufacturing_pad_thickness_and_BOM_binding_remains_closed",
+      "result": "自由态与安装态文件和BOM映射保持；新增FR14-01是运动路径漏验，不撤销2/2.5 mm制造状态区别，也不能用旧闭环替代新路径证据。"
+    },
+    {
+      "id": "FR9-01",
+      "status": "remains_closed",
+      "result": "Round11检查器逻辑未变，当前45实际角块独立镜像比例1.0；不重复全套checker负对照。"
+    }
+  ],
+  "reviewer_answers": [
+    {
+      "question": "At 45 deg the cradle leans further forward; the pad contact chain and ear/lock pin retention re-pass in the assembled pose. Is any additional check wanted for the USB plug envelope direction at this pitch (currently +X, clear of the T-head rails)?",
+      "answer": "已补查全装配而非仅局部mount：实际+X方向USB包络再向外100 mm的连续扫掠，对25个其它实体无碰撞，包括T头/柱/线夹。45度绕X旋转不改变USB的+X拔出轴；无需因俯角单独改方向。实际插头/线材外形、最小弯曲半径、应力释放、手指空间及整个机器人运动仍未验证。当前需要修的是FR14-01顶垫随压条移动的路径，不能以USB通过抵消。"
+    }
+  ],
+  "latest_scope_after_freeze": {
+    "source": "review/codex_to_claude_018.md",
+    "status": "新增用户指示，仅用于后续布局，不倒算为Round14已知测量",
+    "base_center_spacing_mm": 370,
+    "supersedes": "016的290 mm及017的600 mm展示间距",
+    "preserved": {
+      "camera_pitch_deg": 45,
+      "desk_depth_Y_mm": 800,
+      "desk_thickness_mm": 25,
+      "installation_clearance_total_mm": 2,
+      "midline_symmetry": true
+    },
+    "provisional": "900 mm桌宽、绝对X450、底座Y75及±55关节展示姿态均非实测；370 mm间距不改变居中支架主体。"
+  },
+  "not_verified": [
+    "切片、打印收缩、TPU弹性/摩擦/蠕变、snap销按压释放力、工具/手指操作空间与寿命。",
+    "桌沿圆角、桌材、下裙板和后沿空间、夹紧力、整体刚度、承重/抗倾覆/振动。25 mm来自用户报告而非本轮实体测量。",
+    "真实相机光学标定、曝光同步、完整运动扫掠/机器人碰撞或任务成功；没有复跑root仿真/渲染或改root文件。",
+    "自由态2.5 mm顶垫的装入压缩机制仍待FR14-01修正；本轮几何裁切估算不能作为材料或制造证明。",
+    "未改Claude实现/参数/handoff、软件、root simulation/experiments/Word；M3整改仍等新完整软件handoff。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_CAD_changed_since_freeze": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/build_log.txt",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/mesh_report.json",
+      "cad/camera_stand/out/step/angle_block_45deg.step",
+      "cad/camera_stand/out/step/angle_block_60deg.step",
+      "cad/camera_stand/out/step/angle_block_65deg.step",
+      "cad/camera_stand/out/step/angle_block_70deg.step",
+      "cad/camera_stand/out/step/angle_block_75deg.step",
+      "cad/camera_stand/out/step/assembly_camera_stand.step",
+      "cad/camera_stand/out/step/cable_clip.step",
+      "cad/camera_stand/out/step/camera_envelope_nominal.step",
+      "cad/camera_stand/out/step/clamp_base.step",
+      "cad/camera_stand/out/step/clamp_wedge.step",
+      "cad/camera_stand/out/step/clamp_wedge_NO_FLANGE_negative_control.step",
+      "cad/camera_stand/out/step/desk_nominal_reference.step",
+      "cad/camera_stand/out/step/pin_conn_68.step",
+      "cad/camera_stand/out/step/pin_ear_43.step",
+      "cad/camera_stand/out/step/pin_foot_62.step",
+      "cad/camera_stand/out/step/pin_lock_14.step",
+      "cad/camera_stand/out/step/pin_long_60.step",
+      "cad/camera_stand/out/step/pin_stop_24.step",
+      "cad/camera_stand/out/step/pin_tube_52.step",
+      "cad/camera_stand/out/step/post_segment_150.step",
+      "cad/camera_stand/out/step/soft_pad_floor.step",
+      "cad/camera_stand/out/step/soft_pad_floor_free.step",
+      "cad/camera_stand/out/step/soft_pad_rear.step",
+      "cad/camera_stand/out/step/soft_pad_rear_free.step",
+      "cad/camera_stand/out/step/soft_pad_top.step",
+      "cad/camera_stand/out/step/soft_pad_top_free.step",
+      "cad/camera_stand/out/step/t_head.step",
+      "cad/camera_stand/out/step/usb_plug_envelope.step",
+      "cad/camera_stand/out/step/zed_cradle.step",
+      "cad/camera_stand/out/step/zed_retention_bar.step",
+      "cad/camera_stand/stand_parameters.json",
+      "cad/design_parameters.json"
+    ],
+    "live_handoff_round": 16,
+    "live_handoff_sha256": "702319eff92d8453e758b2216cf9110adeb2969018772da6d0aea6f742606669",
+    "review_basis": "仅Round14冻结CAD；最新018作为后续约束单列"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_014_evidence/evidence_manifest.json",
+    "sha256": "da8ab1afadcc2f90eba0e7856ed16a563de035035564d935f66cd24c91a1f199",
+    "files": 101
+  }
+}

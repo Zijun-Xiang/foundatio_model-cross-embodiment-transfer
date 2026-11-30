@@ -1,0 +1,2486 @@
+{
+  "scope": "Finite independent M3 boundary checks. Fake sources and tiny synthetic parquet only.",
+  "capture": {
+    "driver_stamp_normal": {
+      "selection": {
+        "now_s": 100.01,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 1,
+              "device_time_s": 99.0,
+              "host_monotonic_s": 100.01,
+              "host_wall_s": 1000.0,
+              "payload": "second-normal"
+            },
+            "age_s": 0.0,
+            "seq": 1,
+            "sync_group": "solo",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "review-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          }
+        },
+        {
+          "t": 100.01,
+          "kind": "device_time_non_monotonic",
+          "role": "camera",
+          "device_time": 99.0,
+          "last": 100.0
+        }
+      ]
+    },
+    "driver_stamp_backwards": {
+      "selection": {
+        "now_s": 100.01,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 1,
+              "device_time_s": 99.0,
+              "host_monotonic_s": 100.01,
+              "host_wall_s": 1000.0,
+              "payload": "second-backwards"
+            },
+            "age_s": 0.0,
+            "seq": 1,
+            "sync_group": "solo",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "review-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          }
+        },
+        {
+          "t": 100.01,
+          "kind": "driver_host_time_rejected",
+          "role": "camera",
+          "value": "99.0",
+          "now": 100.01
+        },
+        {
+          "t": 100.01,
+          "kind": "device_time_non_monotonic",
+          "role": "camera",
+          "device_time": 99.0,
+          "last": 100.0
+        }
+      ]
+    },
+    "driver_stamp_future": {
+      "selection": {
+        "now_s": 100.01,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 1,
+              "device_time_s": 99.0,
+              "host_monotonic_s": 100.01,
+              "host_wall_s": 1000.0,
+              "payload": "second-future"
+            },
+            "age_s": 0.0,
+            "seq": 1,
+            "sync_group": "solo",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "review-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          }
+        },
+        {
+          "t": 100.01,
+          "kind": "driver_host_time_rejected",
+          "role": "camera",
+          "value": "1000.0",
+          "now": 100.01
+        },
+        {
+          "t": 100.01,
+          "kind": "device_time_non_monotonic",
+          "role": "camera",
+          "device_time": 99.0,
+          "last": 100.0
+        }
+      ]
+    },
+    "driver_stamp_nan": {
+      "selection": {
+        "now_s": 100.01,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 1,
+              "device_time_s": 99.0,
+              "host_monotonic_s": 100.01,
+              "host_wall_s": 1000.0,
+              "payload": "second-nan"
+            },
+            "age_s": 0.0,
+            "seq": 1,
+            "sync_group": "solo",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "review-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          }
+        },
+        {
+          "t": 100.01,
+          "kind": "driver_host_time_rejected",
+          "role": "camera",
+          "value": "nan",
+          "now": 100.01
+        },
+        {
+          "t": 100.01,
+          "kind": "device_time_non_monotonic",
+          "role": "camera",
+          "device_time": 99.0,
+          "last": 100.0
+        }
+      ]
+    },
+    "clock_nan": {
+      "returned": {
+        "now_s": "nan",
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 0,
+              "device_time_s": 100.0,
+              "host_monotonic_s": 100.0,
+              "host_wall_s": 1000.0,
+              "payload": "valid"
+            },
+            "age_s": "nan",
+            "seq": 0,
+            "sync_group": "solo",
+            "image_state_skew_s": 0.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      }
+    },
+    "state_time_nan": {
+      "returned": {
+        "now_s": 100.0,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 0,
+              "device_time_s": 100.0,
+              "host_monotonic_s": 100.0,
+              "host_wall_s": 1000.0,
+              "payload": "valid"
+            },
+            "age_s": 0.0,
+            "seq": 0,
+            "sync_group": "solo"
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      }
+    },
+    "skew_limit_nan": {
+      "returned": {
+        "now_s": 100.0,
+        "complete": true,
+        "sources": {
+          "camera": {
+            "frame": {
+              "role": "camera",
+              "identity": "review-camera",
+              "seq": 0,
+              "device_time_s": 100.0,
+              "host_monotonic_s": 100.0,
+              "host_wall_s": 1000.0,
+              "payload": "valid"
+            },
+            "age_s": 0.0,
+            "seq": 0,
+            "sync_group": "solo",
+            "image_state_skew_s": 100.0
+          }
+        },
+        "sync_groups": {
+          "solo": {
+            "members": [
+              "camera"
+            ],
+            "receive_spread_s": 0.0
+          }
+        },
+        "cross_group_receive_spread_s": 0.0,
+        "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+      }
+    },
+    "close_reopen": {
+      "closed_selection": {
+        "returned": {
+          "now_s": 100.0,
+          "complete": true,
+          "sources": {
+            "camera": {
+              "frame": {
+                "role": "camera",
+                "identity": "review-camera",
+                "seq": 10,
+                "device_time_s": 100.0,
+                "host_monotonic_s": 100.0,
+                "host_wall_s": 1000.0,
+                "payload": "old-session"
+              },
+              "age_s": 0.0,
+              "seq": 10,
+              "sync_group": "solo",
+              "image_state_skew_s": 0.0
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        }
+      },
+      "new_poll": {
+        "returned": {
+          "camera": null
+        }
+      },
+      "after_reopen_selection": {
+        "returned": {
+          "now_s": 100.01,
+          "complete": true,
+          "sources": {
+            "camera": {
+              "frame": {
+                "role": "camera",
+                "identity": "review-camera",
+                "seq": 10,
+                "device_time_s": 100.0,
+                "host_monotonic_s": 100.0,
+                "host_wall_s": 1000.0,
+                "payload": "old-session"
+              },
+              "age_s": 0.010000000000005116,
+              "seq": 10,
+              "sync_group": "solo",
+              "image_state_skew_s": -0.010000000000005116
+            }
+          },
+          "sync_groups": {
+            "solo": {
+              "members": [
+                "camera"
+              ],
+              "receive_spread_s": 0.0
+            }
+          },
+          "cross_group_receive_spread_s": 0.0,
+          "sync_note": "receive-time spread only; no hardware trigger between sync groups, exposure alignment is NOT proven"
+        }
+      },
+      "events": [
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "review-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          }
+        },
+        {
+          "t": 100.0,
+          "kind": "opened",
+          "role": "camera",
+          "identity": "review-camera",
+          "mode": {
+            "width": 640,
+            "height": 480,
+            "fps": 20,
+            "pixel_format": "rgb8"
+          }
+        },
+        {
+          "t": 100.01,
+          "kind": "duplicate_or_out_of_order_rejected",
+          "role": "camera",
+          "seq": 0,
+          "last_seq": 10
+        }
+      ],
+      "sources_open": true
+    },
+    "partial_open_failure": {
+      "open_result": {
+        "exception": "OSError",
+        "message": "injected open failure"
+      },
+      "manager_opened": false,
+      "left_open": true,
+      "right_open": false,
+      "left_calls": [
+        "open"
+      ],
+      "right_calls": [
+        "open"
+      ]
+    }
+  },
+  "dataset": {
+    "baseline": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            980.852,
+            1424.092,
+            822.242,
+            791.702,
+            1139.687,
+            1623.505,
+            790.925,
+            792.345,
+            1351.626,
+            1418.079,
+            1045.054,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            2694.122,
+            2717.754,
+            2740.086,
+            2779.894,
+            3024.396,
+            2287.595,
+            3054.906,
+            2141.03,
+            3071.503,
+            2787.209,
+            3107.222
+          ],
+          "mean": [
+            1617.149,
+            2219.062,
+            1609.993,
+            1463.012,
+            1749.052,
+            2379.81,
+            1389.336,
+            2023.008,
+            1782.832,
+            2301.661,
+            1948.362,
+            1808.773
+          ],
+          "std": [
+            507.623,
+            470.356,
+            779.714,
+            737.396,
+            597.029,
+            519.992,
+            533.175,
+            844.813,
+            261.741,
+            599.298,
+            632.949,
+            810.828
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            971.115,
+            1432.04,
+            804.888,
+            803.997,
+            1147.302,
+            1621.957,
+            809.168,
+            823.924,
+            1340.668,
+            1404.379,
+            972.787,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            2692.784,
+            2722.552,
+            2768.741,
+            2795.865,
+            3017.617,
+            2271.256,
+            3086.874,
+            2126.526,
+            3078.185,
+            2783.108,
+            3083.284
+          ],
+          "mean": [
+            1625.582,
+            2217.73,
+            1601.6,
+            1461.236,
+            1759.051,
+            2383.629,
+            1387.047,
+            2029.946,
+            1777.351,
+            2300.252,
+            1942.927,
+            1802.964
+          ],
+          "std": [
+            515.417,
+            466.1,
+            778.787,
+            734.803,
+            593.439,
+            517.136,
+            526.566,
+            845.759,
+            260.872,
+            595.709,
+            633.847,
+            809.002
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 418.7757934570311
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 417.0842102050781
+          }
+        }
+      },
+      "notes": [
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "timestamp_nan": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            980.852,
+            1424.092,
+            822.242,
+            791.702,
+            1139.687,
+            1623.505,
+            790.925,
+            792.345,
+            1351.626,
+            1418.079,
+            1045.054,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            2694.122,
+            2717.754,
+            2740.086,
+            2779.894,
+            3024.396,
+            2287.595,
+            3054.906,
+            2141.03,
+            3071.503,
+            2787.209,
+            3107.222
+          ],
+          "mean": [
+            1617.149,
+            2219.062,
+            1609.993,
+            1463.012,
+            1749.052,
+            2379.81,
+            1389.336,
+            2023.008,
+            1782.832,
+            2301.661,
+            1948.362,
+            1808.773
+          ],
+          "std": [
+            507.623,
+            470.356,
+            779.714,
+            737.396,
+            597.029,
+            519.992,
+            533.175,
+            844.813,
+            261.741,
+            599.298,
+            632.949,
+            810.828
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            971.115,
+            1432.04,
+            804.888,
+            803.997,
+            1147.302,
+            1621.957,
+            809.168,
+            823.924,
+            1340.668,
+            1404.379,
+            972.787,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            2692.784,
+            2722.552,
+            2768.741,
+            2795.865,
+            3017.617,
+            2271.256,
+            3086.874,
+            2126.526,
+            3078.185,
+            2783.108,
+            3083.284
+          ],
+          "mean": [
+            1625.582,
+            2217.73,
+            1601.6,
+            1461.236,
+            1759.051,
+            2383.629,
+            1387.047,
+            2029.946,
+            1777.351,
+            2300.252,
+            1942.927,
+            1802.964
+          ],
+          "std": [
+            515.417,
+            466.1,
+            778.787,
+            734.803,
+            593.439,
+            517.136,
+            526.566,
+            845.759,
+            260.872,
+            595.709,
+            633.847,
+            809.002
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 418.7757934570311
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 417.0842102050781
+          }
+        }
+      },
+      "notes": [
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "timestamp_null": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            980.852,
+            1424.092,
+            822.242,
+            791.702,
+            1139.687,
+            1623.505,
+            790.925,
+            792.345,
+            1351.626,
+            1418.079,
+            1045.054,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            2694.122,
+            2717.754,
+            2740.086,
+            2779.894,
+            3024.396,
+            2287.595,
+            3054.906,
+            2141.03,
+            3071.503,
+            2787.209,
+            3107.222
+          ],
+          "mean": [
+            1617.149,
+            2219.062,
+            1609.993,
+            1463.012,
+            1749.052,
+            2379.81,
+            1389.336,
+            2023.008,
+            1782.832,
+            2301.661,
+            1948.362,
+            1808.773
+          ],
+          "std": [
+            507.623,
+            470.356,
+            779.714,
+            737.396,
+            597.029,
+            519.992,
+            533.175,
+            844.813,
+            261.741,
+            599.298,
+            632.949,
+            810.828
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            971.115,
+            1432.04,
+            804.888,
+            803.997,
+            1147.302,
+            1621.957,
+            809.168,
+            823.924,
+            1340.668,
+            1404.379,
+            972.787,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            2692.784,
+            2722.552,
+            2768.741,
+            2795.865,
+            3017.617,
+            2271.256,
+            3086.874,
+            2126.526,
+            3078.185,
+            2783.108,
+            3083.284
+          ],
+          "mean": [
+            1625.582,
+            2217.73,
+            1601.6,
+            1461.236,
+            1759.051,
+            2383.629,
+            1387.047,
+            2029.946,
+            1777.351,
+            2300.252,
+            1942.927,
+            1802.964
+          ],
+          "std": [
+            515.417,
+            466.1,
+            778.787,
+            734.803,
+            593.439,
+            517.136,
+            526.566,
+            845.759,
+            260.872,
+            595.709,
+            633.847,
+            809.002
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 418.7757934570311
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 417.0842102050781
+          }
+        }
+      },
+      "notes": [
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "ordinary_time_jump_control": {
+      "passed": false,
+      "failures": [
+        "timestamp_step_matches_fps"
+      ],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": false,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 2,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            980.852,
+            1424.092,
+            822.242,
+            791.702,
+            1139.687,
+            1623.505,
+            790.925,
+            792.345,
+            1351.626,
+            1418.079,
+            1045.054,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            2694.122,
+            2717.754,
+            2740.086,
+            2779.894,
+            3024.396,
+            2287.595,
+            3054.906,
+            2141.03,
+            3071.503,
+            2787.209,
+            3107.222
+          ],
+          "mean": [
+            1617.149,
+            2219.062,
+            1609.993,
+            1463.012,
+            1749.052,
+            2379.81,
+            1389.336,
+            2023.008,
+            1782.832,
+            2301.661,
+            1948.362,
+            1808.773
+          ],
+          "std": [
+            507.623,
+            470.356,
+            779.714,
+            737.396,
+            597.029,
+            519.992,
+            533.175,
+            844.813,
+            261.741,
+            599.298,
+            632.949,
+            810.828
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            971.115,
+            1432.04,
+            804.888,
+            803.997,
+            1147.302,
+            1621.957,
+            809.168,
+            823.924,
+            1340.668,
+            1404.379,
+            972.787,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            2692.784,
+            2722.552,
+            2768.741,
+            2795.865,
+            3017.617,
+            2271.256,
+            3086.874,
+            2126.526,
+            3078.185,
+            2783.108,
+            3083.284
+          ],
+          "mean": [
+            1625.582,
+            2217.73,
+            1601.6,
+            1461.236,
+            1759.051,
+            2383.629,
+            1387.047,
+            2029.946,
+            1777.351,
+            2300.252,
+            1942.927,
+            1802.964
+          ],
+          "std": [
+            515.417,
+            466.1,
+            778.787,
+            734.803,
+            593.439,
+            517.136,
+            526.566,
+            845.759,
+            260.872,
+            595.709,
+            633.847,
+            809.002
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 418.7757934570311
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 417.0842102050781
+          }
+        }
+      },
+      "notes": [
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "stats_null_std": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            980.852,
+            1424.092,
+            822.242,
+            791.702,
+            1139.687,
+            1623.505,
+            790.925,
+            792.345,
+            1351.626,
+            1418.079,
+            1045.054,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            2694.122,
+            2717.754,
+            2740.086,
+            2779.894,
+            3024.396,
+            2287.595,
+            3054.906,
+            2141.03,
+            3071.503,
+            2787.209,
+            3107.222
+          ],
+          "mean": [
+            1617.149,
+            2219.062,
+            1609.993,
+            1463.012,
+            1749.052,
+            2379.81,
+            1389.336,
+            2023.008,
+            1782.832,
+            2301.661,
+            1948.362,
+            1808.773
+          ],
+          "std": [
+            507.623,
+            470.356,
+            779.714,
+            737.396,
+            597.029,
+            519.992,
+            533.175,
+            844.813,
+            261.741,
+            599.298,
+            632.949,
+            810.828
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            971.115,
+            1432.04,
+            804.888,
+            803.997,
+            1147.302,
+            1621.957,
+            809.168,
+            823.924,
+            1340.668,
+            1404.379,
+            972.787,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            2692.784,
+            2722.552,
+            2768.741,
+            2795.865,
+            3017.617,
+            2271.256,
+            3086.874,
+            2126.526,
+            3078.185,
+            2783.108,
+            3083.284
+          ],
+          "mean": [
+            1625.582,
+            2217.73,
+            1601.6,
+            1461.236,
+            1759.051,
+            2383.629,
+            1387.047,
+            2029.946,
+            1777.351,
+            2300.252,
+            1942.927,
+            1802.964
+          ],
+          "std": [
+            515.417,
+            466.1,
+            778.787,
+            734.803,
+            593.439,
+            517.136,
+            526.566,
+            845.759,
+            260.872,
+            595.709,
+            633.847,
+            809.002
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 418.7757934570311
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 417.0842102050781
+          }
+        }
+      },
+      "notes": [
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "episode_storage_offsets_wrong": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            980.852,
+            1424.092,
+            822.242,
+            791.702,
+            1139.687,
+            1623.505,
+            790.925,
+            792.345,
+            1351.626,
+            1418.079,
+            1045.054,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            2694.122,
+            2717.754,
+            2740.086,
+            2779.894,
+            3024.396,
+            2287.595,
+            3054.906,
+            2141.03,
+            3071.503,
+            2787.209,
+            3107.222
+          ],
+          "mean": [
+            1617.149,
+            2219.062,
+            1609.993,
+            1463.012,
+            1749.052,
+            2379.81,
+            1389.336,
+            2023.008,
+            1782.832,
+            2301.661,
+            1948.362,
+            1808.773
+          ],
+          "std": [
+            507.623,
+            470.356,
+            779.714,
+            737.396,
+            597.029,
+            519.992,
+            533.175,
+            844.813,
+            261.741,
+            599.298,
+            632.949,
+            810.828
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            971.115,
+            1432.04,
+            804.888,
+            803.997,
+            1147.302,
+            1621.957,
+            809.168,
+            823.924,
+            1340.668,
+            1404.379,
+            972.787,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            2692.784,
+            2722.552,
+            2768.741,
+            2795.865,
+            3017.617,
+            2271.256,
+            3086.874,
+            2126.526,
+            3078.185,
+            2783.108,
+            3083.284
+          ],
+          "mean": [
+            1625.582,
+            2217.73,
+            1601.6,
+            1461.236,
+            1759.051,
+            2383.629,
+            1387.047,
+            2029.946,
+            1777.351,
+            2300.252,
+            1942.927,
+            1802.964
+          ],
+          "std": [
+            515.417,
+            466.1,
+            778.787,
+            734.803,
+            593.439,
+            517.136,
+            526.566,
+            845.759,
+            260.872,
+            595.709,
+            633.847,
+            809.002
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 1.1368683772161603e-13,
+            "all_episodes_max_abs_diff": 418.7757934570311
+          },
+          "action": {
+            "train_only_max_abs_diff": 2.2737367544323206e-13,
+            "all_episodes_max_abs_diff": 417.0842102050781
+          }
+        }
+      },
+      "notes": [
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    },
+    "indistinguishable_stats": {
+      "passed": true,
+      "failures": [],
+      "checks": {
+        "info_present": true,
+        "info_codebase_v3": true,
+        "info_fps_matches": true,
+        "state_feature_shape_and_names": true,
+        "action_feature_shape_and_names": true,
+        "camera_features_present": true,
+        "tasks_present_nonempty": true,
+        "task_index_contiguous": true,
+        "episodes_table_present": true,
+        "episode_index_contiguous_from_zero": true,
+        "episode_lengths_positive": true,
+        "episode_frame_ranges_consistent": true,
+        "info_total_episodes_matches": true,
+        "data_table_present": true,
+        "data_required_columns": true,
+        "info_total_frames_matches": true,
+        "global_index_contiguous": true,
+        "frame_index_per_episode": true,
+        "timestamps_start_at_zero": true,
+        "timestamps_strictly_increasing": true,
+        "timestamp_step_matches_fps": true,
+        "episode_rows_match_lengths": true,
+        "task_index_values_known": true,
+        "state_dim_12": true,
+        "state_finite": true,
+        "state_saturation_below_warn": true,
+        "action_dim_12": true,
+        "action_finite": true,
+        "action_saturation_below_warn": true,
+        "splits_declared": true,
+        "splits_are_episode_ranges_non_overlapping": true,
+        "splits_cover_all_episodes": true,
+        "sessions_cover_all_episodes": true,
+        "no_session_spans_two_splits": true,
+        "stats_present_for_state_and_action": true,
+        "stats_match_train_only": true,
+        "stats_not_from_all_episodes": true
+      },
+      "metrics": {
+        "camera_features": {
+          "observation.images.zed_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_left": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ],
+          "observation.images.wrist_right": [
+            "video",
+            [
+              3,
+              480,
+              640
+            ]
+          ]
+        },
+        "tasks": [
+          "pick the cube"
+        ],
+        "episodes": {
+          "n": 4,
+          "lengths": [
+            10,
+            10,
+            10,
+            10
+          ]
+        },
+        "timestamp_step_violations": 0,
+        "rows_per_episode": {
+          "0": 10,
+          "1": 10,
+          "2": 10,
+          "3": 10
+        },
+        "state": {
+          "min": [
+            2282.208,
+            1424.092,
+            873.418,
+            791.702,
+            2726.667,
+            2984.287,
+            2208.62,
+            2527.158,
+            2069.33,
+            3000.104,
+            2695.922,
+            776.831
+          ],
+          "max": [
+            2344.831,
+            1473.937,
+            933.124,
+            869.535,
+            2779.894,
+            3024.396,
+            2287.595,
+            2596.999,
+            2141.03,
+            3071.503,
+            2787.209,
+            845.778
+          ],
+          "mean": [
+            2316.399,
+            1443.87,
+            898.644,
+            834.359,
+            2751.661,
+            3004.956,
+            2254.437,
+            2565.733,
+            2108.119,
+            3040.885,
+            2752.349,
+            810.979
+          ],
+          "std": [
+            20.065,
+            15.148,
+            18.072,
+            24.261,
+            16.319,
+            15.901,
+            22.535,
+            21.112,
+            19.685,
+            19.279,
+            25.413,
+            21.965
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "action": {
+          "min": [
+            2328.528,
+            1432.04,
+            850.796,
+            803.997,
+            2719.782,
+            2940.197,
+            2220.357,
+            2523.933,
+            2067.853,
+            3012.164,
+            2709.675,
+            769.438
+          ],
+          "max": [
+            2373.749,
+            1480.366,
+            943.887,
+            916.317,
+            2795.865,
+            3017.617,
+            2271.256,
+            2614.602,
+            2126.526,
+            3078.185,
+            2783.108,
+            824.806
+          ],
+          "mean": [
+            2351.21,
+            1449.115,
+            895.935,
+            834.367,
+            2751.242,
+            2993.313,
+            2243.389,
+            2563.593,
+            2097.08,
+            3040.018,
+            2744.422,
+            802.334
+          ],
+          "std": [
+            14.347,
+            16.846,
+            27.421,
+            35.318,
+            21.139,
+            23.134,
+            14.721,
+            25.196,
+            15.992,
+            23.237,
+            21.77,
+            17.222
+          ],
+          "saturation_ratio_at_raw_limits": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "joints": [
+            "left_shoulder_pan.pos",
+            "left_shoulder_lift.pos",
+            "left_elbow_flex.pos",
+            "left_wrist_flex.pos",
+            "left_wrist_roll.pos",
+            "left_gripper.pos",
+            "right_shoulder_pan.pos",
+            "right_shoulder_lift.pos",
+            "right_elbow_flex.pos",
+            "right_wrist_flex.pos",
+            "right_wrist_roll.pos",
+            "right_gripper.pos"
+          ]
+        },
+        "session_split_leaks": {},
+        "sessions": {
+          "S1": [
+            0,
+            1,
+            2
+          ],
+          "S2": [
+            3
+          ]
+        },
+        "stats_vs_recomputed": {
+          "observation.state": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 7.105427357601002e-15
+          },
+          "action": {
+            "train_only_max_abs_diff": 0.0,
+            "all_episodes_max_abs_diff": 3.552713678800501e-15
+          }
+        }
+      },
+      "notes": [
+        "train-only and all-episode statistics coincide within tolerance: provenance of stats.json cannot be distinguished on this data",
+        "videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test"
+      ]
+    }
+  },
+  "cli": {
+    "timestamp_nan": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 37, \"notes\": [\"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "stats_null_std": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 37, \"notes\": [\"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    },
+    "episode_storage_offsets_wrong": {
+      "exit_code": 0,
+      "stdout": "{\"passed\": true, \"failures\": [], \"n_checks\": 37, \"notes\": [\"videos are not decoded by this checker (schema/timing/split only); run the LeRobot loader for a load test\"]}\n",
+      "stderr": ""
+    }
+  }
+}

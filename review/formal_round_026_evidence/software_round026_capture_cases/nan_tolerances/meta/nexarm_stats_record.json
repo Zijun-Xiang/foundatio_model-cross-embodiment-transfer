@@ -1,0 +1,131 @@
+{
+  "record_version": 2,
+  "purpose": "self-declared description binding meta/stats.json to the declared split subset, the data and metadata files (sha256), the key order and the declared generator; nexarm_transfer.dataset_check recomputes consistency on the present files. NOT evidence of the historical generation process and NOT evidence of real-data origin",
+  "split": {
+    "name": "train",
+    "episodes": [
+      0
+    ],
+    "declared_in": "meta/info.json splits",
+    "declared_by": "caller of write_stats_record (self-declared)"
+  },
+  "data_files": [
+    {
+      "path": "data/chunk-000/file-000.parquet",
+      "sha256": "2695eee103970b19fbf4088dad4471a5a4408a49c5be599a2a0c247dc29a3da3",
+      "rows": 7,
+      "episodes_present": [
+        0,
+        1
+      ],
+      "rows_contributing": 4,
+      "contributes": true
+    }
+  ],
+  "metadata_files": [
+    {
+      "path": "meta/info.json",
+      "sha256": "40969cccb33012ae37fcd63a8999602ad429c5ce11accc094ccda47b45884897"
+    },
+    {
+      "path": "meta/tasks.parquet",
+      "sha256": "2f7e7e65ba488e52acced7ccd94fa1bbf0b70a3e7459ef0bc8b2a636534cf84d"
+    },
+    {
+      "path": "meta/nexarm_splits.json",
+      "sha256": "bb9e95cf5cbd617bbb0636d9583dd8eb7df4a7794859592269f71eb9930d036e"
+    },
+    {
+      "path": "meta/nexarm_capture_trace.parquet",
+      "sha256": "ca75b168f6277aec2968a87b92db20cc438322303a7565588c48e2eb4c6db7ee"
+    },
+    {
+      "path": "meta/nexarm_capture_rejections.json",
+      "sha256": "0c3fcb0114e58b33385a2fea587a41fc9768923fabb1f8962c74cb5d75a5b33e"
+    },
+    {
+      "path": "meta/nexarm_segments.json",
+      "sha256": "eb5ae0e7c7f653b5002fa0812fbec48923524290de14097f748336eac1a56611"
+    },
+    {
+      "path": "meta/episodes/chunk-000/file-000.parquet",
+      "sha256": "e561a15cd9d3fcb4366e18570fdb4a54adb0b8cf3c835f965945fd8fb3f2e57a"
+    }
+  ],
+  "stats_file": {
+    "path": "meta/stats.json",
+    "sha256": "c53ae7533ab96f1c71ba753fe1d7c9464a2ceb6992c8803edc754e151fb17eb8"
+  },
+  "keys": [
+    {
+      "key": "observation.state",
+      "order": 0,
+      "dims": [
+        12
+      ],
+      "names": [
+        "left_shoulder_pan.pos",
+        "left_shoulder_lift.pos",
+        "left_elbow_flex.pos",
+        "left_wrist_flex.pos",
+        "left_wrist_roll.pos",
+        "left_gripper.pos",
+        "right_shoulder_pan.pos",
+        "right_shoulder_lift.pos",
+        "right_elbow_flex.pos",
+        "right_wrist_flex.pos",
+        "right_wrist_roll.pos",
+        "right_gripper.pos"
+      ],
+      "dtype": "float32"
+    },
+    {
+      "key": "action",
+      "order": 1,
+      "dims": [
+        12
+      ],
+      "names": [
+        "left_shoulder_pan.pos",
+        "left_shoulder_lift.pos",
+        "left_elbow_flex.pos",
+        "left_wrist_flex.pos",
+        "left_wrist_roll.pos",
+        "left_gripper.pos",
+        "right_shoulder_pan.pos",
+        "right_shoulder_lift.pos",
+        "right_elbow_flex.pos",
+        "right_wrist_flex.pos",
+        "right_wrist_roll.pos",
+        "right_gripper.pos"
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "numeric_conventions": {
+    "mean": "arithmetic mean over rows",
+    "std": "population standard deviation (ddof=0)",
+    "min_max": "elementwise over rows",
+    "count": "number of rows that contributed (one-element list; REQUIRED in stats.json when a record exists)",
+    "accumulation_dtype": "float64",
+    "non_finite_policy": "not allowed (checker fails on NaN/Inf)"
+  },
+  "generator": {
+    "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+    "module_sha256": "26f2695a092504e9a3cc5cca005d4e0de2716b170d31498263b754da52a5529e",
+    "git_commit": "unknown",
+    "parameters": {
+      "fps": 20,
+      "capture_episodes": 2,
+      "lerobot_episodes": 2,
+      "train": [
+        0
+      ],
+      "synthetic": true,
+      "images_stored": true,
+      "state_source": "guarded_follower_samples",
+      "segmentation": true
+    },
+    "status": "self_declared: the checker verifies format and, for a locally resolvable nexarm_transfer module, the module hash; it cannot verify that this generator ran"
+  }
+}

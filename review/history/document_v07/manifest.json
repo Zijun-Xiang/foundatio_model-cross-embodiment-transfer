@@ -1,0 +1,22 @@
+[
+  {
+    "source": "01_Claude实施指导.docx",
+    "backup": "review/history/document_v07/01_Claude实施指导.docx",
+    "sha256": "b3b470479b3af0cf6100028a2926c74d024f0f75e53b8d7e283dfa158fd74f72"
+  },
+  {
+    "source": "02_交流与审查记录.docx",
+    "backup": "review/history/document_v07/02_交流与审查记录.docx",
+    "sha256": "2d2a4f32ce87f0ec928447714793116609d4f2a6b555226eea48d32dd4972001"
+  },
+  {
+    "source": "tools/build_guides.py",
+    "backup": "review/history/document_v07/build_guides.py",
+    "sha256": "333e0e292eb82192d68ccdd69884d18b63887b8c7c2855eb6702e1873d57dbae"
+  },
+  {
+    "source": "tools/update_layout_documents.py",
+    "backup": "review/history/document_v07/update_layout_documents.py",
+    "sha256": "a459c9c19277b153515ccade63b12035e57f8b6b27e19ad7840ee2931aa699a8"
+  }
+]

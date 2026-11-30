@@ -1,0 +1,218 @@
+{
+  "stage": "Round 13 (CAD layout update per review/codex_to_claude_014.md): user-measured desk depth 800 mm and thickness 25 mm (references/user_measurements/desk_20261129.json) applied to the symmetric stand: the rear-edge clamp and the whole stand move +200 mm in Y, no part is rescaled (part STLs byte-identical to round 9/11 except the newly added 60 deg angle block variant). Pitch options now 60/65/70/75 with 60 default because at the new depth it puts the optical axis nearest the look-at target; all four variants pass pairwise/symmetry/view. Software FR10-01 was already closed in round 12 (9d0b360).",
+  "date": "2026-11-29",
+  "round": 13,
+  "previous_round_snapshots": [
+    "review/history/claude_handoff_round_001.json",
+    "review/history/claude_handoff_round_002.json",
+    "review/history/claude_handoff_round_003.json",
+    "review/history/claude_handoff_round_004.json",
+    "review/history/claude_handoff_round_005.json",
+    "review/history/claude_handoff_round_006.json",
+    "review/history/claude_handoff_round_007.json",
+    "review/history/claude_handoff_round_008.json",
+    "review/history/claude_handoff_round_009.json",
+    "review/history/claude_handoff_round_010.json",
+    "review/history/claude_handoff_round_011.json",
+    "review/history/claude_handoff_round_012.json"
+  ],
+  "acknowledged": [
+    "review/codex_to_claude_014.md (desk 800 x 25 user-measured; keep the symmetric centred stand; move, do not rescale; re-check the view at the new depth; state whether part hashes/relative transforms are unchanged)",
+    "review/supervisor_to_claude_round_011.md (FR9-01 closed)",
+    "references/user_measurements/desk_20261129.json"
+  ],
+  "working_directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv-cad\\Scripts\\python.exe (CPython 3.12.2, cadquery 2.8.0)",
+  "git_commit": "be4dac5a2371b2a30e0a1616d92667e8f70f86c1",
+  "git_note": "round 13 commit stages only Claude-owned paths (cad/camera_stand/**, review/claude_handoff.json, review/history/claude_handoff_round_012.json, 02_交流与审查记录.md).",
+  "human_readable_report": "02_交流与审查记录.md (第 13 轮 Claude 提交 section)",
+  "changed_files": {
+    "modified": [
+      "cad/camera_stand/stand_parameters.json"
+    ],
+    "added": [
+      "review/history/claude_handoff_round_012.json",
+      "cad/camera_stand/out/stl/angle_block_60deg.stl",
+      "cad/camera_stand/out/step/angle_block_60deg.step"
+    ],
+    "regenerated_outputs": [
+      "cad/camera_stand/out/assembly_manifest.json",
+      "cad/camera_stand/out/assembly_sequence.json",
+      "cad/camera_stand/out/bom.json",
+      "cad/camera_stand/out/interference_report.json",
+      "cad/camera_stand/out/mesh_report.json",
+      "cad/camera_stand/out/parts_manifest.json",
+      "cad/camera_stand/out/step/assembly_camera_stand.step",
+      "cad/camera_stand/out/preview_iso.png",
+      "cad/camera_stand/out/preview_front.png",
+      "cad/camera_stand/out/preview_side.png"
+    ],
+    "stl_diff_vs_previous_commit": [],
+    "untouched_by_design": [
+      "cad/camera_stand/build_camera_stand.py",
+      "all other part geometry",
+      "src/",
+      "tests/",
+      "scripts/"
+    ]
+  },
+  "file_sha256": {
+    "cad/camera_stand/stand_parameters.json": "a4ef12d4b15e38ddfe0c32147be69f286d3bfb98d712e44465a89095733f18e7",
+    "cad/camera_stand/out/assembly_manifest.json": "b727865b4fe9d2b09fc20fe1de7baa640d8e9eec7f1fe10055fe367c29aaacf3",
+    "cad/camera_stand/out/assembly_sequence.json": "e1457b24d7a56be8640ba2ed35597db33b4920d5d99a8a59ccc80ddcd0745f6e",
+    "cad/camera_stand/out/bom.json": "11411715dd06c46b2e9605a54cbb722126291b931ac5e8ad2f2f3daa477a9221",
+    "cad/camera_stand/out/interference_report.json": "c2e0006c8a175d19a646fe69e0d86e7c5680bcefcfb899f5a2f8598ef36d6f94",
+    "cad/camera_stand/out/mesh_report.json": "05324efd775f3a6ab93c0f2f590030731de9c9eeae42e01f14feca82080b7bca",
+    "cad/camera_stand/out/parts_manifest.json": "a31741479d8650a5efa42f749fc80c968d3e09c99bdae174af2e65958e81f604",
+    "cad/camera_stand/out/step/assembly_camera_stand.step": "53f7dd064dd9cff988ed04b46766ff8c72ce87ec5b3e487fc48d3ccf650b3b35",
+    "cad/camera_stand/out/preview_iso.png": "743171de25acd1d72b0200871d3fdbeb87b8a32111dc629a47720cd3b59711f2",
+    "cad/camera_stand/out/preview_front.png": "3e8e6572d1edd7516540b0ae9ced8b41830da89a5c89fa42bb77c9e62e7da6ea",
+    "cad/camera_stand/out/preview_side.png": "7cb5c3c84fbf2f742d48001740bf7551da22eb44227a000671d396b46d615f4a",
+    "stl": {
+      "cad/camera_stand/out/stl/angle_block_60deg.stl": "5e527f58613f9cf2907c09d5939872326e2e33014876e6b753ea02166664af8e",
+      "cad/camera_stand/out/stl/angle_block_65deg.stl": "06fdeb0658b2023ea6dc4bf15aa44568575b86c7db1b17c679ef7502dcc8e6ae",
+      "cad/camera_stand/out/stl/angle_block_70deg.stl": "af2e3fc563a523d69b0f70c321f8bb379b581549ea48ab68c3b824262413fce7",
+      "cad/camera_stand/out/stl/angle_block_75deg.stl": "38f26fabe4f6a995922388a0de6677ba57a2d45b0125abc73d55431f4f44a1c9",
+      "cad/camera_stand/out/stl/cable_clip.stl": "d8ff6360574bae922108098fa1ebf07f24f6bbeb0e5a6e82d9fe770b9336d68e",
+      "cad/camera_stand/out/stl/camera_envelope_nominal.stl": "b5da9b17965046f7bdc5fcfdbbba1091297f3694d0b2b1773899294231dbd3a4",
+      "cad/camera_stand/out/stl/clamp_base.stl": "9bc586a9210a9de4774bcd7d23e75e0dd642dcfa38ffd25d0322312180ce62a3",
+      "cad/camera_stand/out/stl/clamp_wedge.stl": "ab288a05370a30a62fcdda45cb4762f531444af8ffd7dfc232c8f23260289fa9",
+      "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": "2b337bee97703e8e6bc0ad9f4948cdb59d547e89cd1e36958e7cfee59708eb44",
+      "cad/camera_stand/out/stl/desk_nominal_reference.stl": "c532377bf387db5b8634caecb8b2489f03eb890b8c11726f91d002df7b3ef813",
+      "cad/camera_stand/out/stl/pin_conn_68.stl": "16cdb8be672a9266340957832fed0c47575ac53977778a79d19a370437e96e10",
+      "cad/camera_stand/out/stl/pin_ear_43.stl": "f383ba2e3a725bae6d83c056c791c8d51ec2aad9412db5609bd0162f1e0b0cf1",
+      "cad/camera_stand/out/stl/pin_foot_62.stl": "72490865bfce7b0ef37519c505e78e0e0e41f4d90ade74c449a495ba0e3bbde3",
+      "cad/camera_stand/out/stl/pin_lock_14.stl": "4e39851d6b81028586b278a0033f226048b52d36ef1a2bbbf7d98fe5c9b7e3ab",
+      "cad/camera_stand/out/stl/pin_long_60.stl": "b10da48bb62825043e68673703ea8257de7b9dd18736b3dc4ee22d2277544fe2",
+      "cad/camera_stand/out/stl/pin_stop_24.stl": "cd8effecad242536ed5aadb320f4bcd3bc90aef2c7e08dec619c02e103a9697e",
+      "cad/camera_stand/out/stl/pin_tube_52.stl": "fc8d6336bc5d6db77f657ab12ba5c3341157bcf50fb15daa8156d4d1b5bd1c7c",
+      "cad/camera_stand/out/stl/post_segment_150.stl": "79cee33f1b15cb0c0553dc70b2be02b1e76cc1e45dc214cfb6ba05210ce849f1",
+      "cad/camera_stand/out/stl/soft_pad_floor.stl": "dd6ba489aa9968a2cacc62b27b942b50d4fbcae1f66b211b03073476e5dcdf7a",
+      "cad/camera_stand/out/stl/soft_pad_floor_free.stl": "13bf3befd002d3577ce43c00b4c1fba2be299d476e5c2deb14bdd38b3427a825",
+      "cad/camera_stand/out/stl/soft_pad_rear.stl": "e1d570c5e49e5f2481dbbbeca16af570efe9834e82fbd7da4b568ab5b4992550",
+      "cad/camera_stand/out/stl/soft_pad_rear_free.stl": "6da8ef12d9f9b81945afa2015b19f3bebc3ab75fb21ecaafff314b531629e632",
+      "cad/camera_stand/out/stl/soft_pad_top.stl": "b9c3131a34e9247bc19c6d3e57847dc8fbb372d712c1e59a6bf7b33fbfc9bbbf",
+      "cad/camera_stand/out/stl/soft_pad_top_free.stl": "7160c0b6af75ec7f4f077ee5cc5b679b6beae8bf4e0a71b239d61a12090f7f16",
+      "cad/camera_stand/out/stl/t_head.stl": "f4b7ef284a511909ce70c3d39338f5a4015431687e900a8fd792a62676adf3fa",
+      "cad/camera_stand/out/stl/usb_plug_envelope.stl": "bc58575784331f3a256b206cb96382b565862c207d8c077dd11f00ecae9e5db8",
+      "cad/camera_stand/out/stl/zed_cradle.stl": "bff6025ab3b444c508a06ad7ffc40b27f9b07335db8b1ec4b881f8dd04ca72ab",
+      "cad/camera_stand/out/stl/zed_retention_bar.stl": "1e47d96d41eccbb95f9bce493cd1b567a51f180c596775553c7d76541201ac82"
+    }
+  },
+  "commands_run": [
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/build_camera_stand.py",
+      "exit_code": 0,
+      "log": "cad/camera_stand/out/build_log.txt (git-ignored)",
+      "result": "28 parts; stand 27 instances 345 pairs 0 interference at 60/65/70/75; wedge 33 thicknesses, symmetry, negative controls, rebuild, pad BOM pass; 22.3 s"
+    },
+    {
+      "cmd": "PYTHONUTF8=1 .venv-cad/Scripts/python.exe cad/camera_stand/render_preview.py",
+      "exit_code": 0,
+      "result": "previews re-rendered at the 800 mm depth"
+    }
+  ],
+  "hardware_connected": false,
+  "hardware_actions": "none",
+  "layout_update": {
+    "desk": {
+      "depth_y_mm": 800,
+      "thickness_mm": 25,
+      "width_x_mm": "900 provisional (not measured)",
+      "source": "references/user_measurements/desk_20261129.json"
+    },
+    "what_moved": "clamp_base / clamp_wedge / stop pins / posts / t_head / camera set: translation +200 mm in Y (desk_edge_y 600 -> 800); robot bases and the provisional workspace (y 150..450) unchanged",
+    "what_did_not_change": "every part's geometry and the relative transforms between parts; the desk reference slab is now 900 x 800 x 25; nominal thickness 25 lies inside the clamp's 19-27 mm range (nominal case: pair pins at hole 97, play 4.2, stop 10.4)",
+    "achieved": {
+      "symmetry_plane_x": 450,
+      "column_x": 450,
+      "column_y": 730,
+      "camera_x": 450,
+      "bar_y": 670,
+      "bar_axis_z": 519.0,
+      "forward_offset_mm": 60,
+      "achieved_camera_centre_mm": [
+        450,
+        638.862,
+        566.855
+      ],
+      "camera_height_above_desk_mm": 566.86,
+      "desk_edge_y": 800,
+      "pitch_deg": 60,
+      "stop_pins_nominal": {
+        "found": true,
+        "kind": "pair",
+        "hole_y": 97,
+        "xs": [
+          -15,
+          15
+        ],
+        "heel_y": 90.0,
+        "backout_play_mm": 4.2,
+        "stop_height_mm": 10.4,
+        "crest_above_face_at_hole_mm": 11.8
+      }
+    },
+    "pitch_variants_at_800": {
+      "60deg": {
+        "axis_hit": [
+          450.0,
+          311.6,
+          0.0
+        ],
+        "corners_visible": true,
+        "pairwise": true,
+        "symmetry": true
+      },
+      "65deg": {
+        "axis_hit": [
+          450.0,
+          373.4,
+          0.0
+        ],
+        "corners_visible": true,
+        "pairwise": true,
+        "symmetry": true
+      },
+      "70deg": {
+        "axis_hit": [
+          450.0,
+          432.4,
+          0.0
+        ],
+        "corners_visible": true,
+        "pairwise": true,
+        "symmetry": true
+      },
+      "75deg": {
+        "axis_hit": [
+          450.0,
+          488.3,
+          0.0
+        ],
+        "corners_visible": true,
+        "pairwise": true,
+        "symmetry": true
+      }
+    },
+    "pitch_choice": "printed-block choice, not a continuous axis: 60 deg default (axis hit y~315 vs look-at 300); 65/70/75 remain built and checked (axis hits ~377/434/488, the last behind the workspace); nominal 90x60 frustum sees all four provisional corners for every option - NOT a calibration, occlusion by the arms not modelled"
+  },
+  "verified_results": [
+    "generator exit 0; 27 instances, 345 pairs 0 interference in all four pitch scenes; symmetry pass; wedge 33 thickness cases pass",
+    "part STLs unchanged except the added angle_block_60deg (see stl_diff_vs_previous_commit)",
+    "camera centre [450, 638.862, 566.855] mm, 566.86 mm above the desk at pitch 60"
+  ],
+  "unverified_claims": [
+    "desk width, edge profile, underside apron clearance and material are unmeasured; 800/25 are user-reported",
+    "no slicing/printing/load/vibration test; arm sweep against the head not modelled; FOV nominal only",
+    "software: M2 remains an offline candidate (FR10-01 fixed in round 12, awaiting review)"
+  ],
+  "needs_user": [
+    "desk width (left-right) and whether the rear edge has clearance underneath for the clamp's bottom arm (118 mm deep, 8-31 mm below the board)",
+    "preferred pitch block once the real camera view is seen"
+  ],
+  "next_step": "Await reviews of rounds 12/13; no further CAD change planned unless the review or the user asks.",
+  "questions_for_reviewer": [
+    "Pitch default moved from 75 to 60 at the new depth (axis hit nearest the target). Acceptable, or keep 75 as the delivered default and treat 60 as an option?"
+  ]
+}

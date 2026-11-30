@@ -1,0 +1,226 @@
+{
+  "review_round": 18,
+  "reviewed_utc": "2026-11-29T07:47:39.010997+00:00",
+  "review_type": "independent_frozen_capture_clock_generation_and_queue_boundary_review",
+  "summary": "冻结112文件/49声明SHA匹配，独立402 pytest通过。FR15-01高水位反例关闭；原跨session read、严格早于新会话的stamp以及无stamp/无flush门控均修复。但合法非递减时钟在重开边界取相同值时，旧帧仍可获verified/complete：新FR18-01 P2由独立源和作者原装FakeFrameSource双重复现。只剩这一个本轮阻断项。CAD30个网格/27实例姿态不变，FR16-01、FR12-05和Round17预压文案修正已核对。",
+  "verdict": {
+    "status": "single_capture_queue_boundary_change_required",
+    "blocking_findings": [
+      "FR18-01"
+    ],
+    "can_continue_offline": true,
+    "FR15_01_closed": true,
+    "FR15_02_closed": false,
+    "real_camera_robot_acceptance": false,
+    "CAD_Round17_limited_geometry_acceptance_unchanged": true
+  },
+  "baseline": {
+    "implementation_commit": "9508322717f4fff0a78d4129766aa95190f46a12",
+    "head_at_freeze": "c7ddcfa506fa1b7f568a807b2815d4fd1403b9bb",
+    "handoff_sha256": "86d085c9a5c6e972ac2c3a3faf22d1e65cb245ac97a1b7bad0791d5bbf58ebf8",
+    "snapshot_manifest": "review/formal_round_018_evidence/software_round018_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "dfaed55ba4c04ee78621d9e184061df09d117600ea9a60727395891e988a3f84",
+    "captured_start_utc": "2026-11-29T07:40:45.770022+00:00",
+    "captured_end_utc": "2026-11-29T07:40:46.084900+00:00",
+    "files": 112,
+    "source_hash_count": 49,
+    "source_hashes_all_match": true,
+    "implementation_diff_empty": true,
+    "M0_M2_unchanged_from_round15": {
+      "src/nexarm_transfer/guarded_follower.py": true,
+      "src/nexarm_transfer/protocol.py": true,
+      "src/nexarm_transfer/state_validity.py": true,
+      "src/nexarm_transfer/command_guard.py": true,
+      "src/nexarm_transfer/contracts.py": true,
+      "src/nexarm_transfer/offline_acceptance.py": true,
+      "scripts/m0_artifact_binding_negative_control.py": true,
+      "scripts/m0_environment_audit.py": true,
+      "scripts/m0_interface_audit.py": true,
+      "scripts/m0_offline_smolvla_check.py": true
+    }
+  },
+  "findings": [
+    {
+      "id": "FR18-01",
+      "severity": "P2",
+      "status": "confirmed_equal_timestamp_causal_attribution_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/capture.py",
+          "lines": "243-258,323-337,494-509"
+        },
+        {
+          "file": "tests/test_capture.py",
+          "context": "open-time frame and queue-isolation test controls"
+        }
+      ],
+      "issue": "仅用host_stamp < session_open_t判旧帧无法判定相等时刻的来源，旧stamp==新open会被作为verified。内置FakeFrameSource还违反自己的flush合同：read认为available_at<=now已可读，flush却只删除available_at<now；同一时刻已经排队的旧帧会残留。manager看到flush返回即把该源记为隔离完成，所以无stamp旧帧也会在新session以poll/verified/age0被选中。",
+      "reproduction": {
+        "evidence": "review/formal_round_018_evidence/software_round018_independent_results.json#equal_boundary",
+        "no_flush_stamped": [
+          "session1在t100打开，旧Frame(seq0,host_stamp100)已在源队列；不推进clock，close_all→open_all(session2)。",
+          "poll读取旧帧，stamp等于session_open_t，所以pre_session检查不拒绝；select完整且frame.session_id=2。"
+        ],
+        "author_FakeFrameSource": [
+          "使用作者原装FakeFrameSource：t99打开session1，计划frame.available_at=100。",
+          "t100该帧已经满足read的<=条件，但未读取；在同一t100 close→open(session2)，open调用flush。",
+          "flush只丢弃<100，旧frame100残留。分别测试driver stamp auto和host_stamp=None，两者都complete=True；无stamp帧被重盖poll100并标verified。"
+        ],
+        "observed": {
+          "old_session": 1,
+          "assigned_new_session": 2,
+          "session_open_time_s": 100,
+          "old_frame_available_at_s": 100,
+          "stamped_complete": true,
+          "unstamped_complete": true,
+          "unstamped_queue_isolation": "verified",
+          "unstamped_time_provenance": "poll",
+          "unstamped_age_s": 0
+        },
+        "controls": [
+          "available_at99.99在t100 reopen被作者flush丢弃，selection incomplete，说明只漏相等边界。",
+          "独立正确源按因果顺序清空全部已排队帧；同一clock100下flush后无旧帧可选。随后真正新追加的Frame仍在clock100可被选择：不要求时间严格递增。",
+          "无stamp且无flush来源继续保持unverified/incomplete。原FR15时钟回退/跨read/session旧stamp反例继续拒绝。"
+        ],
+        "boundary": "非递减时钟允许相同读数（包括有限分辨率）；本反例没有时钟回退。证实纯软件和内置假源合同问题，不声称真实SDK已经出现相同缓冲行为。"
+      },
+      "requested_change": "按flush调用前后/源generation建立可追踪因果隔离。内置假源flush必须丢弃调用前已经排队且可读的全部帧，包括available_at==now；真正flush后新追加帧仍可属于新session，即使clock值相同。对没有有效队列隔离证明的stamped源，stamp==open_time本身无法证明新session，应拒绝/标unverified或由独立generation证据归属，不能默认verified。",
+      "closure_conditions": [
+        "保持时钟完全不推进，分别复现无flush有stamp及内置Fake有/无stamp三条旧帧路径；均不得complete或污染新session可用缓存。",
+        "保留同一时刻flush后真正新追加帧的正控，证明修复依赖因果顺序而非强迫FakeClock.advance、假设时间严格递增或改变max_age。",
+        "覆盖已排队available<、==、>flush边界的语义，并保留源read/session绑定与无隔离diagnostic门控。",
+        "旧FR15高水位、close/reopen、资源回滚/重试、数据错误CLI非0不回退；不重复未改CAD/模型/相同姿态渲染。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR15-01",
+      "status": "closed_offline",
+      "result": "_hwm由每次归因时钟读取提交，poll无帧也检查。独立open98→poll100读stamp99→首select99.01反例现在RuntimeError(high-water mark100)；作者新增多源poll间回退测试随402套件通过。",
+      "evidence": "review/formal_round_018_evidence/software_round018_independent_results.json#capture_boundaries.rollback"
+    },
+    {
+      "id": "FR15-02",
+      "status": "original_cases_fixed_equal_boundary_open_as_FR18_01",
+      "result": "旧read在session1开始、close/reopen后返回会丢弃；stamp100<open100.01拒绝；无stamp无flush不进入合格bundle。FR18-01是因果隔离的等时刻端点，未将原反例继续记失败。",
+      "evidence": "review/formal_round_018_evidence/software_round018_independent_results.json#capture_boundaries and unverified_control"
+    },
+    {
+      "id": "FR12-03/FR12-04",
+      "status": "remains_closed_in_original_offline_scope",
+      "result": "原NaN timestamp、null std、错episode物理range仍CLI1；干净基线0。未修改原七个40行数据集。"
+    },
+    {
+      "id": "FR12-05",
+      "status": "closed_status_naming",
+      "result": "train_only_numeric_match_contamination_not_detected和stats_all_episode_contamination_not_detected现在表达数值/污染检测；unknown分支保留，新增note声明数值不证明生成过程，未虚构生成记录。"
+    },
+    {
+      "id": "FR16-01",
+      "status": "closed_documentation",
+      "result": "arms reach toward +Y (into the desk); centre spacing 370 mm is user-reported (codex_018, FR16-01 wording fix); the 75 mm y position and the absolute x placement remain display assumptions (photo gives no scale)"
+    },
+    {
+      "id": "FR14-01",
+      "status": "remains_closed_in_Round17_limited_geometry_scope",
+      "result": "本轮只更新预压从耳槽约0.2 mm开始、到相机顶面0.5 mm的说明；30 STL和27实例姿态相同，两生成器AST除字符串外一致。未重建或重做几何检查来重复已有证据。"
+    },
+    {
+      "id": "FR10-01/FR8-03",
+      "status": "remains_closed_in_Round12_offline_scope",
+      "result": "M0/M2核心10文件与Round15相同；未重跑缓存模型或独立总线矩阵。"
+    }
+  ],
+  "verified_scope": [
+    "112文件固定，49作者文件声明匹配；src/tests/scripts/CAD实现diff为空，结束时冻结文件未变。",
+    "独立项目.venv在冻结目录运行python -m pytest tests -q -p no:cacheprovider，exit0，402通过（72×5+42）；HF离线，无设备/网络下载。",
+    "复用独立严格假源重放Round15真实反例与资源after-effect回滚；增加等时刻queue因果反例，并用作者未修改FakeFrameSource复现有stamp/无stamp两种情况。",
+    "正确drain源对照证明同一时刻旧帧丢弃且flush后新帧可接受；没有使用严格递增假设掩盖边界。",
+    "读取实际capture调用路径、dataset命名变更和完整handoff；原七个40行合成数据及四个CLI子进程保留。",
+    "CAD只作源代码/字符串差异与哈希/变换比较：30 STL、27实例姿态、stand_parameters均与Round17相同；未运行CAD生成器、布尔/物理仿真或root渲染。"
+  ],
+  "CAD_metadata_evidence": {
+    "stl_count": 30,
+    "all_STL_unchanged": true,
+    "stl_hash_matches": {
+      "angle_block_45deg.stl": true,
+      "angle_block_60deg.stl": true,
+      "angle_block_65deg.stl": true,
+      "angle_block_70deg.stl": true,
+      "angle_block_75deg.stl": true,
+      "cable_clip.stl": true,
+      "camera_envelope_nominal.stl": true,
+      "clamp_base.stl": true,
+      "clamp_wedge.stl": true,
+      "clamp_wedge_NO_FLANGE_negative_control.stl": true,
+      "desk_nominal_reference.stl": true,
+      "pin_conn_68.stl": true,
+      "pin_ear_43.stl": true,
+      "pin_foot_62.stl": true,
+      "pin_lock_14.stl": true,
+      "pin_long_60.stl": true,
+      "pin_stop_24.stl": true,
+      "pin_tube_52.stl": true,
+      "post_segment_150.stl": true,
+      "soft_pad_floor.stl": true,
+      "soft_pad_floor_free.stl": true,
+      "soft_pad_rear.stl": true,
+      "soft_pad_rear_free.stl": true,
+      "soft_pad_top.stl": true,
+      "soft_pad_top_free.stl": true,
+      "t_head.stl": true,
+      "usb_plug_envelope.stl": true,
+      "zed_cradle.stl": true,
+      "zed_cradle_NO_PAD_CHANNEL_negative_control.stl": true,
+      "zed_retention_bar.stl": true
+    },
+    "all27_instance_poses_unchanged": true,
+    "builder_AST_equal_ignoring_string_constants": {
+      "cad/build_cad.py": true,
+      "cad/camera_stand/build_camera_stand.py": true
+    },
+    "stand_parameters_unchanged": true,
+    "robot_layout_wording": "arms reach toward +Y (into the desk); centre spacing 370 mm is user-reported (codex_018, FR16-01 wording fix); the 75 mm y position and the absolute x placement remain display assumptions (photo gives no scale)",
+    "sequence_step9_note": "floor and rear pads, camera; the FREE-state top pad (2.5 mm) is seated in the bar's underside pocket and the bar + pad slide in from +X through the ear notches and wall slots, pre-compressing the pad from the moment it enters the ear notch (~0.2 mm) to the full 0.5 mm over the camera top (FR14-01 channel; force/friction untested); then the ear snap pins from above; USB plug on the +X side last",
+    "scope": "Targeted metadata/identity only; no CAD builds or geometric tests."
+  },
+  "reviewer_answers": [
+    {
+      "question": "For a real driver that offers neither arrival stamps nor a flush(), should the manager REFUSE to open the source (fail-closed) rather than ingesting unverified frames that can never complete a tick? Current behaviour is ingest-and-mark so the operator can see the frames while the tick stays incomplete.",
+      "answer": "可以继续打开并显示诊断帧，不必为了预览一律拒绝open；关键是未验证来源始终不能使控制/合格数据tick完整。本轮独立无stamp无flush对照已证实complete=False。调用者必须使用完整bundle资格和session/generation，不能只见payload就录成合格样本或驱动策略；若某部署要求所有源具备可验证隔离，可在其严格初始化层拒绝。FR18-01先修，否则“有flush”目前也会错误标verified。"
+    }
+  ],
+  "documentation_note": "handoff的stage/commands_run/changed_files记录为注释再导出，而git_note和fr16_01仍保留no CAD rebuild/regeneration。按实际文件与AST/hash证据，本轮几何不变但存在导出再生成，不能将两者混为同一说法；不因此重复CAD。",
+  "not_verified": [
+    "真实相机SDK flush是否清空驱动缓冲、timestamp来源/时钟域/分辨率、曝光同步或真实多线程调度。",
+    "真实LeRobot视频加载、实采数据、训练、任务成功或机器人控制。本轮不需要用户操作设备。",
+    "统计生成记录尚未实施，数值匹配不是生成过程证明。",
+    "切片、实物装配/TPU压缩力/摩擦/寿命、30.8 mm²窄承托面的承重与整体夹紧/振动仍未验。"
+  ],
+  "current_scope": {
+    "camera_pitch_deg": 45,
+    "base_center_spacing_mm": 370,
+    "desk_depth_Y_mm": 800,
+    "desk_thickness_mm": 25,
+    "installation_clearance_total_mm": 2,
+    "display_pose_owner": "root按020调整为对称±15度展示并验证静态视图，本轮不重复；非真实关节读数或动态避碰"
+  },
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [],
+    "live_handoff_round": 18,
+    "review_basis": "仅完整Round18冻结交付"
+  },
+  "author_test_log_observed": {
+    "source": "outputs/m0/pytest_round18.txt",
+    "saved": "review/formal_round_018_evidence/author_pytest_round18.txt",
+    "sha256": "ae3737ee8226e8620cd47d59f43fa90d54c9620f1a3d09dad35b43bff7aa07d0",
+    "note": "手工列于commands_run，未给独立声明hash；审查另行运行402测试。"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_018_evidence/evidence_manifest.json",
+    "sha256": "7ae497ebae084baad72c85586e75fecec439d3d770f70691c3f8e1292c409266",
+    "files": 162
+  }
+}

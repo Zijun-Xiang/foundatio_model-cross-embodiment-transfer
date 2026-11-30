@@ -1,0 +1,19 @@
+{
+  "scene_sha256": "8dce806ba164b6606d4060778b8c1349c23b8fc4b0060b5838ffa11eeb1a052c",
+  "previous_scene_sha256": "7387dfc3ef38f5d7be042e6d23b3b6b886b9464e5c77e12c2e9a799ca666d9d7",
+  "only_two_joint1_keyframe_entries_changed": true,
+  "changes": [
+    {
+      "index": 0,
+      "before": "0.959931088597",
+      "after": "0.261799387799"
+    },
+    {
+      "index": 5,
+      "before": "-0.959931088597",
+      "after": "-0.261799387799"
+    }
+  ],
+  "all_non_keyframe_xml_identical": true,
+  "hardware_access": false
+}

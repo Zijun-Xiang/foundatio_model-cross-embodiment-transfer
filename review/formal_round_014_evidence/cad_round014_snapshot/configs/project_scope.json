@@ -1,0 +1,33 @@
+{
+  "revision": "2026-11-29-symmetric-stand-measured-desk",
+  "authority": "Explicit user scope reduction in root chat",
+  "mechanical_deliverable": "Compact printable ZED Mini camera stand and screw-free camera cradle only",
+  "excluded_current_mechanical_scope": [
+    "Full printed experimental platform and tiled tabletop",
+    "Printed robot bases and base-surrounding cutout modules",
+    "Old platform anchor tiles and footplate remediation"
+  ],
+  "robot_support": "Existing OEM baseplates and clamps on existing desk",
+  "preferred_concept": "Centered small desk clamp and segmented column with equal left/right T-shaped top support; centered ZED cradle with short forward offset if needed for optical clearance",
+  "symmetry_user_requirement": "Support should have a symmetric shape; explicit user message 2026-11-29",
+  "symmetry_implementation": "Left-right symmetric main support about the camera centre; actual one-sided USB connector/cable may remain locally asymmetric",
+  "alternative": "Two small desk clamps with a segmented crossbar if justified by view coverage or stiffness",
+  "printing_design_goal_max_dimension_mm": 200,
+  "printing_design_goal_is_user_hard_requirement": false,
+  "camera_screw_free": true,
+  "retain_for_history": "Old platform CAD and independent review reports; do not mark scoped-out findings repaired",
+  "desk_thickness_measured_mm": 25,
+  "filament_confirmed": null,
+  "nozzle_confirmed_mm": null,
+  "smolvla_software_scope": "Unchanged; complete current offline software handoff",
+  "simulation_scope": "Two followers on existing desk plus new camera stand; no leader arms",
+  "handoff": "review/codex_to_claude_015.md (supplements 011, 013, 014)",
+  "wrist_camera_mounts": "Retain existing bent metal brackets shown in 2026-11-29 user photos; no new wrist mount CAD",
+  "wrist_camera_evidence": "references/user_measurements/wrist_camera_20261129/evidence.json",
+  "desk_depth_y_measured_mm": 800,
+  "desk_width_x_measured_mm": null,
+  "desk_measurement_evidence": "references/user_measurements/desk_20261129.json",
+  "camera_pitch_down_deg_user_selected": 45,
+  "desk_installation_clearance_total_mm": 2,
+  "desk_minimum_unclamped_opening_mm": 27
+}

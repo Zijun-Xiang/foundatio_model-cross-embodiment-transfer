@@ -1,0 +1,715 @@
+{
+  "status": "simulation-derived actual angle-block assembly, not an independently released manufacturing handoff",
+  "source_snapshot": "simulation/cad_snapshot/22483a644c088adf",
+  "source_commit": "959d48a2ca5b437aef46ac05bbd5cb6fc5f75c4a",
+  "source_builder_sha256": "81bfe5435ceadad0d00c4cb4769b901cfa16f1d6861637812f06ec07e78e8f0f",
+  "pitch_deg": 70,
+  "desk": {
+    "width_x": 900,
+    "depth_y": 600,
+    "thickness_nominal": 25,
+    "thickness_range_design": [
+      19,
+      27
+    ],
+    "thickness_check_step": 0.5,
+    "clamp_edge": "rear",
+    "note": "900 x 600 and 25 mm are placeholders (pending_measurement); the clamp hooks the REAR edge (y = depth_y) on the centreline x = camera.x. If the rear edge is against a wall a side-edge variant needs a longer forward reach (not designed)."
+  },
+  "instances": [
+    {
+      "instance": "desk_nominal_reference",
+      "part": "desk_nominal_reference",
+      "stl": "simulation/angle_candidates/stl/desk_nominal_reference.stl",
+      "step": "simulation/angle_candidates/step/desk_nominal_reference.step",
+      "translation_mm": [
+        450.0,
+        300.0,
+        -25.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.72,
+        0.7,
+        0.45,
+        1.0
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "clamp_base",
+      "part": "clamp_base",
+      "stl": "simulation/angle_candidates/stl/clamp_base.stl",
+      "step": "simulation/angle_candidates/step/clamp_base.step",
+      "translation_mm": [
+        450.0,
+        600.0,
+        0.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "color_rgba": [
+        0.35,
+        0.35,
+        0.4,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement"
+    },
+    {
+      "instance": "clamp_wedge",
+      "part": "clamp_wedge",
+      "stl": "simulation/angle_candidates/stl/clamp_wedge.stl",
+      "step": "simulation/angle_candidates/step/clamp_wedge.step",
+      "translation_mm": [
+        450.0,
+        570.0,
+        -25.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        180.0
+      ],
+      "color_rgba": [
+        0.45,
+        0.6,
+        0.45,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "placeholder_pending_measurement",
+      "wedge_y_start_local": 30.0
+    },
+    {
+      "instance": "pin_stop_0",
+      "part": "pin_stop_24",
+      "stl": "simulation/angle_candidates/stl/pin_stop_24.stl",
+      "step": "simulation/angle_candidates/step/pin_stop_24.step",
+      "translation_mm": [
+        465.0,
+        503.0,
+        -34.6
+      ],
+      "rotation_deg_xyz": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "stop_hole": [
+        "pair",
+        -15,
+        97
+      ]
+    },
+    {
+      "instance": "pin_stop_1",
+      "part": "pin_stop_24",
+      "stl": "simulation/angle_candidates/stl/pin_stop_24.stl",
+      "step": "simulation/angle_candidates/step/pin_stop_24.step",
+      "translation_mm": [
+        435.0,
+        503.0,
+        -34.6
+      ],
+      "rotation_deg_xyz": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed",
+      "stop_hole": [
+        "pair",
+        15,
+        97
+      ]
+    },
+    {
+      "instance": "post_1",
+      "part": "post_segment_150",
+      "stl": "simulation/angle_candidates/stl/post_segment_150.stl",
+      "step": "simulation/angle_candidates/step/post_segment_150.step",
+      "translation_mm": [
+        450.0,
+        530.0,
+        89.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_2",
+      "part": "post_segment_150",
+      "stl": "simulation/angle_candidates/stl/post_segment_150.stl",
+      "step": "simulation/angle_candidates/step/post_segment_150.step",
+      "translation_mm": [
+        450.0,
+        530.0,
+        239.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "post_3",
+      "part": "post_segment_150",
+      "stl": "simulation/angle_candidates/stl/post_segment_150.stl",
+      "step": "simulation/angle_candidates/step/post_segment_150.step",
+      "translation_mm": [
+        450.0,
+        530.0,
+        389.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        -90.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.55,
+        0.55,
+        0.6,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_boss",
+      "part": "pin_foot_62",
+      "stl": "simulation/angle_candidates/stl/pin_foot_62.stl",
+      "step": "simulation/angle_candidates/step/pin_foot_62.step",
+      "translation_mm": [
+        450.0,
+        495.0,
+        24.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_joint_1",
+      "part": "pin_tube_52",
+      "stl": "simulation/angle_candidates/stl/pin_tube_52.stl",
+      "step": "simulation/angle_candidates/step/pin_tube_52.step",
+      "translation_mm": [
+        450.0,
+        498.0,
+        174.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_post_joint_2",
+      "part": "pin_tube_52",
+      "stl": "simulation/angle_candidates/stl/pin_tube_52.stl",
+      "step": "simulation/angle_candidates/step/pin_tube_52.step",
+      "translation_mm": [
+        450.0,
+        498.0,
+        324.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "t_head",
+      "part": "t_head",
+      "stl": "simulation/angle_candidates/stl/t_head.stl",
+      "step": "simulation/angle_candidates/step/t_head.step",
+      "translation_mm": [
+        450.0,
+        530.0,
+        464.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.45,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_head_post",
+      "part": "pin_conn_68",
+      "stl": "simulation/angle_candidates/stl/pin_conn_68.stl",
+      "step": "simulation/angle_candidates/step/pin_conn_68.step",
+      "translation_mm": [
+        450.0,
+        492.0,
+        474.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_angle_block_70deg",
+      "part": "angle_block_70deg",
+      "stl": "simulation/angle_candidates/stl/angle_block_70deg.stl",
+      "step": "simulation/angle_candidates/step/angle_block_70deg.step",
+      "translation_mm": [
+        450.0,
+        470.0,
+        504.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.2,
+        0.5,
+        0.8,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_block_crossbar",
+      "part": "pin_long_60",
+      "stl": "simulation/angle_candidates/stl/pin_long_60.stl",
+      "step": "simulation/angle_candidates/step/pin_long_60.step",
+      "translation_mm": [
+        450.0,
+        435.0,
+        519.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_cradle",
+      "part": "zed_cradle",
+      "stl": "simulation/angle_candidates/stl/zed_cradle.stl",
+      "step": "simulation/angle_candidates/step/zed_cradle.step",
+      "translation_mm": [
+        450.0,
+        454.8626761410301,
+        556.5078777683674
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.9,
+        0.5,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_dovetail_lock",
+      "part": "pin_lock_14",
+      "stl": "simulation/angle_candidates/stl/pin_lock_14.stl",
+      "step": "simulation/angle_candidates/step/pin_lock_14.step",
+      "translation_mm": [
+        450.0,
+        466.138987590461,
+        552.4036360484594
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_soft_pad_floor",
+      "part": "soft_pad_floor",
+      "stl": "simulation/angle_candidates/stl/soft_pad_floor.stl",
+      "step": "simulation/angle_candidates/step/soft_pad_floor.step",
+      "translation_mm": [
+        450.0,
+        451.29201673671554,
+        558.3927892831023
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+      "printed": false,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_soft_pad_rear",
+      "part": "soft_pad_rear",
+      "stl": "simulation/angle_candidates/stl/soft_pad_rear.stl",
+      "step": "simulation/angle_candidates/step/soft_pad_rear.step",
+      "translation_mm": [
+        450.0,
+        455.2179920414171,
+        573.565024382351
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+      "printed": false,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_camera_envelope_nominal",
+      "part": "camera_envelope_nominal",
+      "stl": "simulation/angle_candidates/stl/camera_envelope_nominal.stl",
+      "step": "simulation/angle_candidates/step/camera_envelope_nominal.step",
+      "translation_mm": [
+        450.0,
+        449.66016471237504,
+        558.29501929458
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.05,
+        0.05,
+        0.05,
+        0.5
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "cam_soft_pad_top",
+      "part": "soft_pad_top",
+      "stl": "simulation/angle_candidates/stl/soft_pad_top.stl",
+      "step": "simulation/angle_candidates/step/soft_pad_top.step",
+      "translation_mm": [
+        450.0,
+        427.9219965873109,
+        576.0507098349799
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.1,
+        0.1,
+        0.1,
+        0.9
+      ],
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured (installed-state reference, not a print file)",
+      "printed": false,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_retention_bar",
+      "part": "zed_retention_bar",
+      "stl": "simulation/angle_candidates/stl/zed_retention_bar.stl",
+      "step": "simulation/angle_candidates/step/zed_retention_bar.step",
+      "translation_mm": [
+        450.0,
+        426.512457656132,
+        576.5637400499684
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.3,
+        0.7,
+        0.3,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_ear_left",
+      "part": "pin_ear_43",
+      "stl": "simulation/angle_candidates/stl/pin_ear_43.stl",
+      "step": "simulation/angle_candidates/step/pin_ear_43.step",
+      "translation_mm": [
+        378.45,
+        463.1604698667824,
+        563.2249544602673
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_pin_ear_right",
+      "part": "pin_ear_43",
+      "stl": "simulation/angle_candidates/stl/pin_ear_43.stl",
+      "step": "simulation/angle_candidates/step/pin_ear_43.step",
+      "translation_mm": [
+        521.55,
+        463.1604698667824,
+        563.2249544602673
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "cam_usb_plug_envelope",
+      "part": "usb_plug_envelope",
+      "stl": "simulation/angle_candidates/stl/usb_plug_envelope.stl",
+      "step": "simulation/angle_candidates/step/usb_plug_envelope.step",
+      "translation_mm": [
+        527.25,
+        438.360535763927,
+        555.7566368120933
+      ],
+      "rotation_deg_xyz": [
+        70.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.9,
+        0.1,
+        0.9,
+        0.5
+      ],
+      "material": "reference (not printed)",
+      "printed": false,
+      "status": "reference"
+    },
+    {
+      "instance": "cable_clip",
+      "part": "cable_clip",
+      "stl": "simulation/angle_candidates/stl/cable_clip.stl",
+      "step": "simulation/angle_candidates/step/cable_clip.step",
+      "translation_mm": [
+        500.0,
+        470.0,
+        504.0
+      ],
+      "rotation_deg_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.7,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    },
+    {
+      "instance": "pin_cable_clip",
+      "part": "pin_long_60",
+      "stl": "simulation/angle_candidates/stl/pin_long_60.stl",
+      "step": "simulation/angle_candidates/step/pin_long_60.step",
+      "translation_mm": [
+        500.0,
+        428.3,
+        519.0
+      ],
+      "rotation_deg_xyz": [
+        -90.0,
+        0.0,
+        0.0
+      ],
+      "color_rgba": [
+        0.85,
+        0.2,
+        0.2,
+        1.0
+      ],
+      "material": "PETG candidate",
+      "printed": true,
+      "status": "designed"
+    }
+  ],
+  "all_pairs": {
+    "pairs_checked": 351,
+    "tolerance_mm3": 0.01,
+    "interferences": [],
+    "errors": [],
+    "pass": true
+  },
+  "camera_mount_scene_pass": true
+}

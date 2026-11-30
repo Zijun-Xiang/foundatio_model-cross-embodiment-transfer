@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-29T09:51:25.994813+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round026_snapshot",
+  "exit_code": 1,
+  "elapsed_s": 74.51575570000568,
+  "HF_DATASETS_CACHE": "../c26r",
+  "resolved_cache": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\c26r",
+  "offline_flags": [
+    "HF_HUB_OFFLINE",
+    "HF_DATASETS_OFFLINE",
+    "TRANSFORMERS_OFFLINE"
+  ],
+  "reason_for_rerun": "First reader tests hit Windows WinError206 due reviewer cache lock path length. Only own cache path shortened; no source/vendor change, downloads or installs."
+}

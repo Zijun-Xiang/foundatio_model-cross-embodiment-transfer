@@ -1,0 +1,122 @@
+{
+  "record_version": 2,
+  "purpose": "self-declared description binding meta/stats.json to the declared split subset, the data and metadata files (sha256), the key order and the declared generator; nexarm_transfer.dataset_check recomputes consistency on the present files. NOT evidence of the historical generation process and NOT evidence of real-data origin",
+  "split": {
+    "name": "train",
+    "episodes": [
+      0
+    ],
+    "declared_in": "meta/info.json splits",
+    "declared_by": "caller of write_stats_record (self-declared)"
+  },
+  "data_files": [
+    {
+      "path": "data/chunk-000/file-000.parquet",
+      "sha256": "2c638fe8e23a847adbbd59373e1970624053f27f65d1dfdce8608ae396d9a113",
+      "rows": 7,
+      "episodes_present": [
+        0,
+        1
+      ],
+      "rows_contributing": 4,
+      "contributes": true
+    }
+  ],
+  "metadata_files": [
+    {
+      "path": "meta/info.json",
+      "sha256": "fdced3bad156d78548b959ba5b561081dad7bbc15e97355bb86a08dbccebd40b"
+    },
+    {
+      "path": "meta/tasks.parquet",
+      "sha256": "2f7e7e65ba488e52acced7ccd94fa1bbf0b70a3e7459ef0bc8b2a636534cf84d"
+    },
+    {
+      "path": "meta/nexarm_splits.json",
+      "sha256": "bb9e95cf5cbd617bbb0636d9583dd8eb7df4a7794859592269f71eb9930d036e"
+    },
+    {
+      "path": "meta/nexarm_capture_trace.parquet",
+      "sha256": "0028d126779bb600971791c9f4ba93157063d9bcdb2cc1499f7543ffe71c9faf"
+    },
+    {
+      "path": "meta/nexarm_capture_rejections.json",
+      "sha256": "0c3fcb0114e58b33385a2fea587a41fc9768923fabb1f8962c74cb5d75a5b33e"
+    },
+    {
+      "path": "meta/nexarm_segments.json",
+      "sha256": "2624fd282702f2b5bae2a6209a9a7243c3e6623f3975969d3308a3d7e59b4e4d"
+    },
+    {
+      "path": "meta/episodes/chunk-000/file-000.parquet",
+      "sha256": "e9f940ecd97856ecffd078031a3a1ca2eb861459193ef4bea213d8bca5b6fa2a"
+    }
+  ],
+  "stats_file": {
+    "path": "meta/stats.json",
+    "sha256": "c53ae7533ab96f1c71ba753fe1d7c9464a2ceb6992c8803edc754e151fb17eb8"
+  },
+  "keys": [
+    {
+      "key": "observation.state",
+      "order": 0,
+      "dims": [
+        12
+      ],
+      "names": [
+        "left_shoulder_pan.pos",
+        "left_shoulder_lift.pos",
+        "left_elbow_flex.pos",
+        "left_wrist_flex.pos",
+        "left_wrist_roll.pos",
+        "left_gripper.pos",
+        "right_shoulder_pan.pos",
+        "right_shoulder_lift.pos",
+        "right_elbow_flex.pos",
+        "right_wrist_flex.pos",
+        "right_wrist_roll.pos",
+        "right_gripper.pos"
+      ],
+      "dtype": "float32"
+    },
+    {
+      "key": "action",
+      "order": 1,
+      "dims": [
+        12
+      ],
+      "names": [
+        "left_shoulder_pan.pos",
+        "left_shoulder_lift.pos",
+        "left_elbow_flex.pos",
+        "left_wrist_flex.pos",
+        "left_wrist_roll.pos",
+        "left_gripper.pos",
+        "right_shoulder_pan.pos",
+        "right_shoulder_lift.pos",
+        "right_elbow_flex.pos",
+        "right_wrist_flex.pos",
+        "right_wrist_roll.pos",
+        "right_gripper.pos"
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "numeric_conventions": {
+    "mean": "arithmetic mean over rows",
+    "std": "population standard deviation (ddof=0)",
+    "min_max": "elementwise over rows",
+    "count": "number of rows that contributed (one-element list; REQUIRED in stats.json when a record exists)",
+    "accumulation_dtype": "float64",
+    "non_finite_policy": "not allowed (checker fails on NaN/Inf)"
+  },
+  "generator": {
+    "name": "nexarm_transfer.bundle_recorder.EpisodeRecorder",
+    "module_sha256": "3532ffb2681a728cac2b04e199cc7d27dbfe551f2ce4076d8ad060e9e6c7d5a6",
+    "git_commit": "unknown",
+    "parameters": {
+      "review_negative_control": "merged_break_valid_policy"
+    },
+    "status": "self_declared: the checker verifies format and, for a locally resolvable nexarm_transfer module, the module hash; it cannot verify that this generator ran"
+  }
+}

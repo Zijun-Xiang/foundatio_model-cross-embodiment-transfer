@@ -1,0 +1,740 @@
+{
+  "assertions_passed": true,
+  "scope": "One independently instrumented real CPU mask-chain replay. No backward, optimizer, network, or source changes.",
+  "actual_lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+  "observed": {
+    "batch_records": [
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
+        ],
+        "dtype": "torch.bool",
+        "shape": [
+          2,
+          10
+        ],
+        "normalisation_max_errors": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "processor_language_keys": [
+          "observation.language.tokens",
+          "observation.language.attention_mask"
+        ],
+        "actual_image_shapes": {
+          "observation.images.zed_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ]
+        },
+        "declared_visual_shapes": {
+          "observation.images.zed_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_right": [
+            3,
+            32,
+            24
+          ]
+        }
+      },
+      {
+        "indices": [
+          2,
+          3
+        ],
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "dtype": "torch.bool",
+        "shape": [
+          2,
+          10
+        ],
+        "normalisation_max_errors": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "processor_language_keys": [
+          "observation.language.tokens",
+          "observation.language.attention_mask"
+        ],
+        "actual_image_shapes": {
+          "observation.images.zed_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ]
+        },
+        "declared_visual_shapes": {
+          "observation.images.zed_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_right": [
+            3,
+            32,
+            24
+          ]
+        }
+      },
+      {
+        "indices": [
+          4,
+          5
+        ],
+        "mask": [
+          [
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "dtype": "torch.bool",
+        "shape": [
+          2,
+          10
+        ],
+        "normalisation_max_errors": {
+          "observation.state": 0.0,
+          "action": 0.0
+        },
+        "processor_language_keys": [
+          "observation.language.tokens",
+          "observation.language.attention_mask"
+        ],
+        "actual_image_shapes": {
+          "observation.images.zed_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ]
+        },
+        "declared_visual_shapes": {
+          "observation.images.zed_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_right": [
+            3,
+            32,
+            24
+          ]
+        }
+      }
+    ],
+    "checkpoint": {
+      "path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6\\model.safetensors",
+      "sha256_before": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "sha256_after": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "source_keys": 500,
+      "model_keys": 500,
+      "missing": [],
+      "extra": [],
+      "value_mismatches_after_destination_dtype_cast": [],
+      "loaded_tensor_dtypes": {
+        "torch.float32": 225,
+        "torch.bfloat16": 275
+      },
+      "loaded_numel_by_dtype": {
+        "torch.float32": 148811856,
+        "torch.bfloat16": 301234320
+      },
+      "source_tensor_dtypes": {
+        "torch.float32": 26,
+        "torch.bfloat16": 474
+      }
+    },
+    "real_core_forward_calls": 8,
+    "independent_loss_selection": {
+      "masked_mean": 8.004556655883789,
+      "unmasked_mean": 7.6319804191589355,
+      "per_sample": [
+        11.004440307617188,
+        4.576117992401123
+      ],
+      "padded_corruption_valid_mean": 8.004556655883789,
+      "baseline_repeat_exact": true,
+      "baseline_per_element_dtype": "torch.float32",
+      "mask_padded_count": 5,
+      "mask_valid_count": 15
+    },
+    "elapsed_seconds": 51.80176539999957,
+    "backward_steps": 0,
+    "optimizer_steps": 0,
+    "all_parameters_on_CPU": true
+  },
+  "implementation_report": {
+    "root": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\outputs\\m3\\rehearsal_round27",
+    "chunk": 10,
+    "batch_size": 2,
+    "device": "cpu",
+    "checks": {
+      "A_mask_present_bool_shaped_and_segment_consistent": true,
+      "A_padding_exercised": true,
+      "B_mask_survives_processor_unchanged": true,
+      "C_loss_is_the_masked_reduction": true,
+      "C_mask_actually_changes_the_loss": true,
+      "C_all_padded_gives_zero_loss": true,
+      "C_valid_action_sensitivity": true
+    },
+    "metrics": {
+      "A": {
+        "batches": 3,
+        "items": 6,
+        "padded_positions": 27,
+        "seconds": 0.184
+      },
+      "B": {
+        "seconds": 0.279
+      },
+      "C_model_load_seconds": 23.6,
+      "C": {
+        "forwards": 7,
+        "seconds": 27.7
+      }
+    },
+    "problems": {},
+    "stages": {
+      "A_loader": {
+        "delta_timestamps": {
+          "observation.state": [
+            0.0
+          ],
+          "action": [
+            0.0,
+            0.05,
+            0.1,
+            0.15,
+            0.2,
+            0.25,
+            0.3,
+            0.35,
+            0.4,
+            0.45
+          ],
+          "observation.images.zed_left": [
+            0.0
+          ],
+          "observation.images.wrist_left": [
+            0.0
+          ],
+          "observation.images.wrist_right": [
+            0.0
+          ]
+        },
+        "collate": "torch.default_collate (train script choice: dataset has no language columns)",
+        "num_frames": 36,
+        "num_episodes": 3,
+        "first_batch": {
+          "keys": {
+            "observation.state": {
+              "shape": [
+                2,
+                1,
+                12
+              ],
+              "dtype": "float32"
+            },
+            "action": {
+              "shape": [
+                2,
+                10,
+                12
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.zed_left": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.wrist_left": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "observation.images.wrist_right": {
+              "shape": [
+                2,
+                1,
+                3,
+                24,
+                32
+              ],
+              "dtype": "float32"
+            },
+            "timestamp": {
+              "shape": [
+                2
+              ],
+              "dtype": "float32"
+            },
+            "frame_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "episode_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "task_index": {
+              "shape": [
+                2
+              ],
+              "dtype": "int64"
+            },
+            "observation.state_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "action_is_pad": {
+              "shape": [
+                2,
+                10
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.zed_left_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.wrist_left_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "observation.images.wrist_right_is_pad": {
+              "shape": [
+                2,
+                1
+              ],
+              "dtype": "bool"
+            },
+            "task": {
+              "type": "list",
+              "len": 2
+            }
+          },
+          "action_is_pad": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true
+            ]
+          ],
+          "index": [
+            0,
+            1
+          ],
+          "episode_index": [
+            0,
+            0
+          ]
+        }
+      },
+      "B_processor": {
+        "steps": [
+          "RenameObservationsProcessorStep",
+          "AddBatchDimensionProcessorStep",
+          "NewLineTaskProcessorStep",
+          "TokenizerProcessorStep",
+          "DeviceProcessorStep",
+          "NormalizerProcessorStep"
+        ],
+        "dataset_stats_keys": [
+          "action",
+          "observation.state"
+        ],
+        "first_batch_keys": {
+          "action": {
+            "shape": [
+              2,
+              10,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "next.reward": "float",
+          "next.done": "bool",
+          "next.truncated": "bool",
+          "info": "dict",
+          "observation.state_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "action_is_pad": {
+            "shape": [
+              2,
+              10
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.zed_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_left_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "observation.images.wrist_right_is_pad": {
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "bool"
+          },
+          "task": {
+            "type": "list",
+            "len": 2
+          },
+          "index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "task_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "episode_index": {
+            "shape": [
+              2
+            ],
+            "dtype": "int64"
+          },
+          "timestamp": {
+            "shape": [
+              2
+            ],
+            "dtype": "float32"
+          },
+          "observation.state": {
+            "shape": [
+              2,
+              1,
+              12
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.zed_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_left": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.images.wrist_right": {
+            "shape": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "dtype": "float32"
+          },
+          "observation.language.tokens": {
+            "shape": [
+              2,
+              9
+            ],
+            "dtype": "int64"
+          },
+          "observation.language.attention_mask": {
+            "shape": [
+              2,
+              9
+            ],
+            "dtype": "bool"
+          }
+        }
+      },
+      "C_training_entry": {
+        "mode": "policy.eval(), torch.no_grad(), fixed noise/time, no optimizer, no parameter update",
+        "original_action_dim": 12,
+        "max_action_dim": 32,
+        "prepare_action_pads_to": 32,
+        "variants": [
+          {
+            "name": "baseline_with_mask",
+            "loss": 8.004557609558105,
+            "loss_dict": {
+              "losses_after_forward": 7.631979465484619,
+              "losses_after_in_ep_bound": 6.00341796875,
+              "losses_after_rm_padding": 6.00341796875,
+              "loss": 8.004557609558105
+            },
+            "manual_masked": 8.004557609558105,
+            "manual_unmasked_mean": 7.6319804191589355,
+            "padded_positions": 5,
+            "valid_positions": 15,
+            "seconds": 7.04
+          },
+          {
+            "name": "reduction_none",
+            "per_sample": [
+              11.004440307617188,
+              4.576117992401123
+            ],
+            "manual_per_sample": [
+              11.004440307617188,
+              4.576117992401123
+            ]
+          },
+          {
+            "name": "mask_removed_negative_control",
+            "loss": 7.6319804191589355,
+            "loss_dict": {
+              "losses_after_forward": 7.631979465484619,
+              "losses_after_rm_padding": 7.631979465484619,
+              "loss": 7.6319804191589355
+            }
+          },
+          {
+            "name": "all_padded",
+            "loss": 0.0
+          },
+          {
+            "name": "corrupt_one_valid_action",
+            "loss": 8.14230728149414,
+            "delta_vs_baseline": 0.13774967193603516
+          },
+          {
+            "name": "corrupt_padded_actions",
+            "loss": 8.004557609558105,
+            "delta_vs_baseline": 0.0,
+            "note": "padded actions enter the action expert as (noisy) inputs; whether they influence valid positions is MEASURED here as delta_vs_baseline (0.0 means no influence in this forward); their own loss terms are excluded by the mask (padded-position losses below are large but do not reach the scalar loss)",
+            "mean_loss_at_padded_positions": 1003010.3125,
+            "mean_loss_at_valid_positions": 8.004556655883789,
+            "manual_masked_recomputed": 8.004557609558105
+          }
+        ]
+      }
+    },
+    "environment": {
+      "python": "3.12.2",
+      "torch": "2.11.0+cu128",
+      "lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+      "lerobot_version": "0.6.1",
+      "hf_hub_offline": "1",
+      "model_id": "lerobot/smolvla_base",
+      "model_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "threads": 8,
+      "model_path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "model_params": 450046176
+    },
+    "started_utc": "2026-11-29T10:42:07Z",
+    "passed": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "checked_date": "2026-11-28",
+  "timezone": "America/New_York",
+  "nexarm_commit": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+  "smolvla_revision": "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "SmolVLA paper",
+      "url": "https://arxiv.org/pdf/2506.01844v1",
+      "scope": "Sections 3 and 4, Tables 1 to 3; paper does not validate NexArm"
+    },
+    {
+      "id": "S2",
+      "title": "LeRobot SmolVLA guide",
+      "url": "https://huggingface.co/docs/lerobot/main/smolvla",
+      "scope": "Living documentation; not automatically compatible with vendor fork"
+    },
+    {
+      "id": "S3",
+      "title": "Hiwonder NexArm repository",
+      "url": "https://github.com/Hiwonder/lerobot-nexarm/tree/1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+      "scope": "Reviewed Python interfaces, not verified connected hardware"
+    },
+    {
+      "id": "S4",
+      "title": "SmolVLA base model",
+      "url": "https://huggingface.co/lerobot/smolvla_base/tree/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "scope": "Metadata and config only; model weights not downloaded or executed"
+    },
+    {
+      "id": "S5",
+      "title": "ZED Mini specifications",
+      "url": "https://docs.stereolabs.com/docs/products/cameras/zed/specifications",
+      "scope": "Nominal dimensions, software synchronization, STEP link"
+    },
+    {
+      "id": "S6",
+      "title": "ZED without CUDA",
+      "url": "https://support.stereolabs.com/articles/7166665108-can-i-use-the-zed-without-cuda",
+      "scope": "UVC RGB acquisition versus SDK depth"
+    },
+    {
+      "id": "S7",
+      "title": "Colab FAQ",
+      "url": "https://research.google.com/colaboratory/faq.html",
+      "scope": "Variable GPU and runtime availability"
+    },
+    {
+      "id": "S8",
+      "title": "Hiwonder NexArm product",
+      "url": "https://www.hiwonder.com/products/nexarm",
+      "scope": "Product family only; exact delivered hardware needs inventory"
+    },
+    {
+      "id": "S9",
+      "title": "Bambu Lab H2D official specifications",
+      "url": "https://cdn1.bambulab.com/documentation/h2d/en/H2D_Laser_Full_Combo_20250305.pdf",
+      "scope": "Single nozzle versus dual nozzle common build volume"
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "status": "geometry-only BOM; mass = solid CAD volume x density (upper bound), print settings not chosen; support flags come from the declared orientation, not from a slicer; nothing print-fit or strength validated",
+  "max_edge_goal_mm": 200,
+  "parts_over_goal": [],
+  "distinct_printed_parts": 18,
+  "printed_instances": 24,
+  "total_mass_g_solid_estimate": 1595.1,
+  "pad_free_vs_installed": {
+    "soft_pad_floor": {
+      "manufactured_as": "soft_pad_floor_free",
+      "thickness_axis": "z",
+      "free_thickness_mm": 2.0,
+      "installed_thickness_mm": 1.5,
+      "compression_mm": 0.5
+    },
+    "soft_pad_rear": {
+      "manufactured_as": "soft_pad_rear_free",
+      "thickness_axis": "y",
+      "free_thickness_mm": 2.5,
+      "installed_thickness_mm": 2.0,
+      "compression_mm": 0.5
+    },
+    "soft_pad_top": {
+      "manufactured_as": "soft_pad_top_free",
+      "thickness_axis": "z",
+      "free_thickness_mm": 2.5,
+      "installed_thickness_mm": 2.0,
+      "compression_mm": 0.5
+    }
+  },
+  "parts": [
+    {
+      "part": "angle_block_45deg",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/angle_block_45deg.stl",
+      "step": "cad/camera_stand/out/step/angle_block_45deg.step",
+      "bbox_mm": [
+        60.0,
+        50.0,
+        67.46
+      ],
+      "max_edge_mm": 67.46,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 117526.9,
+      "mass_g_each_solid_estimate": 149.3,
+      "mass_g_total_solid_estimate": 149.3,
+      "print_orientation": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
+      "supports": "yes",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        7
+      ],
+      "instances": [
+        "cam_angle_block_45deg"
+      ]
+    },
+    {
+      "part": "cable_clip",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/cable_clip.stl",
+      "step": "cad/camera_stand/out/step/cable_clip.step",
+      "bbox_mm": [
+        20.0,
+        36.6,
+        45.29
+      ],
+      "max_edge_mm": 45.29,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 7562.2,
+      "mass_g_each_solid_estimate": 9.6,
+      "mass_g_total_solid_estimate": 9.6,
+      "print_orientation": "saddle opening down; cable loop slot up: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        10
+      ],
+      "instances": [
+        "cable_clip"
+      ]
+    },
+    {
+      "part": "clamp_base",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "stand",
+      "stl": "cad/camera_stand/out/stl/clamp_base.stl",
+      "step": "cad/camera_stand/out/step/clamp_base.step",
+      "bbox_mm": [
+        60.0,
+        130.0,
+        94.6
+      ],
+      "max_edge_mm": 130.0,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 277202.1,
+      "mass_g_each_solid_estimate": 352.0,
+      "mass_g_total_solid_estimate": 352.0,
+      "print_orientation": "on its -X side face (C profile and inclined arm face in the layer plane; vertical stop-pin bores then lie horizontal: short bridged bores); the boss socket prints as a 40 mm bridge: supports recommended inside the socket",
+      "supports": "yes",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        1
+      ],
+      "instances": [
+        "clamp_base"
+      ]
+    },
+    {
+      "part": "clamp_wedge",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "stand",
+      "stl": "cad/camera_stand/out/stl/clamp_wedge.stl",
+      "step": "cad/camera_stand/out/step/clamp_wedge.step",
+      "bbox_mm": [
+        68.6,
+        60.0,
+        30.0
+      ],
+      "max_edge_mm": 68.6,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 62424.0,
+      "mass_g_each_solid_estimate": 79.3,
+      "mass_g_total_solid_estimate": 79.3,
+      "print_orientation": "top (flat) face down; flanges rise as walls, inclined underside faces up: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        2
+      ],
+      "instances": [
+        "clamp_wedge"
+      ]
+    },
+    {
+      "part": "pin_conn_68",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/pin_conn_68.stl",
+      "step": "cad/camera_stand/out/step/pin_conn_68.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        70.01
+      ],
+      "max_edge_mm": 70.01,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 1370.4,
+      "mass_g_each_solid_estimate": 1.7,
+      "mass_g_total_solid_estimate": 1.7,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        6
+      ],
+      "instances": [
+        "pin_head_post"
+      ]
+    },
+    {
+      "part": "pin_ear_43",
+      "qty": 2,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/pin_ear_43.stl",
+      "step": "cad/camera_stand/out/step/pin_ear_43.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        45.01
+      ],
+      "max_edge_mm": 45.01,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 879.5,
+      "mass_g_each_solid_estimate": 1.1,
+      "mass_g_total_solid_estimate": 2.2,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        9
+      ],
+      "instances": [
+        "cam_pin_ear_left",
+        "cam_pin_ear_right"
+      ]
+    },
+    {
+      "part": "pin_foot_62",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/pin_foot_62.stl",
+      "step": "cad/camera_stand/out/step/pin_foot_62.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        64.01
+      ],
+      "max_edge_mm": 64.01,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 1252.5,
+      "mass_g_each_solid_estimate": 1.6,
+      "mass_g_total_solid_estimate": 1.6,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        4
+      ],
+      "instances": [
+        "pin_boss"
+      ]
+    },
+    {
+      "part": "pin_lock_14",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/pin_lock_14.stl",
+      "step": "cad/camera_stand/out/step/pin_lock_14.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        16.0
+      ],
+      "max_edge_mm": 16.0,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 375.4,
+      "mass_g_each_solid_estimate": 0.5,
+      "mass_g_total_solid_estimate": 0.5,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        8
+      ],
+      "instances": [
+        "cam_pin_dovetail_lock"
+      ]
+    },
+    {
+      "part": "pin_long_60",
+      "qty": 2,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/pin_long_60.stl",
+      "step": "cad/camera_stand/out/step/pin_long_60.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        62.01
+      ],
+      "max_edge_mm": 62.01,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 1213.3,
+      "mass_g_each_solid_estimate": 1.5,
+      "mass_g_total_solid_estimate": 3.1,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        7,
+        10
+      ],
+      "instances": [
+        "cam_pin_block_crossbar",
+        "pin_cable_clip"
+      ]
+    },
+    {
+      "part": "pin_stop_24",
+      "qty": 2,
+      "material": "PETG candidate",
+      "group": "stand",
+      "stl": "cad/camera_stand/out/stl/pin_stop_24.stl",
+      "step": "cad/camera_stand/out/step/pin_stop_24.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        26.01
+      ],
+      "max_edge_mm": 26.01,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 506.4,
+      "mass_g_each_solid_estimate": 0.6,
+      "mass_g_total_solid_estimate": 1.3,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        3
+      ],
+      "instances": [
+        "pin_stop_0",
+        "pin_stop_1"
+      ]
+    },
+    {
+      "part": "pin_tube_52",
+      "qty": 2,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/pin_tube_52.stl",
+      "step": "cad/camera_stand/out/step/pin_tube_52.step",
+      "bbox_mm": [
+        8.0,
+        8.0,
+        54.01
+      ],
+      "max_edge_mm": 54.01,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 1056.2,
+      "mass_g_each_solid_estimate": 1.3,
+      "mass_g_total_solid_estimate": 2.7,
+      "print_orientation": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        5
+      ],
+      "instances": [
+        "pin_post_joint_1",
+        "pin_post_joint_2"
+      ]
+    },
+    {
+      "part": "post_segment_150",
+      "qty": 3,
+      "material": "PETG candidate",
+      "group": "gantry",
+      "stl": "cad/camera_stand/out/stl/post_segment_150.stl",
+      "step": "cad/camera_stand/out/step/post_segment_150.step",
+      "bbox_mm": [
+        175.0,
+        40.0,
+        40.0
+      ],
+      "max_edge_mm": 175.0,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 106334.1,
+      "mass_g_each_solid_estimate": 135.0,
+      "mass_g_total_solid_estimate": 405.1,
+      "print_orientation": "standing on the socket end, plug up: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        4,
+        5
+      ],
+      "instances": [
+        "post_1",
+        "post_2",
+        "post_3"
+      ]
+    },
+    {
+      "part": "soft_pad_floor_free",
+      "qty": 1,
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/soft_pad_floor_free.stl",
+      "step": "cad/camera_stand/out/step/soft_pad_floor_free.step",
+      "bbox_mm": [
+        124.5,
+        31.8,
+        2.0
+      ],
+      "max_edge_mm": 124.5,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 7918.2,
+      "mass_g_each_solid_estimate": 9.6,
+      "mass_g_total_solid_estimate": 9.6,
+      "print_orientation": "flat, TPU: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        9
+      ],
+      "instances": [
+        "cam_soft_pad_floor"
+      ],
+      "pad_mapping": {
+        "manufactured_as": "soft_pad_floor_free",
+        "thickness_axis": "z",
+        "free_thickness_mm": 2.0,
+        "installed_thickness_mm": 1.5,
+        "compression_mm": 0.5
+      }
+    },
+    {
+      "part": "soft_pad_rear_free",
+      "qty": 1,
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/soft_pad_rear_free.stl",
+      "step": "cad/camera_stand/out/step/soft_pad_rear_free.step",
+      "bbox_mm": [
+        124.1,
+        2.5,
+        26.5
+      ],
+      "max_edge_mm": 124.1,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 8221.6,
+      "mass_g_each_solid_estimate": 9.9,
+      "mass_g_total_solid_estimate": 9.9,
+      "print_orientation": "flat, TPU: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        9
+      ],
+      "instances": [
+        "cam_soft_pad_rear"
+      ],
+      "pad_mapping": {
+        "manufactured_as": "soft_pad_rear_free",
+        "thickness_axis": "y",
+        "free_thickness_mm": 2.5,
+        "installed_thickness_mm": 2.0,
+        "compression_mm": 0.5
+      }
+    },
+    {
+      "part": "soft_pad_top_free",
+      "qty": 1,
+      "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/soft_pad_top_free.stl",
+      "step": "cad/camera_stand/out/step/soft_pad_top_free.step",
+      "bbox_mm": [
+        124.1,
+        8.0,
+        2.5
+      ],
+      "max_edge_mm": 124.1,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 2482.0,
+      "mass_g_each_solid_estimate": 3.0,
+      "mass_g_total_solid_estimate": 3.0,
+      "print_orientation": "flat, TPU: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        9
+      ],
+      "instances": [
+        "cam_soft_pad_top"
+      ],
+      "pad_mapping": {
+        "manufactured_as": "soft_pad_top_free",
+        "thickness_axis": "z",
+        "free_thickness_mm": 2.5,
+        "installed_thickness_mm": 2.0,
+        "compression_mm": 0.5
+      }
+    },
+    {
+      "part": "t_head",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "stand",
+      "stl": "cad/camera_stand/out/stl/t_head.stl",
+      "step": "cad/camera_stand/out/step/t_head.step",
+      "bbox_mm": [
+        190.0,
+        105.0,
+        70.0
+      ],
+      "max_edge_mm": 190.0,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 380481.7,
+      "mass_g_each_solid_estimate": 483.2,
+      "mass_g_total_solid_estimate": 483.2,
+      "print_orientation": "boss bottom (pocket opening) down on the bed; rails, yoke and bar then need supports under the overhangs (rail undersides, yoke, bar outside the prongs)",
+      "supports": "yes",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        6
+      ],
+      "instances": [
+        "t_head"
+      ]
+    },
+    {
+      "part": "zed_cradle",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/zed_cradle.stl",
+      "step": "cad/camera_stand/out/step/zed_cradle.step",
+      "bbox_mm": [
+        155.1,
+        39.3,
+        47.1
+      ],
+      "max_edge_mm": 155.1,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 58299.7,
+      "mass_g_each_solid_estimate": 74.0,
+      "mass_g_total_solid_estimate": 74.0,
+      "print_orientation": "floor down; the dovetail rail under the floor needs supports (or print rail-down with supports under the body)",
+      "supports": "yes",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        8
+      ],
+      "instances": [
+        "cam_cradle"
+      ]
+    },
+    {
+      "part": "zed_retention_bar",
+      "qty": 1,
+      "material": "PETG candidate",
+      "group": "zed",
+      "stl": "cad/camera_stand/out/stl/zed_retention_bar.stl",
+      "step": "cad/camera_stand/out/step/zed_retention_bar.step",
+      "bbox_mm": [
+        155.1,
+        10.0,
+        4.0
+      ],
+      "max_edge_mm": 155.1,
+      "within_200mm_goal": true,
+      "volume_mm3_each": 5510.6,
+      "mass_g_each_solid_estimate": 7.0,
+      "mass_g_total_solid_estimate": 7.0,
+      "print_orientation": "flat: no supports",
+      "supports": "no",
+      "supports_note": "declared from the orientation text; not slicer-verified",
+      "assembly_step": [
+        9
+      ],
+      "instances": [
+        "cam_retention_bar"
+      ]
+    }
+  ]
+}

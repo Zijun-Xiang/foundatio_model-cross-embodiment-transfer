@@ -1,0 +1,957 @@
+[
+  {
+    "path": "review/formal_round_025_evidence/freeze_software_round025.py",
+    "sha256": "39fa54841055031280895e54db940397db54f74e383fe3ca6c9a2dcbc01eadf9",
+    "bytes": 3376
+  },
+  {
+    "path": "review/formal_round_025_evidence/run_round025_tests.py",
+    "sha256": "32be9a421ed4cdc926b8711b9b6781ddc88e15442fc990d0aef19b3a41dbcab1",
+    "bytes": 990
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/data/chunk-000/file-000.parquet",
+    "sha256": "cc239c21a55db3e6380e413fbb046d90498c15c5ace84542370f50966ec100ed",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/info.json",
+    "sha256": "c73cb748f94791fbda34dfc9051d666c31ad402723f0ec59fba9b49b76b17d75",
+    "bytes": 3404
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/nexarm_capture_rejections.json",
+    "sha256": "fe081f788410d75435b5d1ba94483a075aa73abd31cf77e5fd0ac52eb2e1edba",
+    "bytes": 70
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/nexarm_capture_trace.parquet",
+    "sha256": "3a50be8f9803e49cb597ee42987e6881474125c47f07d4ca2a9009932d48738a",
+    "bytes": 17202
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/nexarm_stats_record.json",
+    "sha256": "62e1923a10fe6894eeef7db438fe5d5105032cdabb42894cac0b4c79da33bcbc",
+    "bytes": 3994
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/stats.json",
+    "sha256": "fa5de996c8eb7b740c0537e20f28e55c3a2da37d021f951ebd83c5da648360c0",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/agreeing_time_within_tolerance/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/data/chunk-000/file-000.parquet",
+    "sha256": "cc239c21a55db3e6380e413fbb046d90498c15c5ace84542370f50966ec100ed",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/info.json",
+    "sha256": "c73cb748f94791fbda34dfc9051d666c31ad402723f0ec59fba9b49b76b17d75",
+    "bytes": 3404
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/nexarm_capture_rejections.json",
+    "sha256": "54f0d90ac7882411c063262662c84911f12f6b2a7d4cd19590baefaf2af5f51d",
+    "bytes": 736
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/nexarm_capture_trace.parquet",
+    "sha256": "f36ac76e7a3171767551225a308e165481180bec57f121415e11a6469d53d7e4",
+    "bytes": 17202
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/nexarm_stats_record.json",
+    "sha256": "eaf3118227cf898a46b0d16d6f928a4784683e94559af545be2ad8197f8f0f44",
+    "bytes": 3994
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/stats.json",
+    "sha256": "fa5de996c8eb7b740c0537e20f28e55c3a2da37d021f951ebd83c5da648360c0",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/baseline/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/data/chunk-000/file-000.parquet",
+    "sha256": "cc239c21a55db3e6380e413fbb046d90498c15c5ace84542370f50966ec100ed",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/info.json",
+    "sha256": "c73cb748f94791fbda34dfc9051d666c31ad402723f0ec59fba9b49b76b17d75",
+    "bytes": 3404
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/nexarm_capture_rejections.json",
+    "sha256": "54f0d90ac7882411c063262662c84911f12f6b2a7d4cd19590baefaf2af5f51d",
+    "bytes": 736
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/nexarm_capture_trace.parquet",
+    "sha256": "76ae1fc4dc2eb9118d72696a71fff0a03dc5cd4229069f4c8412767b5422bd3d",
+    "bytes": 17198
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/nexarm_stats_record.json",
+    "sha256": "a8f012d4f0a44416318cecc7ac6893bdc6fac25086f9afc7df6bdd05c184e539",
+    "bytes": 3171
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/stats.json",
+    "sha256": "fa5de996c8eb7b740c0537e20f28e55c3a2da37d021f951ebd83c5da648360c0",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/mapping_wrong/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/data/chunk-000/file-000.parquet",
+    "sha256": "cc239c21a55db3e6380e413fbb046d90498c15c5ace84542370f50966ec100ed",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/info.json",
+    "sha256": "c73cb748f94791fbda34dfc9051d666c31ad402723f0ec59fba9b49b76b17d75",
+    "bytes": 3404
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/nexarm_capture_rejections.json",
+    "sha256": "54f0d90ac7882411c063262662c84911f12f6b2a7d4cd19590baefaf2af5f51d",
+    "bytes": 736
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/nexarm_capture_trace.parquet",
+    "sha256": "1f8236deee8b5fd248f478d28e38c46585f3de3dc9b29650f695e4d96f06b4a3",
+    "bytes": 17243
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/nexarm_stats_record.json",
+    "sha256": "15e4c898dbefe457e1b5a426763d1d6280e22194d1211c4e7c4d445d537f2b56",
+    "bytes": 3171
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/stats.json",
+    "sha256": "fa5de996c8eb7b740c0537e20f28e55c3a2da37d021f951ebd83c5da648360c0",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/names_permuted_without_values/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/data/chunk-000/file-000.parquet",
+    "sha256": "d9931d5261e436d0a7caca6e5e616a418408a8e6557faaf92357c17188cdc771",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/info.json",
+    "sha256": "c73cb748f94791fbda34dfc9051d666c31ad402723f0ec59fba9b49b76b17d75",
+    "bytes": 3404
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/nexarm_capture_rejections.json",
+    "sha256": "fe081f788410d75435b5d1ba94483a075aa73abd31cf77e5fd0ac52eb2e1edba",
+    "bytes": 70
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/nexarm_capture_trace.parquet",
+    "sha256": "b0958a490adec31fb1a5845eac1b158c35cd5b3fc76648709b937d7c9c9e9b2c",
+    "bytes": 17233
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/nexarm_stats_record.json",
+    "sha256": "98eb34b25424bcd43683c388794da929b16edfcccb09c3c9a07eb663dc8705b8",
+    "bytes": 3994
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/stats.json",
+    "sha256": "9b707dcc2eb5a89469f8c0c48cbb39420562fecfe6edd643dfffc145eee65d47",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/reversed_right_joint_names/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/data/chunk-000/file-000.parquet",
+    "sha256": "cc239c21a55db3e6380e413fbb046d90498c15c5ace84542370f50966ec100ed",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/info.json",
+    "sha256": "238ed75cfde8f74ef8efe2f541f8de29583a3f7b005d3071d2880d23b3746c22",
+    "bytes": 3396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/nexarm_capture_rejections.json",
+    "sha256": "fe081f788410d75435b5d1ba94483a075aa73abd31cf77e5fd0ac52eb2e1edba",
+    "bytes": 70
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/nexarm_capture_trace.parquet",
+    "sha256": "e8c2bcf27cc5f6e0bc6b00714b59a856b36d1dc2bd0f8692ec41d4ecb3c03b98",
+    "bytes": 11757
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/nexarm_stats_record.json",
+    "sha256": "a68424b6120e3fe35d337fe6b69cdb48528d81da86d2bf36409eaa1f60f0918b",
+    "bytes": 3986
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/stats.json",
+    "sha256": "fa5de996c8eb7b740c0537e20f28e55c3a2da37d021f951ebd83c5da648360c0",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/synthetic_vector_none_time/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/data/chunk-000/file-000.parquet",
+    "sha256": "cc239c21a55db3e6380e413fbb046d90498c15c5ace84542370f50966ec100ed",
+    "bytes": 5039
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_left/episode_000000/frame_000000.png",
+    "sha256": "058e9b57f30ed4fb688904afda11d853a9b5bdbd3ea6c9624f81b307b424b2cc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_left/episode_000000/frame_000001.png",
+    "sha256": "dfd6aeace05d86304ad4d9ee7d9bc92572b9052dea119d56e6e67ee3127b8838",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_left/episode_000000/frame_000002.png",
+    "sha256": "be7ad5bd92bfc69134060ba44680a4d4e036981b985b2aaff8de196b3946a97f",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_left/episode_000000/frame_000003.png",
+    "sha256": "6eb2d217d891a9eacbb8312c64c4da5ef2885ca572fc40f6f41474b664bfc111",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_right/episode_000000/frame_000000.png",
+    "sha256": "14b6432920b3ab6b57565ea8ddbcfaf2b41c14b9d17416b94af73e4bd0db2532",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_right/episode_000000/frame_000001.png",
+    "sha256": "388b5eb3db23d7a6a07f3720880c051464577ca55d87dcddfd264a3c50ad201c",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_right/episode_000000/frame_000002.png",
+    "sha256": "79d31f83e749e9f54ee7d1cf13b2edcdf47d909233f8752c5f19e1d5baac81de",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.wrist_right/episode_000000/frame_000003.png",
+    "sha256": "1ca480fc4bfa48185e67feb3445f2d5524de145c987de6a7bf2bae3d2616c547",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.zed_left/episode_000000/frame_000000.png",
+    "sha256": "c81c1293bdb2dc459eab2e6228d8f227e596ced7e47ac53c5cb237064f388dba",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.zed_left/episode_000000/frame_000001.png",
+    "sha256": "eca12459803efd4f21df2159afa22fd102ed36f4f344dd6240eb917629b845bc",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.zed_left/episode_000000/frame_000002.png",
+    "sha256": "9c3c1b12146d8698b31e4572741dfba25fad828c2a95ae879684b1a12758f166",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/images/observation.images.zed_left/episode_000000/frame_000003.png",
+    "sha256": "84f48d95637bcec51ca3a65ba2cb735682d954832108969d331dc1c561a63dd8",
+    "bytes": 2396
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/episodes/chunk-000/file-000.parquet",
+    "sha256": "ebe2d80ca988ffb97a55cee7c726f06dac092425a795d2009903e26ee600d39e",
+    "bytes": 2639
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/info.json",
+    "sha256": "c73cb748f94791fbda34dfc9051d666c31ad402723f0ec59fba9b49b76b17d75",
+    "bytes": 3404
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/nexarm_capture_rejections.json",
+    "sha256": "54f0d90ac7882411c063262662c84911f12f6b2a7d4cd19590baefaf2af5f51d",
+    "bytes": 736
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/nexarm_capture_trace.parquet",
+    "sha256": "0014ad72357cd02991a0d9a1bd9b43724a6bf869455043aa87457305f6b01101",
+    "bytes": 17202
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/nexarm_splits.json",
+    "sha256": "93c7ccf20813a2bd6301ff24abb82c8535bc706305682cba14095d5f277f677c",
+    "bytes": 168
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/nexarm_stats_record.json",
+    "sha256": "ad1525b66ebc59df8ff3f8a49ee0996427e4ca8d35e93571b7383cbdc0781514",
+    "bytes": 3171
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/stats.json",
+    "sha256": "fa5de996c8eb7b740c0537e20f28e55c3a2da37d021f951ebd83c5da648360c0",
+    "bytes": 1169
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_capture_cases/time_in_range_not_min/meta/tasks.parquet",
+    "sha256": "4c28465a4d31e58efb2542ac417fb060693d5c22ce7a888989accb08d3c9c3ee",
+    "bytes": 922
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_change.diff",
+    "sha256": "553d13d981d2d776b946fc6685cf4e08585a003ce3ba34e38dc3af41e3f583bd",
+    "bytes": 23099
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_independent_probe.log",
+    "sha256": "f059030fb5512690e46a23169c239f5b03a4f8be39a9dde8bcc32d506112235e",
+    "bytes": 1754
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_independent_probe.py",
+    "sha256": "f1e4d8b80a32b3c04808356b50b2fc5dd51df1824f61dfd2e3c8bd74b4804004",
+    "bytes": 10478
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_independent_results.json",
+    "sha256": "ca289f4f6da1127736cf43123a8b06d3a15314afa8d0f1e82265afcb27f923cc",
+    "bytes": 220534
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_pytest.log",
+    "sha256": "87c67428a868a2c0484b459bd3f90cd9d4e493b0892308d6206efcf141a37c51",
+    "bytes": 567
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/cad/build_cad.py",
+    "sha256": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750",
+    "bytes": 90910
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/cad/camera_stand/build_camera_stand.py",
+    "sha256": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a",
+    "bytes": 56908
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/outputs/m0/pytest_round25.txt",
+    "sha256": "87c67428a868a2c0484b459bd3f90cd9d4e493b0892308d6206efcf141a37c51",
+    "bytes": 567
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/pyproject.toml",
+    "sha256": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8",
+    "bytes": 352
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/review/claude_handoff.json",
+    "sha256": "00bd5eb044335dd34d7c674ada833b601ffa3490f4654604512a313ec72a5dda",
+    "bytes": 11809
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/review/supervisor_formal_round_024.json",
+    "sha256": "69082bbe637240a0fcab9fbe0954746707226569de59659c1815c5e6d6c12788",
+    "bytes": 13310
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m0_artifact_binding_negative_control.py",
+    "sha256": "0d995a1b6c6a392339844cddbdbfb4a5a322ce9cc44683de96eff01be1b5cd61",
+    "bytes": 7631
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m0_environment_audit.py",
+    "sha256": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628",
+    "bytes": 12310
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m0_interface_audit.py",
+    "sha256": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373",
+    "bytes": 18370
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m0_offline_smolvla_check.py",
+    "sha256": "f275d17189ea462eb64c00a6d7f32ed0749e3b87f1f52fcc2dc9d88511ede273",
+    "bytes": 26047
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m2_fault_injection_log.py",
+    "sha256": "3b5b48fc1d0dd6cf6531a6ab13398f450be54546c0c839584e34040af0c4eb12",
+    "bytes": 28933
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m3_dataset_check.py",
+    "sha256": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
+    "bytes": 1248
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/scripts/m3_trajectory_plots.py",
+    "sha256": "5f9a1816863dde04afc3723a3411baf9a0940137060061b4536c0c661773e56f",
+    "bytes": 5929
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/__init__.py",
+    "sha256": "cfc32b70f9c9b09fd6cdc047f9e89720910650914af23fc6c5110fe5c4263b9e",
+    "bytes": 1299
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/bundle_recorder.py",
+    "sha256": "181e5383b17db8dea22456a84edde985d54d9f8e4030cfe02f74741f8426cad8",
+    "bytes": 46619
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/capture.py",
+    "sha256": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a",
+    "bytes": 31749
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/command_guard.py",
+    "sha256": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498",
+    "bytes": 13583
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/contracts.py",
+    "sha256": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4",
+    "bytes": 6414
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/dataset_check.py",
+    "sha256": "fe91b81a63da1d16f6236dc1112c492b51677fad5b3039cf955c9e2b8e6b0816",
+    "bytes": 25084
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/fake_bus.py",
+    "sha256": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1",
+    "bytes": 7617
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/guarded_follower.py",
+    "sha256": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+    "bytes": 37124
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/offline_acceptance.py",
+    "sha256": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060",
+    "bytes": 12226
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/protocol.py",
+    "sha256": "66fd3a8d1053828c3f29ba5de5997b9cc6790ae7a5f877ff15c2e79aad69c95c",
+    "bytes": 12197
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/state_validity.py",
+    "sha256": "f944ad0e625ba67f805509c339df4af5a29788f7d4521d811d5a416cbdd679f6",
+    "bytes": 12979
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/stats_record.py",
+    "sha256": "3757e9513c616394155a76e6d663f99a5552e2375aaaa0472b94f74552a752ef",
+    "bytes": 23368
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/src/nexarm_transfer/synthetic_dataset.py",
+    "sha256": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c",
+    "bytes": 6305
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_artifact_binding.py",
+    "sha256": "dc17cbf19eaea9768ea79d884d5083281394181bd59b50c1d33535f7e7ef0c44",
+    "bytes": 6106
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_bundle_recorder.py",
+    "sha256": "dac759cda95622c8214e0e5f815280418edc00c5259e343e484ddf40872c64ec",
+    "bytes": 41342
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_capture.py",
+    "sha256": "4f4ab6d7fe43130a1c01e6723d799d53d9c3c89bc59f2b8d3459c08ae82207d0",
+    "bytes": 25478
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_contracts.py",
+    "sha256": "81a8d906b9366f44996606f9455d11da81fe89a338251ab16f1007e3bb008e07",
+    "bytes": 13471
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_dataset_check.py",
+    "sha256": "daed99bd0ac1f8ba6ef0131a649a0ba36d15f1aa17e171f2fda9c2a7265f8111",
+    "bytes": 33452
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_guarded_follower.py",
+    "sha256": "41f2f78e97891bc3723c3311fb9be6071ae5a73fcbb98cc4bfecd04f229b5821",
+    "bytes": 44090
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_offline_acceptance.py",
+    "sha256": "0b5456eb2f5b05de286d1eabc6a59940f18333dd8bd6c243296a23f86155041f",
+    "bytes": 18448
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_protocol.py",
+    "sha256": "0952e9a5fa0d9ce7bfb2ae7042355cede4891c002c704f56894c56bb034bfec1",
+    "bytes": 11247
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot/tests/test_state_validity.py",
+    "sha256": "caea3d08d7315568940975853b531d73f86aaf8583e30aa23321df2df3bbdefa",
+    "bytes": 9852
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_snapshot_manifest.json",
+    "sha256": "c33b4acdedc966086c1567842e41d9015f4fd1a9032636b20481022c6b9a7947",
+    "bytes": 18265
+  },
+  {
+    "path": "review/formal_round_025_evidence/software_round025_test_run.json",
+    "sha256": "2f39b54abdc31cc2693be58a21f6154f34c27a65d27cbe0c154ae8fcfb934d30",
+    "bytes": 531
+  }
+]

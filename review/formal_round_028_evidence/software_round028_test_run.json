@@ -1,0 +1,19 @@
+{
+  "utc": "2026-11-29T10:41:08.951401+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\tests",
+    "-c",
+    "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\pyproject.toml",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+  "exit_code": 0,
+  "elapsed_s": 67.46298260000185,
+  "HF_DATASETS_CACHE": "work/c28r",
+  "reason": "Full frozen Round28 suite with the one model test explicitly skipped; one separately instrumented real CPU model replay is the independent model evidence. No downloads or installs."
+}

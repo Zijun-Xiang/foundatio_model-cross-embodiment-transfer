@@ -65,7 +65,9 @@ def main():
         return
     initial=contacts(m,d)
     renderer=mujoco.Renderer(m,height=900,width=1440)
-    views=[('overview','Two followers | compact camera stand on the existing desk'),('front','Front view | OEM bases retained, no printed platform'),('top','Top view | provisional 900 x 600 mm existing desk'),('mount_close','ZED Mini | screw-free camera cradle candidate'),('support_close','Compact stand | frozen source assembly'),('support_front','Stand front | camera, post and clamp alignment'),('support_side','Stand side | camera offset and support geometry'),('clamp_close','Rear-edge camera clamp | nominal desk thickness'),('zed_left','ZED left eye | assumed FOV'),('follower_left_wrist','Left wrist camera | uncalibrated optical pose'),('follower_right_wrist','Right wrist camera | uncalibrated optical pose')]
+    manifest=json.loads((HERE/'scene_manifest.json').read_text(encoding='utf-8'))
+    desk=manifest['analytic_support']['nominal_desk_width_depth_thickness_mm']
+    views=[('overview','Two followers | compact camera stand on the existing desk'),('front','Front view | OEM bases retained, no printed platform'),('top',f'Top view | desk depth {desk[1]:g} mm; width {desk[0]:g} mm provisional'),('mount_close','ZED Mini | screw-free camera cradle candidate'),('support_close','Compact stand | frozen parts, measured rear-edge placement'),('support_front','Stand front | camera, post and clamp alignment'),('support_side','Stand side | camera offset and support geometry'),('clamp_close',f'Rear-edge camera clamp | reported desk thickness {desk[2]:g} mm'),('zed_left','ZED left eye | assumed FOV'),('follower_left_wrist','Left wrist camera | uncalibrated optical pose'),('follower_right_wrist','Right wrist camera | uncalibrated optical pose')]
     for name,title in views:
         renderer.update_scene(d,camera=name)
         label(renderer.render(),title).save(OUT/f'{name}.png')
@@ -86,7 +88,7 @@ def main():
         import imageio.v2 as imageio
         mujoco.mj_resetDataKeyframe(m,d,0); d.ctrl[:]=ctrl; mujoco.mj_forward(m,d)
         cam=mujoco.MjvCamera(); cam.type=mujoco.mjtCamera.mjCAMERA_FREE
-        cam.lookat[:]=[.45,.20,.29]; cam.distance=2.1; cam.elevation=-27
+        cam.lookat[:]=[desk[0]/2000,desk[1]/2000,.29]; cam.distance=2.1; cam.elevation=-27
         with imageio.get_writer(OUT/'workcell_orbit.mp4',fps=24,codec='libx264',quality=8,macro_block_size=2) as writer:
             for i in range(240):
                 cam.azimuth=-85+i*360/240

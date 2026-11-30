@@ -1,0 +1,65 @@
+{
+  "scope": "review-only StepSpy fixture; numerical optimizer steps=0",
+  "passed": false,
+  "update_count": 0,
+  "optimizer_steps_completed": 0,
+  "guard": {
+    "step_requests_to_guard": 1,
+    "step_requests_blocked_before_real_optimizer": 1,
+    "real_optimizer_steps_completed": 0,
+    "block_reasons": [
+      "grad_not_finite:weight",
+      "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=inf,pre_clip_all_finite=False"
+    ],
+    "last_loss": 14.0,
+    "clip": {
+      "calls": 1,
+      "pre_clip_norm_fp64": {
+        "non_finite": "+Infinity",
+        "value": null
+      },
+      "pre_clip_all_finite": false,
+      "norm_returned_by_locked_clip": {
+        "non_finite": "+Infinity",
+        "value": null
+      },
+      "norm_problem": "grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=inf,pre_clip_all_finite=False"
+    },
+    "gradients": {
+      "captured": "before optimizer.step",
+      "trainable_with_grad": 1,
+      "trainable_without_grad": 0,
+      "all_grads_finite": false,
+      "post_clip_global_norm": {
+        "non_finite": "NaN",
+        "value": null
+      },
+      "grad_dtypes": {
+        "float32": 1
+      }
+    }
+  },
+  "problems": {
+    "blocked": "grad_not_finite:weight; grad_norm_not_finite_at_clip:returned=inf,pre_clip_fp64=inf,pre_clip_all_finite=False"
+  },
+  "finite_value": 1.5,
+  "finite_int": 7,
+  "boolean": false,
+  "nested": {
+    "sample": [
+      {
+        "non_finite": "NaN",
+        "value": null
+      },
+      {
+        "non_finite": "+Infinity",
+        "value": null
+      },
+      {
+        "non_finite": "-Infinity",
+        "value": null
+      },
+      null
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+diff --git a/src/nexarm_transfer/mask_chain.py b/src/nexarm_transfer/mask_chain.py
+index a3f3e5c..d7a901c 100644
+--- a/src/nexarm_transfer/mask_chain.py
++++ b/src/nexarm_transfer/mask_chain.py
+@@ -69,6 +69,51 @@ def _tensor_summary(t: Any) -> Any:
+     return type(t).__name__
+ 
+ 
++# ---------------------------------------------------------------------------- helpers (unit-testable)
++def chw_from_feature(feature: dict) -> tuple[int, int, int]:
++    """FR28-02: map a dataset image feature to the (C, H, W) PolicyFeature shape EXPLICITLY by axis name. LeRobot v3 image
++    features declare shape [H, W, C] with names [height, width, channels]; a plain reversal would give (C, W, H) and mislabel
++    every non-square image. Falls back to position (H, W, C) when names are absent; refuses anything that is not 3-D."""
++    shape = [int(x) for x in feature.get("shape", [])]
++    if len(shape) != 3:
++        raise ValueError(f"image feature shape must be 3-D, got {shape}")
++    names = feature.get("names")
++    if isinstance(names, (list, tuple)) and len(names) == 3 and {str(n) for n in names} == {"height", "width", "channels"}:
++        by = {str(n): shape[i] for i, n in enumerate(names)}
++        return by["channels"], by["height"], by["width"]
++    if shape[0] in (1, 3, 4) and shape[2] not in (1, 3, 4):
++        return shape[0], shape[1], shape[2]          # already (C, H, W)
++    return shape[2], shape[0], shape[1]              # (H, W, C) by position
++
++
++class CallCounter:
++    """Counts calls to a bound method by wrapping it (FR28-01: forward counts come from real counters, not from len(variants))."""
++
++    def __init__(self, owner: Any, name: str):
++        self.owner, self.name, self.calls = owner, name, 0
++        self._orig = getattr(owner, name)
++
++        def wrapped(*a, **k):
++            self.calls += 1
++            return self._orig(*a, **k)
++
++        setattr(owner, name, wrapped)
++
++    def restore(self) -> None:
++        setattr(self.owner, self.name, self._orig)
++
++
++def dtype_histogram(module: Any) -> dict[str, Any]:
++    """Tensor count and element count per dtype over a module's state_dict (FR28-01: the loaded weights are NOT all FP32)."""
++    counts: dict[str, int] = {}
++    numel: dict[str, int] = {}
++    for t in module.state_dict().values():
++        k = str(t.dtype).replace("torch.", "")
++        counts[k] = counts.get(k, 0) + 1
++        numel[k] = numel.get(k, 0) + int(t.numel())
++    return {"tensors_by_dtype": counts, "numel_by_dtype": numel}
++
++
+ # ---------------------------------------------------------------------------- pure checks (unit-testable on real or mutated batches)
+ def expected_masks(indices: list[int], segments: list[dict], chunk: int) -> list[list[bool]]:
+     seg_for = {}
+@@ -171,8 +216,10 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
+     segs = json.loads((root / SEGMENTS_REL_PATH).read_text(encoding="utf-8"))["segments"]
+     n_action = len(info["features"]["action"]["names"])
+     # ---- policy config: the 12-dim target with this dataset's camera keys (shapes do not matter to SmolVLA: images are resized)
+-    cfg = SmolVLAConfig(input_features={"observation.state": PolicyFeature(type=FeatureType.STATE, shape=(STATE_DIM,)), **{k: PolicyFeature(type=FeatureType.VISUAL, shape=tuple(int(x) for x in info["features"][k]["shape"][::-1])) for k in cams}},
++    cfg = SmolVLAConfig(input_features={"observation.state": PolicyFeature(type=FeatureType.STATE, shape=(STATE_DIM,)), **{k: PolicyFeature(type=FeatureType.VISUAL, shape=chw_from_feature(info["features"][k])) for k in cams}},
+                         output_features={"action": PolicyFeature(type=FeatureType.ACTION, shape=(n_action,))}, device=device, chunk_size=chunk, n_action_steps=chunk)
++    stages["config"] = {"input_features": {k: list(v.shape) for k, v in cfg.input_features.items()}, "output_features": {k: list(v.shape) for k, v in cfg.output_features.items()}, "chunk_size": cfg.chunk_size, "device": device,
++                        "visual_shape_rule": "dataset image feature [H, W, C] (names height/width/channels) -> PolicyFeature (C, H, W) by axis name (FR28-02)"}
+     # ---- stage A: dataset / DataLoader / collate exactly as the train script
+     t0 = time.perf_counter()
+     ds = LeRobotDataset("local/nexarm_synthetic_rehearsal", root=root, download_videos=False)
+@@ -209,6 +256,9 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
+         batches.append(batch)
+         n_items += len(idx)
+         pad_positions += int(batch["action_is_pad"].sum().item())
++        for k in cams:
++            if tuple(int(x) for x in batch[k].shape[-3:]) != tuple(cfg.input_features[k].shape):
++                a_problems.append(f"batch{bi}:{k}:visual_feature_shape_{list(cfg.input_features[k].shape)}_differs_from_tensor_tail_{list(batch[k].shape[-3:])}")
+         if bi == 0:
+             stages["A_loader"]["first_batch"] = {"keys": {k: _tensor_summary(v) for k, v in batch.items()}, "action_is_pad": batch["action_is_pad"].tolist(), "index": idx, "episode_index": batch["episode_index"].tolist()}
+     checks["A_mask_present_bool_shaped_and_segment_consistent"] = not a_problems and n_items > 0
+@@ -247,7 +297,11 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
+         p.requires_grad_(False)
+     rep["environment"]["model_path"] = path
+     rep["environment"]["model_params"] = int(sum(p.numel() for p in policy.parameters()))
++    rep["environment"]["model_dtypes"] = dtype_histogram(policy)                       # FR28-01: native weight dtypes (FP32 + BF16 mix at this checkpoint), not "pure FP32"
++    rep["environment"]["loss_reduction_dtype"] = "float32 (per-element losses are returned as float32; GPU / autocast / gradients untested)"
+     metrics["C_model_load_seconds"] = round(time.perf_counter() - t2, 1)
++    cnt_policy = CallCounter(policy, "forward")
++    cnt_core = CallCounter(policy.model, "forward")
+     c_problems: list[str] = []
+     variants: list[dict] = []
+     batch = processed[0]
+@@ -324,13 +378,16 @@ def mask_chain_check(root: str | Path, chunk: int = 10, batch_size: int = 2, max
+                          "manual_masked_recomputed": float((el_p * valid).sum() / ((~pad).sum() * el_p.shape[-1]).clamp_min(1))})
+         if not torch.allclose(loss_p, (el_p * valid).sum() / ((~pad).sum() * el_p.shape[-1]).clamp_min(1), rtol=1e-5, atol=1e-6):
+             c_problems.append("corrupt_padded_variant_loss_not_the_masked_reduction")
+-    stages["C_training_entry"] = {"mode": "policy.eval(), torch.no_grad(), fixed noise/time, no optimizer, no parameter update", "original_action_dim": int(cfg.action_feature.shape[0]), "max_action_dim": cfg.max_action_dim,
++    stages["C_training_entry"] = {"mode": "policy.eval(), torch.no_grad(), fixed noise/time, no optimizer, no parameter update; CPU with the checkpoint's native dtypes (see environment.model_dtypes), loss reduced in float32", "original_action_dim": int(cfg.action_feature.shape[0]), "max_action_dim": cfg.max_action_dim,
+                                   "prepare_action_pads_to": cfg.max_action_dim, "variants": variants}
+     checks["C_loss_is_the_masked_reduction"] = not any(p.startswith(("forward_loss", "losses_after_in_ep_bound", "reduction_none", "corrupt_padded_variant")) for p in c_problems)
+     checks["C_mask_actually_changes_the_loss"] = not any(p.startswith(("masked_loss_equals", "loss_with_and_without", "mask_removed")) for p in c_problems)
+     checks["C_all_padded_gives_zero_loss"] = not any(p.startswith("all_padded") for p in c_problems)
+     checks["C_valid_action_sensitivity"] = not any(p.startswith("corrupting_a_valid") for p in c_problems)
+-    metrics["C"] = {"forwards": len(variants) + 1, "seconds": round(time.perf_counter() - t3, 1)}
++    cnt_policy.restore()
++    cnt_core.restore()
++    metrics["C"] = {"policy_forward_calls": cnt_policy.calls, "core_model_forward_calls_total": cnt_core.calls, "core_model_forward_calls_direct": cnt_core.calls - cnt_policy.calls,
++                    "note": "every policy.forward calls policy.model.forward once; the direct core calls are the per-element loss recomputations (FR28-01: real counters)", "seconds": round(time.perf_counter() - t3, 1)}
+     if c_problems:
+         problems["C"] = c_problems[:10]
+     rep["passed"] = all(checks.values())
+diff --git a/tests/test_mask_chain.py b/tests/test_mask_chain.py
+index 9494afe..6f03c15 100644
+--- a/tests/test_mask_chain.py
++++ b/tests/test_mask_chain.py
+@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ from test_bundle_recorder import FPS, run_rehearsal  # noqa: E402
+ 
+ from nexarm_transfer.dataset_check import ExpectedSchema, check_dataset  # noqa: E402
+-from nexarm_transfer.mask_chain import check_loader_batch, check_processed_batch, expected_masks, mask_chain_check  # noqa: E402
++from nexarm_transfer.mask_chain import CallCounter, check_loader_batch, check_processed_batch, chw_from_feature, dtype_histogram, expected_masks, mask_chain_check  # noqa: E402
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ SCRIPT = ROOT / "scripts" / "m3_mask_chain_check.py"
+@@ -42,6 +42,10 @@ def test_stages_a_and_b_keep_the_mask_and_its_values(stalled_dataset):
+     assert dt["action"] == [i / FPS for i in range(CHUNK)] and all(dt[k] == [0.0] for k in dt if k != "action")   # resolve_delta_timestamps: action chunk + current-step observations, as the train script
+     assert "NormalizerProcessorStep" in rep["stages"]["B_processor"]["steps"] and rep["stages"]["B_processor"]["first_batch_keys"]["action_is_pad"] == {"shape": [2, CHUNK], "dtype": "bool"}
+     assert rep["metrics"]["A"]["padded_positions"] > 0
++    # FR28-02: the declared visual shapes are (C, H, W) = [3, 24, 32] for this NON-SQUARE 24x32 dataset and match the tensor tails
++    vis = {k: v for k, v in rep["stages"]["config"]["input_features"].items() if k.startswith("observation.images.")}
++    assert vis and all(v == [3, 24, 32] for v in vis.values()), vis
++    assert all(fb["keys"][k]["shape"][-3:] == [3, 24, 32] for k in vis)
+ 
+ 
+ def test_loader_and_processor_checks_fail_on_mutated_batches(stalled_dataset):
+@@ -91,3 +95,40 @@ def test_stage_c_loss_is_the_masked_reduction_on_the_cached_checkpoint(stalled_d
+     assert by["all_padded"]["loss"] == 0.0 and by["corrupt_one_valid_action"]["delta_vs_baseline"] != 0.0
+     assert by["corrupt_padded_actions"]["mean_loss_at_padded_positions"] > by["corrupt_padded_actions"]["mean_loss_at_valid_positions"]
+     assert rep["environment"]["model_params"] > 4e8 and rep["environment"]["hf_hub_offline"] == "1" and c["original_action_dim"] == 12
++    dt = rep["environment"]["model_dtypes"]["tensors_by_dtype"]
++    assert set(dt) >= {"float32", "bfloat16"} and dt["bfloat16"] > 0                                   # FR28-01: the checkpoint is a FP32 + BF16 mix, never reported as pure FP32
++    mc = rep["metrics"]["C"]
++    assert mc["policy_forward_calls"] == 6 and mc["core_model_forward_calls_direct"] == 2 and mc["core_model_forward_calls_total"] == 8
++
++
++# ----------------------------------------------------------------------------- FR28-01 / FR28-02 (supervisor round 28)
++def test_chw_from_feature_maps_by_axis_name_and_rejects_bad_shapes():
++    assert chw_from_feature({"shape": [24, 32, 3], "names": ["height", "width", "channels"]}) == (3, 24, 32)
++    assert chw_from_feature({"shape": [3, 24, 32], "names": ["channels", "height", "width"]}) == (3, 24, 32)
++    assert chw_from_feature({"shape": [24, 32, 3]}) == (3, 24, 32)                       # positional fallback (H, W, C)
++    assert chw_from_feature({"shape": [3, 24, 32]}) == (3, 24, 32)                       # already (C, H, W)
++    assert tuple(reversed([24, 32, 3])) == (3, 32, 24) != chw_from_feature({"shape": [24, 32, 3], "names": ["height", "width", "channels"]})   # the round-28 bug
++    with pytest.raises(ValueError):
++        chw_from_feature({"shape": [24, 32]})
++
++
++def test_call_counter_and_dtype_histogram():
++    import torch
++
++    class Owner:
++        def __init__(self):
++            self.n = 0
++
++        def forward(self, x):
++            self.n += 1
++            return x * 2
++
++    o = Owner()
++    c = CallCounter(o, "forward")
++    assert o.forward(torch.tensor(1.0)).item() == 2.0 and o.forward(torch.tensor(2.0)).item() == 4.0 and c.calls == 2 and o.n == 2
++    c.restore()
++    o.forward(torch.tensor(1.0))
++    assert c.calls == 2 and o.n == 3
++    m = torch.nn.Sequential(torch.nn.Linear(4, 3), torch.nn.Linear(3, 2).to(torch.bfloat16))
++    h = dtype_histogram(m)
++    assert h["tensors_by_dtype"] == {"float32": 2, "bfloat16": 2} and h["numel_by_dtype"] == {"float32": 4 * 3 + 3, "bfloat16": 3 * 2 + 2}

@@ -1,0 +1,36 @@
+{
+ "0": {
+  "offered": 8,
+  "accepted": 4,
+  "rejected": [
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "state_sample_time_conflicts_with_samples:given=99.97999999999999,min_arm_t=100.012"
+    ]
+   },
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "state_joint_names_invalid:right:duplicate:shoulder_pan,missing:gripper"
+    ]
+   },
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "state_joint_names_invalid:right:unknown:unknown_joint,missing:gripper"
+    ]
+   },
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "state_joint_names_invalid:right:count:5!=6,missing:gripper"
+    ]
+   }
+  ]
+ }
+}

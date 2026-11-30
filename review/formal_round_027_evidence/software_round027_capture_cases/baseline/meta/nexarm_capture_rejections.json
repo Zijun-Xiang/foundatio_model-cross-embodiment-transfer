@@ -1,0 +1,61 @@
+{
+ "0": {
+  "offered": 10,
+  "accepted": 4,
+  "rejected": [
+   {
+    "tick_now_s": 100.11999999999999,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete",
+     "missing_frame:wrist_left:stale:age=0.0700>0.06"
+    ]
+   },
+   {
+    "tick_now_s": 100.17,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete",
+     "missing_frame:wrist_left:stale:age=0.1200>0.06"
+    ]
+   },
+   {
+    "tick_now_s": 100.22,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete",
+     "missing_frame:wrist_left:stale:age=0.1700>0.06"
+    ]
+   },
+   {
+    "tick_now_s": 100.27,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete",
+     "missing_frame:wrist_left:stale:age=0.2200>0.06"
+    ]
+   },
+   {
+    "tick_now_s": 100.32,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete",
+     "missing_frame:wrist_left:stale:age=0.2700>0.06"
+    ]
+   },
+   {
+    "tick_now_s": 100.36999999999999,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete",
+     "missing_frame:wrist_left:stale:age=0.3200>0.06"
+    ]
+   }
+  ]
+ },
+ "1": {
+  "offered": 3,
+  "accepted": 3,
+  "rejected": []
+ }
+}

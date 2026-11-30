@@ -1,0 +1,170 @@
+{
+  "review_round": 20,
+  "reviewed_utc": "2026-11-29T08:14:00.204097+00:00",
+  "review_type": "independent_frozen_statistics_record_binding_and_claim_review",
+  "summary": "冻结33文件/14项作者SHA匹配，独立424 pytest通过。实际数据/stats SHA及训练集数值重算有效，但记录内行数/episode清单/贡献字段完全未核验，count缺失也被跳过，错误记录可CLI0。另有生成历史表述过度：自述记录加重算证明一致性，不能证明原统计历史上只由所声明episode生成。提出FR20-01 P2及FR20-02 P3，可继续离线修正，无需硬件。",
+  "verdict": {
+    "status": "targeted_record_validation_changes_required",
+    "blocking_findings": [
+      "FR20-01"
+    ],
+    "documentation_corrections": [
+      "FR20-02"
+    ],
+    "can_continue_offline": true,
+    "Round19_capture_acceptance_unchanged": true,
+    "real_data_or_hardware_acceptance": false
+  },
+  "baseline": {
+    "implementation_commit": "00e3c4eb877d817a9d68f89deaef04010306398e",
+    "head_at_freeze": "e22231670eb47a314b25ffdf9a98dac72b3d9a89",
+    "handoff_sha256": "fb62a5b15334e73a068b0d003133bc93e7f65b406a7cdbeecfa25c20a6112b51",
+    "frozen_files": 33,
+    "declared_hash_count": 14,
+    "declared_hashes_all_match": true,
+    "snapshot_manifest": "review/formal_round_020_evidence/software_round020_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "0629c4e692375e7739435981070580f649c81ed738d999289f19a7f9d654e09b",
+    "captured_start_utc": "2026-11-29T08:08:54.441033+00:00",
+    "captured_end_utc": "2026-11-29T08:08:54.713301+00:00",
+    "implementation_diff_empty": true,
+    "other_software_unchanged_count": 23,
+    "CAD_hash_matches": 80
+  },
+  "findings": [
+    {
+      "id": "FR20-01",
+      "severity": "P2",
+      "status": "confirmed_record_fields_not_validated",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/stats_record.py",
+          "lines": "58-69,153-172,198-212"
+        }
+      ],
+      "issue": "verify_stats_record只验证data_files的path/SHA，忽略writer记录的rows、episodes_present、rows_contributing和contributes；compute_statistics返回的实际inventory在198行被丢弃。另210行把缺少count当作True。结果与“每项绑定/mean,std,min,max,count均重算”合同不符。",
+      "reproduction": {
+        "evidence": "review/formal_round_020_evidence/software_round020_independent_results.json#cases.wrong_inventory and cases.count_missing",
+        "actual_baseline": {
+          "rows": 40,
+          "episodes_present": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "train_episodes": [
+            0,
+            1,
+            2
+          ],
+          "rows_contributing": 30,
+          "contributes": true
+        },
+        "wrong_record": {
+          "rows": 9999,
+          "episodes_present": [
+            999
+          ],
+          "rows_contributing": 0,
+          "contributes": false
+        },
+        "wrong_record_result": "仅改record字段，数据/stats及其SHA不动；passed=True、所有stats_record检查True、train_only_bound_record_recomputed、CLI exit0。",
+        "missing_count_result": "删除state和action的stats.count并更新记录stats SHA；其余数字未改。重算检查True、整体True、CLI0；count不再被验证。",
+        "negative_controls": "count明确错成29（实际30）会失败、CLI1；真实data行修改触发SHA失败/CLI1；stats值修改和诚实all-split记录也失败，证明没有把检查器一概称为无效。"
+      },
+      "requested_change": "将每个文件的实际inventory与记录逐字段比较，缺失/不合法/不一致均产生明确失败项；记录声明的贡献与选定episode一致。record存在并声明count约定时，state/action count必须存在、合法且等于实际贡献行数，不要以缺失跳过。保留无record时的兼容/unknown路径。",
+      "closure_conditions": [
+        "错误rows/episodes_present/rows_contributing/contributes逐项或组合变更都必须结构化失败且CLI非0，干净正控仍过。",
+        "count缺失及错误值均失败，正确count=30通过；不能只改报告文字而仍将这些字段算作已验证。",
+        "原数据/stats哈希、键顺序/维度、split集合及重算负控继续有效；无需重跑CAD、模型或相机。"
+      ]
+    },
+    {
+      "id": "FR20-02",
+      "severity": "P3",
+      "status": "confirmed_provenance_claim_exceeds_record_evidence",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/stats_record.py",
+          "lines": "3-14,104-114,190-191"
+        },
+        {
+          "file": "src/nexarm_transfer/dataset_check.py",
+          "lines": "328-346"
+        },
+        {
+          "file": "tests/test_dataset_check.py",
+          "lines": "272-275"
+        },
+        {
+          "file": "review/claude_handoff.json",
+          "field": "stats_record.boundary / verified_results"
+        }
+      ],
+      "issue": "自述record由调用者提供episodes和generator信息，核验可证明绑定文件上的训练子集重算与stats一致；不能由此反推出历史创建过程。当前“proves which episodes ... came from”“exact inputs that produced it”“generator every binding recomputed”等措辞超出证据，generator实际仅作字段存在/类型检查。",
+      "reproduction": {
+        "evidence": "review/formal_round_020_evidence/software_round020_independent_results.json#identical_history_control",
+        "method": "四个episode具有相同数值。info声明train0/1（20行），独立NumPy实际从heldout2/3（同为20行）计算mean/std/min/max/count。诚实val记录被拒绝；仅用公开write_stats_record接口改写成train0/1记录，data与stats两份SHA完全不变。",
+        "observed": "整体passed=True、CLI0、train_only_bound_record_recomputed；count仍为20且重算匹配。它是有效的train兼容normalizer，但不能证明其历史来源。",
+        "generator_control": "record的module_sha256改为not-a-sha256、git_commit为not-a-commit、parameters写stats_from=all仍通过，说明这些是自述信息而非已验证生成器绑定。"
+      },
+      "requested_change": "明确分开当前文件完整性、所声明训练子集的数值重算一致性，以及历史生成过程/生成器自述。可保留数值与文件绑定通过，但不要宣称已证明唯一历史来源；调整provenance字段/说明/测试注释，使generation history保持self-declared或unknown。若保留generator字段，可验证可验证的格式/可用源哈希，并分别报告declared/verified；不要求引入签名、外部证明或不必要的新系统。",
+      "closure_conditions": [
+        "同值同数量的20行验证集→训练集重标记录正例仍可数值匹配，但结果不得把它称作历史train-only provenance已证实。",
+        "handoff、源码说明及测试注释与实际验证能力一致；明确记录不能排除另一个等价输入集合。"
+      ]
+    }
+  ],
+  "verified_scope": [
+    "独立读取完整handoff、stats_record218行及dataset_check/synthetic_writer实际接入点，固定33文件；除四个交付变更外23软件文件及80CAD文件哈希不变。",
+    "冻结目录本地.venv CPU运行424 pytest，退出0。独立10个小型4x10合成数据case、6次CLI检查；不使用主线公开真实数据或GPU。",
+    "baseline和无record正控正常；data/stats篡改、错误count与诚实all-split负控正常失败。两个遗漏与一个声明边界用独立改写/计算证据重现。",
+    "未重跑FR19采集矩阵、旧CAD、缓存模型或root姿态渲染；作者交付外代码未改。"
+  ],
+  "test_run": {
+    "interpreter": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round020_snapshot",
+    "argv": [
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "env": {
+      "PYTHONPATH": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round020_snapshot\\src",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code_observed": 0,
+    "exec_session_id": 18529,
+    "passed": 424,
+    "log_sha256": "4477b841a4c00dce3e2dc0f4eaf99851c96eb7f8da22b188b16867f2bedf0803",
+    "count_note": "double-q configuration suppresses summary; 5x72+64 passing dots and 100%, process exit0"
+  },
+  "reviewer_answers": [
+    {
+      "question": "Should the record ALSO bind meta/episodes/**.parquet (sha256) so that a re-declared episode range cannot be swapped under an otherwise valid record, or is the split-episode set + data-file binding + metadata-range row binding (FR12-04) sufficient?",
+      "answer": "现有FR12-04在dataset_check.py:215-222把每个episode的实际行/global index/位置与metadata range比较，因此在固定data文件下只交换错误范围应被该检查挡住；本轮没有发现需要再造一个范围漏洞。若record目的是冻结完整可审计的数据集版本，建议再绑定meta/info.json、meta/episodes的全部parquet清单和nexarm_splits.json，而不仅episode表（后两者分别影响范围与session分组）。语义等价的metadata再编码可以要求重绑，但这属于版本完整性增强，不能替代FR20-01实际字段核验，也不能把自述历史提升为已证明；本轮不因此单独新增阻断项。"
+    }
+  ],
+  "not_verified": [
+    "真实数据导出器尚未交付；本轮仅合成writer。未验证真实视频解码/曝光时间、相机SDK或机器人控制。",
+    "生成器历史执行过程、原始采集来源或预训练是否见过某数据；record与数值一致不能独立证明这些。",
+    "主线正在推进的公开SO100真实示范训练单独交接、后续另审；本轮不把424测试当作训练证据。",
+    "机械切片/实物装配/TPU压缩/承重仍保持旧有限几何边界；本轮机械未变。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_changed_since_freeze": [],
+    "review_basis": "完整Round20冻结交付"
+  },
+  "review_method_note": "首版独立同值反例使用all40与train30；count差异被检查器正确挡住，未记作缺陷。最终历史边界反例采用同值同数量的heldout20与train20，文件SHA保持不变。保留正反控，避免误称全部重算无效。",
+  "evidence_manifest": {
+    "path": "review/formal_round_020_evidence/evidence_manifest.json",
+    "sha256": "956f1dd2a46e932e9e35234280b285fef7c310615fde908c0eea143316c37255",
+    "files": 110
+  }
+}

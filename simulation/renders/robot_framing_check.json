@@ -1,0 +1,160 @@
+{
+  "scene_sha256": "8dce806ba164b6606d4060778b8c1349c23b8fc4b0060b5838ffa11eeb1a052c",
+  "pitch_down_deg": 45.0,
+  "image_width_height": [
+    960,
+    600
+  ],
+  "scope": "Actual mesh vertices at the saved nominal pose plus rendered visible masks. Full frustum containment is not visibility of every surface, a motion envelope, or a calibrated real-camera guarantee.",
+  "eyes": {
+    "zed_left": {
+      "arm_left": {
+        "mesh_vertices": 312581,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          512.167508561701,
+          102.1045060724482,
+          644.3483550414207,
+          435.8558081175636
+        ],
+        "visible_pixels": 17508,
+        "visible_bbox_xyxy": [
+          512,
+          102,
+          643,
+          435
+        ]
+      },
+      "baseplate_left": {
+        "mesh_vertices": 4296,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          523.7356944840269,
+          271.46232547706643,
+          646.1866422275089,
+          330.10505932365044
+        ],
+        "visible_pixels": 1938,
+        "visible_bbox_xyxy": [
+          524,
+          271,
+          645,
+          329
+        ]
+      },
+      "arm_right": {
+        "mesh_vertices": 312581,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          249.01013903774634,
+          102.10450754876425,
+          382.62480736606676,
+          435.85759676261466
+        ],
+        "visible_pixels": 19466,
+        "visible_bbox_xyxy": [
+          249,
+          102,
+          382,
+          435
+        ]
+      },
+      "baseplate_right": {
+        "mesh_vertices": 4296,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          269.7066565815175,
+          271.46232547706643,
+          396.6266425840706,
+          330.10505932365044
+        ],
+        "visible_pixels": 1657,
+        "visible_bbox_xyxy": [
+          270,
+          271,
+          396,
+          329
+        ]
+      }
+    },
+    "zed_right": {
+      "arm_left": {
+        "mesh_vertices": 312581,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          577.3731560116562,
+          102.1045060724482,
+          710.9898644882253,
+          435.8558081175636
+        ],
+        "visible_pixels": 19403,
+        "visible_bbox_xyxy": [
+          577,
+          102,
+          710,
+          435
+        ]
+      },
+      "baseplate_left": {
+        "mesh_vertices": 4296,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          563.3733574159294,
+          271.46232547706643,
+          690.2933434184824,
+          330.10505932365044
+        ],
+        "visible_pixels": 1655,
+        "visible_bbox_xyxy": [
+          563,
+          271,
+          689,
+          329
+        ]
+      },
+      "arm_right": {
+        "mesh_vertices": 312581,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          315.6516486111604,
+          102.10450754876425,
+          447.8303949765887,
+          435.85759676261466
+        ],
+        "visible_pixels": 17511,
+        "visible_bbox_xyxy": [
+          316,
+          102,
+          447,
+          435
+        ]
+      },
+      "baseplate_right": {
+        "mesh_vertices": 4296,
+        "outside_frustum_vertices": 0,
+        "fully_inside_nominal_frame": true,
+        "projected_bbox_xyxy": [
+          313.8133577724912,
+          271.46232547706643,
+          436.2643055159731,
+          330.10505932365044
+        ],
+        "visible_pixels": 1940,
+        "visible_bbox_xyxy": [
+          314,
+          271,
+          435,
+          329
+        ]
+      }
+    }
+  },
+  "all_robot_base_meshes_in_both_frames": true
+}

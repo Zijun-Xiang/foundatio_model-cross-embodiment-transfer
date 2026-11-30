@@ -1,0 +1,254 @@
+{
+  "captured_start_utc": "2026-11-29T06:47:06.211516+00:00",
+  "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round012_snapshot",
+  "head": {
+    "exit_code": 0,
+    "stdout": "e10616ecbfea0725296c33b6b98267d2fa2c507e\n",
+    "stderr": ""
+  },
+  "status": {
+    "exit_code": 0,
+    "stdout": "?? review/formal_round_010_evidence/\n?? review/formal_round_011_evidence/\n?? review/supervisor_formal_round_010.json\n?? review/supervisor_formal_round_011.json\n?? review/supervisor_to_claude_round_010.md\n?? review/supervisor_to_claude_round_011.md\n",
+    "stderr": ""
+  },
+  "implementation_commit": "9d0b3600bb9b0635c8df817b99a7a9b242494f91",
+  "implementation_diff": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "bytes": 6105,
+      "sha256": "b377fffbe8c836e3d76cabfa0c5e82a3f025422d38626d17d204a38515a3660f",
+      "copied": true
+    },
+    {
+      "path": "configs/project_scope.json",
+      "bytes": 1951,
+      "sha256": "71e63958cce6a86baae3990fd1f5db524820a3401ce6ae94ff3aa1aac72b5aac",
+      "copied": true
+    },
+    {
+      "path": "outputs/m0/pytest_round12.txt",
+      "bytes": 486,
+      "sha256": "84964c4c12c67cbc1d2c658110fe3c72f788560af4e0bed9ca0c3e87e2e82c5d",
+      "copied": true
+    },
+    {
+      "path": "outputs/m2/fault_injection_round12.json",
+      "bytes": 151744,
+      "sha256": "20788ee1d707960c3d79619fd2368d616cbf6b7fc1184b6137d829aa869d5ccd",
+      "copied": true
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 352,
+      "sha256": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8",
+      "copied": true
+    },
+    {
+      "path": "references/source_manifest.json",
+      "bytes": 2301,
+      "sha256": "e6d123cc3c45f233a095d80b154a0a12a62603ade1c56e988b4e7b7a23b59e6d",
+      "copied": true
+    },
+    {
+      "path": "review/claude_handoff.json",
+      "bytes": 11185,
+      "sha256": "8f922f167f32ac81bea1cf055820d754d9f0d3c83f2b68e6921fc806e850658d",
+      "copied": true
+    },
+    {
+      "path": "review/codex_to_claude_013.md",
+      "bytes": 2009,
+      "sha256": "ad965a2c41bcfca170287cd3a726965e734e6fcde059131f228983405ed4afaf",
+      "copied": true
+    },
+    {
+      "path": "review/history/claude_handoff_round_011.json",
+      "bytes": 8718,
+      "sha256": "74d092fca062fdfe5be9d714a6a7c24a39acd218eb611384fbdba22dba9ef858",
+      "copied": true
+    },
+    {
+      "path": "review/supervisor_formal_round_010.json",
+      "bytes": 13145,
+      "sha256": "1589829e61221587a8c7d178ab1710b9e8b45e6c5d394db304a2f4cbdfd26e38",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_artifact_binding_negative_control.py",
+      "bytes": 7631,
+      "sha256": "0d995a1b6c6a392339844cddbdbfb4a5a322ce9cc44683de96eff01be1b5cd61",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_environment_audit.py",
+      "bytes": 12310,
+      "sha256": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_interface_audit.py",
+      "bytes": 18370,
+      "sha256": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373",
+      "copied": true
+    },
+    {
+      "path": "scripts/m0_offline_smolvla_check.py",
+      "bytes": 26047,
+      "sha256": "f275d17189ea462eb64c00a6d7f32ed0749e3b87f1f52fcc2dc9d88511ede273",
+      "copied": true
+    },
+    {
+      "path": "scripts/m2_fault_injection_log.py",
+      "bytes": 28933,
+      "sha256": "3b5b48fc1d0dd6cf6531a6ab13398f450be54546c0c839584e34040af0c4eb12",
+      "copied": true
+    },
+    {
+      "path": "scripts/m3_dataset_check.py",
+      "bytes": 1248,
+      "sha256": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/__init__.py",
+      "bytes": 1299,
+      "sha256": "cfc32b70f9c9b09fd6cdc047f9e89720910650914af23fc6c5110fe5c4263b9e",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/capture.py",
+      "bytes": 20135,
+      "sha256": "52d3d2a2fb7721b02b42afcd26f21cc233209fce7d175555c6c8b3a45bbe704d",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/command_guard.py",
+      "bytes": 13583,
+      "sha256": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/contracts.py",
+      "bytes": 6414,
+      "sha256": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/dataset_check.py",
+      "bytes": 16244,
+      "sha256": "d3f694140466bf3e71e930aba568e3eeb6015c133701c4c7ea92bb78b68b7d16",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/fake_bus.py",
+      "bytes": 7617,
+      "sha256": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/guarded_follower.py",
+      "bytes": 37124,
+      "sha256": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/offline_acceptance.py",
+      "bytes": 12226,
+      "sha256": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/protocol.py",
+      "bytes": 12197,
+      "sha256": "66fd3a8d1053828c3f29ba5de5997b9cc6790ae7a5f877ff15c2e79aad69c95c",
+      "copied": true
+    },
+    {
+      "path": "src/nexarm_transfer/state_validity.py",
+      "bytes": 12979,
+      "sha256": "f944ad0e625ba67f805509c339df4af5a29788f7d4521d811d5a416cbdd679f6",
+      "copied": true
+    },
+    {
+      "path": "tests/test_artifact_binding.py",
+      "bytes": 6106,
+      "sha256": "dc17cbf19eaea9768ea79d884d5083281394181bd59b50c1d33535f7e7ef0c44",
+      "copied": true
+    },
+    {
+      "path": "tests/test_capture.py",
+      "bytes": 8373,
+      "sha256": "f45e615920af6b9bbb730198bee0b8af1dd63386291affb0604258583c2528a9",
+      "copied": true
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "bytes": 13471,
+      "sha256": "81a8d906b9366f44996606f9455d11da81fe89a338251ab16f1007e3bb008e07",
+      "copied": true
+    },
+    {
+      "path": "tests/test_dataset_check.py",
+      "bytes": 10281,
+      "sha256": "0e96e8268f1059af4ba028df6f32b70cfcfc116aaa0f0d4c91356d6e579fc6a3",
+      "copied": true
+    },
+    {
+      "path": "tests/test_guarded_follower.py",
+      "bytes": 44090,
+      "sha256": "41f2f78e97891bc3723c3311fb9be6071ae5a73fcbb98cc4bfecd04f229b5821",
+      "copied": true
+    },
+    {
+      "path": "tests/test_offline_acceptance.py",
+      "bytes": 18448,
+      "sha256": "0b5456eb2f5b05de286d1eabc6a59940f18333dd8bd6c243296a23f86155041f",
+      "copied": true
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "bytes": 11247,
+      "sha256": "0952e9a5fa0d9ce7bfb2ae7042355cede4891c002c704f56894c56bb034bfec1",
+      "copied": true
+    },
+    {
+      "path": "tests/test_state_validity.py",
+      "bytes": 9852,
+      "sha256": "caea3d08d7315568940975853b531d73f86aaf8583e30aa23321df2df3bbdefa",
+      "copied": true
+    }
+  ],
+  "handoff_hash_matches": {
+    "src/nexarm_transfer/capture.py": true,
+    "src/nexarm_transfer/dataset_check.py": true,
+    "scripts/m3_dataset_check.py": true,
+    "tests/test_capture.py": true,
+    "tests/test_dataset_check.py": true,
+    "review/history/claude_handoff_round_011.json": true,
+    "src/nexarm_transfer/guarded_follower.py": true,
+    "tests/test_guarded_follower.py": true,
+    "scripts/m2_fault_injection_log.py": true
+  },
+  "evidence_hash_matches": {
+    "outputs/m0/pytest_round12.txt": true,
+    "outputs/m2/fault_injection_round12.json": true
+  },
+  "unchanged_from_round8": {
+    "src/nexarm_transfer/protocol.py": true,
+    "src/nexarm_transfer/state_validity.py": true,
+    "src/nexarm_transfer/command_guard.py": true,
+    "src/nexarm_transfer/contracts.py": true,
+    "src/nexarm_transfer/offline_acceptance.py": true,
+    "scripts/m0_artifact_binding_negative_control.py": true,
+    "scripts/m0_environment_audit.py": true,
+    "scripts/m0_interface_audit.py": true,
+    "scripts/m0_offline_smolvla_check.py": true
+  },
+  "captured_end_utc": "2026-11-29T06:47:06.446735+00:00"
+}

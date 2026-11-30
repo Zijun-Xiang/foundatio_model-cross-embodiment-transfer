@@ -1,0 +1,11 @@
+{
+  "files": {
+    "dataset_check.json": "1715f4147f0c253c9c30f4041870932c7eff6f9f62943537ac06269e351d6b2a",
+    "report.json": "46ba519ab4f3c5c2625ceb17685132b2f15304bac5039c4581c290fa42f6a881"
+  },
+  "excluded": [
+    "manifest.json"
+  ],
+  "report_included": true,
+  "note": "generated after the final report.json; verify with nexarm_transfer.train_step.verify_run_manifest"
+}

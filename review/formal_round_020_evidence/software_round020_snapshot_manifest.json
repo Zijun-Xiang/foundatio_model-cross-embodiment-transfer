@@ -1,0 +1,312 @@
+{
+  "captured_start_utc": "2026-11-29T08:08:54.441033+00:00",
+  "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+  "snapshot": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round020_snapshot",
+  "head": {
+    "exit_code": 0,
+    "stdout": "e22231670eb47a314b25ffdf9a98dac72b3d9a89\n",
+    "stderr": ""
+  },
+  "status": {
+    "exit_code": 0,
+    "stdout": " M \"01_Claude\\345\\256\\236\\346\\226\\275\\346\\214\\207\\345\\257\\274.docx\"\n M \"02_\\344\\272\\244\\346\\265\\201\\344\\270\\216\\345\\256\\241\\346\\237\\245\\350\\256\\260\\345\\275\\225.docx\"\n M CLAUDE.md\n M configs/hardware_inventory.json\n M configs/project_scope.json\n M references/user_measurements/measurements.json\n M review/codex_progress.json\n M simulation/VIEWING.txt\n M simulation/build_compact_scene.py\n M simulation/check_nominal_views.py\n M simulation/preview.py\n M simulation/renders/clamp_close.png\n M simulation/renders/follower_left_wrist.png\n M simulation/renders/follower_right_wrist.png\n M simulation/renders/front.png\n M simulation/renders/mount_close.png\n M simulation/renders/nominal_view_check.json\n M simulation/renders/overview.png\n M simulation/renders/support_close.png\n M simulation/renders/support_front.png\n M simulation/renders/support_side.png\n M simulation/renders/top.png\n M simulation/renders/validation.json\n M simulation/renders/workcell_orbit.mp4\n M simulation/renders/zed_left.png\n M simulation/scene.xml\n M simulation/scene_manifest.json\n M tools/build_guides.py\n M tools/update_layout_documents.py\n?? experiments/fetch_public_demo_subset.py\n?? experiments/public_demo_train_smoke.py\n?? references/public_dataset_audit/\n?? references/user_measurements/desk_20261129.json\n?? review/codex_to_claude_014.md\n?? review/codex_to_claude_015.md\n?? review/codex_to_claude_016.md\n?? review/codex_to_claude_017.md\n?? review/codex_to_claude_018.md\n?? review/codex_to_claude_019.md\n?? review/codex_to_claude_020.md\n?? review/formal_round_010_evidence/\n?? review/formal_round_011_evidence/\n?? review/formal_round_012_evidence/\n?? review/formal_round_013_evidence/\n?? review/formal_round_014_evidence/\n?? review/formal_round_015_evidence/\n?? review/formal_round_016_evidence/\n?? review/formal_round_017_evidence/\n?? review/formal_round_018_evidence/\n?? review/formal_round_019_evidence/\n?? review/history/document_v06/\n?? review/history/document_v07/\n?? review/supervisor_formal_round_010.json\n?? review/supervisor_formal_round_011.json\n?? review/supervisor_formal_round_012.json\n?? review/supervisor_formal_round_014.json\n?? review/supervisor_formal_round_015.json\n?? review/supervisor_formal_round_016.json\n?? review/supervisor_formal_round_017.json\n?? review/supervisor_formal_round_018.json\n?? review/supervisor_formal_round_019.json\n?? review/supervisor_round_013_scope_note.json\n?? review/supervisor_to_claude_round_010.md\n?? review/supervisor_to_claude_round_011.md\n?? review/supervisor_to_claude_round_012.md\n?? review/supervisor_to_claude_round_014.md\n?? review/supervisor_to_claude_round_015.md\n?? review/supervisor_to_claude_round_016.md\n?? review/supervisor_to_claude_round_017.md\n?? review/supervisor_to_claude_round_018.md\n?? review/supervisor_to_claude_round_019.md\n?? simulation/angle_candidates/\n?? simulation/assets/cad_angle_block_45deg.stl\n?? simulation/assets/cad_angle_block_65deg.stl\n?? simulation/build_angle_candidates.py\n?? simulation/check_base_visibility.py\n?? simulation/check_robot_framing.py\n?? simulation/check_robot_separation.py\n?? simulation/history/round009_before_measured_desk/\n?? simulation/history/spacing370_before_separation/\n?? simulation/layout_options.json\n?? simulation/renders/base_visibility_check.json\n?? simulation/renders/base_visibility_debug.png\n?? simulation/renders/pose_change_verification.json\n?? simulation/renders/robot_framing_check.json\n?? simulation/renders/robot_separation_check.json\n?? tools/record_desk_measurements.py\n",
+    "stderr": ""
+  },
+  "implementation_commit": "00e3c4eb877d817a9d68f89deaef04010306398e",
+  "implementation_diff": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "path": "cad/build_cad.py",
+      "bytes": 90910,
+      "sha256": "daf6c2ce85130fb1afede3efcde9bbec82b6b7a9ace71ec791d31318b2876750"
+    },
+    {
+      "path": "cad/camera_stand/build_camera_stand.py",
+      "bytes": 56908,
+      "sha256": "2812ffcc6bc0e2272f113ad8a67c57cf955bcb273548695e6da62f0995ba6b8a"
+    },
+    {
+      "path": "outputs/m0/pytest_round20.txt",
+      "bytes": 486,
+      "sha256": "4477b841a4c00dce3e2dc0f4eaf99851c96eb7f8da22b188b16867f2bedf0803"
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 352,
+      "sha256": "00a9e65e37eb750e332745ca53d42a0ea54e49b72cf3827a51e15189260defa8"
+    },
+    {
+      "path": "review/claude_handoff.json",
+      "bytes": 11056,
+      "sha256": "fb62a5b15334e73a068b0d003133bc93e7f65b406a7cdbeecfa25c20a6112b51"
+    },
+    {
+      "path": "review/supervisor_formal_round_019.json",
+      "bytes": 10252,
+      "sha256": "7d119d56af8794edb29e7bcec577ecd5eab6d86b1ab095218b5fdfffe6c7669b"
+    },
+    {
+      "path": "scripts/m0_artifact_binding_negative_control.py",
+      "bytes": 7631,
+      "sha256": "0d995a1b6c6a392339844cddbdbfb4a5a322ce9cc44683de96eff01be1b5cd61"
+    },
+    {
+      "path": "scripts/m0_environment_audit.py",
+      "bytes": 12310,
+      "sha256": "3fad6d09e856290411b6155eb5fd1141b58cd42ef4b213869932a90101f07628"
+    },
+    {
+      "path": "scripts/m0_interface_audit.py",
+      "bytes": 18370,
+      "sha256": "a85fd1160ccde9893e693991b333ef9c3e1806b7188c40e45620418a2c49e373"
+    },
+    {
+      "path": "scripts/m0_offline_smolvla_check.py",
+      "bytes": 26047,
+      "sha256": "f275d17189ea462eb64c00a6d7f32ed0749e3b87f1f52fcc2dc9d88511ede273"
+    },
+    {
+      "path": "scripts/m2_fault_injection_log.py",
+      "bytes": 28933,
+      "sha256": "3b5b48fc1d0dd6cf6531a6ab13398f450be54546c0c839584e34040af0c4eb12"
+    },
+    {
+      "path": "scripts/m3_dataset_check.py",
+      "bytes": 1248,
+      "sha256": "1b866256cae1a4e28de8572aea537ef71795a75e2fb6a3e6cc224a29fd529625"
+    },
+    {
+      "path": "scripts/m3_trajectory_plots.py",
+      "bytes": 5929,
+      "sha256": "5f9a1816863dde04afc3723a3411baf9a0940137060061b4536c0c661773e56f"
+    },
+    {
+      "path": "src/nexarm_transfer/__init__.py",
+      "bytes": 1299,
+      "sha256": "cfc32b70f9c9b09fd6cdc047f9e89720910650914af23fc6c5110fe5c4263b9e"
+    },
+    {
+      "path": "src/nexarm_transfer/capture.py",
+      "bytes": 31749,
+      "sha256": "089b52353d59ad26727a6ac2f4ff7abd2a25ac6c67b8f818595326b41c2f6e1a"
+    },
+    {
+      "path": "src/nexarm_transfer/command_guard.py",
+      "bytes": 13583,
+      "sha256": "0ae10c7a3884b35c97edacbbb779574842595408ae6f44d4e287f5abb8a42498"
+    },
+    {
+      "path": "src/nexarm_transfer/contracts.py",
+      "bytes": 6414,
+      "sha256": "a9486fbca681f75c9a9dfe442f5f4cda26424e9cd210b9ea1b4964ead2cdf9f4"
+    },
+    {
+      "path": "src/nexarm_transfer/dataset_check.py",
+      "bytes": 23050,
+      "sha256": "5847f8ea15444aed223b89bc004f624abb5cedfc8add0aa03d9b8cbaf2e71d93"
+    },
+    {
+      "path": "src/nexarm_transfer/fake_bus.py",
+      "bytes": 7617,
+      "sha256": "94871177e134c13349463a4b972447051b4efaded04f0615328e1355d50c00b1"
+    },
+    {
+      "path": "src/nexarm_transfer/guarded_follower.py",
+      "bytes": 37124,
+      "sha256": "4d48d9d1ba77b22df2390641395ce274b1833872eb7841b1d03e4cbe699845f6"
+    },
+    {
+      "path": "src/nexarm_transfer/offline_acceptance.py",
+      "bytes": 12226,
+      "sha256": "5e601de258c756452fc24e8dda61c7faf5696841eb0e1410a1dfc38d084ee060"
+    },
+    {
+      "path": "src/nexarm_transfer/protocol.py",
+      "bytes": 12197,
+      "sha256": "66fd3a8d1053828c3f29ba5de5997b9cc6790ae7a5f877ff15c2e79aad69c95c"
+    },
+    {
+      "path": "src/nexarm_transfer/state_validity.py",
+      "bytes": 12979,
+      "sha256": "f944ad0e625ba67f805509c339df4af5a29788f7d4521d811d5a416cbdd679f6"
+    },
+    {
+      "path": "src/nexarm_transfer/stats_record.py",
+      "bytes": 13493,
+      "sha256": "37542cb3c0b18dc6f562c4d2f0eb0b1c32e1c192d42d71bda427d52881e8ce58"
+    },
+    {
+      "path": "src/nexarm_transfer/synthetic_dataset.py",
+      "bytes": 6305,
+      "sha256": "9c27322ca25521dcb736e117f7a83ecb4e8bb75d0da703ab7f5cf1b65753cd9c"
+    },
+    {
+      "path": "tests/test_artifact_binding.py",
+      "bytes": 6106,
+      "sha256": "dc17cbf19eaea9768ea79d884d5083281394181bd59b50c1d33535f7e7ef0c44"
+    },
+    {
+      "path": "tests/test_capture.py",
+      "bytes": 25478,
+      "sha256": "4f4ab6d7fe43130a1c01e6723d799d53d9c3c89bc59f2b8d3459c08ae82207d0"
+    },
+    {
+      "path": "tests/test_contracts.py",
+      "bytes": 13471,
+      "sha256": "81a8d906b9366f44996606f9455d11da81fe89a338251ab16f1007e3bb008e07"
+    },
+    {
+      "path": "tests/test_dataset_check.py",
+      "bytes": 20170,
+      "sha256": "5dddd5f41996457dbaef62b39482e71b14e2bef4a833d0f226c7141d5fca8289"
+    },
+    {
+      "path": "tests/test_guarded_follower.py",
+      "bytes": 44090,
+      "sha256": "41f2f78e97891bc3723c3311fb9be6071ae5a73fcbb98cc4bfecd04f229b5821"
+    },
+    {
+      "path": "tests/test_offline_acceptance.py",
+      "bytes": 18448,
+      "sha256": "0b5456eb2f5b05de286d1eabc6a59940f18333dd8bd6c243296a23f86155041f"
+    },
+    {
+      "path": "tests/test_protocol.py",
+      "bytes": 11247,
+      "sha256": "0952e9a5fa0d9ce7bfb2ae7042355cede4891c002c704f56894c56bb034bfec1"
+    },
+    {
+      "path": "tests/test_state_validity.py",
+      "bytes": 9852,
+      "sha256": "caea3d08d7315568940975853b531d73f86aaf8583e30aa23321df2df3bbdefa"
+    }
+  ],
+  "handoff_hash_matches": {
+    "src/nexarm_transfer/dataset_check.py": true,
+    "src/nexarm_transfer/synthetic_dataset.py": true,
+    "tests/test_dataset_check.py": true,
+    "src/nexarm_transfer/stats_record.py": true,
+    "src/nexarm_transfer/capture.py": true,
+    "src/nexarm_transfer/guarded_follower.py": true,
+    "src/nexarm_transfer/command_guard.py": true,
+    "src/nexarm_transfer/state_validity.py": true,
+    "src/nexarm_transfer/fake_bus.py": true,
+    "src/nexarm_transfer/offline_acceptance.py": true,
+    "scripts/m3_dataset_check.py": true,
+    "tests/test_capture.py": true,
+    "cad/build_cad.py": true,
+    "cad/camera_stand/build_camera_stand.py": true
+  },
+  "other_software_unchanged_from_round19": {
+    "scripts/m0_artifact_binding_negative_control.py": true,
+    "scripts/m0_environment_audit.py": true,
+    "scripts/m0_interface_audit.py": true,
+    "scripts/m0_offline_smolvla_check.py": true,
+    "scripts/m2_fault_injection_log.py": true,
+    "scripts/m3_dataset_check.py": true,
+    "scripts/m3_trajectory_plots.py": true,
+    "src/nexarm_transfer/__init__.py": true,
+    "src/nexarm_transfer/capture.py": true,
+    "src/nexarm_transfer/command_guard.py": true,
+    "src/nexarm_transfer/contracts.py": true,
+    "src/nexarm_transfer/fake_bus.py": true,
+    "src/nexarm_transfer/guarded_follower.py": true,
+    "src/nexarm_transfer/offline_acceptance.py": true,
+    "src/nexarm_transfer/protocol.py": true,
+    "src/nexarm_transfer/state_validity.py": true,
+    "tests/test_artifact_binding.py": true,
+    "tests/test_capture.py": true,
+    "tests/test_contracts.py": true,
+    "tests/test_guarded_follower.py": true,
+    "tests/test_offline_acceptance.py": true,
+    "tests/test_protocol.py": true,
+    "tests/test_state_validity.py": true
+  },
+  "CAD_readonly_hash_comparison_to_round18": {
+    "cad/build_cad.py": true,
+    "cad/camera_stand/build_camera_stand.py": true,
+    "cad/camera_stand/out/assembly_manifest.json": true,
+    "cad/camera_stand/out/assembly_sequence.json": true,
+    "cad/camera_stand/out/bom.json": true,
+    "cad/camera_stand/out/build_log.txt": true,
+    "cad/camera_stand/out/drawings/assembly_camera_stand_front.svg": true,
+    "cad/camera_stand/out/drawings/assembly_camera_stand_iso.svg": true,
+    "cad/camera_stand/out/drawings/assembly_camera_stand_side.svg": true,
+    "cad/camera_stand/out/interference_report.json": true,
+    "cad/camera_stand/out/mesh_report.json": true,
+    "cad/camera_stand/out/parts_manifest.json": true,
+    "cad/camera_stand/out/preview_front.png": true,
+    "cad/camera_stand/out/preview_iso.png": true,
+    "cad/camera_stand/out/preview_side.png": true,
+    "cad/camera_stand/out/step/angle_block_45deg.step": true,
+    "cad/camera_stand/out/step/angle_block_60deg.step": true,
+    "cad/camera_stand/out/step/angle_block_65deg.step": true,
+    "cad/camera_stand/out/step/angle_block_70deg.step": true,
+    "cad/camera_stand/out/step/angle_block_75deg.step": true,
+    "cad/camera_stand/out/step/assembly_camera_stand.step": true,
+    "cad/camera_stand/out/step/cable_clip.step": true,
+    "cad/camera_stand/out/step/camera_envelope_nominal.step": true,
+    "cad/camera_stand/out/step/clamp_base.step": true,
+    "cad/camera_stand/out/step/clamp_wedge.step": true,
+    "cad/camera_stand/out/step/clamp_wedge_NO_FLANGE_negative_control.step": true,
+    "cad/camera_stand/out/step/desk_nominal_reference.step": true,
+    "cad/camera_stand/out/step/pin_conn_68.step": true,
+    "cad/camera_stand/out/step/pin_ear_43.step": true,
+    "cad/camera_stand/out/step/pin_foot_62.step": true,
+    "cad/camera_stand/out/step/pin_lock_14.step": true,
+    "cad/camera_stand/out/step/pin_long_60.step": true,
+    "cad/camera_stand/out/step/pin_stop_24.step": true,
+    "cad/camera_stand/out/step/pin_tube_52.step": true,
+    "cad/camera_stand/out/step/post_segment_150.step": true,
+    "cad/camera_stand/out/step/soft_pad_floor.step": true,
+    "cad/camera_stand/out/step/soft_pad_floor_free.step": true,
+    "cad/camera_stand/out/step/soft_pad_rear.step": true,
+    "cad/camera_stand/out/step/soft_pad_rear_free.step": true,
+    "cad/camera_stand/out/step/soft_pad_top.step": true,
+    "cad/camera_stand/out/step/soft_pad_top_free.step": true,
+    "cad/camera_stand/out/step/t_head.step": true,
+    "cad/camera_stand/out/step/usb_plug_envelope.step": true,
+    "cad/camera_stand/out/step/zed_cradle.step": true,
+    "cad/camera_stand/out/step/zed_cradle_NO_PAD_CHANNEL_negative_control.step": true,
+    "cad/camera_stand/out/step/zed_retention_bar.step": true,
+    "cad/camera_stand/out/stl/angle_block_45deg.stl": true,
+    "cad/camera_stand/out/stl/angle_block_60deg.stl": true,
+    "cad/camera_stand/out/stl/angle_block_65deg.stl": true,
+    "cad/camera_stand/out/stl/angle_block_70deg.stl": true,
+    "cad/camera_stand/out/stl/angle_block_75deg.stl": true,
+    "cad/camera_stand/out/stl/cable_clip.stl": true,
+    "cad/camera_stand/out/stl/camera_envelope_nominal.stl": true,
+    "cad/camera_stand/out/stl/clamp_base.stl": true,
+    "cad/camera_stand/out/stl/clamp_wedge.stl": true,
+    "cad/camera_stand/out/stl/clamp_wedge_NO_FLANGE_negative_control.stl": true,
+    "cad/camera_stand/out/stl/desk_nominal_reference.stl": true,
+    "cad/camera_stand/out/stl/pin_conn_68.stl": true,
+    "cad/camera_stand/out/stl/pin_ear_43.stl": true,
+    "cad/camera_stand/out/stl/pin_foot_62.stl": true,
+    "cad/camera_stand/out/stl/pin_lock_14.stl": true,
+    "cad/camera_stand/out/stl/pin_long_60.stl": true,
+    "cad/camera_stand/out/stl/pin_stop_24.stl": true,
+    "cad/camera_stand/out/stl/pin_tube_52.stl": true,
+    "cad/camera_stand/out/stl/post_segment_150.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_floor.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_floor_free.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_rear.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_rear_free.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_top.stl": true,
+    "cad/camera_stand/out/stl/soft_pad_top_free.stl": true,
+    "cad/camera_stand/out/stl/t_head.stl": true,
+    "cad/camera_stand/out/stl/usb_plug_envelope.stl": true,
+    "cad/camera_stand/out/stl/zed_cradle.stl": true,
+    "cad/camera_stand/out/stl/zed_cradle_NO_PAD_CHANNEL_negative_control.stl": true,
+    "cad/camera_stand/out/stl/zed_retention_bar.stl": true,
+    "cad/camera_stand/render_preview.py": true,
+    "cad/camera_stand/stand_parameters.json": true,
+    "cad/design_parameters.json": true,
+    "cad/detail_parameters.json": true
+  },
+  "captured_end_utc": "2026-11-29T08:08:54.713301+00:00"
+}

@@ -1,0 +1,5 @@
+{
+  "removed_material_mm3": 410.89168894507833,
+  "removed_material_mirror_fraction": 1.0000000000000002,
+  "note": "Removed channels are symmetric about local X=0; existing declared +X USB opening remains the local asymmetry."
+}

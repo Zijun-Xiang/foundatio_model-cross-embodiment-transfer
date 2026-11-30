@@ -1,0 +1,1129 @@
+{
+  "started_utc": "2026-11-29T07:07:59.675611+00:00",
+  "scope": "Round14: exported 45-degree solids, actual transforms, installation and camera paths. Offline only.",
+  "exceptions_are_failures": true,
+  "new_mesh_checks": {
+    "angle_block_45deg": {
+      "STEP_valid": true,
+      "STEP_solids": 1,
+      "mesh_watertight": true,
+      "mesh_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        67.46331024169922
+      ],
+      "STEP_volume_mm3": 117526.91646228031,
+      "mesh_volume_mm3": 117527.18062075862,
+      "relative_volume_error": 2.2476423806889477e-06,
+      "pass": true
+    },
+    "angle_block_60deg": {
+      "STEP_valid": true,
+      "STEP_solids": 1,
+      "mesh_watertight": true,
+      "mesh_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        60.0,
+        50.0,
+        69.68242645263672
+      ],
+      "STEP_volume_mm3": 126471.40341474858,
+      "mesh_volume_mm3": 126471.65910221958,
+      "relative_volume_error": 2.0217018558769867e-06,
+      "pass": true
+    },
+    "desk_nominal_reference": {
+      "STEP_valid": true,
+      "STEP_solids": 1,
+      "mesh_watertight": true,
+      "mesh_consistent": true,
+      "mesh_bodies": 1,
+      "extents_mm": [
+        900.0,
+        800.0,
+        25.0
+      ],
+      "STEP_volume_mm3": 18000000.0,
+      "mesh_volume_mm3": 18000000.0,
+      "relative_volume_error": 0.0,
+      "pass": true
+    }
+  },
+  "old_STEP_shape_comparison": {
+    "clamp_base": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "clamp_wedge": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_stop_24": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "post_segment_150": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_foot_62": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_tube_52": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "t_head": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_conn_68": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_long_60": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "zed_cradle": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_lock_14": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "soft_pad_floor": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "soft_pad_rear": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "camera_envelope_nominal": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "soft_pad_top": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "zed_retention_bar": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "pin_ear_43": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "usb_plug_envelope": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    },
+    "cable_clip": {
+      "bbox_max_delta_mm": 0.0,
+      "symmetric_difference_volume_mm3": 0.0
+    }
+  },
+  "current45_pairwise": {
+    "pairs": 351,
+    "excluded_pairs": 0,
+    "above_0_01_mm3": [],
+    "positive_volumes_above_0_00001_mm3": [],
+    "errors": [],
+    "pass": true
+  },
+  "full_STEP_instance_correspondence": {
+    "solids": 27,
+    "unmatched": [],
+    "mapping": {
+      "desk_nominal_reference": {
+        "centre_delta_mm": 0.0,
+        "bbox_delta_mm": 0.0
+      },
+      "clamp_base": {
+        "centre_delta_mm": 3.4578326981295423e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "clamp_wedge": {
+        "centre_delta_mm": 1.2730419646209808e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "pin_stop_0": {
+        "centre_delta_mm": 5.084229945850415e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "pin_stop_1": {
+        "centre_delta_mm": 2.5579538487363607e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "post_1": {
+        "centre_delta_mm": 3.457650183405701e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "post_2": {
+        "centre_delta_mm": 1.2710574864626038e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "post_3": {
+        "centre_delta_mm": 1.7053025658242404e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "pin_boss": {
+        "centre_delta_mm": 1.0231877073816462e-12,
+        "bbox_delta_mm": 3.552713678800501e-15
+      },
+      "pin_post_joint_1": {
+        "centre_delta_mm": 4.696037092872503e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "pin_post_joint_2": {
+        "centre_delta_mm": 4.856703836433968e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "t_head": {
+        "centre_delta_mm": 1.6077746776921858e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "pin_head_post": {
+        "centre_delta_mm": 3.06111178766429e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "cam_angle_block_45deg": {
+        "centre_delta_mm": 3.86744174947445e-12,
+        "bbox_delta_mm": 5.002220859751105e-12
+      },
+      "cam_pin_block_crossbar": {
+        "centre_delta_mm": 4.2537719614005497e-13,
+        "bbox_delta_mm": 0.0
+      },
+      "cam_cradle": {
+        "centre_delta_mm": 9.28759539669959e-12,
+        "bbox_delta_mm": 7.844391802791506e-12
+      },
+      "cam_pin_dovetail_lock": {
+        "centre_delta_mm": 6.558705895756054e-12,
+        "bbox_delta_mm": 9.208633855450898e-12
+      },
+      "cam_soft_pad_floor": {
+        "centre_delta_mm": 2.977640372980385e-12,
+        "bbox_delta_mm": 3.183231456205249e-12
+      },
+      "cam_soft_pad_rear": {
+        "centre_delta_mm": 8.250132480808813e-12,
+        "bbox_delta_mm": 7.389644451905042e-12
+      },
+      "cam_camera_envelope_nominal": {
+        "centre_delta_mm": 3.966432592373965e-12,
+        "bbox_delta_mm": 7.73070496506989e-12
+      },
+      "cam_soft_pad_top": {
+        "centre_delta_mm": 9.165902145271062e-12,
+        "bbox_delta_mm": 8.753886504564434e-12
+      },
+      "cam_retention_bar": {
+        "centre_delta_mm": 4.224808475569727e-12,
+        "bbox_delta_mm": 9.208633855450898e-12
+      },
+      "cam_pin_ear_left": {
+        "centre_delta_mm": 1.1685436429873096e-11,
+        "bbox_delta_mm": 9.094947017729282e-12
+      },
+      "cam_pin_ear_right": {
+        "centre_delta_mm": 1.2223846482979969e-11,
+        "bbox_delta_mm": 9.208633855450898e-12
+      },
+      "cam_usb_plug_envelope": {
+        "centre_delta_mm": 1.4123730902137405e-11,
+        "bbox_delta_mm": 9.322320693172514e-12
+      },
+      "cable_clip": {
+        "centre_delta_mm": 0.0,
+        "bbox_delta_mm": 1.1368683772161603e-13
+      },
+      "pin_cable_clip": {
+        "centre_delta_mm": 4.0990372275064023e-13,
+        "bbox_delta_mm": 0.0
+      }
+    }
+  },
+  "contact_chain": {
+    "cam_retention_bar|cam_soft_pad_top": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_soft_pad_top|cam_camera_envelope_nominal": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_camera_envelope_nominal|cam_soft_pad_floor": {
+      "distance_mm": 1.1368683772161603e-13,
+      "overlap_mm3": 0.0
+    },
+    "cam_soft_pad_floor|cam_cradle": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_camera_envelope_nominal|cam_soft_pad_rear": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    },
+    "cam_soft_pad_rear|cam_cradle": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    }
+  },
+  "angle45_mirror_fraction": 1.0000000000000004,
+  "camera_reference_points": {
+    "geometry_centre_mm": [
+      450.0,
+      645.1968777079743,
+      571.1250089734375
+    ],
+    "root_nominal_optical_point_mm": [
+      450.0,
+      630.3476353030568,
+      556.27576656852
+    ],
+    "local_optical_point_mm": [
+      0,
+      -21,
+      13.25
+    ],
+    "delta_is_reference_definition_not_body_transform": true,
+    "note": "Root supplied local optical point; its real calibration is unverified. Identical body poses are separately established by identity_probe."
+  },
+  "installation_channel": {
+    "required_mm": 27.0,
+    "nominal_board_mm": 25,
+    "total_allowance_mm": 2.0,
+    "wedge_and_stop_pins_absent": true,
+    "swept_local_Y_mm": [
+      0,
+      418
+    ],
+    "slab_tests": {
+      "25.0": {
+        "overlap_mm3": 0.0
+      },
+      "27.0": {
+        "overlap_mm3": 0.0
+      },
+      "27.5": {
+        "overlap_mm3": 37.50000000003821
+      }
+    }
+  },
+  "nominal_wedge_contacts": {
+    "clamp_base": {
+      "distance_mm": 3.9337381098409903e-13,
+      "overlap_mm3": 0.0
+    },
+    "desk_nominal_reference": {
+      "distance_mm": 0.0,
+      "overlap_mm3": 0.0
+    }
+  },
+  "seconds": 5.3975300999882165,
+  "camera_pin_approaches": {
+    "cam_pin_block_crossbar": {
+      "stage": 7,
+      "positive": {},
+      "checked": 14
+    },
+    "cam_pin_dovetail_lock": {
+      "stage": 8,
+      "positive": {},
+      "checked": 16
+    },
+    "cam_pin_ear_left": {
+      "stage": 9,
+      "positive": {},
+      "checked": 24
+    },
+    "cam_pin_ear_right": {
+      "stage": 9,
+      "positive": {},
+      "checked": 24
+    }
+  },
+  "camera_pin_capture": {
+    "cam_pin_block_crossbar": {
+      "snap": true,
+      "withdrawal_translation_local_Z_mm": 9.5,
+      "positive": {
+        "cam_angle_block_45deg": 7.589644602099997
+      },
+      "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+    },
+    "cam_pin_dovetail_lock": {
+      "snap": false,
+      "withdrawal_translation_local_Z_mm": 6.0,
+      "positive": {
+        "cam_soft_pad_floor": 29.452431127405553,
+        "cam_camera_envelope_nominal": 149.6183501272169
+      },
+      "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+    },
+    "cam_pin_ear_left": {
+      "snap": true,
+      "withdrawal_translation_local_Z_mm": 5.0,
+      "positive": {
+        "cam_cradle": 7.5896446020934505
+      },
+      "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+    },
+    "cam_pin_ear_right": {
+      "snap": true,
+      "withdrawal_translation_local_Z_mm": 5.0,
+      "positive": {
+        "cam_cradle": 7.58964460209342
+      },
+      "note": "Rigid catch only; snap elasticity/release force not simulated. Plain lock pin must be captured by installed pad/camera."
+    }
+  },
+  "USB_continuous_withdrawal": {
+    "local_axis": "+X",
+    "global_axis": "+X",
+    "travel_mm": 100.0,
+    "positive": {},
+    "checked": 25,
+    "note": "Nominal straight rigid plug envelope only; cable bend radius and real connector dimensions unmeasured."
+  },
+  "sampled_assembly_paths": {
+    "cam_angle_block_45deg": {
+      "direction_from_installed": [
+        0,
+        0,
+        1
+      ],
+      "travel_mm": 50.0,
+      "sample_step_mm": 0.5,
+      "checked_per_sample": 13,
+      "positive": []
+    },
+    "cam_cradle": {
+      "direction_from_installed": [
+        1,
+        0,
+        0
+      ],
+      "travel_mm": 160.0,
+      "sample_step_mm": 1.0,
+      "checked_per_sample": 15,
+      "positive": []
+    },
+    "cam_retention_bar": {
+      "direction_from_installed": [
+        1,
+        0,
+        0
+      ],
+      "travel_mm": 160.0,
+      "sample_step_mm": 1.0,
+      "checked_per_sample": 21,
+      "positive": [
+        {
+          "travel_mm": 1.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 4.000000000000151
+        },
+        {
+          "travel_mm": 2.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 8.000000000000302
+        },
+        {
+          "travel_mm": 3.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 12.000000000000455
+        },
+        {
+          "travel_mm": 4.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 16.000000000000608
+        },
+        {
+          "travel_mm": 5.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 20.000000000000757
+        },
+        {
+          "travel_mm": 6.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 24.000000000000906
+        },
+        {
+          "travel_mm": 7.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 27.74497727143866
+        },
+        {
+          "travel_mm": 8.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 29.83190240811119
+        },
+        {
+          "travel_mm": 9.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 31.235001922042535
+        },
+        {
+          "travel_mm": 10.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 32.449954875855205
+        },
+        {
+          "travel_mm": 11.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 33.853054389842974
+        },
+        {
+          "travel_mm": 12.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 35.939979526421986
+        },
+        {
+          "travel_mm": 13.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 39.68495679792842
+        },
+        {
+          "travel_mm": 14.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 43.68495679792852
+        },
+        {
+          "travel_mm": 15.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 47.68495679792862
+        },
+        {
+          "travel_mm": 16.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 17.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 18.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 19.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 20.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 21.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 22.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 23.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 24.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 25.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 26.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 27.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 28.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 29.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 30.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 31.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 32.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 33.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 34.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 35.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 36.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 37.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 38.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 39.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 40.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 41.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 42.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 43.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 44.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 45.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 46.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 47.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 48.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 49.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 50.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 51.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 52.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 53.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 54.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 55.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 56.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 57.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 58.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 59.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 60.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 61.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 62.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 63.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 64.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 65.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 66.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 67.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 68.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 69.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 70.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 71.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 72.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 73.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 74.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 75.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 76.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 77.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 78.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 79.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 80.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 81.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 82.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 83.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 84.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 85.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 86.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 87.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 88.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 89.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 90.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 91.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 92.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 93.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 94.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 95.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 96.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 97.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 98.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 99.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 100.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 101.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 102.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 103.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 104.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 105.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 106.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 107.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 108.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 109.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 110.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 111.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.68495679792534
+        },
+        {
+          "travel_mm": 112.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 113.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 114.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 115.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 116.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 117.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 118.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 119.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 120.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 121.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 122.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 123.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 124.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 49.684956797925295
+        },
+        {
+          "travel_mm": 125.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 46.08495679792676
+        },
+        {
+          "travel_mm": 126.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 42.08495679792657
+        },
+        {
+          "travel_mm": 127.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 38.084956797926395
+        },
+        {
+          "travel_mm": 128.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 34.084956797926225
+        },
+        {
+          "travel_mm": 129.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 30.084956797926047
+        },
+        {
+          "travel_mm": 130.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 26.08495679792587
+        },
+        {
+          "travel_mm": 131.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 22.22454189821912
+        },
+        {
+          "travel_mm": 132.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 20.019895682733182
+        },
+        {
+          "travel_mm": 133.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 18.575425584330088
+        },
+        {
+          "travel_mm": 134.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 17.35865712751293
+        },
+        {
+          "travel_mm": 135.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 15.992395390751778
+        },
+        {
+          "travel_mm": 136.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 14.009554470456091
+        },
+        {
+          "travel_mm": 137.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 10.400000000000007
+        },
+        {
+          "travel_mm": 138.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 6.3999999999999515
+        },
+        {
+          "travel_mm": 139.0,
+          "blocker": "cam_soft_pad_top",
+          "overlap_mm3": 2.399999999999897
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "status": "camera-stand-only, SYMMETRIC scope (review/codex_to_claude_011.md + 013.md, configs/project_scope.json 2026-11-29): ZED Mini screw-free cradle on a centred single-column desk-edge stand with a symmetric T-head; no robot bases, no platform tiles; GEOMETRY ONLY, nothing print-fit, load or vibration validated",
+  "revision": "round 9 symmetric T-head + side-captured wedge + vertical snap stop pins (FR7-01/02/03); round 7 one-sided stub retired",
+  "units": "mm",
+  "frame": "same bench frame as cad/out: origin = desk front-left corner at the desk TOP surface (z=0), X right, Y into the desk (away from the operator), Z up; camera looks toward -Y / down; symmetry plane x = camera.x",
+  "desk": {
+    "width_x": 900,
+    "depth_y": 600,
+    "thickness_nominal": 25,
+    "thickness_range_design": [19, 27],
+    "thickness_check_step": 0.5,
+    "clamp_edge": "rear",
+    "note": "900 x 600 and 25 mm are placeholders (pending_measurement); the clamp hooks the REAR edge (y = depth_y) on the centreline x = camera.x. If the rear edge is against a wall a side-edge variant needs a longer forward reach (not designed)."
+  },
+  "camera": {
+    "x": 450,
+    "pitch_default_deg": 75,
+    "pitch_options_deg": [65, 70, 75],
+    "look_at_target_mm": [450, 300, 0],
+    "note": "x = centre between the two follower bases (150 / 750, provisional) = the symmetry plane; height follows from the column (reported, not assumed); the nominal 90 x 60 FOV covers the provisional shared workspace from well below 300 mm, so the column height is chosen for clearance above the arms, not for FOV"
+  },
+  "column": {
+    "segment_length": 150,
+    "segments": 3,
+    "note": "post segments reuse the 40 mm square tube (cad/detail_parameters.json post); 150 + 25 plug = 175 mm per part (goal <= 200); the column stands on the clamp boss on the centreline; 2 segments stay a reuse option to be judged against arm sweep / occlusion, not assumed"
+  },
+  "t_head": {
+    "boss": 60,
+    "boss_height": 40,
+    "post_pin_z": 10,
+    "arm_rail_width_x": 15,
+    "arm_rail_gap_x": 30,
+    "arm_z0": 8,
+    "arm_height": 30,
+    "forward_offset": 60,
+    "yoke_span_x": 170,
+    "yoke_z0": 18,
+    "yoke_thickness": 10,
+    "prong_x": 75,
+    "prong_width_x": 20,
+    "bar_length": 190,
+    "bar_hole_x": [-50, 0, 50],
+    "cable_clip_hole_x": 50,
+    "note": "one printed head on top of the column: post-plug pocket from below (same as the corner connector), two 15 mm rails (30 mm centre gap, so the Y-axis post pin exits the boss front face between them) reaching forward_offset toward the workspace, a yoke under the bar with two prongs at +-prong_x carrying a 30 mm square bar of bar_length centred on the column; the camera saddle sits at the bar centre (x=0), the prongs stay outside the 60 mm saddle, the arm top stays 2 mm below the bar so the saddle legs never touch it; USB cable clip at +cable_clip_hole_x (declared local asymmetry)"
+  },
+  "clamp": {
+    "width_x": 60,
+    "top_arm_depth": 120,
+    "top_arm_thickness": 8,
+    "web_thickness": 10,
+    "bottom_arm_depth": 118,
+    "bottom_arm_thickness": 8,
+    "wedge_slope": 0.2,
+    "wedge_length": 60,
+    "wedge_min_thickness": 8,
+    "wedge_flange_thickness": 4,
+    "wedge_flange_depth": 10,
+    "wedge_flange_clearance": 0.3,
+    "stop_pin_centre_row_y": [62, 72, 82, 92, 102, 112],
+    "stop_pin_pair_row_y": [67, 77, 87, 97, 107],
+    "stop_pin_pair_row_x": 15,
+    "stop_pin_shaft": 24,
+    "stop_pin_selection_margin": 0.2,
+    "min_stop_height_mm": 3.0,
+    "max_backout_play_mm": 5.3,
+    "boss": 54,
+    "boss_height": 28,
+    "socket_depth": 22,
+    "socket_centre_y": 70,
+    "note": "C-clamp over the desk edge on the centreline: the top arm on the desk top carries the post boss; the bottom arm's top face is inclined (slope = wedge_slope) and lies at -thickness_range_design[1] at the web so it clears the thickest desk; the wedge (min thickness = range span) is inserted thin-end-first from the arm tip toward the web and jams for any desk thickness in the range (fully in for the thinnest, span/slope mm out for the thickest). Lateral capture (FR7-01): two side flanges on the wedge hang over the arm's side faces (channel), so it cannot leave sideways. Back-out stop (FR7-02/03): VERTICAL snap pins from below through fully enclosed bores in the bottom arm: a centre row (x=0) and a mirror pair row (x=+-15) offset by half a pitch (effective 5 mm pitch, mirror-symmetric pattern); the pin tip stands above the arm face behind the wedge heel with the snap shoulder engaged behind the arm top face, the head sits under the arm; the stop height equals tip_z + thickness_range_design[1] + wedge_slope x heel position (= 0.2 x heel - 7.6 with the current numbers; independent of the chosen hole). Play <= max_backout_play, stop >= min_stop_height for every thickness in the range (checked at thickness_check_step and on both sides of every hole-switch threshold). Release = squeeze the tines above the arm face (reachable from the open +-X sides of the gap behind the heel), push the pin down and out, slide the wedge out toward the arm tip."
+  },
+  "pads": {
+    "material": "TPU candidate (95A); stiffness, creep and vibration hold unmeasured",
+    "compression_mm": 0.5,
+    "note": "FR5-02: the BOM points to FREE-state STLs (soft_pad_*_free); the assembly uses INSTALLED-state reference bodies (soft_pad_*) for the contact chain; mapping and thickness axis are in bom.json"
+  },
+  "symmetry": {
+    "plane": "x = camera.x",
+    "main_structure_instances": ["clamp_base", "clamp_wedge", "post_1", "post_2", "post_3", "t_head", "cam_angle_block", "cam_cradle", "cam_retention_bar"],
+    "declared_local_asymmetry": ["cable_clip + pin_cable_clip on the +X bar hole", "usb_plug_envelope on the camera's +X side", "zed_cradle USB window on +X (existing validated part)", "pins whose heads sit on one side"],
+    "note": "each main structure instance is checked to coincide with its mirror image about the plane (volume of instance AND mirror(instance) == volume); the clamp centre, column axis, bar centre and camera centre are checked to lie on the plane. The cradle is listed although its USB window makes it slightly asymmetric: the check reports its actual symmetric fraction."
+  },
+  "print": {
+    "max_edge_goal_mm": 200,
+    "material_density_g_cm3": {"PETG candidate": 1.27, "TPU candidate (95A)": 1.21},
+    "mass_note": "mass = CAD solid volume x density: an upper bound for solid prints; real mass depends on walls/infill",
+    "orientation": {
+      "clamp_base": "on its -X side face (C profile and inclined arm face in the layer plane; vertical stop-pin bores then lie horizontal: short bridged bores); the boss socket prints as a 40 mm bridge: supports recommended inside the socket",
+      "clamp_wedge": "top (flat) face down; flanges rise as walls, inclined underside faces up: no supports",
+      "post_segment_150": "standing on the socket end, plug up: no supports",
+      "t_head": "boss bottom (pocket opening) down on the bed; rails, yoke and bar then need supports under the overhangs (rail undersides, yoke, bar outside the prongs)",
+      "angle_block": "saddle opening down (30.6 mm bridged roof) or supports under the roof; dovetail face up",
+      "zed_cradle": "floor down; the dovetail rail under the floor needs supports (or print rail-down with supports under the body)",
+      "zed_retention_bar": "flat: no supports",
+      "cable_clip": "saddle opening down; cable loop slot up: no supports",
+      "pins": "lying flat with the snap slot horizontal: no supports (the round head then rests on its edge; add a brim or print the head on a small flat if adhesion is poor)",
+      "soft_pad_free": "flat, TPU: no supports"
+    }
+  }
+}

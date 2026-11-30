@@ -78,13 +78,19 @@
   },
   "workbench": {
     "scope": "User revised: compact ZED Mini stand only; existing desk and OEM robot clamps",
-    "existing_desk": "User reports sufficient area",
+    "existing_desk": "User reports 800 mm front-to-back depth and 25 mm tabletop thickness",
     "implementation_assumption": "No printed tabletop or robot-base modules; current mechanical scope is configs/project_scope.json",
     "nominal_footprint_mm": null,
     "superseded_platform_footprint_mm": [
       900,
       600
-    ]
+    ],
+    "measured_depth_y_mm": 800,
+    "measured_thickness_mm": 25,
+    "measured_width_x_mm": null,
+    "measurement_source": "references/user_measurements/desk_20261129.json",
+    "follower_base_center_spacing_user_reported_mm": 370,
+    "camera_centered_opposite_followers": true
   },
   "open_items": [
     "Robot labels and firmware",

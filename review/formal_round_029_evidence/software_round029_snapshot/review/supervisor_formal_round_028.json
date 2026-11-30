@@ -1,0 +1,516 @@
+{
+  "review_round": 28,
+  "reviewed_utc": "2026-11-29T10:47:17.605246+00:00",
+  "review_type": "bounded_actual_batch_processor_and_real_CPU_forward_mask_review",
+  "verdict": "mask传递及真实forward的loss使用有限通过；两项P3记录/配置修正，不推翻该结论。",
+  "summary": "703文件冻结，17声明SHA、32其他软件/80CAD及锁定vendor未变。507pytest通过、1模型测试显式跳过；另仅一次真实CPU模型独立仪器化重放。500权重键/值按目标dtype核对无差且缓存SHA未变；实际3批/6样本的bool[2,10] mask在处理器前后保持一致，12维状态/动作按目标stats归一化。核心逐元素loss由独立布尔选择重算，匹配policy.forward的masked、per-sample、无mask和全padding结果。发现CPU混合FP32/BF16而非纯FP32、核心前向8次而非7次，以及HWC[::-1]写成CWH的非方形图像配置错误；均为P3。无backward、optimizer、GPU或真实任务结论。",
+  "baseline": {
+    "implementation_commit": "8514d2c2f02f2bd4b7aa4474b34aa840602eb755",
+    "HEAD": "0d6113ca51ad8f1c6f803e331b7e0cb7ce3fe374",
+    "handoff_sha256": "3695c49f3d172a7c55b9fed5196445ddc60ccd245dcb0a6ddcd5f49c750cdebb",
+    "snapshot_manifest": "review/formal_round_028_evidence/software_round028_snapshot_manifest.json",
+    "frozen_files": 703,
+    "declared_hash_matches": 17,
+    "unchanged_other_software": 32,
+    "unchanged_CAD_hashes": 80,
+    "vendor_HEAD": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+    "vendor_worktree_at_freeze": "",
+    "actual_lerobot_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\vendor\\lerobot-nexarm\\src\\lerobot\\__init__.py",
+    "dataset": "冻结outputs/m3/rehearsal_round27；已有分段/reader审查通过，本轮不重复旧全矩阵。"
+  },
+  "findings": [
+    {
+      "id": "FR28-01",
+      "severity": "P3",
+      "classification": "confirmed_reporting_defect",
+      "blocking_mask_closure": false,
+      "location": "review/claude_handoff.json:unverified_claims (CPU fp32 only); src/nexarm_transfer/mask_chain.py:263-269,272-274,319-333",
+      "issue": "dtype与前向计数记录不准确。实际模型state含225个FP32张量和275个BF16张量（148811856与301234320个元素）；per-element loss是FP32不代表全部计算纯FP32。6次policy.forward加两次直接policy.model.forward总共8次，而metrics.C.forwards写7。",
+      "evidence": {
+        "loaded_tensor_dtypes": {
+          "torch.float32": 225,
+          "torch.bfloat16": 275
+        },
+        "loaded_numel_by_dtype": {
+          "torch.float32": 148811856,
+          "torch.bfloat16": 301234320
+        },
+        "source_checkpoint_tensor_dtypes": {
+          "torch.float32": 26,
+          "torch.bfloat16": 474
+        },
+        "observed_core_forward_calls": 8,
+        "reported_forwards": 7,
+        "path": "review/formal_round_028_evidence/software_round028_model_results.json"
+      },
+      "requested_change": "将CPU/native FP32+BF16权重与FP32 loss归约分清；前向计数明确policy层6次与核心8次或以真实计数器产生。用既有独立证据更正文案/记录生成逻辑，无需为此重跑模型。",
+      "closure_conditions": [
+        "后续交接不再称本次纯FP32；记录实际dtype范围并保留未测GPU/autocast/梯度边界。",
+        "明确前向计数层级与实际8次核心调用，不能将6个variant等同全部核心调用。"
+      ]
+    },
+    {
+      "id": "FR28-02",
+      "severity": "P3",
+      "classification": "confirmed_configuration_defect",
+      "blocking_mask_closure": false,
+      "location": "src/nexarm_transfer/mask_chain.py:174",
+      "issue": "visual feature使用HWC列表[::-1]得到CWH，而正确通道顺序是CHW。当前非方形24×32合成图实际为[3,24,32]，配置却宣称[3,32,24]。本次实际张量流转和mask/loss验证通过，错误配置没有推翻这些结果，但不应保留错误尺寸契约。",
+      "evidence": {
+        "actual_image_shapes": {
+          "observation.images.zed_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_left": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ],
+          "observation.images.wrist_right": [
+            2,
+            1,
+            3,
+            24,
+            32
+          ]
+        },
+        "declared_visual_shapes": {
+          "observation.images.zed_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_left": [
+            3,
+            32,
+            24
+          ],
+          "observation.images.wrist_right": [
+            3,
+            32,
+            24
+          ]
+        },
+        "path": "review/formal_round_028_evidence/software_round028_model_results.json"
+      },
+      "requested_change": "显式将(H,W,C)映射为(C,H,W)，用已有非方形24×32图核对配置与实际tensor尾部shape一致。此修正可用小型配置/processor检查完成，不需再次整模型前向。",
+      "closure_conditions": [
+        "三路PolicyFeature均为[3,24,32]，与本数据实际张量一致；不要用方形图掩盖轴顺序。"
+      ]
+    }
+  ],
+  "verified_progress": {
+    "loaded_checkpoint": {
+      "path": "C:\\Users\\xiang\\.cache\\huggingface\\hub\\models--lerobot--smolvla_base\\snapshots\\5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6\\model.safetensors",
+      "sha256_before": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "sha256_after": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "source_keys": 500,
+      "model_keys": 500,
+      "missing": [],
+      "extra": [],
+      "value_mismatches_after_destination_dtype_cast": [],
+      "loaded_tensor_dtypes": {
+        "torch.float32": 225,
+        "torch.bfloat16": 275
+      },
+      "loaded_numel_by_dtype": {
+        "torch.float32": 148811856,
+        "torch.bfloat16": 301234320
+      },
+      "source_tensor_dtypes": {
+        "torch.float32": 26,
+        "torch.bfloat16": 474
+      }
+    },
+    "checkpoint_interpretation": "完整策略500键均存在并逐张量按目标dtype对照缓存精确匹配，包含VLM部分；不能将未走单独load_vlm_weights=True构造分支解读为本次VLM随机初始化。没有复验该独立加载分支。",
+    "A_and_B": {
+      "batch_records": [
+        {
+          "indices": [
+            0,
+            1
+          ],
+          "mask": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true
+            ]
+          ],
+          "dtype": "torch.bool",
+          "shape": [
+            2,
+            10
+          ],
+          "normalisation_max_errors": {
+            "observation.state": 0.0,
+            "action": 0.0
+          },
+          "processor_language_keys": [
+            "observation.language.tokens",
+            "observation.language.attention_mask"
+          ],
+          "actual_image_shapes": {
+            "observation.images.zed_left": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_left": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_right": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ]
+          },
+          "declared_visual_shapes": {
+            "observation.images.zed_left": [
+              3,
+              32,
+              24
+            ],
+            "observation.images.wrist_left": [
+              3,
+              32,
+              24
+            ],
+            "observation.images.wrist_right": [
+              3,
+              32,
+              24
+            ]
+          }
+        },
+        {
+          "indices": [
+            2,
+            3
+          ],
+          "mask": [
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "dtype": "torch.bool",
+          "shape": [
+            2,
+            10
+          ],
+          "normalisation_max_errors": {
+            "observation.state": 0.0,
+            "action": 0.0
+          },
+          "processor_language_keys": [
+            "observation.language.tokens",
+            "observation.language.attention_mask"
+          ],
+          "actual_image_shapes": {
+            "observation.images.zed_left": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_left": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_right": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ]
+          },
+          "declared_visual_shapes": {
+            "observation.images.zed_left": [
+              3,
+              32,
+              24
+            ],
+            "observation.images.wrist_left": [
+              3,
+              32,
+              24
+            ],
+            "observation.images.wrist_right": [
+              3,
+              32,
+              24
+            ]
+          }
+        },
+        {
+          "indices": [
+            4,
+            5
+          ],
+          "mask": [
+            [
+              false,
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true,
+              true
+            ]
+          ],
+          "dtype": "torch.bool",
+          "shape": [
+            2,
+            10
+          ],
+          "normalisation_max_errors": {
+            "observation.state": 0.0,
+            "action": 0.0
+          },
+          "processor_language_keys": [
+            "observation.language.tokens",
+            "observation.language.attention_mask"
+          ],
+          "actual_image_shapes": {
+            "observation.images.zed_left": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_left": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ],
+            "observation.images.wrist_right": [
+              2,
+              1,
+              3,
+              24,
+              32
+            ]
+          },
+          "declared_visual_shapes": {
+            "observation.images.zed_left": [
+              3,
+              32,
+              24
+            ],
+            "observation.images.wrist_left": [
+              3,
+              32,
+              24
+            ],
+            "observation.images.wrist_right": [
+              3,
+              32,
+              24
+            ]
+          }
+        }
+      ],
+      "metrics_A": {
+        "batches": 3,
+        "items": 6,
+        "padded_positions": 27,
+        "seconds": 0.184
+      },
+      "metrics_B": {
+        "seconds": 0.279
+      },
+      "processor_steps": [
+        "RenameObservationsProcessorStep",
+        "AddBatchDimensionProcessorStep",
+        "NewLineTaskProcessorStep",
+        "TokenizerProcessorStep",
+        "DeviceProcessorStep",
+        "NormalizerProcessorStep"
+      ],
+      "independent_method": "对真正preprocessor调用前后作深拷贝，再核对mask dtype/shape/value、目标stats归一化和语言key。避免浅dict共享tensor掩盖就地修改；实际三批六项mask与每行segment边界一致。",
+      "pipeline_scope": "torch默认collate分支（数据无language columns）；另一collate tensor对照相同。处理器为无pretrained processor路径、使用目标dataset_stats新建的分支，不是所有resume/预训练processor分支。"
+    },
+    "C_actual_forward": {
+      "all_parameters_on_CPU": true,
+      "mode": "policy.eval(), torch.no_grad(), fixed noise/time; no backward/optimizer",
+      "independent_method": "仅在独立进程包裹真实from_pretrained、processor及model.forward，原始方法和张量计算不替换；被动保存8个实际core输出，再用布尔索引mean独立归约。没有使用模型替身。",
+      "independent_loss_selection": {
+        "masked_mean": 8.004556655883789,
+        "unmasked_mean": 7.6319804191589355,
+        "per_sample": [
+          11.004440307617188,
+          4.576117992401123
+        ],
+        "padded_corruption_valid_mean": 8.004556655883789,
+        "baseline_repeat_exact": true,
+        "baseline_per_element_dtype": "torch.float32",
+        "mask_padded_count": 5,
+        "mask_valid_count": 15
+      },
+      "reported_baseline_loss": 8.004557609558105,
+      "absolute_difference_independent_masked_mean": 9.5367431640625e-07,
+      "mask_removed": {
+        "name": "mask_removed_negative_control",
+        "loss": 7.6319804191589355,
+        "loss_dict": {
+          "losses_after_forward": 7.631979465484619,
+          "losses_after_rm_padding": 7.631979465484619,
+          "loss": 7.6319804191589355
+        }
+      },
+      "all_padded": {
+        "name": "all_padded",
+        "loss": 0.0
+      },
+      "valid_action_corruption": {
+        "name": "corrupt_one_valid_action",
+        "loss": 8.14230728149414,
+        "delta_vs_baseline": 0.13774967193603516
+      },
+      "padded_action_corruption": {
+        "name": "corrupt_padded_actions",
+        "loss": 8.004557609558105,
+        "delta_vs_baseline": 0.0,
+        "note": "padded actions enter the action expert as (noisy) inputs; whether they influence valid positions is MEASURED here as delta_vs_baseline (0.0 means no influence in this forward); their own loss terms are excluded by the mask (padded-position losses below are large but do not reach the scalar loss)",
+        "mean_loss_at_padded_positions": 1003010.3125,
+        "mean_loss_at_valid_positions": 8.004556655883789,
+        "manual_masked_recomputed": 8.004557609558105
+      },
+      "scope_note": "约9.54e-7差异为本次FP32归约次序下的数值差，位于1e-5验证容差内；padded值扰动对valid输出的0差异仅为本次观察，不推成任意模型/输入上的因果隔离定理。"
+    },
+    "model_replay_elapsed_seconds": 51.80176539999957,
+    "CPU_threads": 8,
+    "backward_steps": 0,
+    "optimizer_steps": 0
+  },
+  "test_run": {
+    "utc": "2026-11-29T10:41:08.951401+00:00",
+    "argv": [
+      "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\tests",
+      "-c",
+      "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round028_snapshot\\pyproject.toml",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision",
+    "exit_code": 0,
+    "elapsed_s": 67.46298260000185,
+    "HF_DATASETS_CACHE": "work/c28r",
+    "reason": "Full frozen Round28 suite with the one model test explicitly skipped; one separately instrumented real CPU model replay is the independent model evidence. No downloads or installs.",
+    "passed": 507,
+    "skipped": 1,
+    "skip_reason": "NEXARM_SKIP_MODEL_TESTS=1; independent instrumented real CPU replay replaces duplicate model run",
+    "log_sha256": "6962d08e992d50a456fae33b5df1e42de8cb1a5481dd9b69e8489c925c19dade"
+  },
+  "questions_for_reviewer_answers": [
+    {
+      "question": "Is the loss-decomposition evidence (forward loss == masked reduction of the same per-element losses, negative control without the key, all-padded zero) sufficient to close the mask-usage question without a backward pass, or do you want a gradient-level check (e.g. zero gradient contribution from padded positions on action_out_proj) added?",
+      "answer": "现有实际batch/processor传递、真实policy.forward与逐元素loss归约、移除mask/全padding/有效动作扰动负控，足以在本轮范围关闭“mask是否保留并用于forward损失”的问题。本轮不必追加梯度检查。梯度贡献、train模式/autocast、update_policy/backward和optimizer行为是后续有界训练诊断的独立验收内容；不能用本轮eval/no_grad结果代替。若后续检查梯度，应比较真实mask分支的梯度贡献与有效项参照，不能仅以all-padded标量零推断全部训练行为。"
+    }
+  ],
+  "next_offline_scope": "先以轻量检查修正两项P3的记录和CHW配置；不需重复完整模型/reader矩阵。主线可据此决定下一次有界合成训练诊断（真正训练入口、梯度/optimizer及恢复），不得称真实采集或迁移成功。只在完整交接后继续独立审查。",
+  "verified_scope": [
+    "新增337行mask链、实际锁定训练源码的collate/processor选择及policy.forward入口对应关系。",
+    "507单测通过+1显式skip；一次独立真实CPU前向重放，500权重键/value/dtype及缓存SHA前后核验。",
+    "实际6样本的mask/状态/action归一化与真实loss消费，非模型替身；既有分段/reader正证据保持原范围。"
+  ],
+  "not_verified": [
+    "完整lerobot_train/update_policy运行、policy.train模式、梯度/反向、optimizer/scaler、训练checkpoint恢复或收敛。",
+    "GPU/autocast路径、所有pretrained/resume processor分支，以及单独load_vlm_weights=True分支。",
+    "真实图像、真实动作/leader链、机器人任务成功或12D NexArm跨本体迁移。",
+    "新CAD/打印/承重/动态避碰；未下载、连接设备、上传或改变实现。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_source_CAD_vendor_changed_since_freeze": [],
+    "review_basis": "完整Round28冻结交付与唯一独立CPU重放"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_028_evidence/evidence_manifest.json",
+    "sha256": "87fed3b6d25e481b580303a2d3822b143d84afa96a826a03921300aa972d9f98",
+    "files": 712,
+    "large_cached_model_copied": false,
+    "model_identity_and_value_comparison": "记录在software_round028_model_results.json；未重复复制1.1GB缓存权重。"
+  }
+}

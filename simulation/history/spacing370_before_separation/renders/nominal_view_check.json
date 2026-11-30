@@ -1,0 +1,101 @@
+{
+  "scene_sha256": "7387dfc3ef38f5d7be042e6d23b3b6b886b9464e5c77e12c2e9a799ca666d9d7",
+  "cad_snapshot": "simulation/cad_snapshot/22483a644c088adf",
+  "image_width_height": [
+    960,
+    600
+  ],
+  "pose": "saved initial layout, not a motion sweep",
+  "method": "rendered object-ID masks; counterfactual removes only visual CAD group 1",
+  "limits": "Nominal camera pose/FOV and task blocks only. No actual camera stream, lens distortion, photometry, calibration, dynamic collision or task success validated.",
+  "eyes": {
+    "zed_left": {
+      "assumed_vertical_fov_deg": 60.0,
+      "horizontal_fov_for_render_aspect_deg": 85.46105557679658,
+      "CAD_visible_pixels": 0,
+      "CAD_fraction_of_image": 0.0,
+      "blocks": {
+        "block_0": {
+          "visible_pixels": 1898,
+          "pixels_without_stand": 1898,
+          "pixels_hidden_by_CAD": 0,
+          "hidden_fraction_of_reference": 0.0,
+          "visible_bbox_xyxy": [
+            486,
+            396,
+            523,
+            446
+          ]
+        },
+        "block_1": {
+          "visible_pixels": 1814,
+          "pixels_without_stand": 1814,
+          "pixels_hidden_by_CAD": 0,
+          "hidden_fraction_of_reference": 0.0,
+          "visible_bbox_xyxy": [
+            409,
+            376,
+            447,
+            424
+          ]
+        },
+        "block_2": {
+          "visible_pixels": 2260,
+          "pixels_without_stand": 2260,
+          "pixels_hidden_by_CAD": 0,
+          "hidden_fraction_of_reference": 0.0,
+          "visible_bbox_xyxy": [
+            329,
+            419,
+            378,
+            470
+          ]
+        }
+      }
+    },
+    "zed_right": {
+      "assumed_vertical_fov_deg": 60.0,
+      "horizontal_fov_for_render_aspect_deg": 85.46105557679658,
+      "CAD_visible_pixels": 0,
+      "CAD_fraction_of_image": 0.0,
+      "blocks": {
+        "block_0": {
+          "visible_pixels": 2021,
+          "pixels_without_stand": 2021,
+          "pixels_hidden_by_CAD": 0,
+          "hidden_fraction_of_reference": 0.0,
+          "visible_bbox_xyxy": [
+            537,
+            396,
+            580,
+            446
+          ]
+        },
+        "block_1": {
+          "visible_pixels": 1737,
+          "pixels_without_stand": 1737,
+          "pixels_hidden_by_CAD": 0,
+          "hidden_fraction_of_reference": 0.0,
+          "visible_bbox_xyxy": [
+            463,
+            376,
+            498,
+            424
+          ]
+        },
+        "block_2": {
+          "visible_pixels": 2113,
+          "pixels_without_stand": 2113,
+          "pixels_hidden_by_CAD": 0,
+          "hidden_fraction_of_reference": 0.0,
+          "visible_bbox_xyxy": [
+            388,
+            419,
+            431,
+            470
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1694 @@
+{
+  "scope": "Follow the documented bar + top pad co-motion; check the pad which the author excludes from its bar sweep.",
+  "moving_parts": [
+    "cam_retention_bar",
+    "cam_soft_pad_top"
+  ],
+  "excluded_later_parts": [
+    "cam_pin_ear_left",
+    "cam_pin_ear_right",
+    "cam_usb_plug_envelope"
+  ],
+  "sample_step_mm": 0.5,
+  "travel_mm": 160,
+  "positive": [
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 1.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 4.800000000000035
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 1.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 9.599999999999977
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 2.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 14.39999999999992
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 2.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 19.199999999999864
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 3.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 23.999999999999805
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 3.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 28.799999999999745
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 4.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 34.799999999999905
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 4.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 40.799999999999734
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 5.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 46.79999999999958
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 5.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 52.799999999999415
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 6.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 58.79999999999926
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 6.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 64.79999999999909
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 7.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 70.0349318143541
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 7.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 73.5625013125065
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 8.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 76.2957072243189
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 8.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 78.54528116838742
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 9.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 80.50500576629533
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 9.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 82.32743519681247
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 10.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 84.14986462753244
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 10.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 86.10958922524821
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 11.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 88.35916316933111
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 11.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 91.09236908135014
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 12.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 94.61993857935639
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 12.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 99.85487039378017
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 13.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 105.8548703937801
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 13.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 111.85487039378002
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 14.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 117.85487039377996
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 14.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 123.85487039377986
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 15.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 129.85487039377978
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 15.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.85487039377787
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 16.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 16.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 17.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 17.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 18.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 18.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 19.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 19.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 20.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 20.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 21.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 21.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 22.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 22.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 23.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 23.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 24.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 24.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 25.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 25.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 26.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 26.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 27.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 27.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 28.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 28.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 29.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 29.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 30.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 30.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 31.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 31.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 32.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 32.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 33.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 33.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 34.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 34.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 35.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 35.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 36.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 36.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 37.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 37.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 38.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 38.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 39.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 39.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 40.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 40.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 41.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 41.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 42.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 42.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 43.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 43.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 44.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 44.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 45.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 45.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 46.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 46.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 47.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 47.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 48.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 48.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 49.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 49.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 50.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 50.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 51.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 51.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 52.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 52.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 53.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 53.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 54.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 54.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 55.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 55.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 56.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 56.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 57.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 57.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 58.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 58.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 59.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 59.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 60.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 60.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 61.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 61.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 62.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 62.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 63.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 63.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 64.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 64.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 65.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 65.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 66.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 66.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 67.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 67.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 68.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 68.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 69.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 69.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 70.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 70.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 71.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 71.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 72.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 72.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 73.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 73.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 74.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 74.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 75.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 75.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 76.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 76.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 77.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 77.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 78.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 78.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 79.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 79.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 80.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 80.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 81.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 81.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 82.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 82.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 83.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 83.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 84.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 84.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 85.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 85.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 86.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 86.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 87.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 87.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 88.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 88.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 89.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 89.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 90.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 90.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 91.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 91.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 92.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 92.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 93.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 93.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 94.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 94.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 95.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 95.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 96.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 96.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 97.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 97.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 98.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 98.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 99.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 99.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 100.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 100.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 101.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 101.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 102.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 102.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 103.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 103.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 104.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 104.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 105.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 105.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 106.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 106.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 107.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 107.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 108.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 108.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 109.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 109.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 110.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 110.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 111.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 111.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 112.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 112.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 113.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 113.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 114.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 114.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 115.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 115.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 116.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 116.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 117.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 117.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 118.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 118.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 119.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 119.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 120.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 120.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 121.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 121.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 122.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 122.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 123.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 123.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 124.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 124.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 135.8548703937782
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 125.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 132.01487039377744
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 125.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 127.21487039377759
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 126.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 122.4148703937777
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 126.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 117.61487039377784
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 127.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 112.814870393778
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 127.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 108.0148703937781
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 128.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 102.25487039378056
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 128.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 96.25487039378083
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 129.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 90.2548703937811
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 129.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 84.25487039378137
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 130.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 78.25487039378163
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 130.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 72.25487039378191
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 131.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 66.673625694778
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 131.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 62.92034350716891
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 132.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 60.059687048228305
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 132.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 57.73094442724633
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 133.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 55.72627675274246
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 133.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 53.887613802499196
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 134.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 52.07597138248305
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 134.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 50.15516077347544
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 135.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 47.97718617217873
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 135.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 45.359816235072145
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 136.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 42.02866341141049
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 136.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 37.19999999999787
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 137.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 31.199999999998038
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 137.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 25.199999999998205
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 138.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 19.199999999998376
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 138.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 13.19999999999854
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 139.0,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 7.199999999998707
+    },
+    {
+      "moving": "cam_soft_pad_top",
+      "travel_mm": 139.5,
+      "blocker": "cam_cradle",
+      "overlap_mm3": 1.1999999999988753
+    }
+  ],
+  "max_overlap_mm3": 135.8548703937782,
+  "blocker_pairs": [
+    [
+      "cam_soft_pad_top",
+      "cam_cradle"
+    ]
+  ],
+  "conservative_pad_sweep": {
+    "cam_cradle": 135.8548703937782
+  }
+}

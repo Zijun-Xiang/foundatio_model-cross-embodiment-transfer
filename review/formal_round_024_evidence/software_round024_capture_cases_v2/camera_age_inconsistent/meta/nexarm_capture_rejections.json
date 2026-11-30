@@ -1,0 +1,34 @@
+{
+ "0": {
+  "offered": 15,
+  "accepted": 12,
+  "rejected": [
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "bundle_incomplete"
+    ]
+   },
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "state_sample_not_usable:left:usable=True,all_valid=True,late=True,clock_ok=True"
+    ]
+   },
+   {
+    "tick_now_s": 100.02,
+    "session_id": 1,
+    "reasons": [
+     "state_samples_must_be_left_and_right"
+    ]
+   }
+  ]
+ },
+ "1": {
+  "offered": 12,
+  "accepted": 12,
+  "rejected": []
+ }
+}

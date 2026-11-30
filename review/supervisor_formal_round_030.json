@@ -1,0 +1,659 @@
+{
+  "review_round": 30,
+  "reviewed_utc": "2026-11-29T11:23:42.356197+00:00",
+  "review_type": "bounded_one_step_artifact_and_actual_entry_control_flow_review_without_retraining",
+  "verdict": "本次有限一步更新的保存产物与数值正证据成立；FR30-01/02两项P2仍需整改，不能标为诊断入口和产物绑定完整验收通过。",
+  "summary": "冻结717文件约1.618GB，31个handoff声明SHA全匹配、35其他软件及80CAD未变；作者manifest的127项仅report.json失配。独立CPU严格重载500个权重，dtype/value全等；相对锁定base按目标dtype核对，122/155可训练张量改变、33个BF16 norm未变、345冻结不变。155个AdamW状态均step1、矩有限且非零，严格保存/重载一致；原始/处理后batch与PNG、12维状态动作及8有效+2padding一致。独立新增helper为3通过+1显式skip。本轮没有GPU、SmolVLA前向或optimizer.step重跑；另用真实锁定update_policy和轻量CPU StepSpy证实NaN梯度仍到达step接口，未执行参数更新。两次有报告尝试分别从base初始化一步，不是连续两步；首次无report只保留作者中止说明和未见更新文件的事实。",
+  "baseline": {
+    "implementation_commit": "d97974df9a570a8a53d1044fd31a816edefa2f9e",
+    "HEAD": "32ec477213a8a79f5f58ccfd3a982ea6f2a303dc",
+    "handoff_sha256": "18bdc1db8a5aac68f1b2222593257e13e2e897cd11486e8b1facc84f4ce7229e",
+    "snapshot_manifest": "review/formal_round_030_evidence/software_round030_snapshot_manifest.json",
+    "frozen_files": 717,
+    "frozen_bytes": 1618223723,
+    "declared_hash_matches": 31,
+    "author_run_manifest_matches": 126,
+    "author_run_manifest_entries": 127,
+    "unchanged_other_software": 35,
+    "unchanged_CAD_hashes": 80,
+    "vendor_HEAD": "1c34c47ad49d139c7d2aa6118d80d2aebb69ecf1",
+    "freeze_note": "复制前/后及源文件SHA均稳定，717项冻结完整。冻结脚本最终assert因作者report绑定矛盾返回1；这不是复制中断，未将矛盾改成通过。"
+  },
+  "findings": [
+    {
+      "id": "FR30-01",
+      "severity": "P2",
+      "classification": "confirmed_artifact_binding_defect",
+      "location": "scripts/m3_train_step_check.py:32-35; src/nexarm_transfer/train_step.py:89,104-109; outputs/m3/train_step_20261129T110614_be5a284e/manifest.json:files.report.json",
+      "issue": "train_step_diagnostic先写report及其manifest，CLI随后追加command并改写report。最终manifest列出的report SHA与实际文件不符，且report_sha256_excluded=true与files实际包含report相矛盾；CLI仍exit0。该失配稳定存在于完整交付，不是评审重载造成。",
+      "evidence": {
+        "declared_report": "3a464dbd49bda7b01c4e16914acf7dcc57856f193990dfb19ab42ab3a22b71fd",
+        "actual_report": "21565c97dd938c3269419fa7cc1f0e3034ff9e05e6fc7a709715cd32d31298d5",
+        "report_sha256_excluded_flag": true,
+        "final_command": "python.exe m3_train_step_check.py --out-root outputs/m3 --device cuda --chunk 10",
+        "other_entries_matching": 126,
+        "total_entries": 127,
+        "evidence_file": "review/formal_round_030_evidence/software_round030_artifact_results.json",
+        "handoff_report_SHA_matches_actual": true
+      },
+      "impact": "当前报告和其余产物可以经独立冻结核对，但交付自带清单不能完整绑定最终报告。此项不把当前有限数值更新改判为训练失败。",
+      "requested_change": "将command等最终字段写入report后再生成manifest；准确声明排除项。为本次已有结果生成单独、可追溯的修正绑定记录，引用原失配report/manifest SHA并保留原始证据，不能为修记录再次训练或覆盖历史尝试。",
+      "closure_conditions": [
+        "使用真实最终化/CLI路径的轻量CPU文件测试，最终report及全部清单条目重新计算SHA一致，排除说明与实际一致。",
+        "篡改最终report的负控应被完整清单核查拒绝，不能只更新一条展示文案。",
+        "本轮已有权重、optimizer、原报告与原失配清单保留；修正记录清楚绑定基线和原文件，不运行新的GPU/model/optimizer。"
+      ]
+    },
+    {
+      "id": "FR30-02",
+      "severity": "P2",
+      "classification": "confirmed_nonfinite_pre_step_guard_missing",
+      "location": "src/nexarm_transfer/train_step.py:21-23,226-228,260-262,298-300,322-343; vendor/lerobot-nexarm/src/lerobot/scripts/lerobot_train.py:139-158",
+      "issue": "诊断承诺非有限loss/gradient时不强制更新，但counting_step直接调用真实optimizer，loss/grad有限性到update_policy返回后才检查；capturing_zero_grad也在step之后。锁定入口不会自动拒绝NaN梯度。另mask_survives_processor和checkpoint_keys_and_shapes_match_strictly仅登记，失败后没有在update前返回。当前正常批次的有限记录不覆盖这些失败路径。",
+      "evidence": {
+        "actual_locked_entry_probe": [
+          {
+            "case": "finite_positive",
+            "step_requested": 1,
+            "events": [
+              {
+                "event": "step_requested",
+                "gradient_finite": true,
+                "gradient": "2.0"
+              },
+              {
+                "event": "zero_grad"
+              }
+            ],
+            "loss": "1.0",
+            "loss_finite": true,
+            "grad_norm": "2.0",
+            "weight_unchanged_because_spy_performs_no_update": true
+          },
+          {
+            "case": "nonfinite_loss",
+            "step_requested": 1,
+            "events": [
+              {
+                "event": "step_requested",
+                "gradient_finite": false,
+                "gradient": "nan"
+              },
+              {
+                "event": "zero_grad"
+              }
+            ],
+            "loss": "nan",
+            "loss_finite": false,
+            "grad_norm": "nan",
+            "weight_unchanged_because_spy_performs_no_update": true
+          }
+        ],
+        "probe_file": "review/formal_round_030_evidence/software_round030_nonfinite_call_results.json",
+        "method": "真实锁定update_policy执行两个小型CPU模型的forward/backward；StepSpy只记录step请求和grad、不实现优化器且不改变权重。正常有限值正控收到1次step请求；NaN loss/grad负控也收到1次请求。没有重跑SmolVLA/GPU/真实optimizer。",
+        "other_entry_conditions": "mask与checkpoint条件未阻断的事实来自静态实际调用链；未另行运行整模型故障矩阵。"
+      },
+      "impact": "出现异常数值时仍可先污染权重/optimizer再报告失败；报告失败不等于做到更新前阻断。本次提交的正常有限结果及保存状态仍保留其正证据。",
+      "requested_change": "在不修改锁定vendor语义的前提下，使诊断包装层在真正step前检查loss、梯度及有效入口条件；不满足则记录失败并保持参数/optimizer/scheduler不推进。异常时也准确记录实际step请求/完成状态，不能写固定step=1或掩盖已发生的调用。",
+      "closure_conditions": [
+        "用小型CPU真实update_policy/StepSpy验证有限正常输入仍可完成一次step请求，NaN/Inf loss或梯度在实际optimizer调用前被阻断，计数为0且状态不推进。",
+        "显式失败的mask/初始化条件应在update_policy前停止，保留可复核失败原因。",
+        "只需小型CPU正负控，不为修此保护重跑GPU、大模型、精度对比或多步训练。"
+      ]
+    }
+  ],
+  "verified_progress": {
+    "actual_call_chain": "新rehearsal通过CaptureManager与双GuardedFollower/FakeFrameBus生成合成片段；train_step.py实际使用LeRobotDataset/resolve_delta_timestamps、B1默认collate、目标stats新建processor，再调用锁定lerobot_train.update_policy。vendor函数包含train()/forward/backward/clip/optimizer.step/zero_grad/scheduler.step。静态调用链与保存状态相符，评审未重放本次GPU反向。",
+    "saved_inputs": {
+      "index": 0,
+      "action_source_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        7,
+        7
+      ],
+      "segment": {
+        "lerobot_episode": 0,
+        "capture_episode": 0,
+        "capture_session": 1,
+        "segment_index": 0,
+        "row_from": 0,
+        "row_to": 8,
+        "n_rows": 8,
+        "capture_rows": [
+          0,
+          8
+        ],
+        "tick_start_s": 100.02,
+        "tick_end_s": 100.36999999999999,
+        "gap_before_s": null,
+        "break_reason": null
+      },
+      "mask": [
+        [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true
+        ]
+      ],
+      "image_tails": {
+        "observation.images.zed_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_left": [
+          3,
+          24,
+          32
+        ],
+        "observation.images.wrist_right": [
+          3,
+          24,
+          32
+        ]
+      },
+      "action_shape": [
+        1,
+        10,
+        12
+      ],
+      "state_shape": [
+        1,
+        1,
+        12
+      ],
+      "raw_values_equal_data": true
+    },
+    "processor": {
+      "all_keys_values_dtypes_equal_saved": true,
+      "steps": [
+        "RenameObservationsProcessorStep",
+        "AddBatchDimensionProcessorStep",
+        "NewLineTaskProcessorStep",
+        "TokenizerProcessorStep",
+        "DeviceProcessorStep",
+        "NormalizerProcessorStep"
+      ],
+      "stats_keys": [
+        "action",
+        "observation.state"
+      ],
+      "device_override_for_review": "cpu; author saved processed tensors were detached to CPU"
+    },
+    "checkpoint": {
+      "strict_load": true,
+      "keys": 500,
+      "every_loaded_dtype_and_value_equals_saved": true,
+      "base_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+      "dtype_tensors": {
+        "float32": 225,
+        "bfloat16": 275
+      },
+      "stored_base_to_loaded_dtype_pairs": {
+        "torch.bfloat16 -> torch.float32": 199,
+        "torch.bfloat16 -> torch.bfloat16": 275,
+        "torch.float32 -> torch.float32": 26
+      },
+      "trainable": 155,
+      "frozen": 345,
+      "trainable_changed": 122,
+      "trainable_unchanged": 33,
+      "unchanged_names": [
+        "model.vlm_with_expert.lm_expert.layers.0.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.0.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.1.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.1.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.2.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.2.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.3.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.3.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.4.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.4.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.5.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.5.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.6.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.6.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.7.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.7.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.8.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.8.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.9.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.9.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.10.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.10.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.11.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.11.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.12.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.12.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.13.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.13.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.14.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.14.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.15.input_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.layers.15.post_attention_layernorm.weight",
+        "model.vlm_with_expert.lm_expert.norm.weight"
+      ],
+      "frozen_changed": [],
+      "max_abs_change": 0.0001220703125,
+      "all_after_weights_finite": true
+    },
+    "optimizer": {
+      "strict_state_value_dtype_restore": true,
+      "state_count": 155,
+      "all_state_steps": [
+        1.0
+      ],
+      "frozen_without_optimizer_state": 345,
+      "all_moments_finite": true,
+      "all_trainables_have_nonzero_first_moment": true,
+      "param_group": {
+        "lr": 2.5e-06,
+        "betas": [
+          0.9,
+          0.95
+        ],
+        "eps": 1e-08,
+        "weight_decay": 1e-10,
+        "amsgrad": false,
+        "maximize": false,
+        "foreach": null,
+        "capturable": false,
+        "differentiable": false,
+        "fused": null,
+        "decoupled_weight_decay": true,
+        "initial_lr": 0.0001
+      },
+      "saved_step": 1,
+      "scaler": null,
+      "scheduler": {
+        "base_lrs": [
+          0.0001
+        ],
+        "last_epoch": 1,
+        "_step_count": 2,
+        "_is_initial": false,
+        "_get_lr_called_within_step": false,
+        "_last_lr": [
+          2.5e-06
+        ],
+        "lr_lambdas": [
+          null
+        ]
+      },
+      "torch_rng_shape": [
+        5056
+      ],
+      "cuda_rng_shapes": [
+        [
+          16
+        ]
+      ],
+      "estimated_post_clip_norm_from_quantized_first_moment": 10.004236570062483,
+      "reported_post_clip_norm": 10.004075016439943,
+      "native_arithmetic_of_33_unchanged": [
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.0.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.0.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.1.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.1.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.2.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.2.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.3.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.3.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.4.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.4.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.5.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.5.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.6.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.6.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.7.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.7.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.8.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.8.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.9.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.9.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.10.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.10.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.11.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.11.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.12.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.12.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.13.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.13.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.14.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.14.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.15.input_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.layers.15.post_attention_layernorm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        },
+        {
+          "name": "model.vlm_with_expert.lm_expert.norm.weight",
+          "reconstructed_native_dtype_update_equals_saved": true,
+          "nonzero_moments": true
+        }
+      ],
+      "gradients_not_saved_caveat": "Stored moments support finite first-step state, but the exact historical pre-clip gradients and norm are author run records, not independently observed backward in this review."
+    },
+    "precision": {
+      "total_tensors": {
+        "float32": 225,
+        "bfloat16": 275
+      },
+      "trainable_tensors": {
+        "float32": 26,
+        "bfloat16": 129
+      },
+      "trainable_numel": {
+        "float32": 3273552,
+        "bfloat16": 96607440
+      },
+      "frozen_tensors": {
+        "float32": 199,
+        "bfloat16": 146
+      },
+      "source_dtype_conversion": "base中199个BF16张量被加载到模块FP32，其余275 BF16和26 FP32保持；按目标dtype对照，不能把合法dtype转换当缺失键。",
+      "loaded_native_checkpoint": "本次后续状态仍是原生混合精度，严格重载时保留其dtype。既往FP32训练checkpoint的FP32-before-strict-load规则不应盲目应用为本轮upcast。",
+      "unchanged_33_note": "33个BF16 norm都有非零一阶矩；用保存的step1矩和原生dtype算式重建仍等于未变的保存权重，支持本次舍入解释。仅要求至少一个可训练参数变化，本轮122个已满足；不以155全变为验收条件。"
+    },
+    "author_measured_update": {
+      "loss": 2.458585262298584,
+      "grad_norm_pre_clip": 30.3251953125,
+      "gradient_record": {
+        "trainable_with_grad": 155,
+        "trainable_without_grad": 0,
+        "all_grads_finite": true,
+        "post_clip_global_norm": 10.004075016439943,
+        "grad_dtypes": {
+          "bfloat16": 129,
+          "float32": 26
+        }
+      },
+      "lr_used": 0.0001,
+      "lr_after_scheduler": 2.5e-06,
+      "accelerator": {
+        "mixed_precision_requested": null,
+        "mixed_precision_effective": "no",
+        "autocast_enabled": false,
+        "scaler": null,
+        "device": "cuda",
+        "num_processes": 1,
+        "distributed_type": "DistributedType.NO"
+      },
+      "metrics": {
+        "model_load_seconds": 25.3,
+        "update_seconds": 1.32,
+        "peak_allocated_mib": 1981,
+        "gpu_free_mib_after": 4972,
+        "save_seconds": 1.7
+      },
+      "observation_boundary": "loss和精确pre-clip gradients没有单独保存，数值来自作者运行报告；本轮未独立执行SmolVLA forward/backward。已独立核查保存参数、全部optimizer moments、输入/processor及一致性。"
+    },
+    "attempts": [
+      {
+        "directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110056_697d73e9",
+        "report_exists": false,
+        "optimizer_state_exists": false,
+        "checkpoint_exists": false
+      },
+      {
+        "directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110156_d3ac91da",
+        "report_exists": true,
+        "optimizer_state_exists": true,
+        "checkpoint_exists": true,
+        "report_sha256": "e7f64ba9c70f601db009b116defec14a9e07b418f78b58c09d3cf53971b5b8e3",
+        "passed": false,
+        "reported_update_count": 1,
+        "reported_optimizer_steps": 1,
+        "initialisation": "new_initialisation_from_base_checkpoint (not a resume; no FP32 training checkpoint exists for this dataset)",
+        "base_checkpoint_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+        "optimizer_sha256": "5f8eb3ff40222166f31e663b14ac9b721ca39abc668be85f50daa5494449667d",
+        "saved_step": 1,
+        "state_count": 155,
+        "state_steps": [
+          1.0
+        ],
+        "checkpoint_sha256": "d2627c908be7c873778c5952a95e9b340b7b998e440278e36871eb92cd0dcd4d"
+      },
+      {
+        "directory": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110614_be5a284e",
+        "report_exists": true,
+        "optimizer_state_exists": true,
+        "checkpoint_exists": true,
+        "report_sha256": "21565c97dd938c3269419fa7cc1f0e3034ff9e05e6fc7a709715cd32d31298d5",
+        "passed": true,
+        "reported_update_count": 1,
+        "reported_optimizer_steps": 1,
+        "initialisation": "new_initialisation_from_base_checkpoint (not a resume; no FP32 training checkpoint exists for this dataset)",
+        "base_checkpoint_sha256": "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb",
+        "optimizer_sha256": "5f8eb3ff40222166f31e663b14ac9b721ca39abc668be85f50daa5494449667d",
+        "saved_step": 1,
+        "state_count": 155,
+        "state_steps": [
+          1.0
+        ],
+        "checkpoint_sha256": "d2627c908be7c873778c5952a95e9b340b7b998e440278e36871eb92cd0dcd4d"
+      }
+    ],
+    "attempt_interpretation": "Three recorded attempts: attempt0 no saved update artifacts (author says aborted before update); attempt1 and attempt2 each store fresh-base initialization and 155 optimizer states at step1. This is two separately initialized one-step updates, not a continuous two-step run, and not one optimizer update over the entire stage. Exact historical execution count beyond these recorded artifacts is not independently observed.",
+    "attempt1_failure_reason": {
+      "actual_false_checks": [
+        "checkpoint_keys_match_strictly"
+      ],
+      "trainable_parameters_updated": true,
+      "explanation": "第一次有报告尝试的失败项是checkpoint_keys_match_strictly，报告把dtype差异并入该条件；不是trainable_parameters_updated失败。两次保存的model与optimizer文件SHA分别相同，两组状态均step1。这支持同种新初始化单步结果，不是连续两步证据。"
+    },
+    "artifact_probe_elapsed_seconds": 36.90475739999965
+  },
+  "test_run": {
+    "independent_new_helpers": {
+      "passed": 3,
+      "skipped": 1,
+      "exit_code": 0,
+      "log": "review/formal_round_030_evidence/software_round030_pytest.log",
+      "skip_reason": "作者GPU诊断placeholder显式skip"
+    },
+    "author_suite_log_verified": {
+      "passed_dots": 513,
+      "skipped_s": 1,
+      "scope": "交付日志与SHA核对；独立未重跑全套。"
+    },
+    "independent_SmolVLA_forwards": 0,
+    "independent_SmolVLA_backwards": 0,
+    "independent_optimizer_steps": 0,
+    "independent_GPU_compute": false,
+    "CPU_tiny_StepSpy_controls": {
+      "finite_positive": 1,
+      "nonfinite_negative": 1,
+      "tiny_forward_backward_calls": 2,
+      "parameter_updates": 0
+    }
+  },
+  "questions_for_reviewer_answers": [
+    {
+      "question": "For a future bounded diagnostic, should the BF16 expert weights be trained as the vendored path does (as here) or with an FP32 master copy as root's SO100 smoke did? The two differ in precision semantics and the handoff records both as distinct setups.",
+      "answer": "本轮作为锁定vendor原生路径诊断，应保留并准确记录原生BF16专家参数/FP32投影，不为33个norm舍入未变改精度或重训。未来真正训练若选择FP32可训练参数+BF16 autocast，应作为明确不同的配置（AdamW矩通常也随FP32参数），不能把当前原生路径称为已具有FP32 master副本；root先前smoke采用的是上调可训练参数精度的方案。该方案后续恢复须先构造/上调到预期FP32参数再strict load，保持dtype与optimizer一致。未来选择可据现有小幅BF16更新舍入证据偏向FP32可训练参数；本轮不安排精度比较、多步合成训练或新的GPU更新。"
+    }
+  ],
+  "next_offline_scope": "仅修FR30-01/02：最终文件绑定及更新前非有限/入口失败保护，完整交接后做文件哈希和小型CPU正负控复核。保留本次有限数值正证据与全部尝试历史；无需新的许可、不重跑GPU/大模型/真实optimizer，不安排额外多步合成训练。",
+  "verified_scope": [
+    "717文件稳定冻结及全部31声明SHA；清单126匹配/1失配已显式保留。",
+    "新的采集rehearsal与一步诊断实际源码、已存原始/处理batch、PNG/状态/action片段和目标stats processor重算。",
+    "独立新进程CPU strict重载500张量及155 optimizer状态，参数变化与冻结不变、step1和原生精度；未运行训练优化器。",
+    "真实锁定update_policy在小型CPU StepSpy的有限正控及非有限负控；不把spy当完整机器人模型。"
+  ],
+  "not_verified": [
+    "没有独立重放作者GPU SmolVLA backward/optimizer；报告loss和精确pre-clip梯度属作者测量，当前独立状态证据不证明全部历史执行过程。",
+    "首次110056目录无report/权重/optimizer，不能单凭缺文件断言从未执行step；只保留作者称hash BF16前置失败的说明。",
+    "没有连续训练、收敛、验证集能力、真实12维NexArm数据或跨本体迁移成功证据。",
+    "没有FP32训练与原生BF16的精度对比、完整恢复后下一步或所有预训练processor分支验证。",
+    "无设备、下载、上传、CAD、打印、承重或动态避碰检查。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "original_final_run_changed": [],
+    "live_source_CAD_vendor_changed_since_freeze": [],
+    "review_basis": "固定d97974d交付；进行中后续工作不混入。",
+    "reviewer_probe_setup_notes": "首次CPU探针的硬件可见性断言与第二次直接用子类读取带type配置失败，均是评审脚本设置问题，发生在模型load前；随后使用PreTrainedConfig选择正确子类完成一次CPU strict load。无优化器重跑。"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_030_evidence/evidence_manifest.json",
+    "sha256": "4ee85eec153ece0357ef263e4de3d139c1ae7d0db575abce245dddfa556f1084",
+    "files": 730,
+    "large_artifacts": [
+      {
+        "source_path": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110614_be5a284e\\checkpoint_after_step\\model.safetensors",
+        "frozen_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\outputs\\m3\\train_step_20261129T110614_be5a284e\\checkpoint_after_step\\model.safetensors",
+        "bytes": 1197789224,
+        "sha256": "d2627c908be7c873778c5952a95e9b340b7b998e440278e36871eb92cd0dcd4d",
+        "copied_into_repo_evidence": false
+      },
+      {
+        "source_path": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\outputs\\m3\\train_step_20261129T110614_be5a284e\\optimizer_after_step.pt",
+        "frozen_path": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round030_snapshot\\outputs\\m3\\train_step_20261129T110614_be5a284e\\optimizer_after_step.pt",
+        "bytes": 412759326,
+        "sha256": "5f8eb3ff40222166f31e663b14ac9b721ca39abc668be85f50daa5494449667d",
+        "copied_into_repo_evidence": false
+      }
+    ],
+    "large_artifact_policy": "两份大文件已独立复制冻结在评审work，记录SHA与原位置；不重复复制1.61GB到repo review。"
+  }
+}

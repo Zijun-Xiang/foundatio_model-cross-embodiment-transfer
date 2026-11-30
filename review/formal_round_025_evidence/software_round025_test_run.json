@@ -1,0 +1,16 @@
+{
+  "utc": "2026-11-29T09:16:00.117213+00:00",
+  "argv": [
+    "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer\\.venv\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "tests",
+    "-q",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "cwd": "C:\\Users\\xiang\\Documents\\Codex\\2026-11-28\\smolvla-nexarm-supervision\\work\\software_round025_snapshot",
+  "exit_code": 0,
+  "elapsed_s": 40.48980080000183,
+  "scope": "One frozen Round25 offline pytest run; exit status persisted directly."
+}

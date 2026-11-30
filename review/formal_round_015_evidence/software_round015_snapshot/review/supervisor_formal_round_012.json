@@ -1,0 +1,324 @@
+{
+  "review_round": 12,
+  "reviewed_utc": "2026-11-29T06:59:22.818024+00:00",
+  "review_type": "independent_frozen_software_offline_fault_and_M3_audit",
+  "summary": "冻结副本370项pytest通过；FR10-01及FR8-03剩余力矩提交时序问题在独立故障总线与作者strict FakeBus复现范围内关闭。M2可继续离线集成，未获实机许可。首次M3交付确认4项P2：非法时钟/驱动时间仍被选为新鲜帧、关闭重开保留旧帧且部分打开失败未回滚、非有限timestamp/std数据获通过、episode元数据区间与实际行归属不一致仍获通过；另有统计来源状态P3误标。均有离线负对照，不能把370测试等同M3验收。",
+  "verdict": {
+    "status": "M2_prior_faults_closed_offline_M3_changes_required",
+    "M2_failure_closure_accepted_offline_for_reproduced_paths": true,
+    "M3_capture_and_dataset_acceptance": false,
+    "blocking_findings": [
+      "FR12-01",
+      "FR12-02",
+      "FR12-03",
+      "FR12-04"
+    ],
+    "nonblocking_findings": [
+      "FR12-05"
+    ],
+    "can_continue_offline_M3": true,
+    "hardware_acceptance": false,
+    "next": "修复M3边界并提交新完整软件handoff；可继续假设备、合成schema和离线集成，不连接真实设备。本轮不要求重复未改M0模型重放或完整CAD重建。"
+  },
+  "baseline": {
+    "repo": "C:\\Users\\xiang\\Documents\\GitHub\\foundatio_model-cross-embodiment-transfer",
+    "implementation_commit": "9d0b3600bb9b0635c8df817b99a7a9b242494f91",
+    "head_at_freeze": "e10616ecbfea0725296c33b6b98267d2fa2c507e",
+    "handoff_sha256": "8f922f167f32ac81bea1cf055820d754d9f0d3c83f2b68e6921fc806e850658d",
+    "snapshot_manifest": "review/formal_round_012_evidence/software_round012_snapshot_manifest.json",
+    "snapshot_manifest_sha256": "d962474a8b33bd2cf9df23af87d71b5a9e2e507bd6175e7a260c42d72729b957",
+    "captured_start_utc": "2026-11-29T06:47:06.211516+00:00",
+    "captured_end_utc": "2026-11-29T06:47:06.446735+00:00",
+    "files": 34,
+    "bytes": 554221,
+    "implementation_diff_empty": true,
+    "handoff_hash_matches": {
+      "src/nexarm_transfer/capture.py": true,
+      "src/nexarm_transfer/dataset_check.py": true,
+      "scripts/m3_dataset_check.py": true,
+      "tests/test_capture.py": true,
+      "tests/test_dataset_check.py": true,
+      "review/history/claude_handoff_round_011.json": true,
+      "src/nexarm_transfer/guarded_follower.py": true,
+      "tests/test_guarded_follower.py": true,
+      "scripts/m2_fault_injection_log.py": true
+    },
+    "evidence_hash_matches": {
+      "outputs/m0/pytest_round12.txt": true,
+      "outputs/m2/fault_injection_round12.json": true
+    },
+    "unchanged_from_round8": {
+      "src/nexarm_transfer/protocol.py": true,
+      "src/nexarm_transfer/state_validity.py": true,
+      "src/nexarm_transfer/command_guard.py": true,
+      "src/nexarm_transfer/contracts.py": true,
+      "src/nexarm_transfer/offline_acceptance.py": true,
+      "scripts/m0_artifact_binding_negative_control.py": true,
+      "scripts/m0_environment_audit.py": true,
+      "scripts/m0_interface_audit.py": true,
+      "scripts/m0_offline_smolvla_check.py": true
+    },
+    "scope": "仅完整Round12软件快照；完成审查时live handoff已更新Round13 CAD，未混入本轮。"
+  },
+  "findings": [
+    {
+      "id": "FR12-01",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/capture.py",
+          "lines": "208-218,253-298"
+        }
+      ],
+      "issue": "驱动明确给出的host_time非法、未来或倒退时只写driver_host_time_rejected事件，仍用当前poll时间接收该帧，令原本不可归因或已过期的帧age变0。select_for_tick又不校验owned clock、提供的state_sample_time和max_skew是否有限：NaN能绕过age/skew比较并返回complete=True。缺失时间和明确无效时间被混为可选的新鲜观测。",
+      "reproduction": {
+        "evidence": "review/formal_round_012_evidence/software_round012_m3_results.json#capture",
+        "steps": [
+          "正常frame0 host=100入队；clock=100.01时提供frame1 host=99、1000或NaN，分别poll并选择，max_age=0.05。",
+          "单独保留正常frame，再令owned clock=NaN；或state_sample_time=NaN；或state_time=0且max_skew=NaN。"
+        ],
+        "observed": {
+          "invalid_driver_stamp_selection_complete": true,
+          "replacement_host_time_s": 100.01,
+          "replacement_age_s": 0,
+          "nan_owned_clock_complete": true,
+          "nan_state_time_complete": true,
+          "nan_skew_bound_complete": true,
+          "last_case_actual_skew_s": 100
+        },
+        "control": "正常有效host stamp能被选择；本轮为独立严格假相机源，没有真实流或曝光证据。"
+      },
+      "requested_change": "对owned monotonic clock、已提供state时间及skew/age阈值先作有限性与范围检查，失败时拒绝本次selection且不污染基线；显式无效driver stamp拒收或隔离该帧，不可无标记地重盖poll时间后宣称fresh。缺失stamp若允许poll归因，保留来源/未知队列年龄状态，不能等同曝光新鲜度。",
+      "closure_conditions": [
+        "覆盖NaN/Inf、未来/倒退/过期driver stamp及正常正控，检查latest是否被替换、complete/age/skew和后续恢复。",
+        "提供state时间或max_skew无效时明确拒绝；省略可选state时间的语义单独定义。",
+        "真实adapter后续验证时钟域和队列延迟；本轮可在纯假源完成代码关闭。"
+      ]
+    },
+    {
+      "id": "FR12-02",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/capture.py",
+          "lines": "162-189,223-227,244-250,253-269"
+        }
+      ],
+      "issue": "close_all仅设置opened=False，latest/seq/time基线未失效，select_for_tick也不要求已打开。关闭后仍可complete=True；重开后seq归零的新帧被旧last_seq拒绝，随后继续选中上一会话旧帧。另外open_all逐个打开，后一个源失败时不回滚已打开源，manager显示未打开而实际资源仍被占用。",
+      "reproduction": {
+        "evidence": "review/formal_round_012_evidence/software_round012_m3_results.json#capture.close_reopen and capture.partial_open_failure",
+        "steps": [
+          "接收seq10、payload=old-session后close_all，立即select；再open_all，clock推进0.01，提供seq0、payload=new-session。",
+          "双源left正常open，right在open抛OSError。"
+        ],
+        "observed": {
+          "closed_selection_complete": true,
+          "reopened_selected_seq": 10,
+          "reopened_selected_payload": "old-session",
+          "new_session_seq0_rejected": true,
+          "partial_open_manager_opened": false,
+          "partial_open_left_actual_open": true,
+          "partial_open_left_calls": [
+            "open"
+          ]
+        }
+      },
+      "requested_change": "建立采集session生命周期：关闭/失败开始即撤销selection资格并清除当前帧及排序/时间基线；成功重开以新session接收seq0，历史统计可另存不能参与freshness。open_all做事务式回滚，记录清理失败/仍打开资源，避免一个布尔值掩盖残留。",
+      "closure_conditions": [
+        "关闭后不得返回可用complete；重开后旧frame永不复活，新seq0可以被接受。",
+        "覆盖后源enumerate/select/open异常，验证所有已打开源的close调用和最终资源状态；close失败应保持显式未清理状态并可重试。",
+        "不要求硬件；严格假源需拒绝closed read并记录资源开关。"
+      ]
+    },
+    {
+      "id": "FR12-03",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/dataset_check.py",
+          "lines": "160,181-193,249-278"
+        },
+        {
+          "file": "scripts/m3_dataset_check.py",
+          "lines": "25-31"
+        }
+      ],
+      "issue": "timestamp没有有限性检查，NaN/null转换为NaN后既不触发单调性也不触发步长错误。stats只查向量长度；std中的JSON null转换为NaN，Python max(有限mean差, NaN标准差差)又掩盖它，仍把stats_match_train_only标True。坏数据经实际CLI返回0。",
+      "reproduction": {
+        "evidence": "review/formal_round_012_evidence/software_round012_m3_results.json#dataset and cli",
+        "datasets": "review/formal_round_012_evidence/software_round012_dataset_cases/",
+        "steps": [
+          "40行、4episode、12维合成基线；只把第5行timestamp改NaN或null。",
+          "另一副本保持mean正确，将state/action的std各改为12个JSON null。",
+          "以冻结的scripts/m3_dataset_check.py --root <case> --fps 20运行独立子进程。"
+        ],
+        "observed": {
+          "timestamp_nan_passed": true,
+          "timestamp_null_passed": true,
+          "null_std_passed": true,
+          "CLI_nan_timestamp_exit": 0,
+          "CLI_null_std_exit": 0
+        },
+        "control": "干净基线通过；普通timestamp从0.25改0.28会失败。不是测试未执行或所有错误均被忽略。"
+      },
+      "requested_change": "显式检查每个timestamp和每个已声明统计值的数值类型/有限性，std非负及shape一致；坏值应产生具名failure并令CLI非0。差值比较仅在输入有效后进行，不能让NaN参与max或布尔比较决定pass。",
+      "closure_conditions": [
+        "NaN/±Inf/null分别注入首/中/末timestamp及mean/std/min/max，必须返回可解释失败且CLI非0。",
+        "保留正常数据和普通步长错误正/负对照；确认报告本身是严格JSON。",
+        "本轮不要求解码真实视频或真实数据，但不能以那些未验项目替代数值校验修复。"
+      ]
+    },
+    {
+      "id": "FR12-04",
+      "severity": "P2",
+      "status": "confirmed_defect",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/dataset_check.py",
+          "lines": "127-144,170-188,194"
+        }
+      ],
+      "issue": "episode_frame_ranges_consistent只检查元数据内部累计length，数据检查仅按episode_index聚合计数/帧号；没有证明metadata的[dataset_from_index,dataset_to_index)真正对应这些物理行。可以互换两个episode的数据块并重排global index，元数据区间完全未更新却仍通过。",
+      "reproduction": {
+        "evidence": "review/formal_round_012_evidence/software_round012_m3_results.json#dataset.episode_storage_offsets_wrong and cli.episode_storage_offsets_wrong",
+        "steps": [
+          "基线4个episode各10行，元数据ep0=[0,10)、ep1=[10,20)。",
+          "交换data表的前两个10行块；保持各自episode_index/frame_index/timestamp，global index重新设为0..39，其余元数据及训练统计不变。"
+        ],
+        "observed": {
+          "metadata_episode0_claims": [
+            0,
+            10
+          ],
+          "actual_episode_index_in_rows0_to9": 1,
+          "checker_passed": true,
+          "CLI_exit_code": 0
+        },
+        "scope": "证实检查器声明的区间一致性与它读取的实际表相矛盾；未运行真实LeRobot视频加载器，未声称实机数据已发生该问题。"
+      },
+      "requested_change": "将episode元数据range绑定到实际全局index及对应行的episode_index/frame_index，验证区间连续、顺序、端点、长度和数据文件拼接顺序一致；不能只独立验证两边各自自洽。",
+      "closure_conditions": [
+        "交换episode块、交错episode行、偏移端点及分文件边界扰动均应fail-closed；正常多文件数据保留正控。",
+        "CLI非0且报告准确指出元数据range与数据行的冲突，不以统计数值相同放行。"
+      ]
+    },
+    {
+      "id": "FR12-05",
+      "severity": "P3",
+      "status": "confirmed_status_mislabel",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/dataset_check.py",
+          "lines": "267-278"
+        },
+        {
+          "file": "review/claude_handoff.json",
+          "field": "unverified_claims[2]"
+        }
+      ],
+      "issue": "训练集与全量统计恰好相同的情况下虽写了来源不明note，却将stats_not_from_all_episodes=True并令整体passed=True；handoff称“ambiguity rather than a pass”不符。数值相同不能证明统计生成过程只用了train。",
+      "reproduction": {
+        "evidence": "review/formal_round_012_evidence/software_round012_m3_results.json#dataset.indistinguishable_stats",
+        "steps": [
+          "令4个episode的state/action数值都等于同一10行样本，正确计算train统计。"
+        ],
+        "observed": {
+          "stats_not_from_all_episodes": true,
+          "passed": true,
+          "ambiguity_note_present": true
+        }
+      },
+      "requested_change": "区分numeric_match与provenance_verified/unknown。允许数学上相同的数据在数值校验维度通过，但不得将来源unknown转成已证明not_from_all；handoff同步准确描述。如整体验收要求可证明train-only来源，增加绑定split/数据哈希的统计生成记录或将该项留未验。",
+      "closure_conditions": [
+        "同值train/all测试明确输出unknown而非已证明；可区分的train-only/all-stat污染负对照仍按合同处理。",
+        "更新作者交接，不把该P3状态修正文案误当成P2非有限值修复。"
+      ]
+    }
+  ],
+  "prior_findings": [
+    {
+      "id": "FR10-01",
+      "status": "closed_offline_for_reproduced_torque_ordering",
+      "location": [
+        {
+          "file": "src/nexarm_transfer/guarded_follower.py",
+          "lines": "263-266,555-579"
+        }
+      ],
+      "result": "enable开始前撤销旧known_off；_torque_confirm_seq区分旧enable异常与finally中更晚off确认。首次unknown及重连known_off × before/after-effect异常均最终known_off、假设备off、资源closed，下一disconnect为真实完成后的幂等无操作。",
+      "evidence": [
+        "review/formal_round_012_evidence/software_round012_fault_results.json#enable_failure_with_deferred_cleanup",
+        "review/formal_round_012_evidence/software_round012_authorbus_results.json"
+      ],
+      "limitation": "仅确定性假总线的实际调用/模拟资源状态，不证明真实adapter或多线程调度。"
+    },
+    {
+      "id": "FR8-03",
+      "status": "closed_offline_with_FR10_01",
+      "result": "此前遗留的重连known_off + enable已作用再抛错路径由上项关闭；正常返回取消路径仍会off。"
+    },
+    {
+      "id": "FR8-01/FR8-02/FR8-04",
+      "status": "remains_closed_in_reproduced_offline_scope",
+      "result": "隔离后旧I/O异常不抹去cleanup_pending，clear_stop后零新write；依赖清理重试、force_close/manual ack及6处connect取消继续成立。旧summary键all_failed_cleanup_control_recovers只看两次重试，False是中间状态；all_three_step_failures_four_retries证明3项一次性故障按依赖在第4次完成，不另报缺陷。",
+      "evidence": "review/formal_round_012_evidence/software_round012_fault_results.json"
+    },
+    {
+      "id": "FR9-01",
+      "status": "closed_in_separate_Round11_report",
+      "result": "CAD检查器修正沿用已发布Round11结论。本轮不重做CAD；新800 mm布局及60度块属于后续Round13。"
+    }
+  ],
+  "verified_scope": [
+    "34个文件冻结且结束时全部哈希不变；9项作者文件声明及2项证据SHA匹配，软件实现diff为空。",
+    "冻结目录以项目.venv运行python -m pytest tests -q -p no:cacheprovider，exit0，370个通过点；HF全离线，无模型下载或真实设备。",
+    "独立严格总线复现旧调用链，记录epoch/session、pending、seed、last_sent、实际writes及模拟torque；另用作者原装strict FakeFrameBus复现最小FR10反例，均已修复。",
+    "作者fault_injection_round12.json哈希匹配，记录48场景、all_ok=True；未把数量当独立审查替代品。",
+    "阅读capture/dataset/CLI的实际调用路径；自建严格假源检查时间、关闭重开、部分打开失败。仅使用作者tiny fixture构造已通过基线，再独立修改on-disk parquet/JSON；7个40行数据集和3个真实CLI子进程保留。",
+    "采集代码确实要求从枚举模式中选择，未由0.5MP硬编码视频模式；receive-time spread和非硬触发边界有明确说明。",
+    "9个M0/状态/CommandGuard文件与Round8逐字节相同，沿用Round6缓存模型/统计篡改负对照证据，本轮未重复模型重放。"
+  ],
+  "reviewer_answers": [
+    {
+      "question": "Capture: the manager drains the driver queue per poll and trusts a driver-provided host arrival stamp only if it is <= now and monotonic; otherwise the poll time is used. Is that an acceptable attribution rule for the real adapters, or should driver stamps be ignored entirely until measured?",
+      "answer": "当前fallback不适合作为真实adapter的新鲜度依据。可接受已经确认处于host monotonic域、来源和队列语义明确的driver arrival stamp；显式无效stamp必须拒收/隔离，不能用poll now重新盖章成fresh。未提供stamp时poll时间只说明本次消费者读到帧，曝光/排队年龄仍未知，需要保留provenance和限制。先修FR12-01，无须一律忽略所有有效driver stamp；将来再用实测确认时钟域/延迟。"
+    },
+    {
+      "question": "Dataset: should the checker also require info.splits to be absent in favour of meta/nexarm_splits.json (one source of truth), or keep both consistent as now?",
+      "answer": "当前并没有两份split assignment：info.splits是episode→split的来源；nexarm_splits.json只读取sessions这个episode→session映射，用于检查跨split泄漏。保留这两个不同职责并明确schema即可，不必删除标准info.splits。若sidecar以后包含分组区间，必须校验一致或拒绝冲突字段，不能称现实现已检查两份split一致。当前sidecar缺失实际上会失败，若文档称optional也应澄清。"
+    }
+  ],
+  "not_verified": [
+    "真实串口/固件、相机枚举、触发或曝光同步、设备时钟域、缓冲清空效果、线程安全、物理torque、桥接和gravity策略。",
+    "真实LeRobot导出/视频解码/加载训练；本轮全部数据为40行合成fixture，不是任务数据、真实训练或跨本体任务成功。",
+    "统计来源只能在数值上作一致性对照；没有生成过程与split/数据哈希绑定记录时不可证明train-only来源。",
+    "桌深800 mm、桌厚25 mm是用户新增证据，不改变旧冻结CAD。真实桌边空间、夹紧力/刚度、切片、打印和全运动扫掠尚未验证。",
+    "未修改Claude实现/handoff、CAD、root simulation/experiments/Word，仅写review和监督者自身work/outputs。"
+  ],
+  "next_acceptance": [
+    "按FR12-01..04关闭条件提交M3修正，保留FR10及隔离/重试回归。",
+    "统计来源状态按FR12-05澄清，不能靠改文字关闭非有限值或生命周期缺陷。",
+    "用户后续已选45度和总2 mm安装余量（015）；Round13的60度默认仅作过渡候选。等45度完整CAD交接后针对新角度和27 mm安装通道复核，旧9/11主体不无理由重跑。"
+  ],
+  "end_integrity": {
+    "frozen_files_changed": [],
+    "live_existing_software_changed_since_freeze": [
+      "tests/test_dataset_check.py"
+    ],
+    "new_live_software_paths_since_freeze": [
+      "scripts/m3_trajectory_plots.py",
+      "src/nexarm_transfer/synthetic_dataset.py"
+    ],
+    "live_handoff_round": 13,
+    "live_handoff_sha256": "248c4aa00bf404b8e10adb37c990194357cc62769871bee9ab4b7081131c40dd",
+    "review_basis": "仅冻结Round12"
+  },
+  "evidence_manifest": {
+    "path": "review/formal_round_012_evidence/evidence_manifest.json",
+    "sha256": "23c585144167a1c84c71efdefd866890cbc7abe3161b8d15327652cd165384d7",
+    "files": 87
+  }
+}
